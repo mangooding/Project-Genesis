@@ -1,0 +1,129 @@
+.mode,.splitButton{border:1px solid #303b4e;color:#c0cce0;border-radius:9px;background:#151d2b;padding:0 13px;height:39px}
+.mode{height:33px;margin-left:20px;margin-right:auto;font-size:13px;border-color:#303849}
+.mode span{font:15px var(--mono);color:var(--sub);transform:translateY(-2px)}
+.splitButton{border-color:#3b4263;background:linear-gradient(120deg,#24263f,#1b2036);color:#c5ccff;font-weight:600}
+.splitButton:hover,.mode:hover{border-color:#7886bc}
+.barRight{gap:clamp(12px,1.35vw,27px)}
+#zooms{position:absolute;bottom:var(--pad);left:var(--pad);z-index:3;display:flex;align-items:center;background:#111722c4;border:1px solid #ffffff22;border-radius:9px;backdrop-filter:blur(10px)}
+#zooms button{font:18px var(--mono);width:31px;height:32px;color:#ced6e7}
+#zooms #scale{font-size:12px;width:38px}
+#zooms button:hover{color:var(--gold)}
+#targets{z-index:1}
+.val small{font:12px/1.45 "Microsoft YaHei",sans-serif;letter-spacing:0;display:block;margin-top:2px;color:#b4bed0}
+.subeq{color:var(--gold);margin-top:13px;font-size:15px}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.kinds button,.modeChoices button{flex-direction:column;align-items:flex-start;gap:1px;padding:8px 12px;border:1px solid #303b4e;border-radius:9px;background:#111824;font-size:13px;color:#cad4e5}
+.kinds button:hover,.modeChoices button:hover{border-color:#667691}
+.kinds button[aria-pressed=true],.modeChoices button[aria-pressed=true]{background:#33291f88;border-color:#926d3e;color:#ffd089}
+.kinds em{font:italic 16px/1.55 Cambria,Georgia,serif}
+.kinds sup{font-size:.7em}
+.modeChoices{display:grid;gap:10px;margin:0 0 14px}
+.modeChoices button{padding:13px 16px;font-size:15px;white-space:normal;text-align:left}
+.modeChoices span{font-size:13px;color:#b4c0d5}
+#body:has(.kinds) .input{margin:10px 0}
+#body:has(.kinds) .input input{margin-top:5px}
+#body:has(.kinds) .btns{margin-top:16px}
+#body:has(.kinds) .presets{margin:12px 0}
+#dialog.parallel{background:linear-gradient(130deg,#111925,#0d121c 63%,#111725);max-height:94dvh}
+.parallel .modalHead{padding:14px 23px}
+.parallel #body{padding:16px 22px;font-size:13px}
+.parallel #dialogTitle .ico{color:#bdc7ff}
+.pairTop{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.universeCard{display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;border-radius:12px;padding:14px 18px;background:radial-gradient(ellipse 70% 260% at 80% 65%,color-mix(in srgb,var(--arm) 13%,transparent),transparent),#090f1c;border:1px solid color-mix(in srgb,var(--arm) 25%,#121622)}
+.universeCard b{color:var(--arm);font-size:13px;letter-spacing:.08em}
+.cardLaw{font:italic 22px/1.2 Cambria,Georgia,serif;line-height:29px;margin:2px 0 4px;color:#edf2fa}
+.cardLaw sup{font-size:.7em}
+.muteline,.resultMeta,.metricInfo{color:#9cabc1;font-size:12px}
+.galaxy{width:38%;height:130%;position:absolute;right:3%;top:-14%;z-index:-1;transform:rotate(-18deg);display:flex;justify-content:center;align-items:center}
+.galaxy:before{content:'';width:23%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 31% 25%,#fffdde,var(--arm) 20%,#141d2a 73%);box-shadow:0 0 12px color-mix(in srgb,var(--arm) 40%,transparent),0 0 42px color-mix(in srgb,var(--arm) 30%,transparent)}
+.galaxy i{width:100%;height:34%;position:absolute;border:1px solid color-mix(in srgb,var(--arm) 47%,transparent);border-radius:50%;border-top-color:transparent}
+.galaxy i:after{content:'';width:4px;height:4px;border-radius:50%;background:var(--arm);position:absolute;top:45%;right:-2px;box-shadow:0 0 9px var(--arm)}
+.galaxy i:nth-child(2){transform:scale(.65) rotate(175deg)}
+.galaxy i:nth-child(3){transform:scale(.89) rotate(17deg);opacity:.4}
+.galaxy i:nth-child(4){transform:scale(1.27) rotate(-162deg);opacity:.36}
+.universeCard+.universeCard .galaxy{transform:rotate(32deg)}
+.universeCard+.universeCard .galaxy i:nth-child(3){transform:rotate(115deg) scale(.8)}
+.pairGrid{display:grid;grid-template-columns:minmax(286px,35%) minmax(0,1fr);gap:23px;margin-top:18px}
+.pairGrid aside{padding-right:22px;border-right:1px solid #2b3647}
+.pairGrid .kinds{gap:5px;margin:9px 0 15px}
+.pairGrid .kinds button{font-size:12px;align-items:center;padding:7px 3px}
+.pairGrid .kinds em{font-size:13px}
+.pairGrid .kinds sup{font-size:.74em}
+.blocktitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:15px;line-height:1.55}
+.tinyLink{font-size:12px;font-weight:400;color:#b2c9ed;gap:5px}
+.tinyLink .ico{width:15px;height:15px}
+.pSlide{display:grid;grid-template-columns:62px minmax(0,1fr) 45px;align-items:center;gap:8px;font-size:13px;margin:10px 0;color:#c7d1e2}
+.pSlide input[type=range]{margin:0;height:18px;min-width:0}
+.pSlide output{font:600 14px var(--mono);color:var(--gold);text-align:right}
+.divider{height:1px;background:#2b3444;margin:14px 0}
+#counts{background:#080d16;padding:3px;border-radius:8px}
+#counts button{font:12px "Microsoft YaHei",sans-serif}
+#launch{margin:13px 0 5px}
+#seedRange{text-align:center}
+.waiting{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:300px;border-radius:12px;background:#0d131e;color:var(--sub);text-align:center}
+.waiting .ico{width:38px;height:38px;color:#99a3dd}
+.waiting progress{accent-color:#ffc679;width:55%}
+.resultMeta{line-height:1.5;margin-bottom:4px}
+.pTable th,.pTable td{padding:7px 6px}
+.pTable td:first-child,.pTable th:first-child{padding-left:7px}
+.pTable tr[data-pick]{cursor:pointer}
+.pTable button{color:var(--tone);font-weight:600;width:100%;justify-content:flex-start;text-align:left;min-height:23px}
+.pTable tr.chosen{background:#26344899}
+.pTable tr:hover{background-color:#ffffff0c}
+.pTable td>span+span:before{content:" / ";color:#5f6e80}
+.blueA{color:#81beff}.goldB{color:#ffc679}
+#pairPlot{margin-top:12px;background:#0a101a;border:1px solid #232f42;border-radius:10px;padding:10px 13px 7px}
+#pairPlot svg{width:100%;max-height:130px;font:12px var(--mono);fill:#8294b1}
+.delta{text-align:center;border-top:1px solid var(--line);padding-top:4px}
+.keyAB{display:flex;gap:14px;font:13px var(--mono)}
+.metricInfo{margin-top:14px;border-top:1px solid var(--line);padding:10px 0 1px}
+.metricInfo summary{cursor:pointer;color:#a9bbd5}
+.metricInfo p{margin-top:8px}
+@media(max-width:980px){
+ .barRight{gap:10px}.textbtn span{display:none}
+ .mode{margin-left:14px}
+ #zooms{left:13px;bottom:13px;flex-direction:column}
+ #zooms button{height:28px}
+ .pairGrid{gap:16px}.pairGrid aside{padding-right:15px}
+ .pTable td>span{display:block}.pTable td>span+span:before{content:''}
+ .pTable th,.pTable td{padding:4px}.pTable td{line-height:1.38}
+}
+@media(max-width:765px){
+ .mode{font-size:12px;padding:0 8px;margin-left:8px;height:30px;gap:3px}
+ .mode span{font-size:12px}
+ .splitButton{padding:0 10px;height:35px;gap:5px;font-size:13px}
+ #dialog.parallel{width:96vw!important}.parallel #body{padding:12px}
+ .pairGrid{display:block}.pairGrid aside{border:0;padding:0}.pOutput{margin-top:22px}
+ .pairTop{gap:7px}.universeCard{padding:9px 10px;align-items:flex-start}.galaxy{opacity:.45;right:2%;width:21%;height:42%;top:-2%}
+ .cardLaw{font-size:18px;line-height:23px}.universeCard b{font-size:12px;letter-spacing:0}.universeCard .muteline{font-size:11px}
+ .pSlide{margin:9px 0}.pTable td>span{display:inline}.pTable td>span+span:before{content:' / '}
+ .pTable th,.pTable td{padding:8px 3px}.pTable{font-size:12px}
+ .pairGrid .kinds button{font-size:13px}.pairGrid .kinds em{font-size:15px}
+ #pairPlot{padding:8px 5px}#pairPlot svg{font-size:15px}
+ .pairGrid .divider{margin:10px 0}
+ .waiting{min-height:150px}
+}
+@media(max-width:700px){
+ .status{position:absolute;z-index:4;top:calc(var(--bar) + var(--gap) + var(--pad) + 30px);left:calc(var(--mx) + var(--pad) + 1px);font-size:11px;gap:6px;pointer-events:none}
+ .clock{border:0;font-size:12px;padding:0;margin-left:2px;line-height:16px}.lamp{width:5px;height:5px}
+ .equation{display:none}.equation.show{display:block;position:relative;top:20px}
+}
+@media(max-width:560px){
+ .galaxy{display:none}.cardLaw{font-size:clamp(13px,3.86vw,18px);line-height:1.5}.delta{font-size:11px}
+ .brand>svg{width:33px}.brand{gap:6px}
+ .mainbar{padding:0 12px}
+ .mode{position:absolute;right:calc(var(--mx) + var(--pad));top:calc(var(--bar) + var(--gap) + var(--pad) + 40px);z-index:5;background:#111925c4;font-size:11px;height:25px;margin:0}
+ .splitButton .ico{display:none}.barRight{gap:7px}.mainbar .gold,.splitButton{padding:0 9px}
+ #zooms{left:auto;right:10px;bottom:68px}#zooms #scale{width:31px;font-size:10px}
+ #zooms button{height:26px}
+ .kinds button{padding:6px;font-size:12px}.kinds em{font-size:14px}
+ .val small{font-size:11px}
+ .pTable td{font-size:12px}.pTable td>span{display:block}.pTable td>span+span:before{content:''}
+ .pTable th,.pTable td{padding:4px}
+ .keyAB{font-size:11px;gap:7px}
+}
+@media(max-width:370px){
+ .brand>svg,.mainbar .gold .ico{display:none}.barRight{gap:5px}.galaxy{display:none}
+ .pTable td:first-child{padding-left:2px}.kinds em{font-size:12px}.pairGrid .kinds em{font-size:12px}
+ .universeCard .muteline{font-size:10px}.cardLaw{font-size:13px}
+}

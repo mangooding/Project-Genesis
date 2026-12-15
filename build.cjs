@@ -4,8 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const read = name => fs.readFileSync(path.join(__dirname, 'src', name), 'utf8').replace(/\r\n/g, '\n');
 const html = read('main.html')
-  .replace('/*css*/', () => read('style.css'))
-  .replace('/*scripts*/', () => ['engine.js', 'cosmos.js', 'ui.js'].map(read).join('\n;\n'));
+  .replace('/*css*/', () => read('style.css') + '\n' + read('experiments.css'))
+  .replace('/*scripts*/', () => ['engine.js', 'pairs.js', 'cosmos.js', 'parallel-ui.js', 'ui.js'].map(read).join('\n;\n'));
 const target = path.join(__dirname, 'index.html');
 
 if (process.argv.includes('--check')) {

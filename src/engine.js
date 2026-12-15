@@ -6,6 +6,19 @@
   const sigma = .06;
   const sq = x => x * x;
   const fmt = x => x.toFixed(2);
+  const families = ['power', 'exp', 'soft'];
+  const label = { power:'幂律', exp:'指数衰减', soft:'软化幂律' };
+  // All three families share log a = log G - n * X(r), with X(1) = 0.
+  function basis(kind, r) {
+    if (kind === 'exp') return r - 1;
+    if (kind === 'soft') return Math.log((1 + r * r) / 2) / 2;
+    return Math.log(r);
+  }
+  function acceleration({ kind, n, g }, r) {
+    if (kind === 'exp') return g * Math.exp(-n * (r - 1));
+    if (kind === 'soft') return g * (2 / (1 + r * r)) ** (n / 2);
+    return g * r ** (-n);
+  }
   function gaussian(seed) {
     let s = seed >>> 0;
     function uniform() {
@@ -19,20 +32,21 @@
 
   // Symmetric log-radii separate the slope n and intercept log G. One credit
   // buys one independent pair. Repeats are combined by geometric averaging.
-  function probe({ n, g, noise }, d, cost, rand) {
+  function probe(law, d, cost, rand, discovery) {
     const r1 = Math.exp(-d), r2 = Math.exp(d);
     function read(r) {
       let error = 0;
       for (let j = 0; j < cost; ++j) error += rand();
-      return g * r ** (-n) * Math.exp(noise * error / cost);
+      return acceleration(law, r) * Math.exp(law.noise * error / cost);
     }
     const a1 = read(r1), a2 = read(r2);
-    return { r1, r2, a1, a2, cost, obsN: Math.log(a1 / a2) / (2 * d), obsG: Math.sqrt(a1 * a2) };
+    if (discovery) return { r1, r2, a1, a2, cost, a0:read(1) };
+    return { r1, r2, a1, a2, cost, a0:null, obsN: Math.log(a1 / a2) / (2 * d), obsG: Math.sqrt(a1 * a2) };
   }
-  const idle = { r1:null, r2:null, a1:null, a2:null, cost:0, obsN:null, obsG:null };
+  const idle = { r1:null, r2:null, a1:null, a2:null, a0:null, cost:0, obsN:null, obsG:null };
   function record(a, t, result = idle) {
-    const { n, g, state, note, budget } = a;
-    a.history.push({ t, n, g, budget, state, note, ...result });
+    const { kind, n, g, state, note, budget } = a;
+    a.history.push({ t, kind, n, g, budget, state, note, ...result });
   }
   function status(a, state, note) {
     a.state = state;
@@ -152,16 +166,124 @@
   }
   const update = [newton, popper, bayes, engineer, audit];
 
+  // Discovery uses the same log-linear regression in each candidate's own
+  // radial coordinate. Only measurement triples reach this part of the code.
+  // Sufficient statistics keep batch experiments linear in the number of rounds.
+  function accumulate(stats = {}, z, decay = 1) {
+    const w = z.cost, u = Math.log(z.a1), v = Math.log(z.a0), b = Math.log(z.a2);
+    for (const kind of families) {
+      const s = stats[kind] ??= { w:0, x:0, y:0, xx:0, xy:0, yy:0 };
+      const x = basis(kind, z.r1), y = basis(kind, z.r2);
+      s.w = decay * s.w + 3 * w;
+      s.x = decay * s.x + w * (x + y);
+      s.y = decay * s.y + w * (u + v + b);
+      s.xx = decay * s.xx + w * (x*x + y*y);
+      s.xy = decay * s.xy + w * (x*u + y*b);
+      s.yy = decay * s.yy + w * (u*u + v*v + b*b);
+    }
+    return stats;
+  }
+  function solve(stats, kind) {
+    const s = stats[kind], spread = s.xx - sq(s.x) / s.w;
+    const n = (s.x * s.y / s.w - s.xy) / spread;
+    const g = Math.exp((s.y + n * s.x) / s.w);
+    const loss = Math.max(0, s.yy - sq(s.y) / s.w - sq(n) * spread);
+    return { kind, n, g, loss, variance:sq(sigma) / spread };
+  }
+  function estimate(stats) {
+    return families.map(k => solve(stats, k)).sort((a, b) => a.loss - b.loss);
+  }
+  function adopt(a, { kind, n, g }) {
+    Object.assign(a, { kind, n, g });
+  }
+  function discrepancy(model, z) {
+    const w = Math.sqrt(z.cost) / sigma;
+    const residuals = [z.a1, z.a0, z.a2].map((a, i) =>
+      w * Math.log(a / acceleration(model, [z.r1, 1, z.r2][i])));
+    return { residuals, size:Math.hypot(...residuals) };
+  }
+  function challenge(i, a, z) {
+    const audit = i === 4;
+    const previous = a.test;
+    a.test = null;
+    const recent = [...a.history.slice(-2).filter(row => row.cost), z];
+    const evidence = recent.map(row => discrepancy(a, row));
+    const support = evidence.some(e => e.size < 1.7);
+    const against = evidence.some(e => e.size > 2.8);
+    const now = evidence.at(-1);
+    if (now.size <= (audit ? 2.8 : 2.6)) {
+      if (!audit) return status(a, '未推翻', label[a.kind] + '通过三点复核，继续保留当前参数。');
+      if (against) return status(a, support ? '证据冲突' : '保留假设', '近期反证未复现，保留' + label[a.kind] + '。');
+      a.stats = accumulate(a.stats, z);
+      adopt(a, solve(a.stats, a.kind));
+      return status(a, support ? '支持假设' : '证据不足', '按已有' + label[a.kind] + '更新参数，继续低成本探测。');
+    }
+    const old = previous && discrepancy(a, previous);
+    const aligned = old && old.residuals.reduce((s, v, j) => s + v * now.residuals[j], 0) > .5 * old.size * now.size;
+    if (!aligned) {
+      a.test = z;
+      return status(a, audit ? (support ? '证据冲突' : '复验中') : '反驳中',
+        label[a.kind] + '出现三点偏差，下轮扩大间距复验。');
+    }
+    const pair = accumulate(accumulate({}, previous), z);
+    const [next] = estimate(pair);
+    if (audit) {
+      const gain = Math.min(3, a.budget) * (sq(old.size) + sq(now.size) - next.loss / sq(sigma))
+        / (2 * (z.cost + previous.cost));
+      const penalty = (support ? 3 : 1) * (1 + 10 / (a.budget + 1));
+      if (gain <= penalty) return status(a, '暂缓切换', '复验后切换收益不足，暂时保留' + label[a.kind] + '。');
+      a.archive.push({kind:a.kind, n:a.n, g:a.g});
+      a.stats = pair;
+    }
+    adopt(a, next);
+    status(a, audit ? '切换假设' : '重拟合', '连续同向偏差，重新选出' + label[a.kind] + '，n = ' + fmt(a.n) + '。');
+  }
+  function discover(i, a, z) {
+    const single = accumulate({}, z);
+    const round = a.history.length;
+    if (round > 1 && (i === 1 || i === 4)) {
+      challenge(i, a, z);
+    } else {
+      let stats = single;
+      if (i === 3) {
+        const rows = [...a.history.slice(-3).filter(row => row.cost), z];
+        stats = rows.reduce((s, row) => accumulate(s, row, .7), {});
+      } else if (i === 0 || i === 2 || i === 4) {
+        stats = a.stats = accumulate(a.stats, z, i === 2 ? .80 : 1);
+      }
+      const fits = estimate(stats), best = fits[0];
+      adopt(a, best);
+      const guess = label[a.kind] + '，n = ' + fmt(a.n) + '。';
+      if (i === 2) {
+        // Discounted Gaussian profile likelihoods, with equal model priors.
+        const weights = fits.map(f => Math.exp((best.loss - f.loss) / (2 * sq(sigma))));
+        a.vn = best.variance;
+        const pct = Math.round(100 / weights.reduce((x, y) => x + y));
+        status(a, '更新中', label[a.kind] + '相对似然权重 ' + pct + '%，n = ' + fmt(a.n) + '。');
+      } else if (i === 0) status(a, '拟合中', '合并 ' + round + ' 轮，选出' + guess);
+      else if (i === 3) status(a, '预测中', '近 ' + Math.min(round, 4) + ' 轮偏向' + guess);
+      else status(a, '初步拟合', '首组三点读数偏向' + guess);
+    }
+    // A one-round estimate under the currently chosen family, not necessarily
+    // the best family of this single measurement.
+    const raw = solve(single, a.kind);
+    z.obsN = raw.n;
+    z.obsG = raw.g;
+  }
+
   globalThis.GenesisEngine = class GenesisEngine {
-    constructor(seed = 42) {
+    static acceleration(law, r) { return acceleration(law, r); }
+    constructor(seed = 42, { discovery = false } = {}) {
       this.t = 0;
-      this.law = { n:2, g:1, noise:.035 };
+      this.discovery = !!discovery;
+      this.law = { kind:'power', n:2, g:1, noise:.035 };
       this.changes = [];
       this.agents = [[2.9,.95], [1.3,1.22], [2.63,1.15], [1.57,.8], [2.31,.9]].map(([n,g],i) => {
-        const a = { n, g, budget:200, history:[] };
+        const kind = this.discovery ? families[i % 3] : 'power';
+        const a = { kind, n, g, budget:200, history:[] };
         if (i === 2) Object.assign(a, { vn:sq(.075), vg:sq(.06) });
         if (i === 4) Object.assign(a, { pool:[], archive:[] });
-        status(a, '待观测', '初始猜想尚未检验，等待首轮双半径观测。');
+        status(a, '待观测', this.discovery ? '初始公式尚未检验，等待首轮三点观测。' : '初始猜想尚未检验，等待首轮双半径观测。');
         record(a, 0);
         return a;
       });
@@ -176,15 +298,19 @@
           return;
         }
         const [d, ask] = plan(i, a);
-        const z = probe(this.law, d, Math.min(a.budget, ask), this._streams[i]);
+        // Wider spacing resolves curvature differences between exp and soft.
+        const span = this.discovery ? .82 + .7 * d : d;
+        const z = probe(this.law, span, Math.min(a.budget, ask), this._streams[i], this.discovery);
         a.budget -= z.cost;
-        update[i](a, z);
+        if (this.discovery) discover(i, a, z);
+        else update[i](a, z);
         if (a.budget === 0) status(a, '已停测', '最后一轮实验已完成，最终指数估计为 ' + fmt(a.n) + '。');
         record(a, this.t, z);
       });
     }
     change(params) {
       const before = { ...this.law }, after = { ...before };
+      if (this.discovery && families.includes(params.kind)) after.kind = params.kind;
       for (const [k, min, max] of [['n',1,3.5],['g',.5,2],['noise',0,.15]]) {
         if (Number.isFinite(params[k])) after[k] = Math.min(max, Math.max(min, params[k]));
       }

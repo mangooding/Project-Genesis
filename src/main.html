@@ -10,9 +10,11 @@
 <body>
 <header class="mainbar">
  <div class="brand"><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6"><circle cx="25" cy="25" r="17.8" opacity=".88" stroke-dasharray="30 5 36 6 30 4" transform="rotate(-22 25 25)"/><ellipse cx="25" cy="25" rx="26.1" ry="8.1" transform="rotate(-38 25 25)"/></g><g fill="currentColor"><path d="M25 11 Q26 24 37 25 Q26 26 25 39 Q24 26 13 25 Q24 24 25 11Z"/><circle cx="35" cy="10" r="2.5"/></g></svg><div><h1>造物主计划</h1><span>PROJECT GENESIS</span></div></div>
+ <button id="mode" class="mode"></button>
  <div class="barRight">
  <div class="status"><span class="lamp"></span><span id="status">运行中</span><b class="clock" id="clock">T + 008</b></div>
- <button id="help" class="textbtn" title="实验指南"><i data-i="guide"></i><span>实验指南</span></button>
+ <button id="help" class="textbtn" title="实验指南" aria-label="实验指南"><i data-i="guide"></i><span>实验指南</span></button>
+ <button id="parallel" class="splitButton"><i data-i="branch"></i>平行宇宙</button>
  <button id="god" class="gold"><i data-i="eye"></i>上帝面板</button>
  </div>
 </header>
@@ -23,6 +25,7 @@
   <div class="sceneHeading"><h2><i data-i="orbit"></i>引力观测场</h2><div class="equation" id="equation"></div></div>
   <div class="sceneTools"><button class="sq" id="tracks" data-tip="轨道与标记" title="轨道与标记" aria-label="轨道与标记" aria-pressed="true"><i data-i="track"></i></button><button class="sq" id="expand" aria-label="放大观测场" title="放大观测场"><i data-i="expand"></i></button></div>
   <div id="targets"></div>
+  <div id="zooms"><button id="plus" title="放大" aria-label="放大星系">+</button><button id="scale" title="还原比例">1×</button><button id="minus" title="缩小" aria-label="缩小星系">−</button></div>
   <div id="planetTip" hidden></div>
   <div id="notice" hidden role="status"></div>
   <div class="playbar">
@@ -39,7 +42,7 @@
   <div id="members"></div>
  </section>
  <section class="panel graphs">
-  <div class="heading"><h2><i data-i="chart"></i>理论演化</h2><div class="segments" id="params"><button data-param="n">引力指数 n</button><button data-param="g">引力系数 G</button></div></div>
+  <div class="heading"><h2><i data-i="chart"></i>理论演化</h2><div class="segments" id="params"><button data-param="n">指数 n</button><button data-param="g">系数 G</button><button data-param="kind" id="familyChart">公式</button></div></div>
   <div id="legend"></div>
   <div class="plot" id="plot"><canvas id="chart" aria-label="五位研究者的历轮估计值曲线"></canvas><div id="readout" hidden></div></div>
  </section>

@@ -210,14 +210,146 @@ select{background:#1c2533;border:1px solid #364054;border-radius:8px;font-size:1
  #legend{gap:8px}.barRight{gap:6px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.mode,.splitButton{border:1px solid #303b4e;color:#c0cce0;border-radius:9px;background:#151d2b;padding:0 13px;height:39px}
+.mode{height:33px;margin-left:20px;margin-right:auto;font-size:13px;border-color:#303849}
+.mode span{font:15px var(--mono);color:var(--sub);transform:translateY(-2px)}
+.splitButton{border-color:#3b4263;background:linear-gradient(120deg,#24263f,#1b2036);color:#c5ccff;font-weight:600}
+.splitButton:hover,.mode:hover{border-color:#7886bc}
+.barRight{gap:clamp(12px,1.35vw,27px)}
+#zooms{position:absolute;bottom:var(--pad);left:var(--pad);z-index:3;display:flex;align-items:center;background:#111722c4;border:1px solid #ffffff22;border-radius:9px;backdrop-filter:blur(10px)}
+#zooms button{font:18px var(--mono);width:31px;height:32px;color:#ced6e7}
+#zooms #scale{font-size:12px;width:38px}
+#zooms button:hover{color:var(--gold)}
+#targets{z-index:1}
+.val small{font:12px/1.45 "Microsoft YaHei",sans-serif;letter-spacing:0;display:block;margin-top:2px;color:#b4bed0}
+.subeq{color:var(--gold);margin-top:13px;font-size:15px}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.kinds button,.modeChoices button{flex-direction:column;align-items:flex-start;gap:1px;padding:8px 12px;border:1px solid #303b4e;border-radius:9px;background:#111824;font-size:13px;color:#cad4e5}
+.kinds button:hover,.modeChoices button:hover{border-color:#667691}
+.kinds button[aria-pressed=true],.modeChoices button[aria-pressed=true]{background:#33291f88;border-color:#926d3e;color:#ffd089}
+.kinds em{font:italic 16px/1.55 Cambria,Georgia,serif}
+.kinds sup{font-size:.7em}
+.modeChoices{display:grid;gap:10px;margin:0 0 14px}
+.modeChoices button{padding:13px 16px;font-size:15px;white-space:normal;text-align:left}
+.modeChoices span{font-size:13px;color:#b4c0d5}
+#body:has(.kinds) .input{margin:10px 0}
+#body:has(.kinds) .input input{margin-top:5px}
+#body:has(.kinds) .btns{margin-top:16px}
+#body:has(.kinds) .presets{margin:12px 0}
+#dialog.parallel{background:linear-gradient(130deg,#111925,#0d121c 63%,#111725);max-height:94dvh}
+.parallel .modalHead{padding:14px 23px}
+.parallel #body{padding:16px 22px;font-size:13px}
+.parallel #dialogTitle .ico{color:#bdc7ff}
+.pairTop{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.universeCard{display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;border-radius:12px;padding:14px 18px;background:radial-gradient(ellipse 70% 260% at 80% 65%,color-mix(in srgb,var(--arm) 13%,transparent),transparent),#090f1c;border:1px solid color-mix(in srgb,var(--arm) 25%,#121622)}
+.universeCard b{color:var(--arm);font-size:13px;letter-spacing:.08em}
+.cardLaw{font:italic 22px/1.2 Cambria,Georgia,serif;line-height:29px;margin:2px 0 4px;color:#edf2fa}
+.cardLaw sup{font-size:.7em}
+.muteline,.resultMeta,.metricInfo{color:#9cabc1;font-size:12px}
+.galaxy{width:38%;height:130%;position:absolute;right:3%;top:-14%;z-index:-1;transform:rotate(-18deg);display:flex;justify-content:center;align-items:center}
+.galaxy:before{content:'';width:23%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 31% 25%,#fffdde,var(--arm) 20%,#141d2a 73%);box-shadow:0 0 12px color-mix(in srgb,var(--arm) 40%,transparent),0 0 42px color-mix(in srgb,var(--arm) 30%,transparent)}
+.galaxy i{width:100%;height:34%;position:absolute;border:1px solid color-mix(in srgb,var(--arm) 47%,transparent);border-radius:50%;border-top-color:transparent}
+.galaxy i:after{content:'';width:4px;height:4px;border-radius:50%;background:var(--arm);position:absolute;top:45%;right:-2px;box-shadow:0 0 9px var(--arm)}
+.galaxy i:nth-child(2){transform:scale(.65) rotate(175deg)}
+.galaxy i:nth-child(3){transform:scale(.89) rotate(17deg);opacity:.4}
+.galaxy i:nth-child(4){transform:scale(1.27) rotate(-162deg);opacity:.36}
+.universeCard+.universeCard .galaxy{transform:rotate(32deg)}
+.universeCard+.universeCard .galaxy i:nth-child(3){transform:rotate(115deg) scale(.8)}
+.pairGrid{display:grid;grid-template-columns:minmax(286px,35%) minmax(0,1fr);gap:23px;margin-top:18px}
+.pairGrid aside{padding-right:22px;border-right:1px solid #2b3647}
+.pairGrid .kinds{gap:5px;margin:9px 0 15px}
+.pairGrid .kinds button{font-size:12px;align-items:center;padding:7px 3px}
+.pairGrid .kinds em{font-size:13px}
+.pairGrid .kinds sup{font-size:.74em}
+.blocktitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:15px;line-height:1.55}
+.tinyLink{font-size:12px;font-weight:400;color:#b2c9ed;gap:5px}
+.tinyLink .ico{width:15px;height:15px}
+.pSlide{display:grid;grid-template-columns:62px minmax(0,1fr) 45px;align-items:center;gap:8px;font-size:13px;margin:10px 0;color:#c7d1e2}
+.pSlide input[type=range]{margin:0;height:18px;min-width:0}
+.pSlide output{font:600 14px var(--mono);color:var(--gold);text-align:right}
+.divider{height:1px;background:#2b3444;margin:14px 0}
+#counts{background:#080d16;padding:3px;border-radius:8px}
+#counts button{font:12px "Microsoft YaHei",sans-serif}
+#launch{margin:13px 0 5px}
+#seedRange{text-align:center}
+.waiting{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:300px;border-radius:12px;background:#0d131e;color:var(--sub);text-align:center}
+.waiting .ico{width:38px;height:38px;color:#99a3dd}
+.waiting progress{accent-color:#ffc679;width:55%}
+.resultMeta{line-height:1.5;margin-bottom:4px}
+.pTable th,.pTable td{padding:7px 6px}
+.pTable td:first-child,.pTable th:first-child{padding-left:7px}
+.pTable tr[data-pick]{cursor:pointer}
+.pTable button{color:var(--tone);font-weight:600;width:100%;justify-content:flex-start;text-align:left;min-height:23px}
+.pTable tr.chosen{background:#26344899}
+.pTable tr:hover{background-color:#ffffff0c}
+.pTable td>span+span:before{content:" / ";color:#5f6e80}
+.blueA{color:#81beff}.goldB{color:#ffc679}
+#pairPlot{margin-top:12px;background:#0a101a;border:1px solid #232f42;border-radius:10px;padding:10px 13px 7px}
+#pairPlot svg{width:100%;max-height:130px;font:12px var(--mono);fill:#8294b1}
+.delta{text-align:center;border-top:1px solid var(--line);padding-top:4px}
+.keyAB{display:flex;gap:14px;font:13px var(--mono)}
+.metricInfo{margin-top:14px;border-top:1px solid var(--line);padding:10px 0 1px}
+.metricInfo summary{cursor:pointer;color:#a9bbd5}
+.metricInfo p{margin-top:8px}
+@media(max-width:980px){
+ .barRight{gap:10px}.textbtn span{display:none}
+ .mode{margin-left:14px}
+ #zooms{left:13px;bottom:13px;flex-direction:column}
+ #zooms button{height:28px}
+ .pairGrid{gap:16px}.pairGrid aside{padding-right:15px}
+ .pTable td>span{display:block}.pTable td>span+span:before{content:''}
+ .pTable th,.pTable td{padding:4px}.pTable td{line-height:1.38}
+}
+@media(max-width:765px){
+ .mode{font-size:12px;padding:0 8px;margin-left:8px;height:30px;gap:3px}
+ .mode span{font-size:12px}
+ .splitButton{padding:0 10px;height:35px;gap:5px;font-size:13px}
+ #dialog.parallel{width:96vw!important}.parallel #body{padding:12px}
+ .pairGrid{display:block}.pairGrid aside{border:0;padding:0}.pOutput{margin-top:22px}
+ .pairTop{gap:7px}.universeCard{padding:9px 10px;align-items:flex-start}.galaxy{opacity:.45;right:2%;width:21%;height:42%;top:-2%}
+ .cardLaw{font-size:18px;line-height:23px}.universeCard b{font-size:12px;letter-spacing:0}.universeCard .muteline{font-size:11px}
+ .pSlide{margin:9px 0}.pTable td>span{display:inline}.pTable td>span+span:before{content:' / '}
+ .pTable th,.pTable td{padding:8px 3px}.pTable{font-size:12px}
+ .pairGrid .kinds button{font-size:13px}.pairGrid .kinds em{font-size:15px}
+ #pairPlot{padding:8px 5px}#pairPlot svg{font-size:15px}
+ .pairGrid .divider{margin:10px 0}
+ .waiting{min-height:150px}
+}
+@media(max-width:700px){
+ .status{position:absolute;z-index:4;top:calc(var(--bar) + var(--gap) + var(--pad) + 30px);left:calc(var(--mx) + var(--pad) + 1px);font-size:11px;gap:6px;pointer-events:none}
+ .clock{border:0;font-size:12px;padding:0;margin-left:2px;line-height:16px}.lamp{width:5px;height:5px}
+ .equation{display:none}.equation.show{display:block;position:relative;top:20px}
+}
+@media(max-width:560px){
+ .galaxy{display:none}.cardLaw{font-size:clamp(13px,3.86vw,18px);line-height:1.5}.delta{font-size:11px}
+ .brand>svg{width:33px}.brand{gap:6px}
+ .mainbar{padding:0 12px}
+ .mode{position:absolute;right:calc(var(--mx) + var(--pad));top:calc(var(--bar) + var(--gap) + var(--pad) + 40px);z-index:5;background:#111925c4;font-size:11px;height:25px;margin:0}
+ .splitButton .ico{display:none}.barRight{gap:7px}.mainbar .gold,.splitButton{padding:0 9px}
+ #zooms{left:auto;right:10px;bottom:68px}#zooms #scale{width:31px;font-size:10px}
+ #zooms button{height:26px}
+ .kinds button{padding:6px;font-size:12px}.kinds em{font-size:14px}
+ .val small{font-size:11px}
+ .pTable td{font-size:12px}.pTable td>span{display:block}.pTable td>span+span:before{content:''}
+ .pTable th,.pTable td{padding:4px}
+ .keyAB{font-size:11px;gap:7px}
+}
+@media(max-width:370px){
+ .brand>svg,.mainbar .gold .ico{display:none}.barRight{gap:5px}.galaxy{display:none}
+ .pTable td:first-child{padding-left:2px}.kinds em{font-size:12px}.pairGrid .kinds em{font-size:12px}
+ .universeCard .muteline{font-size:10px}.cardLaw{font-size:13px}
+}
 </style>
 </head>
 <body>
 <header class="mainbar">
  <div class="brand"><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6"><circle cx="25" cy="25" r="17.8" opacity=".88" stroke-dasharray="30 5 36 6 30 4" transform="rotate(-22 25 25)"/><ellipse cx="25" cy="25" rx="26.1" ry="8.1" transform="rotate(-38 25 25)"/></g><g fill="currentColor"><path d="M25 11 Q26 24 37 25 Q26 26 25 39 Q24 26 13 25 Q24 24 25 11Z"/><circle cx="35" cy="10" r="2.5"/></g></svg><div><h1>造物主计划</h1><span>PROJECT GENESIS</span></div></div>
+ <button id="mode" class="mode"></button>
  <div class="barRight">
  <div class="status"><span class="lamp"></span><span id="status">运行中</span><b class="clock" id="clock">T + 008</b></div>
- <button id="help" class="textbtn" title="实验指南"><i data-i="guide"></i><span>实验指南</span></button>
+ <button id="help" class="textbtn" title="实验指南" aria-label="实验指南"><i data-i="guide"></i><span>实验指南</span></button>
+ <button id="parallel" class="splitButton"><i data-i="branch"></i>平行宇宙</button>
  <button id="god" class="gold"><i data-i="eye"></i>上帝面板</button>
  </div>
 </header>
@@ -228,6 +360,7 @@ select{background:#1c2533;border:1px solid #364054;border-radius:8px;font-size:1
   <div class="sceneHeading"><h2><i data-i="orbit"></i>引力观测场</h2><div class="equation" id="equation"></div></div>
   <div class="sceneTools"><button class="sq" id="tracks" data-tip="轨道与标记" title="轨道与标记" aria-label="轨道与标记" aria-pressed="true"><i data-i="track"></i></button><button class="sq" id="expand" aria-label="放大观测场" title="放大观测场"><i data-i="expand"></i></button></div>
   <div id="targets"></div>
+  <div id="zooms"><button id="plus" title="放大" aria-label="放大星系">+</button><button id="scale" title="还原比例">1×</button><button id="minus" title="缩小" aria-label="缩小星系">−</button></div>
   <div id="planetTip" hidden></div>
   <div id="notice" hidden role="status"></div>
   <div class="playbar">
@@ -244,7 +377,7 @@ select{background:#1c2533;border:1px solid #364054;border-radius:8px;font-size:1
   <div id="members"></div>
  </section>
  <section class="panel graphs">
-  <div class="heading"><h2><i data-i="chart"></i>理论演化</h2><div class="segments" id="params"><button data-param="n">引力指数 n</button><button data-param="g">引力系数 G</button></div></div>
+  <div class="heading"><h2><i data-i="chart"></i>理论演化</h2><div class="segments" id="params"><button data-param="n">指数 n</button><button data-param="g">系数 G</button><button data-param="kind" id="familyChart">公式</button></div></div>
   <div id="legend"></div>
   <div class="plot" id="plot"><canvas id="chart" aria-label="五位研究者的历轮估计值曲线"></canvas><div id="readout" hidden></div></div>
  </section>
@@ -265,6 +398,19 @@ select{background:#1c2533;border:1px solid #364054;border-radius:8px;font-size:1
   const sigma = .06;
   const sq = x => x * x;
   const fmt = x => x.toFixed(2);
+  const families = ['power', 'exp', 'soft'];
+  const label = { power:'幂律', exp:'指数衰减', soft:'软化幂律' };
+  // All three families share log a = log G - n * X(r), with X(1) = 0.
+  function basis(kind, r) {
+    if (kind === 'exp') return r - 1;
+    if (kind === 'soft') return Math.log((1 + r * r) / 2) / 2;
+    return Math.log(r);
+  }
+  function acceleration({ kind, n, g }, r) {
+    if (kind === 'exp') return g * Math.exp(-n * (r - 1));
+    if (kind === 'soft') return g * (2 / (1 + r * r)) ** (n / 2);
+    return g * r ** (-n);
+  }
   function gaussian(seed) {
     let s = seed >>> 0;
     function uniform() {
@@ -278,20 +424,21 @@ select{background:#1c2533;border:1px solid #364054;border-radius:8px;font-size:1
 
   // Symmetric log-radii separate the slope n and intercept log G. One credit
   // buys one independent pair. Repeats are combined by geometric averaging.
-  function probe({ n, g, noise }, d, cost, rand) {
+  function probe(law, d, cost, rand, discovery) {
     const r1 = Math.exp(-d), r2 = Math.exp(d);
     function read(r) {
       let error = 0;
       for (let j = 0; j < cost; ++j) error += rand();
-      return g * r ** (-n) * Math.exp(noise * error / cost);
+      return acceleration(law, r) * Math.exp(law.noise * error / cost);
     }
     const a1 = read(r1), a2 = read(r2);
-    return { r1, r2, a1, a2, cost, obsN: Math.log(a1 / a2) / (2 * d), obsG: Math.sqrt(a1 * a2) };
+    if (discovery) return { r1, r2, a1, a2, cost, a0:read(1) };
+    return { r1, r2, a1, a2, cost, a0:null, obsN: Math.log(a1 / a2) / (2 * d), obsG: Math.sqrt(a1 * a2) };
   }
-  const idle = { r1:null, r2:null, a1:null, a2:null, cost:0, obsN:null, obsG:null };
+  const idle = { r1:null, r2:null, a1:null, a2:null, a0:null, cost:0, obsN:null, obsG:null };
   function record(a, t, result = idle) {
-    const { n, g, state, note, budget } = a;
-    a.history.push({ t, n, g, budget, state, note, ...result });
+    const { kind, n, g, state, note, budget } = a;
+    a.history.push({ t, kind, n, g, budget, state, note, ...result });
   }
   function status(a, state, note) {
     a.state = state;
@@ -411,16 +558,124 @@ select{background:#1c2533;border:1px solid #364054;border-radius:8px;font-size:1
   }
   const update = [newton, popper, bayes, engineer, audit];
 
+  // Discovery uses the same log-linear regression in each candidate's own
+  // radial coordinate. Only measurement triples reach this part of the code.
+  // Sufficient statistics keep batch experiments linear in the number of rounds.
+  function accumulate(stats = {}, z, decay = 1) {
+    const w = z.cost, u = Math.log(z.a1), v = Math.log(z.a0), b = Math.log(z.a2);
+    for (const kind of families) {
+      const s = stats[kind] ??= { w:0, x:0, y:0, xx:0, xy:0, yy:0 };
+      const x = basis(kind, z.r1), y = basis(kind, z.r2);
+      s.w = decay * s.w + 3 * w;
+      s.x = decay * s.x + w * (x + y);
+      s.y = decay * s.y + w * (u + v + b);
+      s.xx = decay * s.xx + w * (x*x + y*y);
+      s.xy = decay * s.xy + w * (x*u + y*b);
+      s.yy = decay * s.yy + w * (u*u + v*v + b*b);
+    }
+    return stats;
+  }
+  function solve(stats, kind) {
+    const s = stats[kind], spread = s.xx - sq(s.x) / s.w;
+    const n = (s.x * s.y / s.w - s.xy) / spread;
+    const g = Math.exp((s.y + n * s.x) / s.w);
+    const loss = Math.max(0, s.yy - sq(s.y) / s.w - sq(n) * spread);
+    return { kind, n, g, loss, variance:sq(sigma) / spread };
+  }
+  function estimate(stats) {
+    return families.map(k => solve(stats, k)).sort((a, b) => a.loss - b.loss);
+  }
+  function adopt(a, { kind, n, g }) {
+    Object.assign(a, { kind, n, g });
+  }
+  function discrepancy(model, z) {
+    const w = Math.sqrt(z.cost) / sigma;
+    const residuals = [z.a1, z.a0, z.a2].map((a, i) =>
+      w * Math.log(a / acceleration(model, [z.r1, 1, z.r2][i])));
+    return { residuals, size:Math.hypot(...residuals) };
+  }
+  function challenge(i, a, z) {
+    const audit = i === 4;
+    const previous = a.test;
+    a.test = null;
+    const recent = [...a.history.slice(-2).filter(row => row.cost), z];
+    const evidence = recent.map(row => discrepancy(a, row));
+    const support = evidence.some(e => e.size < 1.7);
+    const against = evidence.some(e => e.size > 2.8);
+    const now = evidence.at(-1);
+    if (now.size <= (audit ? 2.8 : 2.6)) {
+      if (!audit) return status(a, '未推翻', label[a.kind] + '通过三点复核，继续保留当前参数。');
+      if (against) return status(a, support ? '证据冲突' : '保留假设', '近期反证未复现，保留' + label[a.kind] + '。');
+      a.stats = accumulate(a.stats, z);
+      adopt(a, solve(a.stats, a.kind));
+      return status(a, support ? '支持假设' : '证据不足', '按已有' + label[a.kind] + '更新参数，继续低成本探测。');
+    }
+    const old = previous && discrepancy(a, previous);
+    const aligned = old && old.residuals.reduce((s, v, j) => s + v * now.residuals[j], 0) > .5 * old.size * now.size;
+    if (!aligned) {
+      a.test = z;
+      return status(a, audit ? (support ? '证据冲突' : '复验中') : '反驳中',
+        label[a.kind] + '出现三点偏差，下轮扩大间距复验。');
+    }
+    const pair = accumulate(accumulate({}, previous), z);
+    const [next] = estimate(pair);
+    if (audit) {
+      const gain = Math.min(3, a.budget) * (sq(old.size) + sq(now.size) - next.loss / sq(sigma))
+        / (2 * (z.cost + previous.cost));
+      const penalty = (support ? 3 : 1) * (1 + 10 / (a.budget + 1));
+      if (gain <= penalty) return status(a, '暂缓切换', '复验后切换收益不足，暂时保留' + label[a.kind] + '。');
+      a.archive.push({kind:a.kind, n:a.n, g:a.g});
+      a.stats = pair;
+    }
+    adopt(a, next);
+    status(a, audit ? '切换假设' : '重拟合', '连续同向偏差，重新选出' + label[a.kind] + '，n = ' + fmt(a.n) + '。');
+  }
+  function discover(i, a, z) {
+    const single = accumulate({}, z);
+    const round = a.history.length;
+    if (round > 1 && (i === 1 || i === 4)) {
+      challenge(i, a, z);
+    } else {
+      let stats = single;
+      if (i === 3) {
+        const rows = [...a.history.slice(-3).filter(row => row.cost), z];
+        stats = rows.reduce((s, row) => accumulate(s, row, .7), {});
+      } else if (i === 0 || i === 2 || i === 4) {
+        stats = a.stats = accumulate(a.stats, z, i === 2 ? .80 : 1);
+      }
+      const fits = estimate(stats), best = fits[0];
+      adopt(a, best);
+      const guess = label[a.kind] + '，n = ' + fmt(a.n) + '。';
+      if (i === 2) {
+        // Discounted Gaussian profile likelihoods, with equal model priors.
+        const weights = fits.map(f => Math.exp((best.loss - f.loss) / (2 * sq(sigma))));
+        a.vn = best.variance;
+        const pct = Math.round(100 / weights.reduce((x, y) => x + y));
+        status(a, '更新中', label[a.kind] + '相对似然权重 ' + pct + '%，n = ' + fmt(a.n) + '。');
+      } else if (i === 0) status(a, '拟合中', '合并 ' + round + ' 轮，选出' + guess);
+      else if (i === 3) status(a, '预测中', '近 ' + Math.min(round, 4) + ' 轮偏向' + guess);
+      else status(a, '初步拟合', '首组三点读数偏向' + guess);
+    }
+    // A one-round estimate under the currently chosen family, not necessarily
+    // the best family of this single measurement.
+    const raw = solve(single, a.kind);
+    z.obsN = raw.n;
+    z.obsG = raw.g;
+  }
+
   globalThis.GenesisEngine = class GenesisEngine {
-    constructor(seed = 42) {
+    static acceleration(law, r) { return acceleration(law, r); }
+    constructor(seed = 42, { discovery = false } = {}) {
       this.t = 0;
-      this.law = { n:2, g:1, noise:.035 };
+      this.discovery = !!discovery;
+      this.law = { kind:'power', n:2, g:1, noise:.035 };
       this.changes = [];
       this.agents = [[2.9,.95], [1.3,1.22], [2.63,1.15], [1.57,.8], [2.31,.9]].map(([n,g],i) => {
-        const a = { n, g, budget:200, history:[] };
+        const kind = this.discovery ? families[i % 3] : 'power';
+        const a = { kind, n, g, budget:200, history:[] };
         if (i === 2) Object.assign(a, { vn:sq(.075), vg:sq(.06) });
         if (i === 4) Object.assign(a, { pool:[], archive:[] });
-        status(a, '待观测', '初始猜想尚未检验，等待首轮双半径观测。');
+        status(a, '待观测', this.discovery ? '初始公式尚未检验，等待首轮三点观测。' : '初始猜想尚未检验，等待首轮双半径观测。');
         record(a, 0);
         return a;
       });
@@ -435,15 +690,19 @@ select{background:#1c2533;border:1px solid #364054;border-radius:8px;font-size:1
           return;
         }
         const [d, ask] = plan(i, a);
-        const z = probe(this.law, d, Math.min(a.budget, ask), this._streams[i]);
+        // Wider spacing resolves curvature differences between exp and soft.
+        const span = this.discovery ? .82 + .7 * d : d;
+        const z = probe(this.law, span, Math.min(a.budget, ask), this._streams[i], this.discovery);
         a.budget -= z.cost;
-        update[i](a, z);
+        if (this.discovery) discover(i, a, z);
+        else update[i](a, z);
         if (a.budget === 0) status(a, '已停测', '最后一轮实验已完成，最终指数估计为 ' + fmt(a.n) + '。');
         record(a, this.t, z);
       });
     }
     change(params) {
       const before = { ...this.law }, after = { ...before };
+      if (this.discovery && families.includes(params.kind)) after.kind = params.kind;
       for (const [k, min, max] of [['n',1,3.5],['g',.5,2],['noise',0,.15]]) {
         if (Number.isFinite(params[k])) after[k] = Math.min(max, Math.max(min, params[k]));
       }
@@ -452,6 +711,104 @@ select{background:#1c2533;border:1px solid #364054;border-radius:8px;font-size:1
       this.changes.push({ t:this.t, before, after });
     }
   };
+})();
+
+;
+(() => {
+  'use strict';
+
+  const radii = [0.5, 1, 2];
+  const limit = 200;
+
+  function checkRound(value, name) {
+    if (!Number.isSafeInteger(value) || value < 0) {
+      throw new RangeError(name + ' must be a non-negative integer');
+    }
+  }
+
+  function measure(history, law, fork, truth) {
+    const accelerate = GenesisEngine.acceleration;
+    const curve = [];
+    let first = null, hit = null, streak = 0;
+    for (let t = fork; t < history.length; t++) {
+      const h = history[t];
+      const error = Math.max(...radii.map((r, i) => Math.abs(accelerate(h, r) / truth[i] - 1)));
+      curve.push(100 * error);
+      // The fork is a baseline evaluated against this branch's new law.
+      // Only new, paid measurements can contribute to confirmation.
+      if (t === fork) continue;
+      const ok = h.cost > 0 && (h.kind ?? 'power') === law.kind &&
+        Math.abs(h.n - law.n) <= 0.08 + 1e-12 && Math.abs(h.g / law.g - 1) <= 0.06 + 1e-12;
+      streak = ok ? streak + 1 : 0;
+      if (ok && first === null) first = t - fork;
+      if (streak === 3 && hit === null) hit = t - fork;
+    }
+    const paid = history[fork].budget - history.at(-1).budget;
+    return { first, hit, paid, error: curve.at(-1), curve };
+  }
+
+  // Changes at t apply after sample t. Replay complete engine instances so
+  // the two arms share the same past but never share mutable PRNG state.
+  function run({ seed = 42, discovery = true, changes = [], fork = 12,
+                 horizon = 24, intervention = {} } = {}) {
+    checkRound(fork, 'fork');
+    checkRound(horizon, 'horizon');
+    if (fork > limit) throw new RangeError('fork exceeds 200 rounds');
+    if (!Number.isSafeInteger(seed)) throw new TypeError('seed must be an integer');
+    if (!Array.isArray(changes)) throw new TypeError('changes must be an array');
+    if (!intervention || typeof intervention !== 'object') throw new TypeError('Missing intervention');
+    horizon = Math.min(horizon, limit - fork);
+    const prefix = changes.filter(e => {
+      checkRound(e.t, 'change.t');
+      if (e.t > fork) return false;
+      if (!e.after || typeof e.after !== 'object') throw new TypeError('Missing change.after');
+      return true;
+    }).sort((a, b) => a.t - b.t);
+
+    function branch(extra) {
+      const lab = new GenesisEngine(seed, { discovery });
+      for (const event of prefix) {
+        while (lab.t < event.t) lab.step();
+        lab.change(event.after);
+      }
+      while (lab.t < fork) lab.step();
+      if (extra) lab.change(extra);
+      const law = { kind: 'power', ...lab.law };
+      const truth = radii.map(r => GenesisEngine.acceleration(law, r));
+      while (lab.t < fork + horizon) lab.step();
+      return { law, stats: lab.agents.map(a => measure(a.history, law, fork, truth)) };
+    }
+    const base = branch(), changed = branch(intervention);
+    const agents = base.stats.map((a, i) => ({ a, b: changed.stats[i] }));
+    return { seed, fork, horizon, lawA: base.law, lawB: changed.law, agents };
+  }
+
+  function aggregate(rows) {
+    const confirmed = rows.map(x => x.hit).filter(t => t != null).sort((a, b) => a - b);
+    const n = confirmed.length, mid = Math.floor(n / 2);
+    const hit = n === 0 ? null : (confirmed[mid] + confirmed[Math.floor((n - 1) / 2)]) / 2;
+    const mean = read => rows.reduce((sum, row) => sum + read(row), 0) / rows.length;
+    const curve = rows[0].curve.map((_, k) => mean(x => x.curve[k]));
+    return { rate: n / rows.length, hit, paid: mean(x => x.paid), error: mean(x => x.error), curve };
+  }
+
+  // Rates are fractions. Errors are percentages. Median time is conditional
+  // on confirmation, while spend and error include every pair in the batch.
+  function summarize(runs) {
+    if (!runs.length) return [];
+    const { agents, fork, horizon } = runs[0];
+    if (runs.some(r => r.fork !== fork || r.horizon !== horizon || r.agents.length !== agents.length)) {
+      throw new RangeError('Paired trials need matching forks, horizons and agent counts');
+    }
+    return agents.map((_, i) => {
+      const a = aggregate(runs.map(r => r.agents[i].a));
+      const b = aggregate(runs.map(r => r.agents[i].b));
+      const delta = { rate: b.rate - a.rate, paid: b.paid - a.paid, error: b.error - a.error };
+      return { a, b, delta };
+    });
+  }
+
+  globalThis.GenesisPairs = { run, summarize };
 })();
 
 ;
@@ -536,11 +893,13 @@ function sun(){
  return c.canvas;
 }
 function planet(i){
+ // Keep the texture fixed to the planet, not to its moving terminator.
  const c=layer(216),im=c.createImageData(216,216),d=im.data;
+ const map=new Float32Array(d.length),tint=i===3?[126,211,274]:[255,224,160];
  for(let y=0;y<216;y++)for(let x=0;x<216;x++){
   const k=(x+216*y)*4,u=(x-108)/102,v=(y-108)/102,r=Math.hypot(u,v);
   if(r>1)continue;
-  const z=Math.sqrt(1-r*r),f=fbm(4*u+z+4*i,4*v+2*z,7,.66),v2=v*.9-u*.28+z*.16;
+  const z=Math.sqrt(1-r*r),f=fbm(4*u+z+4*i,4*v+2*z,7,.66),v2=v*.94+u*.343+z*.12;
   let rgb;
   if(i===0)rgb=[185+f*76,68+f*150,44+f*97];
   if(i===1)rgb=[90+f*154,99+f*176,136+f*163];
@@ -552,12 +911,24 @@ function planet(i){
    const cloud=fbm(u*8+f*3.5, v*11+f*2.5,6,.68),ice=Math.min(1,Math.max(0,(cloud-.50)*6+Math.max(0,Math.abs(v2)-.80)*4));
    rgb=(f>.536?[87,132,144]:[18,79,165]).map((q,k)=>q+(255-q)*ice+f*23);
   }
-  let base=.045+.92*Math.max(0,-.88*u+.12*z)**.72;
-  const rim=(1-z)**3*(.22+Math.max(0,-u));
-  for(let j=0;j<3;j++)d[k+j]=rgb[j]*base+rim*(i===3?[126,211,274]:[255,224,160])[j]+[1,3,7][j];
+  map[k]=rgb[0];map[k+1]=rgb[1];map[k+2]=rgb[2];map[k+3]=z;
   d[k+3]=Math.min(255,(1-r)*25500);
  }
- c.putImageData(im,0,0);return c.canvas;
+ let lastX=9,lastY=9,lastZ=9;
+ return (lx,ly,lz)=>{
+  if(Math.abs(lx-lastX)+Math.abs(ly-lastY)+Math.abs(lz-lastZ)<.018)return c.canvas;
+  lastX=lx;lastY=ly;lastZ=lz;
+  for(let y=0,k=0;y<216;y++)for(let x=0;x<216;x++,k+=4){
+   if(!d[k+3])continue;
+   const planar=((x-108)*lx+(y-108)*ly)/102,z=map[k+3],tilt=1-z;
+   const lit=Math.max(0,planar+lz*z),base=.042+.56*lit+.47*Math.sqrt(lit);
+   const rim=tilt*tilt*tilt*(.23+Math.max(0,planar));
+   d[k]=map[k]*base+rim*tint[0]+1;
+   d[k+1]=map[k+1]*base+rim*tint[1]+3;
+   d[k+2]=map[k+2]*base+rim*tint[2]+8;
+  }
+  c.putImageData(im,0,0);return c.canvas;
+ };
 }
 function rings(){
  const c=layer(620);
@@ -569,85 +940,333 @@ function rings(){
  }
  return c.canvas;
 }
-const radii=[.65,1.11,1.64,2.16], sizes=[.245,.327,.56,.652], colors=['255,145,82','174,180,254','255,204,135','95,183,255'];
-class Cosmos {
+const radii=[.65,1.11,1.64,2.16], phases=[.82,3.93,-.17,2.59], sizes=[.245,.327,.56,.652];
+const colors=['255,145,82','174,180,254','255,204,135','95,183,255'];
+const ticksPerRound=128, step=.11/ticksPerRound, core=.24;
+const defaultLaw={kind:'power',n:2,g:1};
+
+// Use a continuous, linear interior field inside the unresolved stellar core.
+// The independent research probes always measure the original law.
+function acceleration(law,d){
+ return d>=core ? GenesisEngine.acceleration(law,d) : GenesisEngine.acceleration(law,core)*d/core;
+}
+class OrbitSystem{
+ constructor(law){this.reset(law)}
+ reset(law=defaultLaw){
+  this.age=0;this.ticks=0;this.positions=[];this.law={...law};
+  this.circular=true;
+  this.bodies=radii.map((d,i)=>{
+   const a=acceleration(law,d),v=Math.sqrt(a*d),x=d*cos(phases[i]),y=d*sin(phases[i]);
+   return {x,y,d,a,phase:phases[i],omega:v/d,vx:-v*y/d,vy:v*x/d,trail:[{x,y}]};
+  });
+ }
+ setLaw(law){
+  if(law.n!==this.law.n||law.g!==this.law.g||law.kind!==this.law.kind)this.circular=false;
+  this.law={...law};
+  for(const body of this.bodies)body.a=acceleration(this.law,body.d);
+ }
+ advance(delta,law=this.law){
+  if(law.n!==this.law.n||law.g!==this.law.g||law.kind!==this.law.kind)this.setLaw(law);
+  if(!(delta>0)||!Number.isFinite(delta))return;
+  this.age+=delta;
+  // The integration grid is tied to simulated time, never the monitor frame rate.
+  const end=Math.floor(this.age*ticksPerRound+1e-7);
+  while(this.ticks<end){
+   this.ticks++;
+   for(const b of this.bodies){
+    if(this.circular){
+     // Start on the exact solution. Even tiny integration errors can dislodge
+     // an unperturbed but unstable circular orbit in a steep force field.
+     const t=b.phase+b.omega*this.ticks*step;
+     b.x=b.d*cos(t);b.y=b.d*sin(t);b.vx=-b.omega*b.y;b.vy=b.omega*b.x;
+    }else{
+     // Velocity Verlet: kick, drift, kick. A law change does not reset velocities.
+     let kick=.5*step*b.a/(b.d||1);
+     b.vx-=kick*b.x;b.vy-=kick*b.y;
+     b.x+=step*b.vx;b.y+=step*b.vy;
+     b.d=Math.hypot(b.x,b.y);b.a=acceleration(this.law,b.d);
+     kick=.5*step*b.a/(b.d||1);
+     b.vx-=kick*b.x;b.vy-=kick*b.y;
+    }
+    const last=b.trail[b.trail.length-1];
+    if(this.ticks%16===0||(b.x-last.x)**2+(b.y-last.y)**2>.016**2){
+     b.trail.push({x:b.x,y:b.y});
+     if(b.trail.length>280)b.trail.shift();
+    }
+   }
+  }
+ }
+}
+
+function belt(){
+ // Cache the whole dust texture. Rotate in the orbital plane before projecting.
+ const c=layer(1536);
+ c.globalCompositeOperation='lighter';
+ for(let i=0;i<2600;i++){
+  const a=rand()*TAU,r=(.54+(rand()+rand()+rand()-1.5)*.10)*768,b=rand()**2;
+  disk(c,768+r*cos(a),768+r*sin(a),.75+b*1.9,'rgba(244,213,177,'+(.05+b*.62)+')');
+ }
+ return c.canvas;
+}
+function drawTrail(c,b,i,rx,ry){
+ const n=b.trail.length;
+ if(n<2)return;
+ c.lineJoin='round';c.lineCap='round';
+ const stride=Math.ceil(n/22);
+ for(let j=0;j<n;j+=stride){
+  const end=Math.min(n,j+stride),p=b.trail[j],alpha=(end/n)**1.6;
+  c.beginPath();c.moveTo(p.x*rx,p.y*ry);
+  for(let k=j+1;k<=end;k++){
+   const point=b.trail[k]||b;
+   c.lineTo(point.x*rx,point.y*ry);
+  }
+  c.strokeStyle='rgb('+colors[i]+')';
+  c.globalAlpha=.12*alpha;c.lineWidth=5;c.stroke();
+  c.globalAlpha=.93*alpha;c.lineWidth=1.45;c.stroke();
+ }
+ c.globalAlpha=1;
+}
+class Cosmos extends OrbitSystem{
  constructor(canvas,targets){
-  this.el=canvas;this.c=canvas.getContext('2d'); this.targets=targets;
-  this.tracks=true;this.reset();this.bg=backdrop();this.star=sun();this.balls=radii.map((r,i)=>planet(i));this.rings=rings();
-  this.dust=Array.from({length:2150},()=>[rand()*TAU,.54+(rand()+rand()+rand()-1.5)*.10,rand()**2,rand()-.5]);
+  super();this.el=canvas;this.c=canvas.getContext('2d');this.targets=targets;
+  this.tracks=true;this.zoom=1;this.bg=backdrop();this.star=sun();
+  this.balls=radii.map((_,i)=>planet(i));this.rings=rings();this.dust=belt();
   this.sparks=Array.from({length:170},()=>[rand(),rand()*TAU,.15+rand()*.85]);
  }
- reset(){this.a=[.82,3.93,-.17,2.59];this.age=0;this.positions=[]}
- advance(delta,law){
-  this.age+=delta;
-  for(let i=0;i<4;i++)this.a[i]+=Math.sqrt(law.g/radii[i]**(law.n+1))*delta*.11;
+ setZoom(factor){
+  this.zoom=Math.min(1.65,Math.max(.65,Number(factor)||1));
+  this.draw();
  }
+ setLaw(law){super.setLaw(law);this.draw()}
  resize(){
   const el=this.el;this.w=el.clientWidth;this.h=el.clientHeight;
   this.dpr=Math.min(2,window.devicePixelRatio||1);el.width=this.w*this.dpr;el.height=this.h*this.dpr;this.draw();
  }
+ target(i,pos,w,h){
+  const el=this.targets[i],ww=Math.max(36,pos.r*2.25);
+  el.classList.toggle('back',pos.x+ww/2+52>w);
+  el.style.cssText='width:'+ww+'px;height:'+ww+'px;transform:translate('+(pos.x-ww/2)+'px,'+(pos.y-ww/2)+'px);--tone:rgb('+colors[i]+');z-index:'+pos.order+';'+(pos.hidden?'visibility:hidden;':'');
+ }
+ drawPlanet(c,item){
+  const {i,x,y,r,d,depth,offscreen}=item;
+  const br=Math.atan2(y,x);
+  c.save();c.translate(x,y);
+  if(offscreen){
+   c.rotate(br);c.strokeStyle='rgb('+colors[i]+')';c.lineWidth=2;
+   c.beginPath();c.moveTo(-4,-6);c.lineTo(3,0);c.lineTo(-4,6);c.stroke();
+   disk(c,-7,0,1.7,c.strokeStyle);c.restore();return;
+  }
+  c.save();c.rotate(br);
+  halo(c,-.36*r,0,r*1.62,[[0,'rgba('+colors[i]+',.64)'],[.59,'rgba('+colors[i]+',.18)'],[1,'rgba('+colors[i]+',0)']]);
+  c.restore();
+  if(i===2){
+   c.save();c.rotate(-.35);c.drawImage(this.rings,-r*3.1,-r*3.1,r*6.2,r*6.2);c.restore();
+  }
+  // A small fill light keeps the night side legible. Foreshortening sets the phase.
+  const lz=-.83*depth/d,lxy=Math.sqrt(1-lz*lz);
+  const sphere=this.balls[i](-cos(br)*lxy,-sin(br)*lxy,lz);
+  c.drawImage(sphere,-1.06*r,-1.06*r,2.12*r,2.12*r);
+  if(i===2){
+   c.save();c.rotate(-.35);c.beginPath();c.rect(-r,0,2*r,r);c.clip();
+   c.drawImage(this.rings,-r*3.1,-r*3.1,r*6.2,r*6.2);c.restore();
+  }
+  c.restore();
+ }
+ drawStar(c,sz){
+  c.save();c.globalCompositeOperation='lighter';
+  c.save();c.scale(1,.032);halo(c,0,0,sz*6,[[0,'#ffa64c'],[.22,'#8c3912'],[.45,'#50210c'],[1,'#50210c00']]);c.restore();
+  const pulse=1+.023*sin(this.age*1.08);
+  halo(c,0,0,sz*2.9*pulse,[[0,'#ffc857'],[.29,'#ffb431'],[.374,'#ad4c09'],[.47,'#632404'],[.65,'#2c1004'],[1,'#2c100400']]);
+  c.globalCompositeOperation='source-over';
+  c.save();c.rotate(this.age*.026);c.drawImage(this.star,-sz*2.56,-sz*2.56,sz*5.12,sz*5.12);c.restore();
+  for(const [p,a,z] of this.sparks){
+   const f=(p+this.age*z*.145)%1, r=sz*(.98+f*f*z*1.58);
+   disk(c,cos(a)*r,sin(a)*r,.2+.78*z,'rgba(255,184,83,'+(1-f)*.82+')');
+  }
+  c.restore();
+ }
  draw(){
   const {c,w,h,dpr}=this;if(!w||!h)return;
-  const cx=w*.5,cy=h*.485,sz=Math.min(w*.061,h*.111),rx=Math.min(w*.436,h*1.03),
-   ry=Math.min(h*.337,w*.264), ang=-.20, skew=sin(ang),level=cos(ang);
+  const maxD=Math.max(...this.bodies.map(b=>b.d));
+  const scale=this.zoom*Math.max(.63,Math.min(1,radii[3]/maxD));
+  const cx=w*.5,cy=h*.485,sz=Math.min(w*.061,h*.111)*scale**.76;
+  const rx=Math.min(w*.436,h*1.03)*scale/radii[3],ry=Math.min(h*.337,w*.264)*scale/radii[3];
+  const ang=-.20,skew=sin(ang),level=cos(ang),inclination=Math.sqrt(1-(ry/rx)**2);
   c.setTransform(dpr,0,0,dpr,0,0);
   c.drawImage(this.bg,0,0,w,h);c.save();c.translate(cx,cy);
   c.globalCompositeOperation='lighter';
   halo(c,0,0,sz*6.4,[[0,'#fd913d'],[.15,'#9d4916'],[.35,'#451e08'],[.62,'#1c0902'],[1,'#0a020000']]);
   c.save();c.rotate(ang);
-  for(const [a,r,b,j] of this.dust){
-   c.fillStyle='rgba(238,204,160,'+(.045+b*.46)+')';
-   const t=a+this.age*.034;
-   c.fillRect(rx*r*cos(t),ry*r*sin(t)+j*h*.018,.35+b*1.1,.35+b*1.1);
-  }
+  c.save();c.scale(rx*radii[3],ry*radii[3]);c.rotate(this.age*.075);c.drawImage(this.dust,-1,-1,2,2);c.restore();
   if(this.tracks){
    for(let i=0;i<4;i++){
-    const l=radii[i]/radii[3],x=rx*l,y=ry*l,col=colors[i];
-    c.beginPath();c.ellipse(0,0,x,y,0,0,TAU);c.strokeStyle='rgba(190,207,227,'+(.33+i*.019)+')';c.lineWidth=.92;c.stroke();
-    for(let j=0;j<46;j++){
-     let t=this.a[i]-j*.025;
-     c.beginPath();c.ellipse(0,0,x,y,0,t-.026,t);c.strokeStyle='rgba('+col+','+.78*(1-j/46)**2+')';c.lineWidth=1.55;c.stroke();
-    }
+    const b=this.bodies[i];
+    c.beginPath();c.ellipse(0,0,rx*radii[i],ry*radii[i],0,0,TAU);
+    c.strokeStyle='rgba(190,207,227,'+(.33+i*.019)+')';c.lineWidth=.92;c.stroke();
+    drawTrail(c,b,i,rx,ry);
    }
   }
-  c.restore();
-  c.save();c.scale(1,.032);halo(c,0,0,sz*6,[[0,'#ffa64c'],[.22,'#8c3912'],[.45,'#50210c'],[1,'#50210c00']]);c.restore();
-  halo(c,0,0,sz*2.9,[[0,'#ffc857'],[.29,'#ffb431'],[.374,'#ad4c09'],[.47,'#632404'],[.65,'#2c1004'],[1,'#2c100400']]);
-  c.globalCompositeOperation='source-over';
-  c.save();c.rotate(this.age*.013);c.drawImage(this.star,-sz*2.56,-sz*2.56,sz*5.12,sz*5.12);c.restore();
-  for(const [p,a,z] of this.sparks){
-   const f=(p+this.age*z*.145)%1, r=sz*(.98+f*f*z*1.58);
-   disk(c,cos(a)*r,sin(a)*r,.2+.78*z,'rgba(255,184,83,'+(1-f)*.82+')');
-  }
-  for(let i=0;i<4;i++){
-   const f=radii[i]/radii[3],u=rx*f*cos(this.a[i]),v=ry*f*sin(this.a[i]),x=level*u-skew*v,y=level*v+skew*u, r=sz*sizes[i]*(1+.12*sin(this.a[i]));
-   const br=Math.atan2(y,x);
-   this.positions[i]={x:cx+x,y:cy+y,r,d:radii[i]};
-   const target=this.targets[i], ww=Math.max(36,r*2.25);
-   target.classList.toggle('back',cx+x+ww/2+52>w);
-   target.style.cssText='width:'+ww+'px;height:'+ww+'px;transform:translate('+(cx+x-ww/2)+'px,'+(cy+y-ww/2)+'px);--tone:rgb('+colors[i]+')';
-   c.save();c.translate(x,y);
-   if(i===2){
-    c.save();c.rotate(-.35);c.drawImage(this.rings,-r*3.1,-r*3.1,r*6.2,r*6.2);c.restore();
-   }
-   c.save();c.rotate(br);halo(c,-.28*r,0,r*1.74,[[0,'rgba('+colors[i]+',.67)'],[.59,'rgba('+colors[i]+',.19)'],[1,'rgba('+colors[i]+',0)']]);
-   c.drawImage(this.balls[i],-1.06*r,-1.06*r,2.12*r,2.12*r);c.restore();
-   if(i===2){
-    c.save();c.rotate(-.35);c.beginPath();c.rect(-r,0,2*r,r);c.clip();c.drawImage(this.rings,-r*3.1,-r*3.1,r*6.2,r*6.2);c.restore();
-   }
-   c.restore();
-  }
+  c.restore();c.globalCompositeOperation='source-over';
+  const sorted=this.bodies.map((b,i)=>{
+   const u=rx*b.x,v=ry*b.y,d=b.d,depth=b.y*inclination;
+   const x=level*u-skew*v,y=level*v+skew*u;
+   // Only the marker is constrained to the viewport. A departing body keeps moving.
+   const edge=Math.max(1,Math.abs(x)/Math.max(1,cx-23),Math.abs(y)/Math.max(1,cy-23));
+   const offscreen=edge>1;
+   const r=offscreen?7:sz*sizes[i]*(1+.12*b.y/(d||1));
+   const hidden=d<core||(depth<0&&Math.hypot(x,y)+r<sz*.96);
+   return {i,x:x/edge,y:y/edge,r,d,depth,offscreen,hidden,speed:Math.hypot(b.vx,b.vy),a:b.a};
+  }).sort((a,b)=>a.depth-b.depth);
+  let starDrawn=false;
+  sorted.forEach((item,order)=>{
+   if(item.depth>=0&&!starDrawn){this.drawStar(c,sz);starDrawn=true}
+   const pos={...item,x:cx+item.x,y:cy+item.y,order:order+1};
+   this.positions[item.i]=pos;this.target(item.i,pos,w,h);
+   if(!item.hidden)this.drawPlanet(c,item);
+  });
+  if(!starDrawn)this.drawStar(c,sz);
   c.restore();
  }
 }
 globalThis.Cosmos=Cosmos;
+if(typeof module!=='undefined')module.exports=OrbitSystem;
 })();
+
+;
+'use strict';
+globalThis.GenesisParallel = function({lab,open,icon,fmt,eq,kindName,kindChoices,baseSeed,downloadCSV,names,palette,pct}){
+ const $=id=>document.getElementById(id),modal=$('dialog');
+ const maxFork=Math.min(lab.t,197),initial=Math.min(maxFork,176);
+ function baseline(t){
+  return lab.changes.filter(z=>z.t<=t).at(-1)?.after||lab.changes[0]?.before||lab.law;
+ }
+ const opposite=a=>lab.discovery?(a.kind==='exp'?'soft':'exp'):'power';
+ const start=baseline(initial);
+ let type=opposite(start),selected=4,iterations=20,token=0,last=null;
+ const choices=lab.discovery?kindChoices('pairKinds',type):'';
+ const slider=(id,name,min,max,step,value)=>`<label class="pSlide"><span>${name}</span><input type="range" id="${id}" aria-label="${name}" min="${min}" max="${max}" step="${step}" value="${value}"><output id="${id}Out"></output></label>`;
+ const card=(side,title,color)=>`<div class="universeCard" style="--arm:${color}"><div class="galaxy" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><b>${side}　${title}</b><div class="cardLaw" id="law${side}"></div><div class="muteline" id="meta${side}"></div></div></div>`;
+ open('平行宇宙','branch',`<div class="pairTop">${card('A','保留原定律','#81beff')}${card('B','改写定律','#ffc679')}</div>
+ <div class="pairGrid">
+  <aside>
+   <div class="blocktitle"><b>实验设置</b><button id="same" class="tinyLink">让 B 与 A 相同</button></div>
+   ${slider('forkAt','分叉轮次',0,maxFork,1,initial)}
+   ${slider('pSpan','后续轮数',3,Math.min(60,200-initial),1,24)}
+   <div class="divider"></div>
+   <div class="muteline">仅修改宇宙 B</div>${choices}
+   ${slider('pn','指数 n',1,3.5,.05,lab.discovery?start.n:(start.n===3?2:3))}
+   ${slider('pg','系数 G',.5,2,.05,start.g)}
+   ${slider('ps','噪声 σ',0,.15,.005,start.noise)}
+   <div class="divider"></div>
+   <div class="spread"><span>配对数量</span><div class="segments" id="counts">${[1,20,100].map(v=>`<button data-count="${v}" class="${v===iterations?'on':''}" aria-pressed="${v===iterations}">${v} 对</button>`).join('')}</div></div>
+   <button class="gold wide" id="launch"></button>
+   <div class="muteline" id="seedRange"></div>
+  </aside>
+  <section class="pOutput">
+   <div class="blocktitle"><b>配对结果</b><button class="tinyLink" id="exportPairs">${icon('save')}导出明细</button></div>
+   <div id="pResults" aria-live="polite"></div>
+  </section>
+ </div>
+ <details class="metricInfo"><summary>如何读取结果？</summary>
+ <p>每对宇宙从同一种子起步，在分叉点前重放同一段干预史。分叉之后 A 保留当时的定律，B 采用新设定，两边独立继续。历史中晚于分叉点的干预不重放。实验不消耗主宇宙预算。若需要更长的可用预算，可把分叉点往前移。</p>
+ <p>确认率为窗口内连续三轮达标的样本比例。每轮必须实际测量，认对公式、n 的绝对误差 ≤ 0.08，且 G 的相对误差 ≤ 6%。确认用时为成功样本的中位轮数，未确认显示横线。花费取整个窗口的平均值，包括未达标样本。</p>
+ <p>误差取半径 0.5、1、2 处最大加速度相对误差的样本均值。第 0 轮用分叉前的估计分别对照两边真值。两边初始随机序列相同，策略改变采样次数后，噪声序列的消耗进度可能分化。</p></details>`,1060);
+ modal.classList.add('parallel');
+ function read(){
+  return {discovery:lab.discovery,changes:lab.changes,fork:+$('forkAt').value,horizon:+$('pSpan').value,intervention:{kind:type,n:+$('pn').value,g:+$('pg').value,noise:+$('ps').value}};
+ }
+ const pretty=v=>v>=1000?v.toExponential(1)+'%':v.toFixed(1)+'%';
+ function update(){
+  token++;last=null;
+  $('pSpan').max=Math.min(60,200-(+$('forkAt').value));
+  const d=read(),a=baseline(d.fork),b=d.intervention;
+  for(const [el,law] of [['A',a],['B',b]]){
+   $('law'+el).innerHTML=`a = ${eq(law,true)}`;
+   $('meta'+el).textContent=kindName(law.kind)+'　噪声 '+pct(law.noise);
+  }
+  for(const id of ['forkAt','pSpan','pn','pg','ps'])$(''+id+'Out').textContent=id==='ps'?pct(+$('ps').value):id.length===2?fmt(+$(id).value):$(id).value;
+  modal.querySelectorAll('[data-kind]').forEach(q=>q.setAttribute('aria-pressed',type===q.dataset.kind));
+  $('launch').textContent=`运行 ${iterations} 对宇宙`;
+  $('launch').disabled=false;
+  $('exportPairs').disabled=true;
+  $('seedRange').textContent=`种子 ${baseSeed}${iterations>1?' – '+(baseSeed+iterations-1):''} · 每对重放前 ${d.fork} 轮`;
+  $('pResults').innerHTML=`<div class="waiting">${icon('branch')}<b>从第 ${d.fork} 轮分叉</b><span>两边沿用相同的观测史，各自再运行 ${d.horizon} 轮。</span></div>`;
+ }
+ function lines(){
+  const {stats,horizon}=last,agent=stats[selected],a=agent.a.curve,b=agent.b.curve;
+  const peak=Math.max(...a,...b,1),max=peak*1.05;
+  const w=560,h=138,x=j=>51+(w-68)*j/horizon,y=v=>10+(1-v/max)*(h-39);
+  const line=(series,color)=>`<polyline fill="none" stroke="${color}" stroke-linejoin="round" style="stroke-width:2" points="${series.map((v,k)=>x(k)+','+y(v)).join(' ')}"/><circle cx="${x(horizon)}" cy="${y(series[horizon])}" r="3" fill="${color}"/>`;
+  const grid=[0,.5,1].map(z=>`<path d="M51 ${y(z*max)}H${w-17}" stroke="#314051" stroke-dasharray="3 5"/><text x="44" y="${y(z*max)+4}" text-anchor="end">${max*z>=10000?(max*z).toExponential(0):Math.round(max*z)}%</text>`).join('');
+  const ticks=[...new Set([0,Math.round(horizon/4),Math.round(horizon/2),Math.round(3*horizon/4),horizon])];
+  const sign=v=>{const rounded=+v.toFixed(1);return (rounded>0?'+':'')+rounded};
+  $('pairPlot').innerHTML=`<div class="spread"><b style="color:${palette[selected]}">${names[selected]} · 加速度误差</b><span class="keyAB"><span class="blueA">A　${pretty(agent.a.error)}</span><span class="goldB">B　${pretty(agent.b.error)}</span></span></div><svg role="img" aria-label="后续 ${horizon} 轮误差曲线，末轮 A 为 ${pretty(agent.a.error)}，B 为 ${pretty(agent.b.error)}" viewBox="0 0 ${w} ${h}">${grid}${ticks.map(k=>`<text x="${x(k)}" y="130" text-anchor="middle">+${k}</text>`).join('')}${line(a,'#81beff')}${line(b,'#ffc679')}</svg>
+  <div class="muteline delta">B − A　确认率 ${sign(agent.delta.rate*100)} 个百分点　·　平均花费 ${sign(agent.delta.paid)} 点</div>`;
+  $('pResults').querySelectorAll('[data-row]').forEach(q=>q.setAttribute('aria-pressed',+q.dataset.row===selected));
+  $('pResults').querySelectorAll('[data-pick]').forEach(q=>q.classList.toggle('chosen',+q.dataset.pick===selected));
+ }
+ const both=(a,b)=>`<span class="blueA">${a}</span><span class="goldB">${b}</span>`;
+ function render(){
+  const {runs,stats,horizon}=last;
+  const hit=x=>x===null?'—':x;
+  $('pResults').innerHTML=`<div class="resultMeta">每格按 <span class="blueA">A</span> / <span class="goldB">B</span> 排列 · ${runs.length} 对 × ${horizon} 轮 · 点击行查看曲线</div>
+  <table class="pTable"><thead><tr><th>研究者</th><th>确认率</th><th>确认轮数</th><th>花费</th></tr></thead>
+  <tbody>${stats.map(({a,b},i)=>`<tr data-pick="${i}"><td><button data-row="${i}" style="--tone:${palette[i]}">${names[i]}</button></td><td>${both(pct(a.rate),pct(b.rate))}</td><td>${both(hit(a.hit),hit(b.hit))}</td><td>${both(+fmt(a.paid,1),+fmt(b.paid,1))}</td></tr>`).join('')}</tbody></table>
+  <div id="pairPlot"></div>`;
+  $('pResults').querySelectorAll('[data-pick]').forEach(row=>row.onclick=()=>{selected=+row.dataset.pick;lines()});
+  lines();
+ }
+ function startBatch(fromClick=false){
+  const config=read(),id=++token,count=iterations,runs=[];
+  $('launch').disabled=true;$('exportPairs').disabled=true;
+  $('pResults').innerHTML='<div class="waiting"><b>正在重放观测与干预</b><progress id="progress" value="0" max="'+count+'"></progress></div>';
+  function batch(){
+   if(id!==token||!modal.open||!modal.classList.contains('parallel')||!$('progress'))return;
+   try{
+    const due=performance.now()+18;
+    do {runs.push(GenesisPairs.run({...config,seed:baseSeed+runs.length}))}while(runs.length<count&&performance.now()<due);
+    $('progress').value=runs.length;
+    $('launch').textContent=`复验中 ${runs.length} / ${count}`;
+    if(runs.length<count){requestAnimationFrame(batch);return}
+    last={runs,stats:GenesisPairs.summarize(runs),horizon:runs[0].horizon,config};
+    render();
+    if(fromClick&&matchMedia('(max-width:765px)').matches)$('body').querySelector('.pOutput').scrollIntoView({block:'start',behavior:'instant'});
+    $('exportPairs').disabled=false;
+    $('launch').disabled=false;$('launch').textContent=`重新运行 ${count} 对`;
+   }catch(e){
+    $('launch').disabled=false;$('launch').textContent='重试';
+    $('pResults').textContent='未能完成配对实验。'+e.message;
+   }
+  }
+  requestAnimationFrame(batch);
+ }
+ function exportRows(){
+  if(!last)return;
+  const history=last.config.changes.filter(v=>v.t<=last.config.fork).map(z=>[z.t,z.after]);
+  const rows=[['种子','模式','分叉轮','后续轮数','研究者','宇宙','定律','n','G','噪声','首次达标','连续确认','总花费','末轮误差(%)','分叉前干预','各轮误差(%)']];
+  for(const r of last.runs)r.agents.forEach((s,i)=>{
+   for(const arm of ['A','B']){
+    const m=s[arm.toLowerCase()],law=r['law'+arm];
+    rows.push([r.seed,lab.discovery?'公式探索':'参数反演',r.fork,r.horizon,names[i],arm,law.kind,law.n,law.g,law.noise,m.first,m.hit,m.paid,m.error,JSON.stringify(history),JSON.stringify(m.curve)]);
+   }
+  });
+  downloadCSV(`Genesis-Pairs-T${last.config.fork}-${last.runs.length}.csv`,rows);
+ }
+ modal.addEventListener('close',()=>{token++},{once:true});
+ $('same').onclick=()=>{const a=baseline(read().fork);type=a.kind;$('pn').value=a.n;$('pg').value=a.g;$('ps').value=a.noise;update()};
+ $('body').querySelectorAll('input').forEach(x=>x.oninput=update);
+ $('body').querySelectorAll('[data-kind]').forEach(x=>x.onclick=()=>{type=x.dataset.kind;update()});
+ $('counts').onclick=e=>{if(!e.target.dataset.count)return;iterations=+e.target.dataset.count;for(const b of $('counts').children){b.classList.toggle('on',e.target===b);b.setAttribute('aria-pressed',e.target===b)}update()};
+ $('launch').onclick=()=>startBatch(true);$('exportPairs').onclick=exportRows;
+ update();startBatch();
+};
 
 ;
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
+ branch:'<path d="M4 12h5c4 0 3-7 7-7h5m-4-3 4 3-4 3M9 12c4 0 3 7 7 7h5m-4-3 4 3-4 3"/><circle cx="4" cy="12" r="1.6"/>',
  guide:'<path d="M12 6C9 3 5 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2v15"/>',
  eye:'<path d="M1.5 12S5 4.7 12 4.7 22.5 12 22.5 12 19 19.3 12 19.3 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.3"/>',
  orbit:'<circle cx="12" cy="12" r="7.8"/><ellipse rx="12" ry="3.2" cx="12" cy="12" transform="rotate(-32 12 12)"/>',
@@ -688,19 +1307,57 @@ function badge(i){
 }
 const fmt=(x,d=2)=>x==null?'—':x.toFixed(d);
 const tick=t=>String(t).padStart(3,'0');
-let lab=new GenesisEngine(42), running=!matchMedia('(prefers-reduced-motion: reduce)').matches, speed=1,param='n',reveal=false, frac=0,focusPlanet=-1;
+const lawNames={power:'幂律',exp:'指数衰减',soft:'软化幂律'};
+const equations={power:'G / r<sup>n</sup>',exp:'G e<sup>−n(r−1)</sup>',soft:'G [2 / (1+r²)]<sup>n/2</sup>'};
+const kindName=k=>lawNames[k]||'幂律';
+const eq=(law,values=false)=>{
+ const s=equations[law.kind]||equations.power;
+ return values?s.replace('G',fmt(law.g)).replace('n',fmt(law.n)):s;
+};
+function kindChoices(id,kind){
+ return `<div class="kinds" id="${id}">${Object.keys(lawNames).map(k=>`<button data-kind="${k}" aria-pressed="${kind===k}"><b>${kindName(k)}</b><em>${equations[k]}</em></button>`).join('')}</div>`;
+}
+const measurement=x=>x==null?'—':x<.001?x.toExponential(3):fmt(x,4);
+function downloadCSV(filename,rows){
+ const csv=rows.map(row=>row.map(x=>x==null?'':'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+ a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2500)
+}
+const methods2=[
+ '使用全部历史三点读数。在每个候选公式下分别回归，比较累积拟合误差。保留完整历史有助于抑制噪声，也会令旧数据持续影响判断。',
+ '优先检查当前假说能否解释新观测。单次异常会触发复验，持续的反例促使研究者重新选择模型。',
+ '用连续的观测更新对不同公式的判断，让较可信的候选获得更高权重。',
+ '用最近几轮的三点观测重新评估每个候选模型，强调近期的预测表现。',
+ '演示规则分别追踪支持与反证。发现冲突时增加验证，再根据复验结果和剩余预算决定是否归档旧假设。'
+];
+const baseSeed=42;
+let lab=new GenesisEngine(baseSeed,{discovery:true}),running=!matchMedia('(prefers-reduced-motion: reduce)').matches,speed=1,param='n',reveal=false,frac=0,focusPlanet=-1;
 const hidden=new Set(), modal=$('dialog');
 const targets=Array.from({length:4},(_,i)=>{
  const b=document.createElement('button');b.className='planet';b.innerHTML=`<span>P-0${i+1}</span>`;b.setAttribute('aria-label',`查看行星 P-0${i+1}`);
  b.onclick=()=>{focusPlanet=focusPlanet===i?-1:i;planetInfo()};$('targets').appendChild(b);return b;
 });
 const cosmos=new Cosmos($('world'),targets);
+let zoomFactor=1;
+function setZoom(factor){
+ zoomFactor=Math.round(Math.max(.65,Math.min(1.65,factor))*100)/100;
+ $('scale').textContent=Math.round(zoomFactor*100)+'%';
+ $('minus').disabled=zoomFactor<=.65;$('plus').disabled=zoomFactor>=1.65;
+ cosmos.setZoom(zoomFactor);planetInfo();
+}
+$('plus').onclick=()=>setZoom(zoomFactor+.15);$('minus').onclick=()=>setZoom(zoomFactor-.15);
+$('scale').onclick=()=>setZoom(1);
+$('sky').addEventListener('wheel',e=>{
+ if(!document.body.classList.contains('zoomed')&&window.innerWidth<=940)return;
+ if(e.ctrlKey||e.metaKey)return;
+ e.preventDefault();setZoom(zoomFactor-.1*Math.sign(e.deltaY));
+},{passive:false});
 function planetInfo(){
  const i=focusPlanet;
  targets.forEach((b,j)=>b.classList.toggle('active',j===i));
  $('planetTip').hidden=i<0;if(i<0||!cosmos.positions[i])return;
- const r=cosmos.positions[i].d,a=lab.law.g/r**lab.law.n;
- $('planetTip').innerHTML=`<b>P-0${i+1} · 圆轨道</b><br>半径　 ${r.toFixed(2)}<br>速度　 ${fmt(Math.sqrt(a*r),3)}<br>加速度 ${fmt(a,3)}<br>周期　 ${fmt(2*Math.PI*Math.sqrt(r/a))}<br><span style="color:#8292a9">归一化单位 · 示意</span>`;
+ const {d,speed:v,a,offscreen}=cosmos.positions[i];
+ $('planetTip').innerHTML=`<b>P-0${i+1} · ${offscreen?'视野外':'实时轨迹'}</b><br>半径　 ${fmt(d,3)}<br>速度　 ${fmt(v,3)}<br>加速度 ${measurement(a)}<br><span style="color:#96a5bc">归一化单位 · 物理模拟</span>`;
 }
 $('sky').onclick=e=>{if(e.target===$('sky')){focusPlanet=-1;planetInfo()}};
 let lastFrame=0;
@@ -717,13 +1374,15 @@ function controls(){
 }
 function render(){
  if(done())running=false;controls();
- $('equation').innerHTML=reveal?`<span class="reveal">a = ${fmt(lab.law.g)} / r<sup>${fmt(lab.law.n)}</sup></span>`:'a = G / r<sup>n</sup>';
+ $('mode').innerHTML=(lab.discovery?'公式探索':'参数反演')+' <span>⌄</span>';
+ $('mode').title='切换研究模式';$('familyChart').hidden=!lab.discovery;
+ $('equation').innerHTML=reveal?'<span class="reveal">a = '+eq(lab.law,true)+'</span>':lab.discovery?'a(r) = ?':'a = G / r<sup>n</sup>';
  $('equation').classList.toggle('show',reveal);
- $('inferred').textContent='推断 '+(param==='n'?'n':'G');
+ $('inferred').textContent=lab.discovery?'假说 · '+(param==='g'?'G':'n'):'推断 '+(param==='g'?'G':'n');
  $('params').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.param===param);b.setAttribute('aria-pressed',b.dataset.param===param)});
  lab.agents.forEach((a,i)=>{
   const b=$('mem'+i);
-  b.querySelector('.val').textContent=fmt(a[param],3);
+  b.querySelector('.val').innerHTML=fmt(a[param==='g'?'g':'n'],3)+(lab.discovery?'<small>'+kindName(a.kind)+'</small>':'');
   b.querySelector('.budget b').textContent=a.budget;
   b.querySelector('.meter i').style.width=a.budget/2+'%';
   b.querySelector('small').textContent=a.budget?methods[i]:'已停测';
@@ -739,6 +1398,7 @@ function prepLegend(){
 $('legend').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.id;if(hidden.has(i))hidden.delete(i);else if(hidden.size<4)hidden.add(i);else hidden.clear();prepLegend();drawPlot()};
 function shorthand(i,a){
  if(!a.t)return '登记起始假设，等待首次观测';
+ if(lab.discovery&&a.budget>0)return a.state+' · '+kindName(a.kind)+'　n = '+fmt(a.n,2);
  if(a.budget===0)return '预算耗尽，已封存最后估计';
  if(i===0)return `合并 ${a.t} 轮观测，n = ${fmt(a.n,3)}`;
  if(i===1)return a.state==='未推翻'?`反证未达阈值，保留 n = ${fmt(a.n,3)}`:a.state==='重拟合'?`推翻旧解，改估 n = ${fmt(a.n,3)}`:'发现异常，扩大半径间距复验';
@@ -768,10 +1428,45 @@ function trueAt(t,key){
  return lab.law[key]
 }
 let hoverX=null;
+function plotFamilies(c,w,h){
+ const kinds=['power','exp','soft'],lo=Math.max(0,lab.t-48),hi=Math.max(lab.t,5),l=w<460?57:68,r=w-14;
+ const x=k=>l+(k-lo)/(hi-lo)*(r-l),dy=(h-58)/2,y=k=>15+dy*kinds.indexOf(k);
+ c.font='12px "Microsoft YaHei",sans-serif';c.lineJoin='round';c.lineWidth=1.4;
+ c.textBaseline='middle';c.textAlign='right';c.fillStyle='#acb9cd';
+ for(const k of kinds){
+  c.fillText(kindName(k),l-8,y(k));c.beginPath();c.moveTo(l,y(k));c.lineTo(r,y(k));c.setLineDash([4,5]);c.strokeStyle='#344054';c.stroke();
+ }
+ c.textAlign='center';c.font='12px Consolas,monospace';
+ for(let j=hi;j>=lo;j-=Math.max(1,Math.ceil((hi-lo)/(w<450?5:10))))c.fillText(j,x(j),h-8);
+ for(const e of lab.changes)if(e.t>=lo){
+  c.strokeStyle='#f7c475';c.beginPath();c.moveTo(x(e.t),2);c.lineTo(x(e.t),h-25);c.stroke();
+ }
+ for(let i=0;i<(reveal?6:5);i++){
+  if(hidden.has(i))continue;
+  c.strokeStyle=c.fillStyle=palette[i]||'#edf5ff';c.setLineDash(i===5?[5,4]:[]);c.beginPath();
+  const shift=i===5?0:(i-2)*Math.min(3.8,dy/7);
+  let yy;
+  for(let t=lo;t<=lab.t;t++){
+   const vy=y(i===5?trueAt(t,'kind'):lab.agents[i].history[t].kind)+shift;
+   if(t===lo)c.moveTo(x(t),vy);
+   else{const xx=x(t)-(i===5?0:i*1.1);c.lineTo(xx,yy);c.lineTo(xx,vy);c.lineTo(x(t),vy)}
+   yy=vy;
+  }
+  c.stroke();
+  if(i!==5){c.beginPath();c.arc(x(lab.t),yy,2.3,0,Math.PI*2);c.fill()}
+ }
+ const box=$('readout');box.hidden=hoverX==null;
+ if(hoverX!=null){
+  const t=Math.max(lo,Math.min(lab.t,Math.round(lo+(hoverX-l)/(r-l)*(hi-lo))));
+  box.innerHTML=`<b>第 ${t} 轮 · 公式</b>`+lab.agents.map((a,i)=>hidden.has(i)?'':`<div class="spread"><span style="color:${palette[i]}">${names[i]}</span><b>${kindName(a.history[t].kind)}</b></div>`).join('')+(reveal?`<div class="spread">真值<b>${kindName(trueAt(t,'kind'))}</b></div>`:'');
+  box.style.left=Math.max(0,Math.min(w-box.offsetWidth,x(t)+(x(t)<w*.55?12:-box.offsetWidth-12)))+'px';
+  box.style.top=Math.min(0,h-box.offsetHeight)+'px';
+ }
+}
 function drawPlot(){
  const cv=$('chart'),w=cv.clientWidth,h=cv.clientHeight;if(w<40||h<40)return;
  const c=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);
- cv.width=w*dpr;cv.height=h*dpr;c.scale(dpr,dpr);
+ cv.width=w*dpr;cv.height=h*dpr;c.scale(dpr,dpr);if(param==='kind')return plotFamilies(c,w,h);
  const l=43,r=w-16,top=12,btm=h-26, t=lab.t;
  const start=t<8?0:Math.max(3,t-48),end=Math.max(5,t);
  const lines=lab.agents.map(a=>a.history.slice(start).map(v=>v[param]));
@@ -843,7 +1538,7 @@ function run(ts){
  if(!lastFrame)lastFrame=ts;
  if(ts-lastFrame>=1000/32){
   if(running&&!modal.open&&!document.hidden){
-   advance(Math.min(120,ts-lastFrame)*speed/3000);cosmos.draw();
+   advance(Math.min(120,ts-lastFrame)*speed/3000);cosmos.draw();if(focusPlanet>=0)planetInfo();
   }
   lastFrame=ts;
  }
@@ -851,7 +1546,7 @@ function run(ts){
 }
 function setRun(v){running=v;controls()}
 $('play').onclick=()=>done()?reset():setRun(!running);
-$('step').onclick=()=>{if(done())return;setRun(false);advance(1-frac);cosmos.draw()};
+$('step').onclick=()=>{if(done())return;setRun(false);advance(1-frac);cosmos.draw();planetInfo()};
 $('speeds').onclick=e=>{if(e.target.dataset.speed){speed=+e.target.dataset.speed;controls()}};
 $('tracks').onclick=()=>{
  cosmos.tracks=!cosmos.tracks;$('sky').classList.toggle('noTracks',!cosmos.tracks);
@@ -871,97 +1566,115 @@ document.addEventListener('keydown',e=>{
 function open(title,symbol,html,width=520){
  $('dialogTitle').innerHTML=icon(symbol)+title;$('body').innerHTML=html;
  modal.style.width=`min(${width}px,94vw)`;
- if(!modal.open)modal.showModal();$('body').scrollTop=0;
+ modal.classList.remove('parallel');if(!modal.open)modal.showModal();$('body').scrollTop=0;
 }
 function close(){modal.close()}
 $('close').onclick=close;
 modal.addEventListener('click',e=>{
  if(e.target!==modal)return;const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()
 });
-function reset(){
- open('重启实验','reset',`<p>本次的观测、干预和预算记录将清空。相同种子与相同轮次的操作可复现读数。</p>
- <div class="btns"><button class="secondary" id="fromZero">从第 0 轮开始</button><button class="gold" id="fromDemo">回到第 12 轮</button></div>`);
- const again=t=>{
-  lab=new GenesisEngine(42);for(let j=0;j<t;j++)lab.step();
-  running=false;frac=0;focusPlanet=-1;speed=1;param='n';reveal=false;hidden.clear();cosmos.reset();prepLegend();cosmos.draw();render();close();toast('已复位 · 点击播放或单步观测')
- };
- $('fromZero').onclick=()=>again(0);$('fromDemo').onclick=()=>again(12);
+function restart(t,discovery){
+ lab=new GenesisEngine(baseSeed,{discovery});for(let j=0;j<t;j++)lab.step();
+ running=false;frac=0;focusPlanet=-1;speed=1;param='n';reveal=false;hidden.clear();cosmos.reset(lab.law);setZoom(1);prepLegend();render();close();toast('已复位 · 点击播放或单步观测');
 }
+function reset(){
+ open('重启实验','reset',`<p>当前模式为${lab.discovery?'公式探索':'参数反演'}。重启会清空本次观测、干预和预算记录，种子仍为 ${baseSeed}。</p>
+ <div class="btns"><button class="secondary" id="fromZero">从第 0 轮开始</button><button class="gold" id="fromDemo">回到第 12 轮</button></div>`);
+ $('fromZero').onclick=()=>restart(0,lab.discovery);$('fromDemo').onclick=()=>restart(12,lab.discovery);
+}
+$('mode').onclick=()=>{
+ open('切换研究模式','orbit',`<div class="modeChoices"><button data-v="1" aria-pressed="${lab.discovery}"><b>公式探索</b><span>每轮探测三个距离。五位研究者从三条候选公式中选择假说，再估计 n 和 G。</span></button><button data-v="0" aria-pressed="${!lab.discovery}"><b>参数反演 · 经典版</b><span>研究者已知幂律形式，每轮测量两个距离，仅估计 n 和 G。</span></button></div>
+ <p class="fine">切换会重新开始实验。若需保留当下的记录，请先导出 CSV。</p>
+ <div class="btns"><button class="secondary" id="save">导出当前记录</button><button id="switchMode" class="gold" disabled>切换并从零开始</button></div>`);
+ $('save').onclick=save;
+ $('body').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{
+  const disc=!!+b.dataset.v;
+  $('body').querySelectorAll('[data-v]').forEach(q=>q.setAttribute('aria-pressed',b===q));
+  $('switchMode').disabled=disc===lab.discovery;
+  $('switchMode').onclick=()=>restart(0,disc);
+ });
+};
 $('reset').onclick=reset;
-
 const pct=x=> +(x*100).toFixed(1)+'%';
 function showGod(){
- const {n,g,noise}=lab.law;
- const range=(id,name,val,min,max,inc)=>`<label class="input"><span class="spread"><b>${name}</b><output class="output" id="out${id}"></output></span><input id="${id}" type="range" value="${val}" min="${min}" max="${max}" step="${inc}"><span class="spread fine"><span>${id==='noise'?pct(min):min}</span><span>${id==='noise'?pct(max):max}</span></span></label>`;
- open('上帝面板','eye',`<div class="law"><div><div class="fine">当前真实定律</div><em>a = ${fmt(g)} / r<sup>${fmt(n)}</sup></em></div><div style="text-align:right"><div class="fine">观测噪声</div><span class="level">${pct(noise)}</span></div></div>
- <div class="presets"><button id="strong">逆立方引力</button><button id="heavy">引力加倍</button><button id="storm">高噪声</button><button id="original">初始定律</button></div>
- ${range('n','引力指数 n',n,1,3.5,.05)}
+ const {n,g,noise}=lab.law;let kind=lab.law.kind;
+ const range=(id,name,val,min,max,inc)=>`<label class="input"><span class="spread"><b>${name}</b><output class="output" id="out${id}"></output></span><input aria-label="${name}" id="${id}" type="range" value="${val}" min="${min}" max="${max}" step="${inc}"><span class="spread fine"><span>${id==='noise'?pct(min):min}</span><span>${id==='noise'?pct(max):max}</span></span></label>`;
+ open('上帝面板','eye',`<div class="law"><div><div class="fine">当前 · ${kindName(kind)}</div><em>a = ${eq(lab.law,true)}</em></div><div style="text-align:right"><div class="fine">观测噪声</div><span class="level">${pct(noise)}</span></div></div>
+ ${lab.discovery?kindChoices('truthKind',kind):''}
+ <div class="presets"><button id="strong">逆立方引力</button><button id="heavy">G 设为 2</button><button id="storm">高噪声</button><button id="original">初始定律</button></div>
+ ${range('n','衰减指数 n',n,1,3.5,.05)}
  ${range('g','引力系数 G',g,.5,2,.05)}
  ${range('noise','观测噪声 σ',noise,0,.15,.005)}
- <div class="line"></div>
  <label class="truth"><input type="checkbox" id="truth" ${reveal?'checked':''}>在观测场和曲线图上显示真值</label>
  <p class="fine" id="effect" style="margin-top:12px"></p>
- <div class="btns"><button id="cancel" class="secondary">取消</button><button id="apply" class="gold"></button></div>`);
- const read=()=>({n:+$('n').value,g:+$('g').value,noise:+$('noise').value});
- const diff=()=>Object.entries(read()).some(([key,v])=>Math.abs(v-lab.law[key])>1e-8);
+ <div class="btns"><button id="cancel" class="secondary">取消</button><button id="apply" class="gold"></button></div>`,560);
+ const read=()=>({kind,n:+$('n').value,g:+$('g').value,noise:+$('noise').value});
+ const diff=()=>kind!==lab.law.kind||['n','g','noise'].some(k=>Math.abs(read()[k]-lab.law[k])>1e-8);
  function display(){
   const d=read();$('outn').textContent=fmt(d.n);$('outg').textContent=fmt(d.g);$('outnoise').textContent=pct(d.noise);
+  $('body').querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===kind));
   $('apply').textContent=diff()?'改写并运行':'确认';
   $('apply').disabled=diff()&&done();
-  $('effect').textContent=done()?'实验已结束。可切换真值显示，或重启实验后再干预。':`模拟在第 ${lab.t} 轮后暂停。${diff()?'新参数将从第 '+(lab.t+1)+' 轮开始生效。':''}研究者只能看到读数，已花费的预算不会恢复。`;
+  $('effect').innerHTML=done()?'实验已结束。可切换真值显示，或重启实验后再干预。':diff()?`第 ${lab.t+1} 轮起　<strong>a = ${eq(d,true)}</strong>。研究者只收到新的读数。`:`当前第 ${lab.t} 轮。改写保留行星当前位置、速度和研究者已用预算。`;
  }
- function preset(nn,gg,ss){$('n').value=nn;$('g').value=gg;$('noise').value=ss;display()}
- $('strong').onclick=()=>preset(3,1,.035);
- $('heavy').onclick=()=>preset(n,2,noise);
- $('storm').onclick=()=>preset(n,g,.14);
- $('original').onclick=()=>preset(2,1,.035);
+ function preset(nn,gg,ss,k=kind){kind=k;$('n').value=nn;$('g').value=gg;$('noise').value=ss;display()}
+ $('strong').onclick=()=>preset(3,1,.035,'power');
+ $('heavy').onclick=()=>preset(read().n,2,read().noise);
+ $('storm').onclick=()=>preset(read().n,read().g,.14);
+ $('original').onclick=()=>preset(2,1,.035,'power');
+ $('body').querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{ kind=b.dataset.kind;display() });
  for(const id of ['n','g','noise'])$(id).oninput=display;
  display();
  $('cancel').onclick=close;
  $('apply').onclick=()=>{
   reveal=$('truth').checked;
   if(diff()&&!done()){
-   lab.change(read());running=true;frac=0;
+   lab.change(read());cosmos.setLaw(lab.law);running=true;frac=0;
+   if(lab.discovery&&kind!==lab.changes.at(-1).before.kind)param='kind';
    toast(`已改写定律 · 第 ${lab.t+1} 轮生效`);
   }
   close();prepLegend();render();
  }
 }
 $('god').onclick=showGod;
-$('help').onclick=()=>open('实验指南','guide',`<div class="noticebox">先打开「上帝面板」，选「逆立方引力」，勾选显示真值，再点「改写并运行」。看五条线如何追赶新定律，随后查看「对比结果」。</div>
- <h3>观察什么？</h3><p>四颗行星围绕同一颗恒星运动。真实加速度遵循 <strong>a = G / rⁿ</strong>。距离越远，引力指数 n 的作用越明显。G 决定整体强度。五种策略知道公式的形式，只能从实验中估计 n 与 G。</p>
- <h3>如何操作？</h3><p>页面从已观测 12 轮的示例开始。T 表示已完成轮数。1× 下每轮约 3 秒。按暂停键后可单步推进。点击行星查看轨道参数，点击研究者查看测量记录。重启时可以回到第 0 轮。</p>
- <p>切换指数或系数可同时更新研究团队和曲线。点击图例显隐曲线，移到图上可查数值。运行到第 8 轮后，图表略去最初的猜想和前两轮，最多展示最近 49 轮。金色竖线标出干预时刻。对话框打开时暂停计时。</p>
- <h3>每次实验花费多少？</h3><p>每组初始有 200 点预算。每点购买一对半径互为倒数的加速度读数，单轮可重复 1 至 3 次，取几何平均。噪声 σ 是对数读数的高斯标准差。研究者按各自策略选择半径、次数与更新规则，均不知道干预时刻和实际噪声。</p>
- <h3>模拟边界</h3><p>五位研究者由本地算法模拟，称呼代表方法灵感。F4SD 使用演示性阈值。各组起始猜想、测量与预算消耗不同，结果不能证明某种方法普遍更优。</p>
- <p>观测场按归一化圆轨道角速度 √(G / rⁿ⁺¹) 演示。改写后按原半径重设圆轨道速度。行星大小与时间经过缩放，探针独立取样。行星查看器展示理想值。</p>
- <p class="fine">种子 42 · 离线运行 · 刷新会重置。完整日志可导出含真值的 CSV。</p>
- <div class="btns"><button class="gold" id="goGod">${icon('eye')}打开上帝面板</button></div>`,570);
-$('help').addEventListener('click',()=>{$('goGod').onclick=showGod});
+$('help').onclick=()=>{
+ open('实验指南','guide',`<div class="noticebox">试试「平行宇宙」。让 A 保持定律，B ${lab.discovery?'换成指数衰减':'改为逆立方引力'}。同步观察 24 轮，再比较两边有多少次能连续认对三轮。</div>
+ <h3>你能修改什么？</h3><p>在「上帝面板」设置指数 n、强度 G 和测量噪声。改变公式时，行星保留原速度和位置。研究者不会收到通知。打开真值可看到实际公式和参考虚线。</p>
+ <h3>公式探索与参数反演</h3><p>默认模式以幂律、指数衰减、软化幂律为候选，三种公式在 r = 1 时都有 a = G。每点预算购买一组三个距离的加速度读数。研究者通过各公式的对数线性关系独立拟合。面板限定了可设置的真值范围，估计值可以超出范围。经典模式固定为幂律，只测量两个距离。顶栏可切换模式。</p>
+ <p>五组初始预算各 200 点，每轮测量 1 至 3 组，合并重复读数时取几何平均。σ 为对数读数的高斯噪声标准差。策略由本地算法模拟，F4SD 采用演示阈值。配对复验可以比较干预的影响，不能证明某一策略普遍更好。</p>
+ <h3>怎样复盘？</h3><p>T 表示已完成轮数。默认从第 12 轮开始，可重启至第 0 轮。1× 时每轮约 3 秒。图例可显隐曲线，金色竖线标记干预。公式图中相同判断的线条略微错开。点击研究者查读数，完整日志可导出 CSV。刷新将重置状态。</p>
+ <h3>星系观测</h3><p>点击行星查看速度和加速度，滚轮或加减键可缩放。初始圆轨道采用解析解，改变引力后用速度 Verlet 法积分，忽略行星间的引力。半径小于 0.24 时改用线性中心力。星体大小、空间和时间比例为演示设定，实验探针独立采样。</p>
+ <div class="btns"><button class="secondary" id="goPair">${icon('branch')}平行宇宙</button><button class="gold" id="goGod">${icon('eye')}上帝面板</button></div>`,590);
+ $('goGod').onclick=showGod;$('goPair').onclick=showPairs;
+};
+function showPairs(){
+ GenesisParallel({lab,open,icon,fmt,eq,kindName,kindChoices,baseSeed,downloadCSV,names,palette,pct});
+}
+$('parallel').onclick=showPairs;
 function detail(i){
  const a=lab.agents[i],h=a.history,record=h.findLast(x=>x.cost)||h[0];
  const facts=(name,val)=>`<div>${name}<b>${val}</b></div>`;
- const trig=a.archive?.length?`<p class="fine">归档过的旧解（n, G）　${a.archive.map(x=>`(${fmt(x.n,3)}, ${fmt(x.g,3)})`).join('　')}</p>`:'';
+ const trig=a.archive?.length?`<p class="fine">归档过的旧解（n, G）　${a.archive.map(x=>`${kindName(x.kind)} (${fmt(x.n,3)}, ${fmt(x.g,3)})`).join('　')}</p>`:'';
  open(`${names[i]}的实验室`,'orbit',`<div class="infohead" style="--tone:${palette[i]}">${badge(i)}<div><b>${methods[i]} · ${a.state}</b><p class="desc">T+${tick(lab.t)}　${a.note}</p></div></div>
- <p>${descriptions[i]}</p>
+ <p>${lab.discovery?methods2[i]:descriptions[i]}</p>
+ ${lab.discovery?'<div class="subeq">'+kindName(a.kind)+'　a = '+eq(a,true)+'</div>':''}
  <div class="facts">${facts('估计指数 n',fmt(a.n,4))}${facts('估计系数 G',fmt(a.g,4))}${facts('已用预算',(200-a.budget)+' / 200')}</div>${trig}
- ${record.cost?`<h3>第 ${record.t} 轮的两次探测</h3><p class="desc">半径 ${fmt(record.r1,4)} 和 ${fmt(record.r2,4)}，对应读数 ${fmt(record.a1,4)} 和 ${fmt(record.a2,4)}。单轮推算 n 为 ${fmt(record.obsN,4)}，G 为 ${fmt(record.obsG,4)}。</p><p class="fine">单轮计算采用 n = ln(a₁ / a₂) / ln(r₂ / r₁)，G = √(a₁a₂)。策略结合历史数据后得到下方估计。</p>`:''}
+ ${record.cost&&lab.discovery?`<h3>第 ${record.t} 轮的三点探测</h3><p class="desc">半径 ${fmt(record.r1,4)}、1、${fmt(record.r2,4)}，对应加速度 ${measurement(record.a1)}、${measurement(record.a0)}、${measurement(record.a2)}。以${kindName(record.kind)}为假说，单轮拟合 n = ${fmt(record.obsN,4)}，G = ${fmt(record.obsG,4)}。</p>`:record.cost?`<h3>第 ${record.t} 轮的两次探测</h3><p class="desc">半径 ${fmt(record.r1,4)} 和 ${fmt(record.r2,4)}，对应读数 ${fmt(record.a1,4)} 和 ${fmt(record.a2,4)}。单轮推算 n 为 ${fmt(record.obsN,4)}，G 为 ${fmt(record.obsG,4)}。</p><p class="fine">单轮计算采用 n = ln(a₁ / a₂) / ln(r₂ / r₁)，G = √(a₁a₂)。策略结合历史数据后得到下方估计。</p>`:''}
  <h3>观测记录</h3>
- <div class="scroller"><table><thead><tr><th>轮次</th><th>实测 n</th><th>实测 G</th><th>估计 n</th><th>估计 G</th><th>花费</th><th>判断</th></tr></thead><tbody>${h.slice().reverse().filter(x=>x.cost||x.t===0).map(x=>`<tr><td>${x.t}</td><td>${fmt(x.obsN,3)}</td><td>${fmt(x.obsG,3)}</td><td style="color:${palette[i]}">${fmt(x.n,3)}</td><td>${fmt(x.g,3)}</td><td>${x.cost}</td><td>${x.state}</td></tr>`).join('')}</tbody></table></div>
+ <div class="scroller"><table><thead><tr><th>轮次</th>${lab.discovery?'<th>公式</th>':''}<th>单轮 n</th><th>单轮 G</th><th>估计 n</th><th>估计 G</th><th>花费</th><th>判断</th></tr></thead><tbody>${h.slice().reverse().filter(x=>x.cost||x.t===0).map(x=>`<tr><td>${x.t}</td>${lab.discovery?`<td>${kindName(x.kind)}</td>`:""}<td>${fmt(x.obsN,3)}</td><td>${fmt(x.obsG,3)}</td><td style="color:${palette[i]}">${fmt(x.n,3)}</td><td>${fmt(x.g,3)}</td><td>${x.cost}</td><td>${x.state}</td></tr>`).join('')}</tbody></table></div>
  <div class="btns"><button class="secondary" id="solo">查看个人日志</button><button class="gold" id="back">返回观测场</button></div>`,650);
  $('back').onclick=close;$('solo').onclick=()=>logs(i);
 }
 function save(){
- const q=['轮次,研究者,种子,真实n,真实G,噪声σ,半径1,半径2,加速度1,加速度2,观测n,观测G,估计n,估计G,本轮费用,剩余预算,状态,记录,轮后干预'];
+ const rows=[['轮次','研究者','种子','模式','真实公式','真实n','真实G','噪声σ','半径1','半径2','加速度1','中心读数(r=1)','加速度2','观测n','观测G','估计公式','估计n','估计G','本轮费用','剩余预算','状态','记录','轮后干预']];
  for(let t=0;t<=lab.t;t++){
-  const mods=lab.changes.filter(z=>z.t===t).map(({after:a})=>`n=${a.n} G=${a.g} σ=${a.noise}`).join(' → ');
+  const mods=lab.changes.filter(z=>z.t===t).map(({after:a})=>`${a.kind} n=${a.n} G=${a.g} σ=${a.noise}`).join(' → ');
   lab.agents.forEach((a,i)=>{
    const x=a.history[t];
-   q.push([t,names[i],42,trueAt(t,'n'),trueAt(t,'g'),trueAt(t,'noise'),x.r1,x.r2,x.a1,x.a2,x.obsN,x.obsG,x.n,x.g,x.cost,x.budget,x.state,x.note,mods].join(','));
+   rows.push([t,names[i],baseSeed,lab.discovery?'公式探索':'参数反演',trueAt(t,'kind'),trueAt(t,'n'),trueAt(t,'g'),trueAt(t,'noise'),x.r1,x.r2,x.a1,x.a0,x.a2,x.obsN,x.obsG,x.kind,x.n,x.g,x.cost,x.budget,x.state,x.note,mods]);
   })
  }
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+q.join('\r\n')],{type:'text/csv;charset=utf-8'}));
- a.download=`Genesis-42-T${tick(lab.t)}.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2500);
+ downloadCSV(`Genesis-${baseSeed}-T${tick(lab.t)}.csv`,rows);
 }
 function logs(i=-1){
  open('全部实验日志','log',`<div class="spread"><select id="which" aria-label="筛选研究者"><option value="-1">全部研究者</option>${names.map((n,j)=>`<option value="${j}" ${i===j?'selected':''}>${n}</option>`).join('')}</select><button class="secondary" id="save">${icon('save')}导出 CSV</button></div><p class="fine" style="margin-top:10px">逆序展示。导出文件包含所有研究者的原始数据、真值与干预。</p><div id="timeline" class="timeline"></div><button class="smallbtn morelog" id="more">加载更早的记录</button>`,620);
@@ -976,13 +1689,13 @@ function compare(){
  const rows=lab.agents.map((a,i)=>{
   let first=null,hit=null,streak=0;
   for(const z of a.history.slice(a0+1)){
-   const ok=z.cost&&Math.abs(z.n-n)<=.08&&Math.abs(z.g/g-1)<=.06;
+   const ok=z.cost&&z.kind===lab.law.kind&&Math.abs(z.n-n)<=.08+1e-12&&Math.abs(z.g/g-1)<=.06+1e-12;
    if(ok&&!first)first=z.t-a0;
    streak=ok?streak+1:0;
    if(streak===3){hit=z.t-a0;break}
   }
   const paid=a.history[a0].budget-(hit?a.history[a0+hit].budget:a.budget);
-  const error=100*Math.max(...[.5,1,2].map(r=>Math.abs((a.g/g)*r**(n-a.n)-1)));
+  const error=100*Math.max(...[.5,1,2].map(r=>Math.abs(GenesisEngine.acceleration(a,r)/GenesisEngine.acceleration(lab.law,r)-1)));
   return {i,first,hit,paid,error};
  });
  const wins=rows.filter(r=>r.hit).sort((a,b)=>a.hit-b.hit||a.paid-b.paid);
@@ -991,12 +1704,12 @@ function compare(){
  const title=first?`最先连续达标的是 ${leaders}，用了 ${first.hit} 轮。`:lab.t-a0<3?'再观测 '+(3-lab.t+a0)+' 轮，才有可能确认连续达标。':'本阶段尚无研究者连续三轮达标。';
  open('对比结果','chart',`<div class="noticebox">${title}</div>
  <h3>${prior?'最近一次改写后':'初始定律下'} · 已观测 ${lab.t-a0} 轮</h3>
- <p class="desc">首次达标要求 n 的绝对误差 ≤ 0.08 且 G 的相对误差 ≤ 6%。连续三次实际测量达标后，记下确认轮次与累计花费。每次改写后重新计数。</p>
+ <p class="desc">首次达标要求公式类型正确、n 的绝对误差 ≤ 0.08 且 G 的相对误差 ≤ 6%。连续三次实际测量达标后，记下确认轮次与累计花费。每次改写后重新计数。</p>
  <div class="scroller"><table><thead><tr><th>研究者</th><th>首次达标</th><th>确认用时</th><th>花费</th><th>当前误差</th></tr></thead><tbody>
  ${rows.map(r=>`<tr><td style="color:${palette[r.i]}">${names[r.i]}</td><td>${r.first?r.first+' 轮':'—'}</td><td>${r.hit?r.hit+' 轮':'—'}</td><td>${r.paid} 点</td><td>${fmt(r.error,1)}%</td></tr>`).join('')}</tbody></table></div>
  <p class="fine">花费统计到确认时，未确认的统计到当前轮。当前误差取半径 0.5、1、2 处的最大加速度相对误差。确认记录不随之后的波动撤销。</p>
  <h3>干预记录</h3>
- ${prior?lab.changes.slice().reverse().map(e=>`<p class="desc">第 ${e.t} 轮后　${['n','g','noise'].filter(k=>e.before[k]!==e.after[k]).map(k=>`${k==='noise'?'σ':k==='g'?'G':'n'}　${k==='noise'?pct(e.before[k]):fmt(e.before[k])} → ${k==='noise'?pct(e.after[k]):fmt(e.after[k])}`).join('　')}</p>`).join(''):'<p class="desc">还没有改写定律。可以尝试突然改变引力指数，观察各策略的适应速度。</p>'}
+ ${prior?lab.changes.slice().reverse().map(e=>`<p class="desc">第 ${e.t} 轮后　${['kind','n','g','noise'].filter(k=>e.before[k]!==e.after[k]).map(k=>k==='kind'?kindName(e.before[k])+' → '+kindName(e.after[k]):`${k==='noise'?'σ':k==='g'?'G':'n'}　${k==='noise'?pct(e.before[k]):fmt(e.before[k])} → ${k==='noise'?pct(e.after[k]):fmt(e.after[k])}`).join('　')}</p>`).join(''):'<p class="desc">还没有改写定律。可以尝试突然改变引力指数，观察各策略的适应速度。</p>'}
  <div class="btns"><button class="secondary" id="save">${icon('save')}导出 CSV</button><button class="gold" id="goGod">${icon('eye')}上帝面板</button></div>`,630);
  $('save').onclick=save;$('goGod').onclick=showGod;
 }
@@ -1005,7 +1718,7 @@ $('compare').onclick=compare;
 new ResizeObserver(()=>{cosmos.resize();drawPlot();stream()}).observe($('sky'));
 new ResizeObserver(()=>{drawPlot();stream()}).observe($('plot'));
 for(let j=0;j<12;j++)lab.step();
-cosmos.resize();prepLegend();render();requestAnimationFrame(run);
+cosmos.reset(lab.law);cosmos.resize();setZoom(1);prepLegend();render();requestAnimationFrame(run);
 })();
 </script>
 </body>

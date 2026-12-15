@@ -2,6 +2,8 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
+ plane:'<path d="M2 15h20M9 22V2m-3 3 3-3 3 3m7 7 3 3-3 3M9 15l8-9m-5 0h5v5"/><path stroke-dasharray="2 3" d="M17 7v8"/>',
+ prev:'<path d="M18.5 5.5 8 12l10.5 6.5z" fill="currentColor" stroke-width="1.3"/><path d="M5 5v14" stroke-width="2.3"/>',
  paradox:'<path d="M12 12C6-1 1 7.4 1 12s5 13 11 0C18-1 23 7.4 23 12s-5 13-11 0Z" transform="rotate(-19 12 12) scale(.96)" />',
  dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.01M12 12h.01M16 16h.01"/>',
  star:'<path d="M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM19 2v6m-3-3h6"/>',

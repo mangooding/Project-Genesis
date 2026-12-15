@@ -15,6 +15,7 @@
   <button data-realm="electron"><i data-i="waves"></i>电子双缝</button>
   <button data-realm="proton"><i data-i="atom"></i>质子内部</button>
   <button data-realm="paradox"><i data-i="paradox"></i>悖论宇宙</button>
+  <button data-realm="imaginary"><i data-i="plane"></i>虚数空间</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -112,6 +113,46 @@
  <section class="panel" id="pResearch">
   <div class="heading"><h2><i data-i="group"></i>研究团队</h2><span>只看截至当前的读数</span></div>
   <div id="pObservers"></div>
+ </section>
+</main>
+<main id="imaginaryLab" hidden>
+ <section class="panel" id="iScope">
+  <canvas id="iPlane" aria-label="复平面，拖动旋转金色探测轴"></canvas>
+  <div class="sceneHeading"><h2><i data-i="plane"></i>复平面 <small>虚构实验</small></h2><div id="iStatus"></div></div>
+  <div class="sceneTools">
+   <button id="iStories"><i data-i="star"></i>思想实验</button>
+   <button id="iZoom" class="sq" aria-label="放大复平面"><i data-i="expand"></i></button>
+  </div>
+  <div class="iRead" id="iReal">实部 Re<b></b></div>
+  <div class="iRead" id="iImag">虚部 Im<b></b></div>
+  <div class="playbar" id="iBar">
+   <button id="iPrev" class="sq" title="上一跳" aria-label="上一跳"><i data-i="prev"></i></button>
+   <button id="iPlay" class="sq play" aria-label="沿因果路径播放"></button>
+   <button id="iNext" class="sq" title="下一跳" aria-label="下一跳"><i data-i="step"></i></button>
+   <span class="sep"></span><span id="iPos"></span><button id="iAxis">看虚部</button>
+  </div>
+ </section>
+ <section class="panel" id="iRules">
+  <div class="heading"><h2><i data-i="tune"></i>因果法则</h2><button class="smallbtn" id="iDefault">恢复初始</button></div>
+  <div class="metrics"><div><small>模长 |z|</small><b id="iMagnitude"></b></div><div><small>辐角 arg z</small><b id="iArg"></b></div><div><small>探测读数</small><b id="iProjection"></b></div></div>
+  <div class="segments" id="iModes" aria-label="传播方向"><button data-regime="forward">顺因果</button><button data-regime="reverse">逆因果</button><button data-regime="loop">时间闭环</button></div>
+  <div id="iDelays"></div>
+  <div id="iKnobs"></div>
+  <div id="iEq"></div>
+ </section>
+ <section class="panel" id="iSignal">
+  <div class="heading"><h2><i data-i="chart"></i>信号足迹</h2>
+   <div id="iInputs"><select id="iSource" aria-label="追踪源事件"></select><button aria-pressed="false" id="iMix">叠加全部</button></div>
+  </div>
+  <div id="iLegend"><span>探测读数</span><span>模长</span><span id="iRefKey" hidden>原读数</span><small id="iMarks">点击任一拍查因果</small></div>
+  <div class="plot"><canvas id="iGraph" role="slider" tabindex="0" aria-label="横移选择时刻，上下键切换宇宙" aria-valuemin="0" aria-valuemax="63"></canvas></div>
+  <div id="iGraphFoot"><span id="iOrigin"></span><button class="smallbtn" id="iBook">事件簿<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="iTrace">
+  <div class="heading"><h2><i data-i="branch"></i>因果追踪</h2><button id="iTeam" class="smallbtn">研究团队<i data-i="right"></i></button></div>
+  <div id="iPath"></div>
+  <div id="iReport" role="status"><strong></strong><p></p></div>
+  <div id="iActions"><button id="iCut" class="compareBtn">移走源事件</button><button id="iResolve" class="compareBtn" hidden>选一个解</button><button id="iBreakdown" class="smallbtn">查看推导<i data-i="right"></i></button></div>
  </section>
 </main>
 <dialog id="dialog" aria-labelledby="dialogTitle">

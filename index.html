@@ -712,6 +712,180 @@ body[data-realm=paradox]{--accent:#f5a9cd;--shade:#342034}
  #pRules .heading h2 .ico{display:none}
  #pObservers button{gap:3px}
 }
+
+body[data-realm=imaginary]{--accent:#72edcf;--shade:#143432}
+#imaginaryLab h2 .ico{color:var(--accent)}
+#iScope{padding:0;background:#060b16;isolation:isolate}
+#iPlane,#iGraph{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+#iGraph{touch-action:pan-y}
+.iFull{overflow:hidden}
+.iFull #iScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#iScope h2 small{font-size:11px;color:#95ead5;border:1px solid #4f97995e;padding:2px 7px;border-radius:6px;background:#112f33c9;font-weight:400}
+#iStatus{font:14px var(--mono);color:#d5e9f3;margin-top:6px}
+#iStories{height:34px;border-radius:9px;color:#f2e7cb;font-size:13px;padding:0 10px;gap:6px}
+#iStories .ico{color:var(--gold);width:17px}
+.iRead{position:absolute;top:46%;transform:translate(-50%,-50%);pointer-events:none;text-align:center;font-size:13px;white-space:nowrap;letter-spacing:.035em;text-shadow:0 1px 5px #010811,0 2px 10px #010515}
+#iReal{left:14%;color:var(--accent)}
+#iImag{left:86%;color:#c5afff}
+.iRead b{display:block;font:600 clamp(19px,1.75vw,31px) var(--mono);color:white;margin-top:6px}
+#iBar{gap:7px;padding:6px 10px;bottom:clamp(10px,1.8vh,20px)}
+#iBar .play{background:var(--accent)}
+#iPos{font:14px var(--mono);color:#e5fbfa;white-space:nowrap;min-width:83px;text-align:center}
+#iAxis{height:31px;border-radius:8px;padding:0 11px;border:1px solid #bfa47570;background:#42331e99;color:#ffe1a8;font-size:13px}
+#iAxis:hover{border-color:var(--gold)}
+#iRules{justify-content:space-between;gap:6px}
+#iRules .metrics b{font:600 clamp(16px,1.32vw,23px) var(--mono);color:#ebeef7;white-space:nowrap}
+#iRules .metrics #iMagnitude{color:var(--accent)}
+#iRules .metrics #iProjection{color:#ffd58b}
+#iModes{display:flex;border:1px solid #293343;border-radius:9px;padding:3px;background:#0a0f19}
+#iModes button{flex:1}
+#iModes button[aria-pressed=true],#iMix[aria-pressed=true]{color:var(--accent);background:var(--shade)}
+#iDelays{font:13px var(--mono);color:#aab8ca;text-align:center}
+#iKnobs{display:grid;gap:clamp(7px,1.5vh,20px)}
+#iKnobs .knob span{width:91px}
+#iKnobs .knob output{width:57px}
+#iKnobs #i-angle{accent-color:var(--gold)}
+#iEq,#iCheck{font:14px/1.65 var(--mono);text-align:center;border-radius:10px;background:#0a111c;color:#bbdfdf;padding:9px;border:1px solid #243244}
+#iSignal{padding-bottom:10px}
+#iInputs,#iLegend,#iLegend span,#iGraphFoot,#iActions,#iPath,#iExperiments button,.iReview{display:flex;align-items:center}
+#iInputs{gap:7px}
+#iSource{font-size:12px;color:#cbd3e0;height:31px;padding:0 9px;background:#111926}
+#iMix{font-size:12px;height:31px;padding:0 9px;border-radius:8px;border:1px solid #364054;color:#afbcd2}
+#iLegend{gap:17px;margin:12px 0 4px;font-size:12px;color:#adb9cc}
+#iLegend span{gap:6px}
+#iLegend span:before{content:"";width:5px;height:11px;background:var(--accent)}
+#iLegend span:nth-child(2):before{width:7px;height:7px;border-radius:50%;border:1.5px solid #bba1ff;background:transparent}
+#iLegend span:nth-child(3):before{width:6px;height:9px;background:transparent;border:1px solid var(--gold)}
+#iMarks{margin-left:auto;font-size:12px}
+#iGraphFoot{justify-content:space-between;margin-top:6px;gap:8px;font-size:12px;color:var(--sub)}
+#iTrace{justify-content:space-between;gap:6px}
+#iPath{gap:9px;color:#8597ae;font-size:12px}
+#iPath button{border-radius:7px;color:#aebfce;border:1px solid #344055;font:13px var(--mono);height:30px;padding:0 9px}
+#iPath button[aria-pressed=true].A{color:var(--accent);background:var(--shade);border-color:#356860}
+#iPath button[aria-pressed=true].B{background:#302443;color:#d7bbff;border-color:#634e8e}
+#iPath button:hover,#iMix:hover{border-color:#778aa0}
+#iReport strong{font-size:15px;font-weight:600;line-height:1.45;color:#e6ecf6}
+#iReport p{color:#a7b6cc;font-size:13px;line-height:1.65;margin-top:4px}
+#iTrace[data-verdict="inconsistent"] #iReport strong{color:#ff9daf}
+#iTrace[data-verdict="free"] #iReport strong{color:#ecd3ff}
+#iActions{gap:8px}
+#iBreakdown{margin-left:auto}
+#iResolve{color:#dfcaff;background:#302443;border-color:#634e8e}
+#iExperiments{display:grid;gap:9px;margin-top:16px}
+#iExperiments button{white-space:normal;text-align:left;border-radius:10px;border:1px solid #283544;background:#0d1420;padding:11px 14px;gap:13px;justify-content:start}
+#iExperiments button:hover{border-color:#76bdad}
+#iExperiments b{font:17px var(--mono);color:var(--accent)}
+#iExperiments small{display:block;color:#aeb9cd;font-size:13px;line-height:1.55}
+#iExperiments .ico{margin-left:auto;width:15px}
+.iReview{gap:12px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.iReview .avatar{width:34px}
+.iReview b{color:var(--tone)}
+.iReview p{font-size:13px}
+.iChoice{margin:22px 0;display:grid;gap:14px}
+@media(min-width:941px) and (max-height:815px){
+ #iRules,#iTrace{padding-top:13px;padding-bottom:13px}
+ #iKnobs{gap:8px}
+ #iKnobs .knob{min-height:21px}
+ #iEq{padding:7px 5px}
+ #iSignal{padding-top:13px}
+ #iLegend{margin-top:6px}
+ #iReport p{margin-top:2px;line-height:1.48}
+ #iBar{padding:5px 9px;bottom:10px}
+}
+@media(min-width:941px) and (max-width:1540px){
+ body[data-realm=gravity] #realms .ico{display:none}
+ body[data-realm=gravity] #realms button{padding:0 9px}
+}
+@media(min-width:941px) and (max-width:1290px){
+ #realms button{padding:0 9px;font-size:13px}
+ body[data-realm=gravity] #realms button{font-size:12px;padding:0 6px}
+ body[data-realm=gravity] #realms{margin-left:9px}
+ body[data-realm=gravity] .barRight{gap:8px}
+ body[data-realm=gravity] .mode{margin-left:8px;padding:0 8px}
+}
+@media(min-width:941px) and (max-width:1160px){
+ #realms button .ico{display:none}
+ body[data-realm=gravity] .splitButton .ico,body[data-realm=gravity] .gold .ico{display:none}
+ body[data-realm=gravity] #status,body[data-realm=gravity] .lamp{display:none}
+ body[data-realm=gravity] .clock{padding-right:0;border:none}
+ body[data-realm=gravity] .brand>svg{width:32px}
+ body[data-realm=gravity] .brand{gap:6px}
+ body[data-realm=gravity] h1{font-size:18px}
+ body[data-realm=gravity] .brand span{font-size:8px}
+}
+@media(min-width:941px) and (max-width:1020px){
+ body[data-realm=gravity] .brand>svg{display:none}
+ body[data-realm=gravity] #realms button{padding:0 4px}
+ .iRead{font-size:12px}
+}
+@media(max-width:1210px){
+ #iKnobs .knob{gap:7px}
+ #iPath{gap:6px}
+ #iPath button{font-size:12px;padding:0 7px}
+ #iActions button{font-size:12px}
+ #iActions .compareBtn{padding:6px 9px}
+ #iGraphFoot{font-size:11px}
+}
+@media(max-width:940px){
+ #imaginaryLab{grid-template-rows:clamp(386px,55vw,460px) 381px 262px}
+ #iScope,#iSignal{grid-column:1/-1}
+ #iRules{grid-row:2;grid-column:1}
+ #iTrace{grid-row:2;grid-column:2}
+ #iKnobs{gap:9px}
+ #iTrace{justify-content:space-evenly}
+ #iReport p{font-size:14px;line-height:1.9}
+}
+@media(max-width:765px){
+ #imaginaryLab{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(349px,68vw,425px) 402px 264px 263px}
+ #imaginaryLab>section{grid-column:1}
+ #iScope{grid-row:1}
+ #iRules{grid-row:2}
+ #iSignal{grid-row:3}
+ #iTrace{grid-row:4;justify-content:space-between}
+ #iReport p{font-size:13px;line-height:1.6}
+ #iBar{gap:5px}
+ #iStatus{font-size:12px}
+ #iPos{font-size:13px;min-width:74px}
+ #iBar .sep{margin:0}
+ #iKnobs .knob span{width:84px}
+}
+@media(max-width:640px){
+ .iRead b.compact{font-size:11px;letter-spacing:0}
+ #iRules .metrics b{font-size:14px}
+ #realms .ico,body[data-realm=gravity] #realms .ico{display:none}
+ #realms button{font-size:12px;gap:0;padding:0 4px}
+ .iRead{font-size:11px}
+ .iRead b{font-size:16px}
+ #iReal{left:9.5%}
+ #iImag{left:90.5%}
+ #iStories{height:31px;font-size:12px;padding:0 7px;gap:4px}
+ #iLegend{gap:10px;font-size:11px}
+ #iMarks{font-size:11px}
+ #iLegend span{gap:4px}
+ #iSource{max-width:128px;padding:0 4px;font-size:11px}
+ #iMix{padding:0 6px;font-size:11px}
+ #iInputs{gap:5px}
+ #iBar .sq{width:28px}
+ #iBar .play{width:32px;height:32px}
+ #iAxis{padding:0 8px;font-size:12px}
+ #iScope h2,#imaginaryLab .heading h2{font-size:15px;gap:6px}
+ #iScope h2 .ico,#imaginaryLab .heading h2 .ico{width:17px}
+}
+@media(max-width:380px){
+ #realms button{padding:0 2px;font-size:11px}
+ #iSignal .heading h2 .ico,#iStories .ico{display:none}
+ #iSignal .heading h2{letter-spacing:0}
+ #iSignal,#iTrace{padding-left:11px;padding-right:11px}
+ #iActions button{font-size:11px}
+ #iActions .compareBtn{padding:6px}
+ #iSource{max-width:118px}
+ #iReport p{font-size:12px}
+ #iMarks{font-size:10px}
+ #iPath button{font-size:11px}
+ #iGraphFoot{font-size:10px}
+ .iRead b{font-size:14px}
+ #iBar{gap:3px;padding:5px 7px}
+}
 </style>
 </head>
 <body>
@@ -722,6 +896,7 @@ body[data-realm=paradox]{--accent:#f5a9cd;--shade:#342034}
   <button data-realm="electron"><i data-i="waves"></i>电子双缝</button>
   <button data-realm="proton"><i data-i="atom"></i>质子内部</button>
   <button data-realm="paradox"><i data-i="paradox"></i>悖论宇宙</button>
+  <button data-realm="imaginary"><i data-i="plane"></i>虚数空间</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -819,6 +994,46 @@ body[data-realm=paradox]{--accent:#f5a9cd;--shade:#342034}
  <section class="panel" id="pResearch">
   <div class="heading"><h2><i data-i="group"></i>研究团队</h2><span>只看截至当前的读数</span></div>
   <div id="pObservers"></div>
+ </section>
+</main>
+<main id="imaginaryLab" hidden>
+ <section class="panel" id="iScope">
+  <canvas id="iPlane" aria-label="复平面，拖动旋转金色探测轴"></canvas>
+  <div class="sceneHeading"><h2><i data-i="plane"></i>复平面 <small>虚构实验</small></h2><div id="iStatus"></div></div>
+  <div class="sceneTools">
+   <button id="iStories"><i data-i="star"></i>思想实验</button>
+   <button id="iZoom" class="sq" aria-label="放大复平面"><i data-i="expand"></i></button>
+  </div>
+  <div class="iRead" id="iReal">实部 Re<b></b></div>
+  <div class="iRead" id="iImag">虚部 Im<b></b></div>
+  <div class="playbar" id="iBar">
+   <button id="iPrev" class="sq" title="上一跳" aria-label="上一跳"><i data-i="prev"></i></button>
+   <button id="iPlay" class="sq play" aria-label="沿因果路径播放"></button>
+   <button id="iNext" class="sq" title="下一跳" aria-label="下一跳"><i data-i="step"></i></button>
+   <span class="sep"></span><span id="iPos"></span><button id="iAxis">看虚部</button>
+  </div>
+ </section>
+ <section class="panel" id="iRules">
+  <div class="heading"><h2><i data-i="tune"></i>因果法则</h2><button class="smallbtn" id="iDefault">恢复初始</button></div>
+  <div class="metrics"><div><small>模长 |z|</small><b id="iMagnitude"></b></div><div><small>辐角 arg z</small><b id="iArg"></b></div><div><small>探测读数</small><b id="iProjection"></b></div></div>
+  <div class="segments" id="iModes" aria-label="传播方向"><button data-regime="forward">顺因果</button><button data-regime="reverse">逆因果</button><button data-regime="loop">时间闭环</button></div>
+  <div id="iDelays"></div>
+  <div id="iKnobs"></div>
+  <div id="iEq"></div>
+ </section>
+ <section class="panel" id="iSignal">
+  <div class="heading"><h2><i data-i="chart"></i>信号足迹</h2>
+   <div id="iInputs"><select id="iSource" aria-label="追踪源事件"></select><button aria-pressed="false" id="iMix">叠加全部</button></div>
+  </div>
+  <div id="iLegend"><span>探测读数</span><span>模长</span><span id="iRefKey" hidden>原读数</span><small id="iMarks">点击任一拍查因果</small></div>
+  <div class="plot"><canvas id="iGraph" role="slider" tabindex="0" aria-label="横移选择时刻，上下键切换宇宙" aria-valuemin="0" aria-valuemax="63"></canvas></div>
+  <div id="iGraphFoot"><span id="iOrigin"></span><button class="smallbtn" id="iBook">事件簿<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="iTrace">
+  <div class="heading"><h2><i data-i="branch"></i>因果追踪</h2><button id="iTeam" class="smallbtn">研究团队<i data-i="right"></i></button></div>
+  <div id="iPath"></div>
+  <div id="iReport" role="status"><strong></strong><p></p></div>
+  <div id="iActions"><button id="iCut" class="compareBtn">移走源事件</button><button id="iResolve" class="compareBtn" hidden>选一个解</button><button id="iBreakdown" class="smallbtn">查看推导<i data-i="right"></i></button></div>
  </section>
 </main>
 <dialog id="dialog" aria-labelledby="dialogTitle">
@@ -2236,6 +2451,7 @@ const degree=PI/180,blue='#6dd9ff',purple='#bd9aff',gold='#ffca7d',pink='#fe829e
 const pretty=(v,d=2)=>Number(v.toFixed(d)).toString(),number=n=>n.toLocaleString('en-US');
 const dialog=$('dialog'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const paradox=installParadox(options);
+const imaginary=installImaginary(options,paradox.events);
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
 let current='',view,time=0,prevTS=0,dirty=true,clock=0,hover=null,points=[],takes=[];
 const electron={settings:{...before},seed:42,rate:80,running:!reduced,wave:true,reference:null,credit:0,flash:0};
@@ -2503,6 +2719,7 @@ function table(){
  $('body').querySelectorAll('[data-event]').forEach(row=>row.onclick=()=>{close();selectEvent(+row.dataset.event)})
 }
 $('microSave').onclick=()=>{
+ if(current==='imaginary')return imaginary.save();
  if(current==='paradox')return paradox.save();
  if(isWave()){
   const rows=[['组别','序号','横坐标_mm','屏幕纵向示意_比例','箱序号','箱概率','能量_eV','缝间距_nm','缝宽_nm','相位差_rad','狭缝','路径可辨度','种子']];
@@ -2517,6 +2734,7 @@ $('microSave').onclick=()=>{
  }
 };
 $('microHelp').onclick=()=>{
+ if(current==='imaginary')return imaginary.help();
  if(current==='paradox')return paradox.help();
  const wave=isWave();
  open(wave?'单电子双缝实验':'电子探测质子','guide',wave?`
@@ -2557,16 +2775,17 @@ function switchLab(name){
  if(dialog.open)close();
  if(document.body.classList.contains('zoomed'))$('expand').click();
  if(document.body.classList.contains('microFull'))expand();
- current=name;const gravity=name==='gravity',w=isWave(),dream=name==='paradox';
+ current=name;const gravity=name==='gravity',w=isWave(),dream=name==='paradox',plane=name==='imaginary';
  document.body.dataset.realm=name;
- $('microLab').hidden=gravity||dream;$('microActions').hidden=gravity;
+ $('microLab').hidden=gravity||dream||plane;$('microActions').hidden=gravity;
  $('microSave').disabled=false;
  paradox.activate(dream);
+ imaginary.activate(plane);
  $('gravityLab').hidden=!gravity;$('mode').hidden=!gravity;document.querySelector('.barRight').hidden=!gravity;
  for(const b of $('realms').children)b.setAttribute('aria-pressed',b.dataset.realm===name);
- document.title='造物主计划 · '+(gravity?'引力实验室':dream?'悖论宇宙':w?'电子双缝':'质子内部');
+ document.title='造物主计划 · '+(gravity?'引力实验室':plane?'虚数空间':dream?'悖论宇宙':w?'电子双缝':'质子内部');
  hover=null;
- if(!gravity&&!dream){
+ if(!gravity&&!dream&&!plane){
   view=w?new WaveView($('apparatus')):new ProtonView($('apparatus'));
   if(w)experiment();else protonUI()
  }
@@ -2574,7 +2793,7 @@ function switchLab(name){
 $('realms').onclick=e=>{
  const b=e.target.closest('[data-realm]');if(b&&current!==b.dataset.realm)location.hash=b.dataset.realm;
 };
-function fromHash(){const x=location.hash.slice(1);switchLab(['proton','gravity','electron','paradox'].includes(x)?x:'electron')}
+function fromHash(){const x=location.hash.slice(1);switchLab(['proton','gravity','electron','paradox','imaginary'].includes(x)?x:'electron')}
 window.addEventListener('hashchange',fromHash);
 document.addEventListener('keydown',e=>{
  if(dialog.open||$('microLab').hidden)return;
@@ -3226,7 +3445,733 @@ function help(){
  <p>在「事件簿」里抹去一个事件。开启真空记忆后，它从原定时刻起留下 9 点余光，直到你让宇宙遗忘。自造法则只由日程中的事件触发。改写会重算整段历史，撤销可恢复上次改写之前的状态。</p>
  <h3>虚构的边界</h3><p>这里的拍和光度都是故事中的单位。星海、光桥与星点帮助辨认效应，精确值请读时间线。五位研究者分析的是这个虚构模型的输出。切换实验保留进度，刷新会重置。</p>`,585)
 }
-return {activate,help,save}
+return {activate,help,save,events:()=>state.events.map(e=>({...e}))}
+};
+
+;
+(() => {
+  'use strict';
+
+  const beats = 64;
+  function unit(degrees) {
+    // Exact quarter turns keep i² = -1 and k = ±1 singularities exact.
+    const a = degrees % 360;
+    if (a % 90 === 0) {
+      const q = (a / 90 + 4) % 4;
+      return {re:[1,0,-1,0][q], im:[0,1,0,-1][q]};
+    }
+    const rad = a * Math.PI / 180;
+    return {re:Math.cos(rad), im:Math.sin(rad)};
+  }
+
+  function simulate({events = [], mode = 'forward', phase = 90, gain = .8,
+                     delay = 4, angle = 0, omit = null} = {}) {
+    if (!['forward','reverse','loop'].includes(mode)) throw new RangeError('Unknown causal mode');
+    if (!Number.isSafeInteger(delay) || delay < 1) throw new RangeError('Expected a positive whole delay');
+    if (![gain,phase,angle].every(Number.isFinite) || gain < 0 || gain > 1) {
+      throw new RangeError('Expected finite angles and gain in [0,1]');
+    }
+    const loop = mode === 'loop';
+    const dAB = mode === 'forward' ? delay : -delay, dBA = mode === 'reverse' ? -delay : delay;
+    const rotation = unit(phase), axis = unit(angle);
+    const k = {re:gain * rotation.re, im:gain * rotation.im};
+    // 1 − k². Factoring the real part preserves precision very close to resonance.
+    const denominator = {re:(1-gain)*(1+gain) + 2*k.im*k.im, im:-2*k.re*k.im + 0};
+    const norm = Math.hypot(denominator.re, denominator.im);
+    const a = Array.from({length:beats}, () => []), b = Array.from({length:beats}, () => []);
+    for (const source of events) {
+      if (source.id === omit) continue;
+      const side = source.side === 'A' ? a : b;
+      const pulse = source.kind === 'pulse';
+      side[source.t].push({source, hops:0, re:pulse ? 1 : 0, im:pulse ? 0 : 1});
+    }
+    function hop({source,hops,re,im}) {
+      return {source, hops:hops+1, re:k.re*re-k.im*im, im:k.im*re+k.re*im};
+    }
+    if (loop) {
+      // A(t) and B(t-delay) form one pair. Both numerators must use the
+      // original sources, before either signal is fed back to the other.
+      for (let t=delay; t<beats && gain; t++) {
+        const left = a[t], right = b[t-delay];
+        a[t] = left.concat(right.map(hop));
+        b[t-delay] = right.concat(left.map(hop));
+      }
+    } else {
+      // Sweep in causal order. Samples beyond the finite window are zero.
+      for (let i=delay; i<beats && gain; i++) {
+        const t = mode === 'forward' ? i : beats-1-i;
+        a[t].push(...b[t-dBA].map(hop));
+        b[t].push(...a[t-dAB].map(hop));
+      }
+    }
+    function read(terms, paired) {
+      let re = 0, im = 0, scale = 0;
+      for (const term of terms) {
+        if (paired && norm) {
+          const x = denominator.re / norm, y = denominator.im / norm;
+          const r = (term.re*x + term.im*y) / norm;
+          term.im = (term.im*x - term.re*y) / norm;
+          term.re = r;
+        }
+        re += term.re;
+        im += term.im;
+        scale += Math.hypot(term.re, term.im);
+      }
+      // At a singularity terms describe the forcing numerator only.
+      if (paired && !norm) {
+        const status = re === 0 && im === 0 ? 'free' : 'inconsistent';
+        return {re:null, im:null, abs:null, projection:null, status, terms};
+      }
+      // Relative roundoff bound: a weak, isolated signal must survive even
+      // after many hops, unlike cancellation between large opposing terms.
+      const tolerance = scale * 64 * Number.EPSILON;
+      if (Math.abs(re) <= tolerance) re = 0;
+      if (Math.abs(im) <= tolerance) im = 0;
+      let projection = re*axis.re + im*axis.im;
+      if (Math.abs(projection) <= Math.hypot(re, im)*64*Number.EPSILON) projection = 0;
+      return {re, im, abs:Math.hypot(re,im), projection, status:'ok', terms};
+    }
+    return {
+      a:a.map((terms,t)=>read(terms, loop && t >= delay)),
+      b:b.map((terms,t)=>read(terms, loop && t+delay < beats)),
+      dAB, dBA, k, denominator
+    };
+  }
+
+  // Choose one member of the solution family, preserving any external
+  // injection on the partner side even when the two sources cancel.
+  function resolveFree(result, side, t, re, im) {
+    if (!['A','B'].includes(side) || !Number.isInteger(t) ||
+        !Number.isFinite(re) || !Number.isFinite(im)) return null;
+    const {a,b,k,dAB,dBA} = result, left = side === 'A';
+    if ((left ? a : b)[t]?.status !== 'free') return null;
+    const chosen = {t,re,im}, u = t + (left ? dAB : dBA);
+    const partner = {t:u, re:k.re*re-k.im*im, im:k.im*re+k.re*im};
+    for (const term of (left ? b : a)[u].terms) {
+      if (term.hops !== 0) continue;
+      partner.re += term.re;
+      partner.im += term.im;
+    }
+    return left ? {a:chosen,b:partner} : {a:partner,b:chosen};
+  }
+
+  globalThis.ImaginaryModel = {simulate,resolveFree};
+})();
+
+;
+(() => {
+'use strict';
+const colors=['#64efce','#ba9aff'],gold='#ffca80',muted='#93a4bc',eps=1e-10;
+function layout(canvas){
+ const w=canvas.clientWidth,h=canvas.clientHeight,left=w<380?35:43;
+ const dx=(w-left-9)/64,lane=(h-20)/2;
+ return {w,h,left,dx,lane,x:i=>left+(i+.5)*dx}
+}
+function pick(canvas,clientX,clientY){
+ const {w,h,left,dx,lane}=layout(canvas),rect=canvas.getBoundingClientRect();
+ const col=((clientX-rect.left)*w/rect.width-left)/dx;
+ return {side:(clientY-rect.top)*h/rect.height<lane?'A':'B',t:Math.max(0,Math.min(63,Math.floor(col)))}
+}
+function draw(canvas,{data,reference,side,t,source,resolved}){
+ const {w,h,left,dx,lane,x}=layout(canvas);
+ if(dx<=0||lane<20)return;
+ const c=canvas.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
+ if(canvas.width!==Math.round(w*dpr))canvas.width=Math.round(w*dpr);
+ if(canvas.height!==Math.round(h*dpr))canvas.height=Math.round(h*dpr);
+ c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+ c.font='11px Consolas,monospace';c.textAlign='center';c.textBaseline='middle';
+ function line(x1,y1,x2,y2,color,width=1){
+  c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=width;c.stroke()
+ }
+ function label(value,u,v,color=muted){
+  c.fillStyle=color;c.fillText(value,u,v)
+ }
+ // Keep a single scale for both lanes, even when the source is suppressed.
+ const lanes=['a','b'].map(key=>data[key].map((z,i)=>resolved?.[key]?.t===i?resolved[key]:z));
+ const peak=Math.max(1,...lanes.flat().map(z=>z.abs),
+  ...(reference?[...reference.a,...reference.b].map(z=>Math.abs(z.projection)):[]));
+ const unit=10**Math.floor(Math.log10(peak)),limit=Math.ceil(peak/unit-1e-12)*unit;
+ const radius=lane*.5-8,scale=radius/limit,bar=Math.min(9,dx*.54),dot=Math.min(3.1,dx*.39);
+ const cursor=x(t),active=side==='A'?0:1,selected=colors[active];
+ for(let i=0;i<64;i+=8)line(x(i),0,x(i),lane*2,'#263140');
+ c.fillStyle=selected+'19';c.fillRect(cursor-dx*.5,active*lane,dx,lane);
+ line(cursor,0,cursor,lane*2,'#b5c7e058');
+ line(cursor,active*lane,cursor,(active+1)*lane,selected+'bd',1.4);
+ lanes.forEach((values,row)=>{
+  const key=row?'b':'a',name=row?'B':'A',color=colors[row],zero=(row+.5)*lane;
+  line(left,zero,w-9,zero,color+'47');
+  label(name,left/2,zero,color);
+  if(lane>=45){
+   c.setLineDash([3,4]);
+   for(const sign of [1,-1]){
+    const y=zero-sign*radius;
+    line(left,y,w-9,y,'#344052a8');label((sign>0?'+':'−')+limit,left/2,y)
+   }
+   c.setLineDash([])
+  }
+  values.forEach((z,i)=>{
+   const u=x(i),ref=reference?.[key][i],chosen=resolved?.[key]?.t===i;
+   if(chosen){
+    c.fillStyle=color+'30';c.fillRect(u-dx*.5,row*lane,dx,lane)
+   }
+   if(z.status==='inconsistent'){
+    const r=Math.min(4,dx*.4);
+    for(const d of [-1,1])line(u-r,zero-d*r,u+r,zero+d*r,'#ff708d',1.6)
+   }else if(z.status==='free'&&!chosen){
+    const r=Math.min(2.6,dx*.35);
+    c.beginPath();c.moveTo(u-r,zero);c.lineTo(u,zero-2.8);c.lineTo(u+r,zero);c.lineTo(u,zero+2.8);
+    c.closePath();c.strokeStyle='#8191ad8f';c.lineWidth=1;c.stroke()
+   }else if(z.abs>0){
+    if(Math.abs(z.projection)>eps){
+     c.fillStyle=color;c.fillRect(u-bar/2,zero,bar,-scale*z.projection)
+    }
+    c.beginPath();c.arc(u,zero-z.abs*scale,dot,0,Math.PI*2);
+    c.fillStyle='#0b1420';c.fill();c.strokeStyle=color;c.lineWidth=1.4;
+    c.shadowBlur=5;c.shadowColor=color;c.stroke();c.shadowBlur=0
+   }
+   if(ref?.status==='ok'&&(z.projection===null||Math.abs(ref.projection-z.projection)>eps)){
+    const bw=Math.min(dx*.86,bar+3);
+    c.strokeStyle=gold;c.lineWidth=1;
+    if(Math.abs(ref.projection)>eps)c.strokeRect(u-bw/2,zero,bw,-scale*ref.projection);
+    else line(u-bw/2,zero,u+bw/2,zero,gold,1.6)
+   }
+  });
+  if(source?.side===name){
+   const sx=x(source.t),y=row*lane;
+   c.fillStyle=gold;c.beginPath();c.moveTo(sx-4,y);c.lineTo(sx+4,y);c.lineTo(sx,y+5);c.fill()
+  }
+ });
+ for(const i of (w<440?[0,16,32,48,63]:[0,8,16,24,32,40,48,56,63])){
+  if(Math.abs(x(i)-cursor)>21)label(i,x(i),h-8)
+ }
+ label(t,cursor,h-8,selected)
+}
+globalThis.ImaginaryChart={draw,pick};
+})();
+
+;
+(() => {
+'use strict';
+const {min,max,abs,sin,cos,PI,exp}=Math,T=2*PI,rad=PI/180;
+const mint='#65f6d4',iris='#bb9aff',amber='#ffc374';
+function streak(c,x,y,u,v,col,width=1){
+ c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.lineWidth=width;c.strokeStyle=col;c.stroke()
+}
+function glow(c,x,y,r,col,strength=1){
+ const g=c.createRadialGradient(x,y,0,x,y,r),a=c.globalAlpha;
+ g.addColorStop(0,col);g.addColorStop(.23,col+'70');g.addColorStop(1,col+'00');
+ c.fillStyle=g;c.globalAlpha*=strength;c.fillRect(x-r,y-r,r*2,r*2);c.globalAlpha=a
+}
+function star(c,x,y,r,col){
+ glow(c,x,y,r*2.8,col,.72);
+ streak(c,x-r,y,x+r,y,col+'bd');streak(c,x,y-r,x,y+r,col+'bd');
+ c.beginPath();c.arc(x,y,max(.85,r*.23),0,T);c.fillStyle='white';c.fill()
+}
+function ring(c,x,y,r,col,lw=1,a=0,z=T){
+ c.beginPath();c.arc(x,y,r,a,z);c.strokeStyle=col;c.lineWidth=lw;c.stroke()
+}
+function rand(seed){
+ return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+}
+function axis(w,h){
+ return {x:w*.5,y:h*.459,r:min(h*.304,w*.254)}
+}
+// A twisting sheet, seen along the plane of its long axis.
+// Depth modulates light and the apparent bounds of each ribbon.
+function wave(u,v,s,h){
+ const theta=u*5.7+v*1.63+.31*s;
+ const envelope=sin(PI*u)**.75;
+ const y=.131*sin(5.2*u+1.63*s)+(.086*cos(theta)+v*.052)*envelope;
+ return h*y/(1.08+.19*sin(theta))
+}
+function background(w,h,dpr){
+ const el=document.createElement('canvas');el.width=w*dpr;el.height=h*dpr;
+ const c=el.getContext('2d'),rng=rand(995),{x,y,r}=axis(w,h);
+ c.scale(dpr,dpr);c.fillStyle='#050914';c.fillRect(0,0,w,h);
+ c.globalCompositeOperation='lighter';
+ for(const s of [-1,1]){
+  const col=s<0?'#0a9fa1':'#6540cb';
+  glow(c,x+s*w*.31,y,h*.72,col,.26);
+  glow(c,x+s*r*.83,y-s*r*.12,r*1.32,col,.55);
+  for(let i=0;i<122;i++){
+   const v=2*(i/121)-1;
+   c.strokeStyle=s<0?'#30dbd2':'#9561ff';c.globalAlpha=.035+(.15*rng())*(1-v*v);
+   c.lineWidth=.4+rng()*.65;c.beginPath();
+   for(let j=0;j<=115;j++){
+    const u=j/115,dx=x+s*u*x,dy=y+wave(u,v,s,h);
+    if(!j)c.moveTo(dx,dy);else c.lineTo(dx,dy)
+   }
+   c.stroke()
+  }
+  for(let j=0;j<w*15;j++){
+   const u=rng(),v=rng()*2-1;
+   const dx=x+s*u*x,dy=y+wave(u,v,s,h)+(rng()+rng()+rng()-1.5)*h*.145*rng();
+   const size=rng()**4*1.16+.24;
+   c.fillStyle=j%6?col:'#ffffff';c.globalAlpha=rng()*.78;
+   c.fillRect(dx,dy,size,size)
+  }
+ }
+ for(let j=0;j<Math.min(9000,w*h/127);j++){
+  const u=rng()*w,v=rng()*h,q=rng()**6;
+  c.globalAlpha=rng()*.82;c.fillStyle='#e3ebff';c.fillRect(u,v,.36+q,.36+q);
+  if(q>.955&&rng()>.8)star(c,u,v,1+rng()*2,u<x?mint:iris)
+ }
+ c.globalAlpha=1;c.globalCompositeOperation='source-over';
+ const fade=c.createLinearGradient(0,0,0,h);
+ fade.addColorStop(0,'#040917d4');fade.addColorStop(.27,'#04091700');
+ fade.addColorStop(.66,'#04091700');fade.addColorStop(1,'#040917ee');
+ c.fillStyle=fade;c.fillRect(0,0,w,h);
+ c.translate(x,y);
+ // Instrument glass and angular vernier.
+ glow(c,0,0,r*1.45,'#176a94',.54);
+ const lens=c.createRadialGradient(0,0,0,0,0,r*1.1);
+ lens.addColorStop(0,'#071429');lens.addColorStop(.68,'#091429fa');lens.addColorStop(.9,'#111932ee');lens.addColorStop(1,'#14364bad');
+ c.fillStyle=lens;c.beginPath();c.arc(0,0,r*1.08,0,T);c.fill();
+ for(let j=1;j<=4;j++)ring(c,0,0,r*j*.25,j===4?'#74b6d3b0':'#709dc142',.85);
+ ring(c,0,0,r*1.082,'#79d8e857',1);
+ for(let j=0;j<120;j++){
+  const a=T*j/120,q=j%5?1.027:1.066;
+  if(!(j%5))streak(c,0,0,r*cos(a),r*sin(a),'#92a8ff26',.72);
+  streak(c,r*cos(a),r*sin(a),r*q*cos(a),r*q*sin(a),j%5?'#bbd8ff51':'#b8e5ffb0',j%5?.7:1.3)
+ }
+ streak(c,-r*1.1,0,r*1.1,0,mint+'ab',1);
+ streak(c,0,-r*1.1,0,r*1.1,iris+'cf',1);
+ return el
+}
+function label(c,x,y,s,col,size=12){
+ c.save();c.fillStyle=col;c.font=`600 ${size}px Consolas,monospace`;
+ c.textBaseline='middle';c.textAlign='center';c.shadowBlur=4;c.shadowColor='#030812';c.fillText(s,x,y);c.restore()
+}
+function arrow(c,x,y,u,v,col,width){
+ const a=Math.atan2(v-y,u-x),l=min(10,Math.hypot(u-x,v-y)*.3);
+ streak(c,x,y,u,v,col,width);
+ c.fillStyle=col;c.beginPath();c.moveTo(u,v);
+ c.lineTo(u-l*cos(a-.42),v-l*sin(a-.42));c.lineTo(u-l*cos(a+.42),v-l*sin(a+.42));c.fill()
+}
+class Plane{
+ constructor(canvas){this.canvas=canvas}
+ angle(e){
+  const el=this.canvas,b=el.getBoundingClientRect(),{x,y,r}=axis(el.clientWidth,el.clientHeight);
+  const dx=e.clientX-b.left-x,dy=y-e.clientY+b.top;
+  if(Math.hypot(dx,dy)<r*.08)return null;
+  return Math.round(Math.atan2(dy,dx)/rad)
+ }
+ draw({z,prior,angle,phase,side},time){
+  const el=this.canvas,w=el.clientWidth,h=el.clientHeight,k=min(2,window.devicePixelRatio||1);
+  if(!w||!h)return;
+  if(w!==this.w||h!==this.h||k!==this.k){
+   el.width=w*k;el.height=h*k;this.w=w;this.h=h;this.k=k;
+   this.bg=background(w,h,k)
+  }
+  const c=el.getContext('2d'),{x,y,r}=axis(w,h),tiny=w<540,col=side==='A'?mint:iris;
+  c.setTransform(k,0,0,k,0,0);c.drawImage(this.bg,0,0,w,h);
+  const rng=rand(991);
+  c.save();c.translate(x,y);c.globalCompositeOperation='lighter';
+  for(let i=0;i<530;i++){
+   const s=i%2?1:-1,u=(rng()+time*(.045+.033*rng()))%1;
+   const dx=s*u*x,dy=wave(u,rng()*2-1,s,h);
+   if(dx*dx+dy*dy<r*r*1.2)continue;
+   c.globalAlpha=.17+rng()*.7;
+   if(i%37===0)star(c,dx,dy,3,s===1?iris:mint);
+   else {c.fillStyle=s===1?iris:mint;c.fillRect(dx,dy,1+rng()*2,1)}
+  }
+  c.restore();
+  c.save();c.translate(x,y);
+  const extent=max(1,Math.ceil(max(z.abs||0,prior?.abs||0)-1e-9));
+  const scale=r/extent,px=cos(angle*rad),py=-sin(angle*rad);
+  const ice='#9af4e9',lilac='#d3baff',fs=tiny?11:13;
+  const offset=r*1.082+(tiny?8:11);
+  label(c,offset,0,String(extent),ice,fs);label(c,-offset,0,'−'+extent,ice,fs);
+  const unit=extent===1?'i':extent+'i';
+  label(c,0,-offset,unit,lilac,fs);label(c,0,offset,'−'+unit,lilac,fs);
+  if(z.re===null){
+   const free=z.status==='free',color=free?mint:'#ff7c99';
+   for(let j=0;j<24;j++){
+    const a=j*T/24+.24*time,v=r*(.68+.1*sin(j*.79+time));
+    star(c,cos(a)*v,sin(a)*v,r*.032,color)
+   }
+   glow(c,0,0,r*.72,color,.25);
+   const force=z.terms.reduce((p,q)=>[p[0]+q.re,p[1]+q.im],[0,0]);
+   const value=[force[0]||'',force[1]?(force[0]&&force[1]>0?'+':'')+force[1]+'i':''].join('');
+   label(c,0,-10,free?'0 = 0':'0 ≠ '+value,color,tiny?15:20);
+   label(c,0,15,free?'无穷多解':'无自洽解','#fff',tiny?12:14);
+   c.restore();return
+  }
+  // The shadow on a detector axis can vanish while the complex vector survives.
+  const u=scale*z.re,v=-scale*z.im,D=z.projection*scale;
+  if(prior?.abs>1e-7&&z.abs>1e-7){
+   const a=-Math.atan2(prior.im,prior.re);
+   c.setLineDash([2,5]);streak(c,0,0,prior.re*scale,-prior.im*scale,'#c6d6fe91',1.2);c.setLineDash([]);
+   ring(c,prior.re*scale,-prior.im*scale,3.3,'#f3fdffb6',1.25);
+   if(phase){
+    const sweep=-phase*rad;
+    const g=c.createRadialGradient(0,0,0,0,0,r);
+    g.addColorStop(0,col+'05');g.addColorStop(.73,col+'35');g.addColorStop(1,col+'03');
+    c.fillStyle=g;c.beginPath();c.moveTo(0,0);c.arc(0,0,r,a,a+sweep,sweep<0);c.fill();
+    const q=r*.55;
+    c.beginPath();c.arc(0,0,q,a,a+sweep,sweep<0);c.lineWidth=1;c.strokeStyle=col+'af';c.stroke();
+    const f=a+sweep*((time*.34)%1);star(c,q*cos(f),q*sin(f),3.5,col)
+   }
+  }
+  const dir=r*.96;
+  c.setLineDash([6,4]);streak(c,-px*dir,-py*dir,px*dir,py*dir,amber+'cb',1.5);
+  if(z.abs>.000001){
+   c.setLineDash([2,4]);streak(c,u,v,D*px,D*py,amber+'ce',1.3)
+  }
+  c.setLineDash([]);
+  if(abs(D)>1)streak(c,0,0,D*px,D*py,amber,4);
+  c.save();c.translate(px*r*1.021,py*r*1.021);c.rotate(-angle*rad+PI/4);
+  c.fillStyle=amber;c.fillRect(-3.2,-3.2,6.4,6.4);c.restore();
+  if(z.abs>.000001){
+   const g=c.createLinearGradient(0,0,u,v);g.addColorStop(0,'#b7d8ff');g.addColorStop(1,col);
+   streak(c,0,0,u,v,col+'33',7);
+   arrow(c,0,0,u,v,g,2.4);
+   star(c,u,v,r*.054,col);ring(c,u,v,6+sin(time*2),col+'bf',1.1);
+   glow(c,u,v,r*.25,col,.3)
+  }
+  ring(c,D*px,D*py,4.9,amber,1.7);star(c,0,0,4.2,'#eeeeff');
+  if(z.abs*scale<1)label(c,0,-23,z.abs?'z ≈ 0':'z = 0','#f0f6ff',14);
+  c.restore()
+ }
+}
+globalThis.ImaginaryPlane=Plane;
+})();
+
+;
+globalThis.installImaginary=function(options,getEvents){
+'use strict';
+const {icon,open,close,downloadCSV,badge,names,palette}=options;
+const $=id=>document.getElementById(id),canvas=$('iPlane'),graph=$('iGraph'),modal=$('dialog');
+const scope=new ImaginaryPlane(canvas),M=ImaginaryModel;
+const rad=Math.PI/180,eps=1e-9;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const namesOf={forward:'顺因果',reverse:'逆因果',loop:'时间闭环'};
+const plain=()=>({phase:90,gain:.8,angle:0,delay:4,mode:'forward'});
+const demo=[{id:-1,t:16,side:'A',kind:'pulse'},{id:-2,t:24,side:'B',kind:'look'}];
+const eventName=e=>`${e.side} · ${e.t} 拍${e.kind==='pulse'?'脉冲':'观测'}`;
+const sideKey=s=>s==='A'?'a':'b',flip=s=>s==='A'?'B':'A';
+const same=(a,b)=>a.side===b.side&&a.t===b.t;
+const f=(x,d=2)=>x===null?'—':x!==0&&Math.abs(x)<.5*10**-d?x.toExponential(1):(+x.toFixed(d)).toFixed(d);
+const signed=x=>(x>=0?'+':'')+x;
+function complex(z){
+ if(z.status==='inconsistent')return '无解';
+ if(z.re===null)return '多解';
+ if(z.im===0)return f(z.re);
+ if(z.re===0)return f(z.im)+'i';
+ return `${f(z.re)} ${z.im<0?'−':'+'} ${f(Math.abs(z.im))}i`
+}
+let cfg=plain(),events=[],source,stack=false,cut=false,example=false,bookKey;
+let data,reference,route=[],cursor={},choice=null,resolved=null;
+let active=false,running=false,frame,last=0,clock=0,elapsed=0,scene;
+function currentInputs(){return stack?events:[source]}
+function at(pos=cursor){
+ const key=sideKey(pos.side),v=resolved?.[key];
+ return v?.t===pos.t?v:data[key][pos.t]
+}
+function base(){return data[sideKey(cursor.side)][cursor.t]}
+function before(){return reference?.[sideKey(cursor.side)][cursor.t]}
+function index(){return route.findIndex(p=>same(p,cursor))}
+function priorAt(pos){
+ const s=flip(pos.side),t=pos.t-(s==='A'?data.dAB:data.dBA);
+ return t>=0&&t<64?at({side:s,t}):null
+}
+function projectChoice(){
+ resolved=choice?M.resolveFree(data,choice.side,choice.t,choice.re,choice.im):null;
+ if(!resolved)return;
+ for(const key of ['a','b']){
+  const z=resolved[key];
+  z.abs=Math.hypot(z.re,z.im);z.projection=z.re*Math.cos(cfg.angle*rad)+z.im*Math.sin(cfg.angle*rad);
+  if(Math.abs(z.projection)<eps*z.abs)z.projection=0;
+  z.status='chosen'
+ }
+}
+function recompute(hop=null){
+ const args={...cfg,events:currentInputs()};
+ data=M.simulate({...args,omit:cut?source.id:null});
+ reference=cut?M.simulate(args):null;
+ route=[{side:source.side,t:source.t}];
+ while(route.length<64){
+  const p=route.at(-1),t=p.t+(p.side==='A'?data.dAB:data.dBA);
+  if(t<0||t>=64||cfg.mode==='loop'&&route.length===2)break;
+  route.push({side:flip(p.side),t})
+ }
+ if(hop!==null)cursor=route[Math.min(hop,route.length-1)];
+ projectChoice();render()
+}
+function loadInputs(list,isExample){
+ example=isExample;events=list;source=list[0];stack=cut=false;choice=null;
+ $('iSource').innerHTML=list.map(e=>`<option value="${e.id}">${eventName(e)}</option>`).join('')
+}
+function loadBook(){
+ const list=getEvents();
+ bookKey=JSON.stringify(list);
+ loadInputs(list.length?list:demo,!list.length)
+}
+function stop(){running=false;elapsed=0}
+function reset(){
+ stop();cfg=plain();loadBook();recompute(1)
+}
+function enter(pos){
+ stop();cursor=pos;render()
+}
+function move(dir){
+ const old=index();
+ const next=old<0?0:(old+dir+route.length)%route.length;
+ cursor=route[next];render()
+}
+function draw(){
+ if(active&&scene)scope.draw(scene,clock)
+}
+function drawTimeline(){
+ if(!active||!data)return;
+ ImaginaryChart.draw(graph,{data,reference,...cursor,source,resolved});
+ graph.setAttribute('aria-valuenow',cursor.t);
+ graph.setAttribute('aria-valuetext',`${cursor.side} 宇宙，第 ${cursor.t} 拍`)
+}
+function tick(ts){
+ if(!active)return;
+ frame=requestAnimationFrame(tick);
+ if(document.hidden||modal.open||reduce&&!running){last=ts;return}
+ if(ts-last<40)return;
+ const dt=Math.min(.15,(ts-last)/1000);last=ts;
+ if(!reduce)clock+=dt;
+ if(running&&(elapsed+=dt)>1.2){
+  elapsed=0;move(1)
+ }else if(!reduce)draw()
+}
+function zoom(){
+ const on=document.body.classList.toggle('iFull');
+ $('iZoom').innerHTML=icon(on?'shrink':'expand');
+ $('iZoom').setAttribute('aria-label',on?'还原复平面':'放大复平面')
+}
+function activate(on){
+ if(!on&&document.body.classList.contains('iFull'))zoom();
+ active=on;$('imaginaryLab').hidden=!on;
+ if(frame)cancelAnimationFrame(frame);
+ if(!on)return;
+ if(!source||bookKey!==JSON.stringify(getEvents())){loadBook();recompute(1)}
+ else render();
+ last=performance.now();frame=requestAnimationFrame(tick)
+}
+const knobs=[
+ ['phase','每跳相移 φ',-180,180,1],['gain','振幅保留率',0,100,1],
+ ['delay','跨越拍数',1,12,1],['angle','探测轴 θ',-180,180,1]
+];
+$('iKnobs').innerHTML=knobs.map(([key,label,min,max,step])=>
+ `<label class="knob"><span>${label}</span><input type="range" id="i-${key}" min="${min}" max="${max}" step="${step}" aria-label="${label}"><output id="iv-${key}"></output></label>`
+).join('');
+function tune(key,v){
+ stop();
+ if(key!=='angle')choice=null;
+ cfg[key]=v;
+ recompute(key==='mode'||key==='delay'?(index()<0?1:index()):null)
+}
+for(const [key] of knobs)$('i-'+key).oninput=e=>tune(key,+e.target.value/(key==='gain'?100:1));
+$('iModes').onclick=e=>{const b=e.target.closest('button');if(b)tune('mode',b.dataset.regime)};
+$('iDefault').onclick=reset;
+$('iSource').onchange=e=>{
+ stop();source=events.find(s=>s.id===+e.target.value);choice=null;cut=false;recompute(1)
+};
+$('iMix').onclick=()=>{stop();stack=!stack;choice=null;recompute()};
+$('iCut').onclick=()=>{stop();cut=!cut;choice=null;recompute()};
+$('iZoom').onclick=zoom;
+$('iAxis').onclick=()=>tune('angle',cfg.angle===90?0:90);
+$('iPlay').onclick=()=>{running=!running;elapsed=0;render()};
+$('iPrev').onclick=()=>{stop();move(-1)};
+$('iNext').onclick=()=>{stop();move(1)};
+function rotate(e){const v=scope.angle(e);if(v!==null&&cfg.angle!==v)tune('angle',v)}
+function scrub(e){enter(ImaginaryChart.pick(graph,e.clientX,e.clientY))}
+for(const [el,fn] of [[canvas,rotate],[graph,scrub]]){
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);fn(e)};
+ el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))fn(e)}
+}
+graph.onkeydown=e=>{
+ const {side,t}=cursor;
+ const keys={ArrowLeft:t-1,ArrowRight:t+1,Home:0,End:63,ArrowUp:t,ArrowDown:t};
+ if(Object.hasOwn(keys,e.key)){
+  e.preventDefault();enter({side:e.key==='ArrowUp'?'A':e.key==='ArrowDown'?'B':side,t:Math.min(63,Math.max(0,keys[e.key]))})
+ }
+};
+document.addEventListener('keydown',e=>{
+ if(!active||modal.open)return;
+ if(e.key==='Escape'&&document.body.classList.contains('iFull'))zoom();
+ if(e.code==='Space'&&!['BUTTON','INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();$('iPlay').click()}
+});
+new ResizeObserver(draw).observe(canvas);new ResizeObserver(drawTimeline).observe(graph);
+function renderPath(){
+ const path=$('iPath'),j=index(),loop=cfg.mode==='loop'&&route.length===2;
+ const chip=(p,n)=>`<button data-hop="${n}" class="${p.side}" aria-pressed="${same(p,cursor)}">${p.side} · ${p.t} 拍</button>`;
+ if(j<0){
+  path.innerHTML=chip(route[0],0)+`<span>当前拍在所选路径之外</span>`;return
+ }
+ const start=Math.max(0,Math.min(route.length-3,j-1));
+ const nodes=route.slice(start,start+3).map((p,i)=>chip(p,i+start));
+ if(loop)nodes.push(chip(route[0],0));
+ path.innerHTML=nodes.join('<span>→</span>')
+}
+$('iPath').onclick=e=>{const b=e.target.closest('button');if(b)enter(route[+b.dataset.hop])};
+function insight(z){
+ const h=index(),ref=before(),loop=cfg.mode==='loop';
+ if(z.status==='inconsistent')return ['因果矛盾 · 无解','一圈回来，信号必须等于自己加上非零输入。试试移走源事件，或把保留率拉低。'];
+ if(z.status==='free')return ['这对时刻有无穷多解','回到原点，方程只剩 z = z。点「选一个解」，给这对时刻指定一束光。'];
+ if(z.status==='chosen')return ['你选定了一条历史',`${cursor.side} 的振幅为 ${complex(z)}，配对端为 ${complex(priorAt(cursor))}。这一对解成立，换一组也可能成立。`];
+ if(ref){
+  if(ref.status!=='ok')return ['闭环条件已改变',`移走源事件前为${complex(ref)}，现在振幅为 ${complex(z)}。`];
+  const diff=Math.hypot(z.re-ref.re,z.im-ref.im);
+  return [diff===0?'这次干预没有改变当前振幅':'移走源事件后的世界',`振幅由 ${complex(ref)} 变为 ${complex(z)}，探测读数从 ${f(ref.projection)} 变为 ${f(z.projection)}。`]
+ }
+ if(z.abs===0){
+  if(z.terms.some(q=>Math.hypot(q.re,q.im)>eps))return ['信号相消','各路贡献相加后恰好归零。移走一个源，原本消失的信号可能重新出现。'];
+  return ['此刻没有信号',h<0?'当前拍未收到输入。点上方源事件，沿着箭头追踪它。':'当前振幅为零。试着提高每跳的振幅保留率。']
+ }
+ if(h<0)return ['另一路信号到达了这里','当前拍不在所选源的路径上。打开「查看推导」追查这束光的来路。'];
+ if(loop&&route.length===2)return ['闭环找到了唯一解',`绕行一圈乘以 k²。此时 1 − k² = ${complex(data.denominator)}，两端可以同时满足方程。`];
+ if(h>0&&cursor.t<source.t)return [`结果早于原因 ${source.t-cursor.t} 拍`,`${eventName(source)} 沿逆向时间传至此处。移走源事件，检验这段过去会不会改变。`];
+ if(z.terms.length>1)return ['多路信号在此相遇',`${z.terms.length} 路复振幅相加得到 ${complex(z)}。先相加，再投影到探测轴。`];
+ if(h===2&&source.kind==='pulse'&&Math.abs(cfg.phase)===90)return ['两次转身，正变成负',`i² = −1。相位转过半圈，原本的 +1 变成了 ${complex(z)}。`];
+ if(Math.abs(z.projection)<eps*z.abs)return ['读数为零，信号还在',`振幅 ${complex(z)} 与探测轴垂直。拖动金色探测轴，让这束信号显现。`];
+ if(h===0)return ['从这里出发',`脉冲注入 1，观测注入 i。点「下一跳」，看看 ${complex(z)} 越过两个宇宙的边界后会转向哪里。`];
+ return [`第 ${h} 跳 · ${complex(z)}`,`沿 ${cfg.angle}° 的方向读到 ${f(z.projection)}。转动探测轴，只会改变读数，模长仍为 ${f(z.abs)}。`]
+}
+function render(){
+ const z=at(),j=index(),loop=cfg.mode==='loop',raw=base(),solved=z.status==='chosen';
+ const isNull=z.re===null,angle=z.abs>0?Math.atan2(z.im,z.re)/rad:null;
+ const prior=priorAt(cursor);
+ scene={z,prior:z.status==='ok'&&raw.terms.length===1&&raw.terms[0].hops>0&&!loop?prior:null,angle:cfg.angle,phase:cfg.phase,side:cursor.side};
+ $('iPos').textContent=`${cursor.side} · 第 ${cursor.t} 拍`;
+ $('iStatus').textContent=isNull?'闭环自洽性检验':`z = ${complex(z)}`;
+ for(const [id,x] of [['iReal',z.re],['iImag',z.im]]){
+  const el=$(id).querySelector('b');el.textContent=f(x);el.classList.toggle('compact',el.textContent.length>5)
+ }
+ $('iMagnitude').textContent=f(z.abs);
+ $('iArg').textContent=angle===null?'—':f(angle,1)+'°';
+ $('iProjection').textContent=f(z.projection);
+ $('iAxis').textContent=cfg.angle===90?'看实部':'看虚部';
+ $('iAxis').disabled=isNull;
+ const play=$('iPlay');
+ play.innerHTML=icon(running?'pause':'play');
+ play.title=running?'暂停':'沿因果路径播放';play.setAttribute('aria-label',play.title);
+ for(const el of [$('iPrev'),play,$('iNext')])el.disabled=route.length===1&&j===0;
+ for(const [key] of knobs){
+  const v=key==='gain'?Math.round(cfg.gain*100):cfg[key];
+  $('i-'+key).value=v;$('iv-'+key).textContent=v+(key==='gain'?'%':key==='delay'?' 拍':'°')
+ }
+ for(const b of $('iModes').children)b.setAttribute('aria-pressed',cfg.mode===b.dataset.regime);
+ $('iDelays').textContent=`A → B　${signed(data.dAB)} 拍　　 B → A　${signed(data.dBA)} 拍`;
+ $('iEq').textContent=loop?`闭环系数　1 − k² = ${complex(data.denominator)}`:`每跳乘以　k = ${complex(data.k)}`;
+ $('iMix').setAttribute('aria-pressed',stack);$('iMix').disabled=events.length<2;
+ $('iRefKey').hidden=!cut;$('iMarks').textContent=loop?'× 无解　◇ 多解':'点击任一拍查因果';
+ const conflicts=data.a.filter(q=>q.status==='inconsistent').length;
+ $('iOrigin').textContent=`${example?'示例':'事件簿'} · ${stack?'叠加 '+currentInputs().filter(q=>!cut||q.id!==source.id).length+' 个事件':'单独追踪'}${cut?' · 已移走源':''}${conflicts?' · '+conflicts+' 对无解':''}`;
+ $('iCut').textContent=cut?'恢复源事件':'移走源事件';
+ $('iResolve').hidden=raw.status!=='free';
+ $('iResolve').textContent=solved?'换一个解':'选一个解';
+ $('iTrace').dataset.verdict=z.status;
+ const [headline,detail]=insight(z);
+ $('iReport').querySelector('strong').textContent=headline;
+ $('iReport').querySelector('p').textContent=detail;
+ renderPath();draw();drawTimeline()
+}
+function resolve(){
+ const v=resolved?.[sideKey(cursor.side)];
+ const val=v?.t===cursor.t?v:{re:1,im:0};
+ open('选择一条自洽历史','plane',`<p>指定 ${cursor.side} 宇宙第 ${cursor.t} 拍的复振幅，另一端由闭环方程确定。这个选择只作用于这一对时刻。</p>
+ <div class="iChoice">${['re','im'].map((k,i)=>`<label class="knob"><span>${i?'虚部 Im':'实部 Re'}</span><input id="iFree${k}" type="range" min="-2" max="2" step=".1" value="${val[k]}"><output id="iOut${k}"></output></label>`).join('')}</div>
+ <div id="iCheck"></div><div class="btns"><button class="secondary" id="iCancel">取消</button><button class="gold" id="iAccept">采用此解</button></div>`,500);
+ function proposal(){return {...cursor,re:+$('iFreere').value,im:+$('iFreeim').value}}
+ function preview(){
+  const p=proposal(),pair=M.resolveFree(data,p.side,p.t,p.re,p.im);
+  for(const k of ['re','im'])$('iOut'+k).textContent=f(p[k]);
+  $('iCheck').textContent=`A · ${pair.a.t} 拍　${complex(pair.a)}　　 B · ${pair.b.t} 拍　${complex(pair.b)}`
+ }
+ $('iFreere').oninput=$('iFreeim').oninput=preview;preview();
+ $('iCancel').onclick=close;
+ $('iAccept').onclick=()=>{choice=proposal();close();stop();projectChoice();render()}
+}
+$('iResolve').onclick=resolve;
+const stories=[
+ ['看不见的信号','实轴读数为零。把探测轴转到虚部，看看藏起来的 0.80i。',{}],
+ ['来自未来的回声','第 16 拍的 A 脉冲，先在第 12 拍的 B 出现。试着移走源事件。',{mode:'reverse',angle:90}],
+ ['两束光合成黑暗','让 A 的脉冲遇到 B 的观测。两束非零信号可以刚好相消。',{phase:-90,delay:8,gain:1,angle:90}],
+ ['没有解的宇宙','一个脉冲绕回出发时刻，要求 z = z + 1。拿走源，看看会发生什么。',{mode:'loop',phase:0,gain:1}],
+ ['没有源头的光','拿走唯一的输入，闭环仍允许任意振幅。为它选一个解。',{mode:'loop',phase:0,gain:1}]
+];
+function loadStory(i){
+ stop();loadInputs(demo,true);cfg={...plain(),...stories[i][2]};stack=i===2;cut=i===4;
+ recompute(i===3?0:1)
+}
+$('iStories').onclick=()=>{
+ open('虚数空间 · 思想实验','star',`<p class="desc">使用独立示例，不会改动悖论宇宙的历史。点「恢复初始」可重新读取事件簿。</p>
+ <div id="iExperiments">${stories.map(([title,text],i)=>`<button data-story="${i}"><b>0${i+1}</b><span><strong>${title}</strong><small>${text}</small></span>${icon('right')}</button>`).join('')}</div>`,570);
+ $('iExperiments').onclick=e=>{const b=e.target.closest('button');if(b){close();loadStory(+b.dataset.story)}}
+};
+$('iBook').onclick=()=>{
+ const list=getEvents();
+ open('从悖论宇宙读取事件','log',`<p class="desc">只借用仍在事件簿里的时刻和事件。脉冲注入 1，观测注入 i。这里移走源事件不会删除原记录。</p>
+ <div class="scroller">${list.length?list.map((e,i)=>`<div class="pEntry"><span>#${e.id}　${eventName(e)}</span><button data-source="${i}">单独追踪</button></div>`).join(''):'事件簿为空，可以先在悖论宇宙安排一次观测。'}</div>
+ <div class="btns"><button class="secondary" id="iVisit">去悖论宇宙</button><button class="gold" id="iReadAll" ${list.length?'':'disabled'}>叠加全部事件</button></div>`,465);
+ $('iVisit').onclick=()=>{close();location.hash='paradox'};
+ function importList(n){
+  close();stop();loadBook();stack=n===null;source=events[n??0];$('iSource').value=source.id;recompute(1)
+ }
+ $('iReadAll').onclick=()=>importList(null);
+ for(const b of $('body').querySelectorAll('[data-source]'))b.onclick=()=>importList(+b.dataset.source)
+};
+function derivation(){
+ const z=at(),raw=base(),{side,t}=cursor,k=complex(data.k),incoming=priorAt(cursor);
+ const u=t-(side==='A'?data.dBA:data.dAB),paired=cfg.mode==='loop'&&u>=0&&u<64;
+ const sourceHere=raw.terms.filter(q=>q.hops===0),pulse=sourceHere.filter(q=>q.source.kind==='pulse').length;
+ const input={re:pulse,im:sourceHere.length-pulse};
+ const rhs=raw.terms.reduce((s,q)=>({re:s.re+q.re,im:s.im+q.im}),{re:0,im:0});
+ const entry=paired?'闭环':'传播';
+ const eq=paired?`（1 − k²）z = S + kS′，其中 S′ 是配对端的直接输入。1 − k² = ${complex(data.denominator)}。`:'每一跳把前一端的信号乘以 k，再加上这一拍的直接输入。窗口之外的信号为零。';
+ const result=raw.status==='inconsistent'?`0 × z = ${complex(rhs)}。等式右边非零，无法自洽。`:
+  raw.status==='free'?`0 × z = 0，存在无穷多解。${z.status==='chosen'?`此处选取 ${complex(z)}，配对端为 ${complex(incoming)}。`:''}`:
+  `z = ${complex(z)}。探测读数为 Re(z) cos θ + Im(z) sin θ = ${f(z.projection)}。`;
+ open(`第 ${t} 拍 · ${side} 的${entry}方程`,'plane',`<div class="noticebox">${result}</div>
+ <h3>沿着信号找输入</h3><p>本拍输入 S = ${complex(input)}。${incoming?`入射端是 ${flip(side)} 宇宙第 ${u} 拍，振幅为 ${complex(incoming)}。`:'入射端在时间窗之外。'}每跳 k = ${k}。</p>
+ <p>${eq}</p><h3>${raw.status==='ok'?'各源对 z 的贡献':'闭环方程右边的各项'}</h3>
+ <div class="scroller">${raw.terms.map(q=>`<div class="pEntry"><span>#${q.source.id}　${eventName(q.source)}</span><span>${paired?'最短 ':''}${q.hops} 跳</span><b>${complex(q)}</b></div>`).join('')||'没有外部贡献。'}</div>
+ <p class="fine">保留率 ${Math.round(cfg.gain*100)}%，相移 ${cfg.phase}°，探测轴 ${cfg.angle}°。数值按显示精度取整。${cut?'当前已移走所选源。':''}</p>`,530)
+}
+$('iBreakdown').onclick=derivation;
+$('iTeam').onclick=()=>{
+ const z=at(),baseZ=base();
+ const ref=reference||M.simulate({...cfg,events:currentInputs(),omit:source.id});
+ const other=ref[sideKey(cursor.side)][cursor.t];
+ const refLabel=cut?'恢复':'移走';
+ const readings=[...data.a,...data.b],known=readings.filter(q=>q.status==='ok'&&q.abs>0);
+ const count=known.filter(q=>Math.abs(q.projection)<eps*q.abs).length;
+ const prior=priorAt(cursor);
+ const rows=[
+  ['传播方程',z.re===null?'当前拍没有唯一值，无法代入数值。':`当前信号为 ${complex(z)}。${prior?.re!=null?`前一端的信号是 ${complex(prior)}，传播时要乘以 ${complex(data.k)}。`:'配对端超出了 64 拍时间窗。'}`],
+  ['反事实检验',`${refLabel}所选源，这一拍的结果会从 ${complex(z)} 变成 ${complex(other)}。比较这两个世界时，其他事件与参数保持相同。`],
+  ['零读数的歧义',`两端共 ${known.length} 个有唯一非零振幅的时刻，其中 ${count} 个在当前轴上读作零。零读数本身不足以证明信号消失。`],
+  ['探测方向',z.abs>0?`把轴对准 ${f(Math.atan2(z.im,z.re)/rad,1)}°，当前信号的正向投影可达 ${f(z.abs)}。`:'先找到一个非零的确定振幅，再调整探测轴。'],
+  ['自洽性',baseZ.status==='free'?'方程允许多种历史。挑中一种，并不能排除其他解。':baseZ.status==='inconsistent'?'这一对时刻的约束互相矛盾。调低保留率再检验。':'当前拍有唯一解。判断是否隐身还要分别查看模长与探测投影。']
+ ];
+ open('五位研究者 · 复数实验','group',`<p class="desc">研究团队可复核整个模型的输入、参数和时间线。以下是五种本地分析视角。</p>${rows.map(([h,text],i)=>`<div class="iReview" style="--tone:${palette[i]}">${badge(i)}<div><b>${names[i]} · ${h}</b><p>${text}</p></div></div>`).join('')}`,550)
+};
+function save(){
+ const rows=[['宇宙','拍','解状态','实部','虚部','模长','探测读数','移除前状态','移除前读数','源编号','源类型','叠加全部','移走源','输入事件','模式','A到B拍差','B到A拍差','相移_deg','保留率','探测轴_deg']];
+ const status={ok:'唯一解',chosen:'多解中选定',free:'无穷多解',inconsistent:'无解'};
+ const inputs=currentInputs();
+ for(let t=0;t<64;t++)for(const side of ['A','B']){
+  const z=at({side,t}),ref=reference?.[sideKey(side)][t];
+  const e=inputs.filter(q=>q.t===t&&q.side===side).map(q=>`#${q.id} ${q.kind}`).join(' / ');
+  rows.push([side,t,status[z.status],z.re,z.im,z.abs,z.projection,ref?status[ref.status]:null,ref?.projection,source.id,example?'示例':'事件簿',stack,cut,e,namesOf[cfg.mode],data.dAB,data.dBA,cfg.phase,cfg.gain,cfg.angle])
+ }
+ downloadCSV('Genesis-Imaginary.csv',rows)
+}
+function help(){
+ open('虚数空间 · 虚构实验','plane',`<div class="noticebox">从「思想实验」选「看不见的信号」。第 16 拍 A 发出 1，到第 20 拍 B 收到 0.80i。实轴上读数为零，点「看虚部」就能看见它。再点「下一跳」，两次乘 i 后信号指向负实轴。</div>
+ <h3>一束光，两种坐标</h3><p>横轴表示实部，纵轴表示虚部。发光箭头是复振幅 z。上一跳只有一路贡献时，虚线与扇形提示它的旋转。拖动圆盘上的金色探测轴，金色空心圆标出投影。投影有正负，模长 |z| 始终非负。</p>
+ <h3>顺行、逆行和闭环</h3><p>每跳乘 k = g(cos φ + i sin φ)。顺因果向未来走，逆因果向过去走。闭环中 A 传到较早的 B，再回到同一拍的 A。联立两个方程得到 (1 − k²)A = Sₐ + kSᵦ。若 k² = 1，右侧非零时无解，为零时有无穷多解。此时可以给一对时刻选定一个解。</p>
+ <h3>找出光来自哪里</h3><p>下图有 A、B 两条轨道，柱为投影，圆为模长，金色三角标出源事件。点选或拖动查看任一拍。播放键沿所选源的路径逐跳循环。箭头键可换拍或切换宇宙。点「移走源事件」做对照，金色轮廓保留原投影。「查看推导」逐项列出贡献。</p>
+ <p>从悖论宇宙借用事件日程，脉冲注入 1，观测注入 i。初始单独追踪第一个事件，叠加后可让多路振幅彼此抵消。思想实验使用单独的示例日程。移走源只作用于本页计算，不影响原事件簿。刷新重置。</p>
+ <p class="fine">复数运算采用通常的数学定义，两个宇宙、逆时信号及观测规则均为虚构。本实验只计算第 0 至 63 拍，窗口外输入为零。图上数值按显示精度取整。</p>`,580)
+}
+return {activate,save,help}
 };
 
 ;
@@ -3234,6 +4179,8 @@ return {activate,help,save}
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
+ plane:'<path d="M2 15h20M9 22V2m-3 3 3-3 3 3m7 7 3 3-3 3M9 15l8-9m-5 0h5v5"/><path stroke-dasharray="2 3" d="M17 7v8"/>',
+ prev:'<path d="M18.5 5.5 8 12l10.5 6.5z" fill="currentColor" stroke-width="1.3"/><path d="M5 5v14" stroke-width="2.3"/>',
  paradox:'<path d="M12 12C6-1 1 7.4 1 12s5 13 11 0C18-1 23 7.4 23 12s-5 13-11 0Z" transform="rotate(-19 12 12) scale(.96)" />',
  dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.01M12 12h.01M16 16h.01"/>',
  star:'<path d="M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM19 2v6m-3-3h6"/>',

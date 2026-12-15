@@ -1,12 +1,12 @@
 # 造物主计划 · Project Genesis
 
-**从星系到夸克，五位研究者能从观测中推断出什么？**
+**如果明天的爆发照亮了昨天，谁会最先发现？**
 
-让电子逐个穿过双缝，看看干涉条纹何时浮现。再把电子当作探针，用出射角度和能量推断质子发生了什么。回到星系尺度，你还可以悄悄改写引力定律，观察谁最先发现。
+造物主计划是一间离线实验室。你可以逐个发射电子，用散射探测质子，悄悄改写星系的引力定律，还能给两个相互做梦的宇宙制定一套虚构法则。五位研究者各用自己的方法解释读数。
 
-[下载单文件实验室](https://github.com/mangooding/Project-Genesis/raw/refs/heads/main/index.html) · [微观模型](src/micro-engine.js) · [引力模型](src/engine.js) · [配对复验](src/pairs.js) · [MIT 许可证](LICENSE)
+[下载单文件实验室](https://github.com/mangooding/Project-Genesis/raw/refs/heads/main/index.html) · [虚构法则](src/paradox-model.js) · [微观模型](src/micro-engine.js) · [引力模型](src/engine.js) · [配对复验](src/pairs.js) · [MIT 许可证](LICENSE)
 
-![逐个电子在屏幕上累积成干涉条纹](docs/electron.png)
+![悖论宇宙中，A 宇宙在第 8 拍收到来自第 16 拍的光](docs/paradox.png)
 
 ## 运行
 
@@ -14,9 +14,22 @@
 
 **在 Codex 桌面端预览**　安装 Node.js 18 或更新版本后，在项目目录执行 `node server.cjs`。Windows 也可双击 `start.cmd`。在内置浏览器中打开 [本机实验室](http://127.0.0.1:43127/)。该地址只在服务运行期间有效。服务仅监听本机回环地址，只提供构建好的网页。用 Ctrl+C 停止前台服务。如有端口冲突，可用 `node server.cjs 43128` 指定另一端口。
 
-顶栏可以切换实验。离开时暂停，切回来保留本页进度，刷新会重置。地址末尾可以加 `#electron`、`#proton` 或 `#gravity` 直达对应实验。
+顶栏可以切换实验。离开时暂停，切回来保留本页进度，刷新会重置。地址末尾可以加 `#paradox`、`#electron`、`#proton` 或 `#gravity` 直达对应实验。默认进入电子双缝。
+
+## 悖论宇宙
+
+这里的法则和单位都是虚构的。拖动时间线，或者用方向键在第 0 到 63 拍之间移动。实线是改写后的光度，虚线是同一份日程下只保留背景和直接脉冲的对照。点下方读数可追查光的来源。
+
+1. **改变过去。** 点「恢复初始」，第 16 拍的 A 脉冲会在第 8 拍留下 25 点光。关掉「倒置因果」，看哪段历史发生了变化，再看看波普尔怎么解释。
+2. **让两个宇宙互相做梦。** 点击一侧星海进行观测。「观测创世」让每次注视都留下一颗恒星。「互为梦境」让恒星诞生和脉冲产生的回声每隔 5 拍往返一次，强度逐次乘以 0.64。
+3. **让宇宙记住从未发生的事。** 在「事件簿」抹去一次观测，恒星和回声一起消失。开启「真空记忆」后，原处还留有 9 点余光。点「遗忘」才能彻底清除它。
+4. **自造法则。** 打开「编辑」，可以让一次观测提前 4 拍使另一侧变暗，或者让一次脉冲在 12 拍后为两边各造一颗恒星。改写会重算整段历史。「撤销」可以恢复上次改写前的状态。
+
+[研究者](src/paradox-observers.js)只能看到有效事件的日程、截至当前的两组光度。他们看不到法则、已抹去的事件和未来光度。CSV 提供完整 64 拍、事件、开关与各项贡献，供你核对推断。
 
 ## 电子双缝
+
+![逐个电子在屏幕上累积成干涉条纹](docs/electron.png)
 
 1. 默认从 2,400 个模拟落点开始。点播放键旁的环形箭头清屏，点几次「发射 1 个」，然后点「+1,000」。对比探测屏上的散点、下方的频率直方图和理论曲线。
 2. 点「路径对照」同时保留当前读数和另一组等量样本。试着调节路径可辨度 D，或切到单缝，观察干涉项和衍射包络如何变化。要比较缝宽或相位，可先点「保留对照」。
@@ -91,5 +104,7 @@ node build.cjs --check
 微观实验的[模型](src/micro-engine.js)、[研究者](src/micro-analysis.js)、[画面](src/micro-view.js)和[交互](src/micro-ui.js)可以分别修改。引力模型与统计位于 [engine.js](src/engine.js) 和 [pairs.js](src/pairs.js)，轨道计算与绘制位于 [cosmos.js](src/cosmos.js)，界面由 [ui.js](src/ui.js) 和 [parallel-ui.js](src/parallel-ui.js) 管理。
 
 ## English
+
+In the fictional Paradox Universe (`#paradox`), schedule a burst that brightens the past, turn observations into stars and erase their causes while keeping the afterglow. Write a rule of your own, scrub the 64-beat timeline and compare five observers' interpretations against the full history.
 
 Build up a double-slit pattern one electron at a time, compare path marking at equal sample sizes, or explore a schematic proton and replay synthetic electron–proton scattering events. In the gravity lab, change the law without notifying five simulated researchers, then compare their inferences across up to 100 paired universes. The Chinese-language interface runs offline in [index.html](index.html). For a local web preview, run `node server.cjs`. No API keys or external libraries are required.

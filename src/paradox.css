@@ -1,0 +1,187 @@
+body[data-realm=paradox]{--accent:#f5a9cd;--shade:#342034}
+#paradoxLab{--ice:#7fe2ff;--fire:#ffab99}
+#paradoxLab h2 .ico{color:var(--accent)}
+#twins{padding:0;background:#04081b;isolation:isolate}
+#dreamSky,#pChart{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+#pChart{cursor:ew-resize;touch-action:pan-y}
+.dreamFull{overflow:hidden}
+.dreamFull #twins{position:fixed;inset:0;z-index:99;border-radius:0}
+#twins h2 small{font-size:11px;letter-spacing:.06em;font-weight:400;padding:2px 7px;border-radius:6px;color:#ffc6e4;background:#411f38bd;border:1px solid #8348667a}
+#dreamHint,#beat{font-size:12px;letter-spacing:.025em;color:#b7c3d6;text-shadow:0 1px 4px #000}
+#dreamHint{margin-top:7px}
+#beat{font:14px var(--mono);margin-right:6px;color:#f7c4e4}
+.pLum{position:absolute;top:73%;transform:translate(-50%,-50%);text-shadow:0 1px 6px #02030a,0 1px 5px #02030a;font-size:13px;pointer-events:none;white-space:nowrap}
+.pLum b{color:#fff;font:600 17px var(--mono);margin-left:8px}
+#lumA{left:27%;color:var(--ice)}
+#lumB{left:73%;color:var(--fire)}
+#pNotice{position:absolute;top:15%;left:50%;transform:translateX(-50%);max-width:96%;width:max-content;border:1px solid #b582ba68;padding:6px 12px;background:#180f23df;backdrop-filter:blur(15px);color:#f1d8ef;border-radius:9px;font-size:13px;pointer-events:none;text-align:center}
+#pBar{gap:6px;background:linear-gradient(#1c2030e6,#101421de)}
+#pBar .play{background:var(--accent)}
+#pBar .segments button{font:bold 14px var(--mono);min-width:32px}
+#pSides button[aria-pressed=true][data-side=A]{background:#153b50;color:var(--ice)}
+#pSides button[aria-pressed=true][data-side=B]{background:#462838;color:var(--fire)}
+#pLook,#pFire{height:33px;padding:0 10px;font-size:13px;gap:5px;border-radius:8px}
+#pLook{border:1px solid #3b455a}
+#pFire{background:var(--shade);color:#ffd2ea;border:1px solid #754464}
+#pLook:hover,#pFire:not(:disabled):hover{border-color:var(--accent)}
+#pLook .ico,#pFire .ico,.pLinks .ico{width:16px;height:16px}
+.pLinks{display:flex;align-items:center;gap:16px}
+.pLinks .compareBtn{gap:5px;height:30px}
+#pLaws,#pObservers{display:flex;flex-direction:column;flex:1;min-height:0;margin-top:8px}
+#pRules{padding-bottom:10px}
+#pLaws{justify-content:space-evenly}
+.pLaw,.pLaw label,#pEdit,.pGlyph,.pText b,.pText em{display:flex;align-items:center}
+.pLaw{gap:6px;flex:1;border-top:1px solid #252c39;--glint:#b797ff}
+.pLaw:first-child{border-top:none}
+.pLaw[data-key=look]{--glint:#6ddfff}
+.pLaw[data-key=echo]{--glint:#ffab93}
+.pLaw[data-key=ghost]{--glint:#8de3c3}
+.pLaw[data-key=custom]{--glint:#f8afdb}
+.pLaw label,#pEdit{flex:1;text-align:left;justify-content:start;gap:13px;align-self:stretch;cursor:pointer;min-width:0;white-space:normal}
+.pGlyph{width:38px;aspect-ratio:1;border-radius:12px;color:var(--glint);background:color-mix(in srgb,var(--glint) 9%,transparent);justify-content:center;flex:none}
+.pGlyph .ico{width:22px;height:22px}
+.pText b{font-size:15px;gap:9px}
+.pText small{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;letter-spacing:0;color:#a2b0c4}
+.pText em{font-size:12px;gap:1px;font-style:normal;font-weight:400;color:var(--accent)}
+.pText em svg{width:12px;height:12px}
+.pLaw:hover b{color:var(--glint)}
+.pSwitch{position:relative;width:39px;height:22px;border-radius:18px;background:#333f50;flex:none}
+.pSwitch i{width:16px;height:16px;border-radius:50%;position:absolute;left:3px;transition:transform .18s;background:#9aa9bc}
+.pSwitch[aria-checked=true]{background:color-mix(in srgb,var(--glint) 31%,transparent)}
+.pSwitch[aria-checked=true] i{transform:translateX(17px);background:var(--glint);box-shadow:0 0 9px color-mix(in srgb,var(--glint) 32%,transparent)}
+#pTimeline{padding-bottom:12px}
+#pLegend,#pLegend span,#pExplain{display:flex;align-items:center}
+#pLegend{font-size:12px;color:#a8b6cc;gap:16px;margin:13px 0 9px}
+#pLegend span{gap:6px}
+#pLegend span:before{content:'';width:15px;border-top:2px solid var(--ice)}
+#pLegend span:nth-child(2):before{border-color:var(--fire)}
+#pLegend span:nth-child(3):before{border-top:2px dashed #8693ab}
+#pLegend small{margin-left:auto;color:var(--sub);font-size:12px}
+#pCause{margin-top:8px}
+#pExplain{color:#acbdd3;width:100%;gap:13px;font-size:13px;justify-content:start;min-height:24px}
+#pExplain b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400}
+#pExplain span{font:13px var(--mono);color:var(--accent)}
+#pExplain .ico{margin-left:auto;width:15px;height:15px}
+#pExplain:hover,#pExplain:hover span{color:white}
+#pResearch{padding-bottom:8px}
+#pResearch .heading span{font-size:12px;color:var(--sub)}
+#pObservers button{display:grid;flex:1;min-height:0;grid-template-columns:auto .8fr 1.2fr 1.1fr 14px;gap:10px;text-align:left;font-size:14px;border-top:1px solid #242d3d}
+#pObservers button:first-child{border:0}
+#pObservers button:hover{background:#ffffff06}
+#pObservers small{font-size:13px;color:var(--sub)}
+#pObservers strong{text-align:right;color:var(--tone);font:600 14px var(--mono)}
+#pObservers .avatar{width:clamp(24px,3.38vh,37px);border:0;border-radius:7px}
+#pObservers .ico{width:14px;color:#76849b}
+#pPreview{padding:14px;border-radius:8px;background:var(--shade);font-size:16px;color:#ffd0ec;text-align:center}
+#pFields{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+#pFields label{flex:1;min-width:102px;color:var(--sub);font-size:13px}
+#pFields select{display:block;width:100%;height:38px;margin-top:4px;color:var(--fg)}
+.pDelta{display:flex;gap:10px;align-items:center;margin:20px 0;font-size:13px}
+.pDelta input{flex:1;min-width:0;accent-color:var(--accent);cursor:ew-resize}
+.pDelta output{width:62px;text-align:right;color:var(--accent)}
+.pEntry{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:13px;min-height:42px;border-bottom:1px solid var(--line)}
+.pEntry button{color:var(--accent);padding:5px}
+.pEntry button:hover{color:#fff}
+@media(min-width:941px) and (max-width:1400px){
+ body[data-realm=gravity] #realms .ico{display:none}
+ body[data-realm=gravity] #realms button{padding:0 9px}
+ body[data-realm=gravity] .textbtn span{display:none}
+}
+@media(min-width:941px) and (max-width:1130px){
+ body[data-realm=gravity] #realms{margin-left:10px}
+ body[data-realm=gravity] #realms button{padding:0 6px;font-size:12px}
+ body[data-realm=gravity] .mode{font-size:12px;padding:0 7px;margin-left:8px}
+ body[data-realm=gravity] .clock{font-size:13px}
+ body[data-realm=gravity] .splitButton,body[data-realm=gravity] .gold{padding:0 9px}
+ #realms button{padding:0 8px}
+}
+@media(min-width:941px) and (max-width:1010px){
+ body[data-realm=gravity] .splitButton .ico,body[data-realm=gravity] .gold .ico{display:none}
+ body[data-realm=gravity] .barRight{gap:8px}
+}
+@media(min-width:941px) and (max-height:815px){
+ #pRules{padding-top:13px}
+ #pLaws{margin-top:4px}
+ .pText b{font-size:14px}
+ .pText small{margin-top:2px}
+ #pLegend{margin:7px 0}
+ #pTimeline{padding-top:12px;padding-bottom:9px}
+ #pCause{margin-top:4px}
+ #pBar{bottom:14px}
+ #pObservers{margin-top:4px}
+}
+@media(max-width:1210px){
+ .pText small{font-size:12px}
+ .pText b{font-size:14px}
+ .pLaw label,#pEdit{gap:10px}
+ .pGlyph{width:33px;border-radius:9px}
+ .pGlyph .ico{width:20px;height:20px}
+ #pObservers button{gap:7px;font-size:13px}
+ #pObservers strong{font-size:13px}
+ #pBar{gap:4px}
+}
+@media(max-width:940px){
+ #paradoxLab{grid-template-rows:clamp(390px,55vw,468px) 391px 268px}
+ #twins,#pTimeline{grid-column:1/-1}
+ #pRules{grid-row:2;grid-column:1}
+ #pResearch{grid-row:2;grid-column:2}
+ #pObservers button{grid-template-columns:auto 1fr 1fr 14px;grid-template-rows:auto auto;align-content:center;row-gap:4px;column-gap:12px}
+ #pObservers .avatar{grid-row:1/3;width:33px}
+ #pObservers small{grid-column:2;grid-row:2}
+ #pObservers strong{grid-column:3;grid-row:1/3}
+ #pObservers .ico{grid-column:4;grid-row:1/3}
+}
+@media(max-width:765px){
+ #paradoxLab{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(310px,65vw,420px) 263px 398px 280px}
+ #paradoxLab>section{grid-column:1}
+ #twins{grid-row:1}
+ #pTimeline{grid-row:2}
+ #pRules{grid-row:3}
+ #pResearch{grid-row:4}
+ #pObservers button{grid-template-columns:24px .9fr 1.1fr 1.18fr 14px;grid-template-rows:auto;gap:6px}
+ #pObservers button>*{grid-column:auto!important;grid-row:auto!important}
+ #pObservers .avatar{width:24px}
+ #pNotice{top:23%;font-size:12px}
+ #pExplain,#pExplain span{font-size:12px}
+ #pExplain{gap:7px}
+}
+@media(max-width:570px){
+ #realms button{padding:0 5px;font-size:12px;gap:4px}
+ #realms .ico{width:15px}
+ #pBar{max-width:98%;gap:3px;padding:5px 7px}
+ #pBar .sep{display:none}
+ #pBar .sq{width:27px;height:29px}
+ #pBar .play{width:31px;height:31px}
+ #pLook,#pFire{font-size:12px;padding:0 6px}
+ #pSides button{min-width:25px;padding:6px}
+ #pLook .ico,#pFire .ico{display:none}
+ #pLegend{font-size:11px;gap:12px}
+ #pLegend small{display:none}
+ .pLinks{gap:10px}
+ .pLinks .compareBtn,.pLinks .smallbtn{font-size:12px}
+ #twins h2,#paradoxLab .heading h2{font-size:15px;gap:7px}
+ #beat{font-size:12px;margin-right:2px}
+ #dreamHint,#pObservers small{font-size:11px}
+ .pLum{font-size:12px;top:71%}
+ .pLum b{font-size:15px;margin-left:4px}
+}
+@media(max-width:399px){
+ #realms .ico,body[data-realm=gravity] #realms .ico{display:none}
+ #pBar{padding:5px;gap:2px}
+ #pLook,#pFire{padding:0 5px}
+ #pObservers button,#pObservers strong{font-size:12px;gap:4px}
+ #pExplain,#pExplain span{font-size:11px}
+}
+@media(max-width:360px){
+ #pExplain b{white-space:normal;text-align:left;line-height:1.45}
+ #pExplain span{flex:none}
+ #pBar .sq{width:23px}
+ #pBar .play{width:29px}
+ .pGlyph{width:27px}
+ .pText small{font-size:11px}
+ .pLaw label,#pEdit{gap:7px}
+ .pLinks .compareBtn{padding:0 6px}
+ .pLinks{gap:6px}
+ #pRules .heading h2 .ico{display:none}
+ #pObservers button{gap:3px}
+}

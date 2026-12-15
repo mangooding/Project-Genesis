@@ -2,6 +2,11 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
+ paradox:'<path d="M12 12C6-1 1 7.4 1 12s5 13 11 0C18-1 23 7.4 23 12s-5 13-11 0Z" transform="rotate(-19 12 12) scale(.96)" />',
+ dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.01M12 12h.01M16 16h.01"/>',
+ star:'<path d="M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM19 2v6m-3-3h6"/>',
+ ghost:'<path d="M5 20V9a7 7 0 0 1 14 0v11l-4-3-3 4-3-4zM9 9v2m6-2v2"/>',
+ clock:'<path d="M5 6V2M5 6h4M5 6a9 9 0 1 1-2 7M12 7v5l4 2"/>',
  waves:'<path d="M3 7q4-4 9 0t9 0M3 12q4-4 9 0t9 0M3 17q4-4 9 0t9 0"/>',
  atom:'<ellipse rx="10.5" ry="4" cx="12" cy="12" transform="rotate(-40 12 12)"/><ellipse rx="10.5" ry="4" cx="12" cy="12" transform="rotate(40 12 12)"/><circle r="1.5" cx="12" cy="12" fill="currentColor"/>',
  tune:'<path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>',

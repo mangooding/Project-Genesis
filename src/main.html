@@ -14,6 +14,7 @@
   <button data-realm="gravity"><i data-i="orbit"></i>星系引力</button>
   <button data-realm="electron"><i data-i="waves"></i>电子双缝</button>
   <button data-realm="proton"><i data-i="atom"></i>质子内部</button>
+  <button data-realm="paradox"><i data-i="paradox"></i>悖论宇宙</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -23,7 +24,7 @@
  <button id="god" class="gold"><i data-i="eye"></i>上帝面板</button>
  </div>
  <div id="microActions" hidden>
-  <button class="textbtn" id="microHelp" title="实验指南" aria-label="微观实验指南"><i data-i="guide"></i><span>实验指南</span></button>
+  <button class="textbtn" id="microHelp" title="实验指南" aria-label="实验指南"><i data-i="guide"></i><span>实验指南</span></button>
   <button class="gold" id="microSave"><i data-i="save"></i>导出 CSV</button>
  </div>
 </header>
@@ -77,6 +78,40 @@
  <section class="panel" id="research">
   <div class="heading"><h2><i data-i="group"></i>研究团队</h2><span id="evidenceNote"></span></div>
   <div id="takes"></div>
+ </section>
+</main>
+<main id="paradoxLab" hidden>
+ <section class="panel" id="twins">
+  <canvas id="dreamSky" aria-label="左侧 A 宇宙与右侧 B 宇宙，点击一侧进行观测"></canvas>
+  <div class="sceneHeading"><h2><i data-i="paradox"></i>双生宇宙 <small>虚构实验</small></h2>
+   <div id="dreamHint">点击任一星海，观测那个宇宙</div>
+  </div>
+  <div class="sceneTools"><span id="beat"></span><button id="dreamZoom" class="sq" aria-label="放大双生宇宙"><i data-i="expand"></i></button></div>
+  <div class="pLum" id="lumA">A 宇宙 <b></b></div><div class="pLum" id="lumB">B 宇宙 <b></b></div>
+  <div id="pNotice" role="status" hidden></div>
+  <div class="playbar" id="pBar">
+   <button id="pRewind" class="sq" aria-label="回到第 0 拍" title="回到第 0 拍"><i data-i="reset"></i></button>
+   <button id="pRun" class="sq play" aria-label="播放时间线"></button>
+   <button id="pStep" class="sq" aria-label="前进一拍" title="前进一拍"><i data-i="step"></i></button>
+   <span class="sep"></span>
+   <div class="segments" id="pSides" aria-label="干预对象"><button data-side="A" aria-label="选择 A 宇宙">A</button><button data-side="B" aria-label="选择 B 宇宙">B</button></div>
+   <button id="pLook"><i data-i="eye"></i>观测</button>
+   <button id="pFire"><i data-i="star"></i>8 拍后引爆</button>
+  </div>
+ </section>
+ <section class="panel" id="pRules">
+  <div class="heading"><h2><i data-i="tune"></i>改写法则</h2><div class="pLinks"><button class="smallbtn" id="pReset">恢复初始</button><button class="compareBtn" id="pDice"><i data-i="dice"></i>随机组合</button></div></div>
+  <div id="pLaws"></div>
+ </section>
+ <section class="panel" id="pTimeline">
+  <div class="heading"><h2><i data-i="chart"></i>因果时间线</h2><div class="pLinks"><button class="smallbtn" id="pUndo">撤销</button><button class="compareBtn" id="pEvents">事件簿</button></div></div>
+  <div id="pLegend"><span>A 光度</span><span>B 光度</span><span>常规对照</span><small>拖动时间线可回溯</small></div>
+  <div class="plot"><canvas id="pChart" role="slider" tabindex="0" aria-label="回溯至指定拍" aria-valuemin="0" aria-valuemax="63"></canvas></div>
+  <div id="pCause"><button id="pExplain"></button></div>
+ </section>
+ <section class="panel" id="pResearch">
+  <div class="heading"><h2><i data-i="group"></i>研究团队</h2><span>只看截至当前的读数</span></div>
+  <div id="pObservers"></div>
  </section>
 </main>
 <dialog id="dialog" aria-labelledby="dialogTitle">

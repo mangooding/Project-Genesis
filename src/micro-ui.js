@@ -5,6 +5,7 @@ const $=id=>document.getElementById(id),P=MicroPhysics,A=MicroAnalysis,PI=Math.P
 const degree=PI/180,blue='#6dd9ff',purple='#bd9aff',gold='#ffca7d',pink='#fe829e';
 const pretty=(v,d=2)=>Number(v.toFixed(d)).toString(),number=n=>n.toLocaleString('en-US');
 const dialog=$('dialog'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const paradox=installParadox(options);
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
 let current='',view,time=0,prevTS=0,dirty=true,clock=0,hover=null,points=[],takes=[];
 const electron={settings:{...before},seed:42,rate:80,running:!reduced,wave:true,reference:null,credit:0,flash:0};
@@ -272,6 +273,7 @@ function table(){
  $('body').querySelectorAll('[data-event]').forEach(row=>row.onclick=()=>{close();selectEvent(+row.dataset.event)})
 }
 $('microSave').onclick=()=>{
+ if(current==='paradox')return paradox.save();
  if(isWave()){
   const rows=[['组别','序号','横坐标_mm','屏幕纵向示意_比例','箱序号','箱概率','能量_eV','缝间距_nm','缝宽_nm','相位差_rad','狭缝','路径可辨度','种子']];
   for(const [run,name] of [[electron,'当前'],[electron.reference,'对照']]){
@@ -285,6 +287,7 @@ $('microSave').onclick=()=>{
  }
 };
 $('microHelp').onclick=()=>{
+ if(current==='paradox')return paradox.help();
  const wave=isWave();
  open(wave?'单电子双缝实验':'电子探测质子','guide',wave?`
  <div class="noticebox">先按左下方的重置键清空探测屏，逐个发射，再按「+1,000」。点「路径对照」，看记录路径前后，同样多的电子如何形成不同的分布。</div>
@@ -324,14 +327,16 @@ function switchLab(name){
  if(dialog.open)close();
  if(document.body.classList.contains('zoomed'))$('expand').click();
  if(document.body.classList.contains('microFull'))expand();
- current=name;const gravity=name==='gravity',w=isWave();
+ current=name;const gravity=name==='gravity',w=isWave(),dream=name==='paradox';
  document.body.dataset.realm=name;
- $('microLab').hidden=gravity;$('microActions').hidden=gravity;
+ $('microLab').hidden=gravity||dream;$('microActions').hidden=gravity;
+ $('microSave').disabled=false;
+ paradox.activate(dream);
  $('gravityLab').hidden=!gravity;$('mode').hidden=!gravity;document.querySelector('.barRight').hidden=!gravity;
  for(const b of $('realms').children)b.setAttribute('aria-pressed',b.dataset.realm===name);
- document.title='造物主计划 · '+(gravity?'引力实验室':w?'电子双缝':'质子内部');
+ document.title='造物主计划 · '+(gravity?'引力实验室':dream?'悖论宇宙':w?'电子双缝':'质子内部');
  hover=null;
- if(!gravity){
+ if(!gravity&&!dream){
   view=w?new WaveView($('apparatus')):new ProtonView($('apparatus'));
   if(w)experiment();else protonUI()
  }
@@ -339,20 +344,20 @@ function switchLab(name){
 $('realms').onclick=e=>{
  const b=e.target.closest('[data-realm]');if(b&&current!==b.dataset.realm)location.hash=b.dataset.realm;
 };
-function fromHash(){const x=location.hash.slice(1);switchLab(['proton','gravity','electron'].includes(x)?x:'electron')}
+function fromHash(){const x=location.hash.slice(1);switchLab(['proton','gravity','electron','paradox'].includes(x)?x:'electron')}
 window.addEventListener('hashchange',fromHash);
 document.addEventListener('keydown',e=>{
- if(dialog.open||current==='gravity')return;
+ if(dialog.open||$('microLab').hidden)return;
  if(e.key==='Escape'&&document.body.classList.contains('microFull'))expand();
  if(e.code==='Space'&&!['BUTTON','INPUT','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();$('mRun').click()}
 });
-new ResizeObserver(()=>{if(current&&current!=='gravity'){drawScene();plot()}}).observe($('microScene'));
-new ResizeObserver(()=>{if(current&&current!=='gravity')plot()}).observe($('microPlot'));
+new ResizeObserver(()=>{if(!$('microLab').hidden){drawScene();plot()}}).observe($('microScene'));
+new ResizeObserver(()=>{if(!$('microLab').hidden)plot()}).observe($('microPlot'));
 fromHash();
 function animate(ts){
  requestAnimationFrame(animate);
  const dt=Math.min(.12,(ts-prevTS)/1000);
- if(current==='gravity'||document.hidden||dialog.open){prevTS=ts;return}
+ if($('microLab').hidden||document.hidden||dialog.open){prevTS=ts;return}
  if(dt<.031)return;
  prevTS=ts;
  const wave=isWave(),s=wave?electron:proton;

@@ -524,6 +524,194 @@ body[data-realm=proton] #chartLegend span:before{width:7px;height:7px;border-rad
  #overlayToggle svg{display:none}
  #plotFooter{font-size:10px}
 }
+
+body[data-realm=paradox]{--accent:#f5a9cd;--shade:#342034}
+#paradoxLab{--ice:#7fe2ff;--fire:#ffab99}
+#paradoxLab h2 .ico{color:var(--accent)}
+#twins{padding:0;background:#04081b;isolation:isolate}
+#dreamSky,#pChart{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+#pChart{cursor:ew-resize;touch-action:pan-y}
+.dreamFull{overflow:hidden}
+.dreamFull #twins{position:fixed;inset:0;z-index:99;border-radius:0}
+#twins h2 small{font-size:11px;letter-spacing:.06em;font-weight:400;padding:2px 7px;border-radius:6px;color:#ffc6e4;background:#411f38bd;border:1px solid #8348667a}
+#dreamHint,#beat{font-size:12px;letter-spacing:.025em;color:#b7c3d6;text-shadow:0 1px 4px #000}
+#dreamHint{margin-top:7px}
+#beat{font:14px var(--mono);margin-right:6px;color:#f7c4e4}
+.pLum{position:absolute;top:73%;transform:translate(-50%,-50%);text-shadow:0 1px 6px #02030a,0 1px 5px #02030a;font-size:13px;pointer-events:none;white-space:nowrap}
+.pLum b{color:#fff;font:600 17px var(--mono);margin-left:8px}
+#lumA{left:27%;color:var(--ice)}
+#lumB{left:73%;color:var(--fire)}
+#pNotice{position:absolute;top:15%;left:50%;transform:translateX(-50%);max-width:96%;width:max-content;border:1px solid #b582ba68;padding:6px 12px;background:#180f23df;backdrop-filter:blur(15px);color:#f1d8ef;border-radius:9px;font-size:13px;pointer-events:none;text-align:center}
+#pBar{gap:6px;background:linear-gradient(#1c2030e6,#101421de)}
+#pBar .play{background:var(--accent)}
+#pBar .segments button{font:bold 14px var(--mono);min-width:32px}
+#pSides button[aria-pressed=true][data-side=A]{background:#153b50;color:var(--ice)}
+#pSides button[aria-pressed=true][data-side=B]{background:#462838;color:var(--fire)}
+#pLook,#pFire{height:33px;padding:0 10px;font-size:13px;gap:5px;border-radius:8px}
+#pLook{border:1px solid #3b455a}
+#pFire{background:var(--shade);color:#ffd2ea;border:1px solid #754464}
+#pLook:hover,#pFire:not(:disabled):hover{border-color:var(--accent)}
+#pLook .ico,#pFire .ico,.pLinks .ico{width:16px;height:16px}
+.pLinks{display:flex;align-items:center;gap:16px}
+.pLinks .compareBtn{gap:5px;height:30px}
+#pLaws,#pObservers{display:flex;flex-direction:column;flex:1;min-height:0;margin-top:8px}
+#pRules{padding-bottom:10px}
+#pLaws{justify-content:space-evenly}
+.pLaw,.pLaw label,#pEdit,.pGlyph,.pText b,.pText em{display:flex;align-items:center}
+.pLaw{gap:6px;flex:1;border-top:1px solid #252c39;--glint:#b797ff}
+.pLaw:first-child{border-top:none}
+.pLaw[data-key=look]{--glint:#6ddfff}
+.pLaw[data-key=echo]{--glint:#ffab93}
+.pLaw[data-key=ghost]{--glint:#8de3c3}
+.pLaw[data-key=custom]{--glint:#f8afdb}
+.pLaw label,#pEdit{flex:1;text-align:left;justify-content:start;gap:13px;align-self:stretch;cursor:pointer;min-width:0;white-space:normal}
+.pGlyph{width:38px;aspect-ratio:1;border-radius:12px;color:var(--glint);background:color-mix(in srgb,var(--glint) 9%,transparent);justify-content:center;flex:none}
+.pGlyph .ico{width:22px;height:22px}
+.pText b{font-size:15px;gap:9px}
+.pText small{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;letter-spacing:0;color:#a2b0c4}
+.pText em{font-size:12px;gap:1px;font-style:normal;font-weight:400;color:var(--accent)}
+.pText em svg{width:12px;height:12px}
+.pLaw:hover b{color:var(--glint)}
+.pSwitch{position:relative;width:39px;height:22px;border-radius:18px;background:#333f50;flex:none}
+.pSwitch i{width:16px;height:16px;border-radius:50%;position:absolute;left:3px;transition:transform .18s;background:#9aa9bc}
+.pSwitch[aria-checked=true]{background:color-mix(in srgb,var(--glint) 31%,transparent)}
+.pSwitch[aria-checked=true] i{transform:translateX(17px);background:var(--glint);box-shadow:0 0 9px color-mix(in srgb,var(--glint) 32%,transparent)}
+#pTimeline{padding-bottom:12px}
+#pLegend,#pLegend span,#pExplain{display:flex;align-items:center}
+#pLegend{font-size:12px;color:#a8b6cc;gap:16px;margin:13px 0 9px}
+#pLegend span{gap:6px}
+#pLegend span:before{content:'';width:15px;border-top:2px solid var(--ice)}
+#pLegend span:nth-child(2):before{border-color:var(--fire)}
+#pLegend span:nth-child(3):before{border-top:2px dashed #8693ab}
+#pLegend small{margin-left:auto;color:var(--sub);font-size:12px}
+#pCause{margin-top:8px}
+#pExplain{color:#acbdd3;width:100%;gap:13px;font-size:13px;justify-content:start;min-height:24px}
+#pExplain b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400}
+#pExplain span{font:13px var(--mono);color:var(--accent)}
+#pExplain .ico{margin-left:auto;width:15px;height:15px}
+#pExplain:hover,#pExplain:hover span{color:white}
+#pResearch{padding-bottom:8px}
+#pResearch .heading span{font-size:12px;color:var(--sub)}
+#pObservers button{display:grid;flex:1;min-height:0;grid-template-columns:auto .8fr 1.2fr 1.1fr 14px;gap:10px;text-align:left;font-size:14px;border-top:1px solid #242d3d}
+#pObservers button:first-child{border:0}
+#pObservers button:hover{background:#ffffff06}
+#pObservers small{font-size:13px;color:var(--sub)}
+#pObservers strong{text-align:right;color:var(--tone);font:600 14px var(--mono)}
+#pObservers .avatar{width:clamp(24px,3.38vh,37px);border:0;border-radius:7px}
+#pObservers .ico{width:14px;color:#76849b}
+#pPreview{padding:14px;border-radius:8px;background:var(--shade);font-size:16px;color:#ffd0ec;text-align:center}
+#pFields{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+#pFields label{flex:1;min-width:102px;color:var(--sub);font-size:13px}
+#pFields select{display:block;width:100%;height:38px;margin-top:4px;color:var(--fg)}
+.pDelta{display:flex;gap:10px;align-items:center;margin:20px 0;font-size:13px}
+.pDelta input{flex:1;min-width:0;accent-color:var(--accent);cursor:ew-resize}
+.pDelta output{width:62px;text-align:right;color:var(--accent)}
+.pEntry{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:13px;min-height:42px;border-bottom:1px solid var(--line)}
+.pEntry button{color:var(--accent);padding:5px}
+.pEntry button:hover{color:#fff}
+@media(min-width:941px) and (max-width:1400px){
+ body[data-realm=gravity] #realms .ico{display:none}
+ body[data-realm=gravity] #realms button{padding:0 9px}
+ body[data-realm=gravity] .textbtn span{display:none}
+}
+@media(min-width:941px) and (max-width:1130px){
+ body[data-realm=gravity] #realms{margin-left:10px}
+ body[data-realm=gravity] #realms button{padding:0 6px;font-size:12px}
+ body[data-realm=gravity] .mode{font-size:12px;padding:0 7px;margin-left:8px}
+ body[data-realm=gravity] .clock{font-size:13px}
+ body[data-realm=gravity] .splitButton,body[data-realm=gravity] .gold{padding:0 9px}
+ #realms button{padding:0 8px}
+}
+@media(min-width:941px) and (max-width:1010px){
+ body[data-realm=gravity] .splitButton .ico,body[data-realm=gravity] .gold .ico{display:none}
+ body[data-realm=gravity] .barRight{gap:8px}
+}
+@media(min-width:941px) and (max-height:815px){
+ #pRules{padding-top:13px}
+ #pLaws{margin-top:4px}
+ .pText b{font-size:14px}
+ .pText small{margin-top:2px}
+ #pLegend{margin:7px 0}
+ #pTimeline{padding-top:12px;padding-bottom:9px}
+ #pCause{margin-top:4px}
+ #pBar{bottom:14px}
+ #pObservers{margin-top:4px}
+}
+@media(max-width:1210px){
+ .pText small{font-size:12px}
+ .pText b{font-size:14px}
+ .pLaw label,#pEdit{gap:10px}
+ .pGlyph{width:33px;border-radius:9px}
+ .pGlyph .ico{width:20px;height:20px}
+ #pObservers button{gap:7px;font-size:13px}
+ #pObservers strong{font-size:13px}
+ #pBar{gap:4px}
+}
+@media(max-width:940px){
+ #paradoxLab{grid-template-rows:clamp(390px,55vw,468px) 391px 268px}
+ #twins,#pTimeline{grid-column:1/-1}
+ #pRules{grid-row:2;grid-column:1}
+ #pResearch{grid-row:2;grid-column:2}
+ #pObservers button{grid-template-columns:auto 1fr 1fr 14px;grid-template-rows:auto auto;align-content:center;row-gap:4px;column-gap:12px}
+ #pObservers .avatar{grid-row:1/3;width:33px}
+ #pObservers small{grid-column:2;grid-row:2}
+ #pObservers strong{grid-column:3;grid-row:1/3}
+ #pObservers .ico{grid-column:4;grid-row:1/3}
+}
+@media(max-width:765px){
+ #paradoxLab{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(310px,65vw,420px) 263px 398px 280px}
+ #paradoxLab>section{grid-column:1}
+ #twins{grid-row:1}
+ #pTimeline{grid-row:2}
+ #pRules{grid-row:3}
+ #pResearch{grid-row:4}
+ #pObservers button{grid-template-columns:24px .9fr 1.1fr 1.18fr 14px;grid-template-rows:auto;gap:6px}
+ #pObservers button>*{grid-column:auto!important;grid-row:auto!important}
+ #pObservers .avatar{width:24px}
+ #pNotice{top:23%;font-size:12px}
+ #pExplain,#pExplain span{font-size:12px}
+ #pExplain{gap:7px}
+}
+@media(max-width:570px){
+ #realms button{padding:0 5px;font-size:12px;gap:4px}
+ #realms .ico{width:15px}
+ #pBar{max-width:98%;gap:3px;padding:5px 7px}
+ #pBar .sep{display:none}
+ #pBar .sq{width:27px;height:29px}
+ #pBar .play{width:31px;height:31px}
+ #pLook,#pFire{font-size:12px;padding:0 6px}
+ #pSides button{min-width:25px;padding:6px}
+ #pLook .ico,#pFire .ico{display:none}
+ #pLegend{font-size:11px;gap:12px}
+ #pLegend small{display:none}
+ .pLinks{gap:10px}
+ .pLinks .compareBtn,.pLinks .smallbtn{font-size:12px}
+ #twins h2,#paradoxLab .heading h2{font-size:15px;gap:7px}
+ #beat{font-size:12px;margin-right:2px}
+ #dreamHint,#pObservers small{font-size:11px}
+ .pLum{font-size:12px;top:71%}
+ .pLum b{font-size:15px;margin-left:4px}
+}
+@media(max-width:399px){
+ #realms .ico,body[data-realm=gravity] #realms .ico{display:none}
+ #pBar{padding:5px;gap:2px}
+ #pLook,#pFire{padding:0 5px}
+ #pObservers button,#pObservers strong{font-size:12px;gap:4px}
+ #pExplain,#pExplain span{font-size:11px}
+}
+@media(max-width:360px){
+ #pExplain b{white-space:normal;text-align:left;line-height:1.45}
+ #pExplain span{flex:none}
+ #pBar .sq{width:23px}
+ #pBar .play{width:29px}
+ .pGlyph{width:27px}
+ .pText small{font-size:11px}
+ .pLaw label,#pEdit{gap:7px}
+ .pLinks .compareBtn{padding:0 6px}
+ .pLinks{gap:6px}
+ #pRules .heading h2 .ico{display:none}
+ #pObservers button{gap:3px}
+}
 </style>
 </head>
 <body>
@@ -533,6 +721,7 @@ body[data-realm=proton] #chartLegend span:before{width:7px;height:7px;border-rad
   <button data-realm="gravity"><i data-i="orbit"></i>星系引力</button>
   <button data-realm="electron"><i data-i="waves"></i>电子双缝</button>
   <button data-realm="proton"><i data-i="atom"></i>质子内部</button>
+  <button data-realm="paradox"><i data-i="paradox"></i>悖论宇宙</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -542,7 +731,7 @@ body[data-realm=proton] #chartLegend span:before{width:7px;height:7px;border-rad
  <button id="god" class="gold"><i data-i="eye"></i>上帝面板</button>
  </div>
  <div id="microActions" hidden>
-  <button class="textbtn" id="microHelp" title="实验指南" aria-label="微观实验指南"><i data-i="guide"></i><span>实验指南</span></button>
+  <button class="textbtn" id="microHelp" title="实验指南" aria-label="实验指南"><i data-i="guide"></i><span>实验指南</span></button>
   <button class="gold" id="microSave"><i data-i="save"></i>导出 CSV</button>
  </div>
 </header>
@@ -596,6 +785,40 @@ body[data-realm=proton] #chartLegend span:before{width:7px;height:7px;border-rad
  <section class="panel" id="research">
   <div class="heading"><h2><i data-i="group"></i>研究团队</h2><span id="evidenceNote"></span></div>
   <div id="takes"></div>
+ </section>
+</main>
+<main id="paradoxLab" hidden>
+ <section class="panel" id="twins">
+  <canvas id="dreamSky" aria-label="左侧 A 宇宙与右侧 B 宇宙，点击一侧进行观测"></canvas>
+  <div class="sceneHeading"><h2><i data-i="paradox"></i>双生宇宙 <small>虚构实验</small></h2>
+   <div id="dreamHint">点击任一星海，观测那个宇宙</div>
+  </div>
+  <div class="sceneTools"><span id="beat"></span><button id="dreamZoom" class="sq" aria-label="放大双生宇宙"><i data-i="expand"></i></button></div>
+  <div class="pLum" id="lumA">A 宇宙 <b></b></div><div class="pLum" id="lumB">B 宇宙 <b></b></div>
+  <div id="pNotice" role="status" hidden></div>
+  <div class="playbar" id="pBar">
+   <button id="pRewind" class="sq" aria-label="回到第 0 拍" title="回到第 0 拍"><i data-i="reset"></i></button>
+   <button id="pRun" class="sq play" aria-label="播放时间线"></button>
+   <button id="pStep" class="sq" aria-label="前进一拍" title="前进一拍"><i data-i="step"></i></button>
+   <span class="sep"></span>
+   <div class="segments" id="pSides" aria-label="干预对象"><button data-side="A" aria-label="选择 A 宇宙">A</button><button data-side="B" aria-label="选择 B 宇宙">B</button></div>
+   <button id="pLook"><i data-i="eye"></i>观测</button>
+   <button id="pFire"><i data-i="star"></i>8 拍后引爆</button>
+  </div>
+ </section>
+ <section class="panel" id="pRules">
+  <div class="heading"><h2><i data-i="tune"></i>改写法则</h2><div class="pLinks"><button class="smallbtn" id="pReset">恢复初始</button><button class="compareBtn" id="pDice"><i data-i="dice"></i>随机组合</button></div></div>
+  <div id="pLaws"></div>
+ </section>
+ <section class="panel" id="pTimeline">
+  <div class="heading"><h2><i data-i="chart"></i>因果时间线</h2><div class="pLinks"><button class="smallbtn" id="pUndo">撤销</button><button class="compareBtn" id="pEvents">事件簿</button></div></div>
+  <div id="pLegend"><span>A 光度</span><span>B 光度</span><span>常规对照</span><small>拖动时间线可回溯</small></div>
+  <div class="plot"><canvas id="pChart" role="slider" tabindex="0" aria-label="回溯至指定拍" aria-valuemin="0" aria-valuemax="63"></canvas></div>
+  <div id="pCause"><button id="pExplain"></button></div>
+ </section>
+ <section class="panel" id="pResearch">
+  <div class="heading"><h2><i data-i="group"></i>研究团队</h2><span>只看截至当前的读数</span></div>
+  <div id="pObservers"></div>
  </section>
 </main>
 <dialog id="dialog" aria-labelledby="dialogTitle">
@@ -2012,6 +2235,7 @@ const $=id=>document.getElementById(id),P=MicroPhysics,A=MicroAnalysis,PI=Math.P
 const degree=PI/180,blue='#6dd9ff',purple='#bd9aff',gold='#ffca7d',pink='#fe829e';
 const pretty=(v,d=2)=>Number(v.toFixed(d)).toString(),number=n=>n.toLocaleString('en-US');
 const dialog=$('dialog'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const paradox=installParadox(options);
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
 let current='',view,time=0,prevTS=0,dirty=true,clock=0,hover=null,points=[],takes=[];
 const electron={settings:{...before},seed:42,rate:80,running:!reduced,wave:true,reference:null,credit:0,flash:0};
@@ -2279,6 +2503,7 @@ function table(){
  $('body').querySelectorAll('[data-event]').forEach(row=>row.onclick=()=>{close();selectEvent(+row.dataset.event)})
 }
 $('microSave').onclick=()=>{
+ if(current==='paradox')return paradox.save();
  if(isWave()){
   const rows=[['组别','序号','横坐标_mm','屏幕纵向示意_比例','箱序号','箱概率','能量_eV','缝间距_nm','缝宽_nm','相位差_rad','狭缝','路径可辨度','种子']];
   for(const [run,name] of [[electron,'当前'],[electron.reference,'对照']]){
@@ -2292,6 +2517,7 @@ $('microSave').onclick=()=>{
  }
 };
 $('microHelp').onclick=()=>{
+ if(current==='paradox')return paradox.help();
  const wave=isWave();
  open(wave?'单电子双缝实验':'电子探测质子','guide',wave?`
  <div class="noticebox">先按左下方的重置键清空探测屏，逐个发射，再按「+1,000」。点「路径对照」，看记录路径前后，同样多的电子如何形成不同的分布。</div>
@@ -2331,14 +2557,16 @@ function switchLab(name){
  if(dialog.open)close();
  if(document.body.classList.contains('zoomed'))$('expand').click();
  if(document.body.classList.contains('microFull'))expand();
- current=name;const gravity=name==='gravity',w=isWave();
+ current=name;const gravity=name==='gravity',w=isWave(),dream=name==='paradox';
  document.body.dataset.realm=name;
- $('microLab').hidden=gravity;$('microActions').hidden=gravity;
+ $('microLab').hidden=gravity||dream;$('microActions').hidden=gravity;
+ $('microSave').disabled=false;
+ paradox.activate(dream);
  $('gravityLab').hidden=!gravity;$('mode').hidden=!gravity;document.querySelector('.barRight').hidden=!gravity;
  for(const b of $('realms').children)b.setAttribute('aria-pressed',b.dataset.realm===name);
- document.title='造物主计划 · '+(gravity?'引力实验室':w?'电子双缝':'质子内部');
+ document.title='造物主计划 · '+(gravity?'引力实验室':dream?'悖论宇宙':w?'电子双缝':'质子内部');
  hover=null;
- if(!gravity){
+ if(!gravity&&!dream){
   view=w?new WaveView($('apparatus')):new ProtonView($('apparatus'));
   if(w)experiment();else protonUI()
  }
@@ -2346,20 +2574,20 @@ function switchLab(name){
 $('realms').onclick=e=>{
  const b=e.target.closest('[data-realm]');if(b&&current!==b.dataset.realm)location.hash=b.dataset.realm;
 };
-function fromHash(){const x=location.hash.slice(1);switchLab(['proton','gravity','electron'].includes(x)?x:'electron')}
+function fromHash(){const x=location.hash.slice(1);switchLab(['proton','gravity','electron','paradox'].includes(x)?x:'electron')}
 window.addEventListener('hashchange',fromHash);
 document.addEventListener('keydown',e=>{
- if(dialog.open||current==='gravity')return;
+ if(dialog.open||$('microLab').hidden)return;
  if(e.key==='Escape'&&document.body.classList.contains('microFull'))expand();
  if(e.code==='Space'&&!['BUTTON','INPUT','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();$('mRun').click()}
 });
-new ResizeObserver(()=>{if(current&&current!=='gravity'){drawScene();plot()}}).observe($('microScene'));
-new ResizeObserver(()=>{if(current&&current!=='gravity')plot()}).observe($('microPlot'));
+new ResizeObserver(()=>{if(!$('microLab').hidden){drawScene();plot()}}).observe($('microScene'));
+new ResizeObserver(()=>{if(!$('microLab').hidden)plot()}).observe($('microPlot'));
 fromHash();
 function animate(ts){
  requestAnimationFrame(animate);
  const dt=Math.min(.12,(ts-prevTS)/1000);
- if(current==='gravity'||document.hidden||dialog.open){prevTS=ts;return}
+ if($('microLab').hidden||document.hidden||dialog.open){prevTS=ts;return}
  if(dt<.031)return;
  prevTS=ts;
  const wave=isWave(),s=wave?electron:proton;
@@ -2386,10 +2614,631 @@ requestAnimationFrame(animate);
 };
 
 ;
+(() => {
+  'use strict';
+
+  const beats = 64;
+  const other = side => side === 'A' ? 'B' : 'A';
+
+  // Fictional brightness laws. Recompute the complete history on every edit,
+  // including responses whose onset precedes the event that produces them.
+  function simulate({events = [], ghosts = [], rules = {}, custom = {}} = {}) {
+    const causes = Array.from({length:beats}, () => []);
+    const baseA = causes.map((_, t) => 10 + 2 * Math.sin(t / 6));
+    const baseB = causes.map((_, t) => 10 + 2 * Math.cos(t / 7));
+    const a = baseA.slice(), b = baseB.slice();
+
+    function emit(source, type, side, onset, strength, duration = 12) {
+      // A negative onset clips the front of the shock, preserving its age.
+      const end = Math.min(beats, onset + duration);
+      for (let t = Math.max(0, onset); t < end; t++) {
+        const age = t - onset;
+        const value = duration === Infinity ? strength : strength * Math.exp(-age / 3);
+        causes[t].push({type, side, source, age, value});
+        (side === 'A' ? a : b)[t] += value;
+        if (type === 'pulse') (side === 'A' ? baseA : baseB)[t] += value;
+      }
+    }
+
+    // Only user events can trigger rules. An echo cannot start its own chain.
+    for (const event of events) {
+      const {kind, side, t} = event;
+      const pulse = kind === 'pulse';
+      if (pulse) {
+        emit(event, 'pulse', side, t, 42);
+        if (rules.future) emit(event, 'future', side, t - 8, 25, 8);
+      } else if (rules.look) {
+        emit(event, 'look', side, t, 12, Infinity);
+      }
+
+      if (rules.echo && (pulse || rules.look)) {
+        for (let n = 1; t + 5 * n < beats; n++) {
+          emit(event, 'echo', n % 2 ? other(side) : side, t + 5 * n, (pulse ? 42 : 12) * .64 ** n);
+        }
+      }
+      if (custom.on && custom.when === kind) {
+        const sides = custom.where === 'both' ? [side, other(side)]
+          : [custom.where === 'other' ? other(side) : side];
+        for (const target of sides) {
+          if (custom.what === 'star') emit(event, 'custom', target, t + custom.delta, 12, Infinity);
+          else emit(event, 'custom', target, t + custom.delta, custom.what === 'dark' ? -40 : 40);
+        }
+      }
+    }
+    if (rules.ghost) {
+      for (const event of ghosts) emit(event, 'ghost', event.side, event.t, 9, Infinity);
+    }
+    // Negative custom flashes can cancel contributions, never create negative light.
+    for (let t = 0; t < beats; t++) {
+      a[t] = Math.max(0, a[t]);
+      b[t] = Math.max(0, b[t]);
+    }
+    return {a, b, baseA, baseB, events, causes};
+  }
+
+  globalThis.ParadoxModel = {simulate};
+})();
+
+;
+(() => {
+'use strict';
+// All five observers see the schedule but only the readings through the current tick.
+globalThis.paradoxObservers=function({a,b,baseA,baseB,events},t){
+ const end=Math.floor(t),tol=.01,n=end+1;
+ const schedule=new Map();
+ let first=Infinity;
+ for(const e of events){
+  first=Math.min(first,e.t);
+  // Skip simultaneous interventions when testing single-event responses.
+  schedule.set(e.t,schedule.has(e.t)?null:e)
+ }
+ let peak=0,side='',when=0,onset=-1,count=0,prevA=0,prevB=0;
+ let pulses=0,cross=0,looks=0,changed=0;
+ for(let i=0;i<=end;i++){
+  const x=a[i]-baseA[i],y=b[i]-baseB[i];
+  const useA=Math.abs(x)>=Math.abs(y),diff=useA?x:y;
+  if(Math.abs(diff)>Math.abs(peak)){peak=diff;side=useA?'A':'B';when=i}
+  if(Math.abs(diff)>tol){if(onset<0)onset=i;count++}
+  const e=schedule.get(i),da=Math.abs(x-prevA),db=Math.abs(y-prevB);
+  if(i>0&&e?.kind==='pulse'){
+   pulses++;if((e.side==='A'?db:da)>tol)cross++
+  }
+  if(i>0&&e?.kind==='look'){
+   looks++;if(Math.max(da,db)>tol)changed++
+  }
+  prevA=x;prevB=y
+ }
+ const early=onset>=0&&onset<first;
+ const timing=first===Infinity?['缺少事件','安排一次未来脉冲，再检查脉冲前的光度。']:
+  first===0?['缺少前段','首次事件就在第 0 拍。把它推迟几拍，留一段时间检查事前偏差。']:
+  early?['提前 '+(first-onset)+' 拍',`第 ${onset} 拍的光度已经偏离对照超过 ${tol}，首个事件却排在第 ${first} 拍。试着推迟这个事件，看偏差是否跟着移动。`]:
+  ['暂无反例',`首个事件排在第 ${first} 拍。已读到第 ${Math.min(end,first-1)} 拍，事前光度与对照之差均未超过 ${tol}。`];
+ const against=looks-changed;
+ return [
+  ['峰值偏差',count?side+(peak>0?' 偏亮':' 偏暗'):'符合对照',count?
+   `最大偏差出现在第 ${when} 拍。与同拍对照相比，${side} 宇宙的光度${peak>0?'高':'低'}了 ${Math.abs(peak).toFixed(3)}。`:
+   `已比较 ${n} 拍，两边光度与各自对照之差均未超过 ${tol}。`],
+  ['事前检验',...timing],
+  ['偏离率后验',((count+1)*100/(n+2)).toFixed(1)+'%',
+   `${n} 拍中有 ${count} 拍至少一侧偏离对照超过 ${tol}。假设各拍独立且偏离率固定，均匀先验给出的后验均值为 (${count} + 1) / (${n} + 2)。相邻读数可能相关，此估计仅作演示。`],
+  ['跨界同步',pulses?cross+' / '+pulses:'等待脉冲',
+   `从第 1 拍起，只检查单独施加一次脉冲的时刻。${pulses} 次中有 ${cross} 次，另一侧相对对照的偏差比前一拍变化超过 ${tol}。同步也可能来自早先的余波。`],
+  ['观测效应',changed?(against?'证据冲突':'有支持'):(against?'有反例':'证据不足'),
+   `从第 1 拍起，检验单独观测时是否总有一侧的光度偏差比前一拍变化超过 ${tol}。支持 ${changed} 次，反例 ${against} 次。试着移除观测再比较，检查是否另有原因。`]
+ ]
+};
+})();
+
+;
+(() => {
+'use strict';
+const {PI,sin,cos,abs,min,max,exp,sqrt,pow}=Math,TAU=2*PI;
+const blue='#64e3ff',rose='#ff9b98';
+const palettes=[['#3076ff','#33cdff','#a8f7ff'],['#c33784','#ff7757','#ffdda0']];
+function random(seed){
+ return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+}
+function layer(w,h){
+ const el=document.createElement('canvas');el.width=Math.round(w);el.height=Math.round(h);return el.getContext('2d')
+}
+function glow(c,x,y,r,color,opacity=1){
+ const g=c.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(.12,color+'b0');g.addColorStop(.42,color+'39');g.addColorStop(1,color+'00');
+ const a=c.globalAlpha;c.globalAlpha*=opacity;c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.globalAlpha=a
+}
+function star(c,x,y,r,color){
+ glow(c,x,y,r*3,color,.62);
+ c.save();c.translate(x,y);c.fillStyle='white';c.beginPath();
+ c.moveTo(-r,0);c.quadraticCurveTo(0,-r*.04,0,-r*1.26);
+ c.quadraticCurveTo(0,-r*.04,r,0);c.quadraticCurveTo(0,r*.04,0,r*1.26);
+ c.quadraticCurveTo(0,r*.04,-r,0);c.fill();c.restore()
+}
+function oval(c,x,y,r,b,angle,color,width=1,a=0,z=TAU){
+ c.beginPath();c.ellipse(x,y,r,r*b,angle,a,z);c.strokeStyle=color;c.lineWidth=width;c.stroke()
+}
+// Seeded, warped fractal noise, cached separately from the moving stars.
+function sky(w,h){
+ const W=min(980,Math.ceil(w)),H=min(690,Math.ceil(h)),c=layer(W,H),im=c.createImageData(W,H);
+ const rand=random(338),noise=Float32Array.from({length:65536},()=>rand()-.5);
+ const smooth=v=>v*v*(3-2*v);
+ function n(u,v){
+  const i=Math.floor(u),j=Math.floor(v),x=smooth(u-i),y=smooth(v-j),k=(i+256*j)&65535;
+  return (noise[k]*(1-x)+noise[k+1&65535]*x)*(1-y)+(noise[k+256&65535]*(1-x)+noise[k+257&65535]*x)*y
+ }
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+  const u=i/W,v=j/H,k=(i+j*W)*4,x=u*7,y=v*4;
+  const curl=n(x*1.3,y*1.3),bend=n(x+curl,y+2*curl);
+  let f=0;
+  for(let z=1;z<100;z*=2)f+=n(z*(x+bend*.58),z*(y+curl*.45))/z**.64;
+  const axis=v-.47-.12*sin(8*u+1.8)-.06*curl;
+  const tint=smooth(min(1,max(0,(u-.29)*2.5)));
+  const density=exp(-17*axis*axis)*(8+pow(max(0,f+.44),3)*33);
+  const d=im.data,grain=rand()*2.2;
+  d[k]=4+grain+density*(.44+tint*1.47);d[k+1]=7+grain+density*(.87-tint*.52);d[k+2]=18+grain+density*(1.92-tint*.67);d[k+3]=255
+ }
+ c.putImageData(im,0,0);c.globalCompositeOperation='lighter';
+ for(let i=0;i<W*H/115;i++){
+  const x=rand()*W,y=rand()*H,r=rand()**6,sz=.41+r*.96;
+  c.globalAlpha=.16+rand()*.8;c.fillStyle=rand()>.5?'#fff4ef':'#c2d4ff';c.fillRect(x,y,sz,sz);
+  if(r>.976&&rand()<.39)star(c,x,y,1.5+rand()*2.4,x<W*.5?blue:rose)
+ }
+ return c.canvas
+}
+// The far half of each inclined disk bends over the rim. The near half
+// sweeps in front of the central pocket of stars.
+function portal(index){
+ const rand=random(490+index),c=layer(1000,1000),R=300,[outer,mid,hot]=palettes[index];
+ c.translate(500,500);c.rotate(index?.29:-.29);
+ c.globalCompositeOperation='lighter';
+ glow(c,0,0,R*1.5,outer,.66);glow(c,0,0,R*.89,mid,.48);
+ for(let k=0;k<110;k++){
+  const rr=R*(.46+rand()*.88);
+  oval(c,0,0,rr,.38+rand()*.47,(rand()-.5)*1.9,outer+'37',.5+rand(),k,k+rand()*3)
+ }
+ for(let k=0;k<17500;k++){
+  const q=rand(),angle=k%3*TAU/3+q*5+rand()**1.6*1.4;
+  const r=R*(.42+q*.78+(rand()-.5)*.20),x=cos(angle)*r,y=sin(angle)*r*.76;
+  c.globalAlpha=(1-q)*.52;c.fillStyle=k%2?outer:mid;
+  const size=rand()**2*2+.36;c.fillRect(x,y,size,size)
+ }
+ c.globalAlpha=1;
+ const a=R*.477;
+ for(let i=0;i<5;i++)oval(c,0,0,a,1,0,[outer+'12',mid+'1b',mid+'42',hot+'77','#ffffff'][i],[.48,.23,.1,.038,.009][i]*R);
+ c.globalCompositeOperation='source-over';
+ const well=c.createRadialGradient(0,0,0,0,0,a);
+ well.addColorStop(0,'#100e2b');well.addColorStop(.74,'#030513');well.addColorStop(.9,'#0b0c1e');well.addColorStop(1,mid+'ca');
+ c.fillStyle=well;c.beginPath();c.arc(0,0,a-.9,0,TAU);c.fill();
+ c.globalCompositeOperation='lighter';
+ for(let i=0;i<2100;i++){
+  const r=a*rand()**.55,t=rand()*TAU;
+  c.fillStyle=i%3?mid+'95':'#ecf4ff';c.globalAlpha=rand()*.85;
+  c.fillRect(cos(t)*r,sin(t)*r,.5+rand()*1.3,1.4)
+ }
+ c.globalAlpha=1;
+ for(let i=0;i<78;i++){
+  const r=a*(.97+(rand()-.28)*.22),v=rand()*TAU;
+  oval(c,0,0,r,1,0,i%2?hot+'58':mid+'8a',rand()*1.8,v,v+.9*rand())
+ }
+ function project(r,t){
+  const x=r*cos(t),s=sin(t),bend=exp(-((x*x)/.184));
+  return [R*x,R*(s*.185*r+(s<0?-bend*.37:bend*.102))]
+ }
+ for(let i=0;i<620;i++){
+  const k=rand(),r=.51+k*.96,begin=rand()*TAU,length=rand()*(i<55?4.6:1.7);
+  const col=k<.32?hot:k<.64?mid:outer;
+  c.globalAlpha=pow(1-k,.95)*(.08+.47*rand());c.lineWidth=i<45?12:rand()*2+.28;
+  c.strokeStyle=col;c.beginPath();
+  for(let m=0;m<=40;m++){const p=project(r,begin+length*m/40);if(!m)c.moveTo(...p);else c.lineTo(...p)}
+  c.stroke()
+ }
+ for(let i=0;i<12300;i++){
+  const r=rand(),t=rand()*TAU,[x,y]=project(.52+1.02*r,t),sz=.42+rand()**4*2.11;
+  c.globalAlpha=(1-r)*rand();c.fillStyle=i%4?hot:'#fff';
+  c.fillRect(x,y+(rand()-.5)*R*.18*rand(),sz,sz)
+ }
+ c.globalAlpha=1;
+ glow(c,-R*.54,0,74,hot,.73);glow(c,R*.54,0,74,hot,.7);
+ return c.canvas
+}
+function frame(canvas){
+ const c=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight;
+ if(!w||!h)return null;
+ const k=min(2,window.devicePixelRatio||1);
+ if(canvas.width!==Math.round(w*k)||canvas.height!==Math.round(h*k)){
+  canvas.width=Math.round(w*k);canvas.height=Math.round(h*k)
+ }
+ c.setTransform(k,0,0,k,0,0);c.globalCompositeOperation='source-over';c.globalAlpha=1;
+ return {w,h,c}
+}
+class DreamView{
+ constructor(canvas){this.canvas=canvas}
+ draw(data,state,clock,flash){
+  const ctx=frame(this.canvas);if(!ctx)return;
+  const {w,h,c}=ctx;
+  if(!this.rings)this.rings=[portal(0),portal(1)];
+  if(w!==this.w||h!==this.h){
+   this.bg=sky(w,h);this.w=w;this.h=h
+  }
+  c.drawImage(this.bg,0,0,w,h);
+  const t=state.t,y=h*.453,R=min(w*.177,h*.327),span=w*.46,rand=random(139);
+  const sides=['A','B'],colors=[blue,rose];
+  c.globalCompositeOperation='lighter';
+  for(let i=0;i<120;i++){
+   const x=rand()*w,v=rand()*h,s=1+sin(i+clock*1.4);
+   c.globalAlpha=.35*s;c.fillStyle='#f2eeff';c.fillRect(x,v,1.65,1.65)
+  }
+  c.globalAlpha=1;
+  if(state.rules.echo){
+   const g=c.createLinearGradient(.27*w,0,.73*w,0);
+   g.addColorStop(0,blue);g.addColorStop(.5,'#c596ff');g.addColorStop(1,rose);
+   c.strokeStyle=g;
+   for(let i=0;i<62;i++){
+    const d=(i/61-.5)*R,dy=sin(i*.14+clock*.5)*R*.12;
+    c.globalAlpha=.055+rand()*.18;c.lineWidth=.35+rand()*.72;
+    c.beginPath();c.moveTo(.27*w,y);
+    c.bezierCurveTo(w*.41,y+dy+d*1.43,w*.59,y+dy-d*1.43,.73*w,y);c.stroke()
+   }
+   for(let i=0;i<220;i++){
+    const p=(rand()+clock*.12)%1;
+    const v=(rand()-.5)*R*sin(TAU*p)*.43+sin(clock*.9+2.6*p)*R*.08;
+    c.globalAlpha=.24+rand()*.76;c.fillStyle=i%4?'#f4dfff':'#fff';c.fillRect(.27*w+p*span,y+v,rand()*2.4,.94)
+   }
+   c.globalAlpha=1;
+   // Show each echo in transit during its five-beat journey.
+   for(const e of state.events){
+    if(t<e.t||(e.kind==='look'&&!state.rules.look))continue;
+    const u=(t-e.t)/5,d=Math.floor(u),p=(e.side==='A'?d%2===0:d%2!==0)?u-d:1-u+d;
+    const power=(e.kind==='look'?.72:1)*.8**d;
+    star(c,.27*w+span*p,y+R*.12*sin(p*TAU),R*.14*power,colors[e.side==='A'?0:1])
+   }
+  }
+  for(let i=0;i<2;i++){
+   const value=(i?data.b:data.a)[t],level=1-exp(-value/52),col=colors[i];
+   const r=R*(.88+.29*level),angle=i?.29:-.29;
+   c.save();c.translate(w*(i?.73:.27),y);
+   c.globalCompositeOperation='source-over';c.globalAlpha=min(1,.16+sqrt(value/16));
+   const sz=r*10/3;c.drawImage(this.rings[i],-sz*.5,-sz*.5,sz,sz);
+   c.globalCompositeOperation='lighter';
+   glow(c,0,0,r*.82,col,.66*level);
+   c.save();c.rotate(angle);
+   for(let j=0;j<210;j++){
+    const radial=.49+rand()*.85,q=rand()*TAU+clock*.41*(i?-1:1)/radial**1.5;
+    const x=radial*cos(q),v=sin(q)*radial*.19;
+    if(x*x+v*v<.24)continue;
+    const z=rand();
+    if(z>.978)star(c,x*r,v*r,r*.032,col);
+    else {c.fillStyle=z>.65?'#ffffff':col;c.fillRect(x*r,v*r,.5+z*1.45,.86)}
+   }
+   for(let j=0;j<10;j++){
+    const a=j*2.4+clock*(.23+j*.04)*(i?-1:1);
+    oval(c,0,0,r*(.48+.013*j),1,0,col+'77',.78,a,a+.6)
+   }
+   c.restore();
+   for(const f of data.causes[t]){
+    if(f.side!==sides[i])continue;
+    const id=f.source.id;
+    if(f.type==='look'||f.type==='ghost'||(f.type==='custom'&&state.custom.what==='star')){
+     const a=id*2.4+clock*.14+(f.type==='custom'?1:0),radius=r*(.68+.28*abs(sin(id*78)));
+     const x=cos(a)*radius,v=sin(a)*radius*.77;
+     if(f.type==='ghost'){
+      oval(c,x,v,max(3,r*.046),1,0,'#b9a3ff',1.5);glow(c,x,v,r*.18,'#cbb4ff',.48)
+     }else star(c,x,v,r*.114,'#ffd982')
+    }else if(f.value>1){
+     const reverse=f.type==='future',tint=reverse?'#e7b5ff':col;
+     const wave=(f.age+1)/12;
+     oval(c,0,0,r*(reverse?1.2-wave:.52+wave),1,0,tint+'69',.9);
+     star(c,0,0,r*min(.29,f.value/114),tint)
+    }
+   }
+   if(flash?.side===sides[i]){
+    const v=flash.age;
+    c.globalAlpha=1-v;oval(c,0,0,r*(.19+v*1.22),1,0,'#fff',1.3);glow(c,0,0,r*.81,col,.7)
+   }
+   c.restore()
+  }
+  c.globalCompositeOperation='source-over';
+  const shade=c.createLinearGradient(0,0,0,h);
+  for(const [p,v] of [[0,'e6'],[.21,'00'],[.63,'00'],[.8,'87'],[1,'ee']])shade.addColorStop(p,'#050815'+v);
+  c.fillStyle=shade;c.fillRect(0,0,w,h)
+ }
+}
+function xAxis(w){return {L:28,W:w-42}}
+function beatAt(canvas,clientX){
+ const {L,W}=xAxis(canvas.clientWidth);
+ return max(0,min(63,Math.round((clientX-canvas.getBoundingClientRect().left-L)/W*63)))
+}
+function timeline(canvas,data,state){
+ const ctx=frame(canvas);if(!ctx)return;
+ const {w,h,c}=ctx,{L,W}=xAxis(w),B=h-22,T=12,H=B-T,t=state.t;
+ const peak=Math.ceil(max(30,...data.a,...data.b,...data.baseA,...data.baseB)/30)*30;
+ const x=i=>L+i*W/63,y=v=>B-H*v/peak;
+ c.clearRect(0,0,w,h);c.font='11px Consolas,monospace';c.textBaseline='middle';
+ function line(a,b,u,v,col,l=1){
+  c.beginPath();c.moveTo(a,b);c.lineTo(u,v);c.strokeStyle=col;c.lineWidth=l;c.stroke()
+ }
+ c.fillStyle='#95a5bd';c.textAlign='right';
+ const n=H<76?1:3;
+ for(let j=0;j<=n;j++){
+  const v=j*peak/n;
+  c.setLineDash([3,4]);line(L,y(v),L+W,y(v),'#354156');c.fillText(String(v),L-6,y(v))
+ }
+ c.setLineDash([]);c.textAlign='center';
+ for(const i of (w<480?[0,16,32,48,63]:[0,8,16,24,32,40,48,56,63]))c.fillText(String(i),x(i),h-7);
+ for(const [j,arr] of [data.a,data.b,data.baseA,data.baseB].entries()){
+  const col=j%2?rose:blue,reference=j>1;
+  c.beginPath();arr.forEach((v,i)=>i?c.lineTo(x(i),y(v)):c.moveTo(x(i),y(v)));
+  c.setLineDash(reference?[4,4]:[]);c.strokeStyle=reference?col+'8a':col;c.lineWidth=reference?1.2:1.85;c.stroke();
+  if(!reference){
+   const g=c.createLinearGradient(0,T,0,B);g.addColorStop(0,col+'40');g.addColorStop(1,col+'03');
+   c.lineTo(x(63),B);c.lineTo(L,B);c.closePath();c.fillStyle=g;c.fill()
+  }
+ }
+ c.setLineDash([]);
+ for(const e of state.events){
+  const col=e.side==='A'?blue:rose,u=x(e.t);
+  line(u,T,u,B,col+'38');
+  if(e.kind==='look')oval(c,u,5,3,1,0,col,1.4);
+  else {c.fillStyle=col;c.beginPath();c.moveTo(u-4,2);c.lineTo(u+4,2);c.lineTo(u,9);c.fill()}
+ }
+ const X=x(t);
+ c.fillStyle='#080b181f';c.fillRect(X,T,L+W-X,H);line(X,0,X,B,'#f3eeffcc',1.35);
+ for(const [arr,col] of [[data.a,blue],[data.b,rose]]){
+  const Y=y(arr[t]);c.fillStyle=col;oval(c,X,Y,3.85,1,0,'#080b14',2);c.fill()
+ }
+ canvas.setAttribute('aria-valuenow',t)
+}
+globalThis.ParadoxView={DreamView,timeline,beatAt};
+
+})();
+
+;
+globalThis.installParadox=function(options){
+'use strict';
+const {icon,badge,names,palette,open,close,downloadCSV}=options;
+const $=id=>document.getElementById(id),dialog=$('dialog'),canvas=$('dreamSky'),chart=$('pChart');
+const {DreamView,timeline,beatAt}=ParadoxView,view=new DreamView(canvas);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const labels={pulse:'脉冲',look:'观测造星',echo:'跨界回声',future:'未来预兆',ghost:'真空记忆',custom:'自造法则'};
+const eventName=e=>`${e.side} ${e.kind==='look'?'观测':'脉冲'}`;
+const when={look:'观测',pulse:'脉冲'},where={same:'本宇宙',other:'另一宇宙',both:'两个宇宙'},what={flare:'闪耀',dark:'变暗',star:'诞生恒星'};
+const laws=[
+ ['future','clock','倒置因果','爆发前 8 拍，光就到了。'],
+ ['look','eye','观测创世','每看一眼，宇宙就多一颗恒星。'],
+ ['echo','paradox','互为梦境','每隔 5 拍，波动传入另一个宇宙。'],
+ ['ghost','ghost','真空记忆','抹去事件，仍在原处留下余光。'],
+ ['custom','star','自造法则','']
+];
+const initial=()=>({
+ t:8,side:'A',rules:{future:true,look:true,echo:true,ghost:true},
+ events:[{id:1,t:16,side:'A',kind:'pulse'},{id:2,t:24,side:'B',kind:'look'},
+         {id:3,t:35,side:'B',kind:'pulse'},{id:4,t:47,side:'A',kind:'look'}],
+ ghosts:[],next:5,custom:{on:false,when:'look',delta:-4,where:'other',what:'dark'}
+});
+const history=[];
+let state=initial(),data,active=false,running=!reduce,clock=0,elapsed=0,last=0,frame=0,flash=null,notice,details;
+const delayText=n=>!n?'同时':`${n<0?'前':'后'} ${Math.abs(n)} 拍`;
+const sentence=k=>`${when[k.when]}${delayText(k.delta)}，${where[k.where]}${what[k.what]}。`;
+const time=n=>String(n).padStart(2,'0');
+const signed=v=>(v>=0?'+':'')+v.toFixed(1);
+const enabled=k=>k==='custom'?state.custom.on:state.rules[k];
+function notify(str){
+ clearTimeout(notice);$('pNotice').hidden=!str;$('pNotice').textContent=str;
+ if(str)notice=setTimeout(()=>{$('pNotice').hidden=true},3200)
+}
+function renderControls(){
+ const run=$('pRun');
+ run.innerHTML=icon(running?'pause':'play');run.title=running?'暂停时间线':'播放时间线';run.setAttribute('aria-label',run.title);
+ $('pUndo').disabled=!history.length;
+ $('pFire').disabled=state.t>55;
+ $('pFire').title=state.t>55?'请回到第 55 拍或更早':`在第 ${state.t+8} 拍向 ${state.side} 发出脉冲`;
+ $('pLook').title=`现在观测 ${state.side} 宇宙`;
+ for(const b of $('pSides').children)b.setAttribute('aria-pressed',b.dataset.side===state.side)
+}
+function draw(){view.draw(data,state,clock,flash)}
+function topCauses(){
+ return data.causes[state.t].slice().sort((a,b)=>Math.abs(b.value)-Math.abs(a.value))
+}
+function read(){
+ const t=state.t;
+ $('beat').textContent=`第 ${time(t)} 拍`;
+ $('lumA').querySelector('b').textContent=data.a[t].toFixed(1);
+ $('lumB').querySelector('b').textContent=data.b[t].toFixed(1);
+ $('pEvents').textContent=`事件簿 · ${state.events.length}`;
+ const cause=topCauses()[0];
+ const note=cause?`${cause.side} ${labels[cause.type]} ${signed(cause.value)}　← 第 ${cause.source.t} 拍 ${eventName(cause.source)}`:
+ (t<=55?'此刻仅有背景光。试着在 8 拍后引爆。':'此刻仅有背景光。拖动时间线回溯。');
+ $('pExplain').innerHTML=`<span>第 ${time(t)} 拍</span><b>${note}</b>${icon('right')}`;
+ details=paradoxObservers(data,t);
+ details.forEach(([method,result],i)=>{
+  const el=$('pWho'+i);el.querySelector('small').textContent=method;el.querySelector('strong').textContent=result
+ });
+ renderControls();timeline(chart,data,state);draw()
+}
+function compute(){
+ data=ParadoxModel.simulate(state);
+ for(const [key] of laws)$('law-'+key).setAttribute('aria-checked',enabled(key));
+ $('pEdit').querySelector('small').textContent=sentence(state.custom);
+ read()
+}
+function stop(){running=false;elapsed=0;flash=null;notify('')}
+function change(fn,msg){
+ history.push(JSON.stringify(state));if(history.length>48)history.shift();
+ stop();fn();compute();
+ if(msg)notify(msg)
+}
+function seek(t){
+ stop();state.t=Math.max(0,Math.min(63,t));read()
+}
+function tick(ts){
+ if(!active)return;
+ frame=requestAnimationFrame(tick);
+ if(dialog.open||document.hidden||(!running&&!flash)){last=ts;return}
+ if(ts-last<33)return;
+ const dt=Math.min(.15,(ts-last)/1000);last=ts;
+ if(flash&&(flash.age+=dt*1.6)>=1)flash=null;
+ if(running){
+  if(!reduce)clock+=dt;
+  elapsed+=dt;
+  if(elapsed>=.83){
+   elapsed-=.83;state.t=(state.t+1)%64;read();return
+  }
+ }
+ if(!reduce)draw()
+}
+function zoom(){
+ const full=document.body.classList.toggle('dreamFull');
+ $('dreamZoom').innerHTML=icon(full?'shrink':'expand');
+ $('dreamZoom').setAttribute('aria-label',full?'还原双生宇宙':'放大双生宇宙')
+}
+function activate(on){
+ if(!on&&document.body.classList.contains('dreamFull'))zoom();
+ active=on;$('paradoxLab').hidden=!on;
+ if(frame)cancelAnimationFrame(frame);
+ if(!on){notify('');return}
+ compute();last=performance.now();frame=requestAnimationFrame(tick)
+}
+function create(kind,side=state.side){
+ const t=state.t+(kind==='pulse'?8:0);
+ if(t>63)return;
+ if(state.events.length>=32){notify('事件已满，请在事件簿里抹去一些事件');return}
+ const old=data.a[state.t]+data.b[state.t];
+ change(()=>{
+  state.side=side;state.events.push({t,side,kind,id:state.next++});
+  if(!reduce)flash={side,age:0}
+ });
+ const diff=data.a[state.t]+data.b[state.t]-old;
+ notify(`${kind==='look'?`观测了 ${side}`:`第 ${t} 拍将引爆 ${side}`} · 此刻总光度${Math.abs(diff)<.001?'不变':' '+signed(diff)}`)
+}
+$('pLook').onclick=()=>create('look');
+$('pFire').onclick=()=>create('pulse');
+canvas.onclick=e=>create('look',e.clientX-canvas.getBoundingClientRect().left<canvas.clientWidth/2?'A':'B');
+$('pSides').onclick=e=>{
+ const b=e.target.closest('button');if(b){state.side=b.dataset.side;renderControls()}
+};
+$('dreamZoom').onclick=zoom;
+$('pRun').onclick=()=>{running=!running;notify('');renderControls()};
+$('pRewind').onclick=()=>seek(0);
+$('pStep').onclick=()=>seek((state.t+1)%64);
+$('pUndo').onclick=()=>{
+ if(!history.length)return;
+ stop();state=JSON.parse(history.pop());compute();notify('已撤销上次改写')
+};
+$('pReset').onclick=()=>change(()=>{state=initial()},'已恢复初始法则和四个事件');
+function scrub(e){seek(beatAt(chart,e.clientX))}
+chart.onpointerdown=e=>{chart.setPointerCapture(e.pointerId);scrub(e)};
+chart.onpointermove=e=>{if(chart.hasPointerCapture(e.pointerId))scrub(e)};
+chart.onkeydown=e=>{
+ const t=state.t,keys={Home:0,End:63,ArrowLeft:t-1,ArrowRight:t+1,ArrowUp:t+1,ArrowDown:t-1};
+ if(Object.hasOwn(keys,e.key)){e.preventDefault();seek(keys[e.key])}
+};
+document.addEventListener('keydown',e=>{
+ if(!active||dialog.open)return;
+ if(e.key==='Escape'&&document.body.classList.contains('dreamFull'))zoom();
+ if(e.code==='Space'&&!['BUTTON','INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();$('pRun').click()}
+});
+new ResizeObserver(()=>{if(active)draw()}).observe(canvas);
+new ResizeObserver(()=>{if(active)timeline(chart,data,state)}).observe(chart);
+$('pLaws').innerHTML=laws.map(([key,symbol,title,description])=>{
+ const sw=`<button class="pSwitch" role="switch" aria-label="${title}" id="law-${key}"><i></i></button>`;
+ const copy=`<span class="pGlyph">${icon(symbol)}</span><span class="pText"><b>${title}${key==='custom'?` <em>编辑 ${icon('right')}</em>`:''}</b><small>${description}</small></span>`;
+ return `<div class="pLaw" data-key="${key}">${key==='custom'?`<button id="pEdit">${copy}</button>`:`<label for="law-${key}">${copy}</label>`}${sw}</div>`
+}).join('');
+for(const [key] of laws)$('law-'+key).onclick=()=>change(()=>{
+ if(key==='custom')state.custom.on=!state.custom.on;else state.rules[key]=!state.rules[key]
+});
+const pick=list=>list[Math.floor(Math.random()*list.length)];
+$('pDice').onclick=()=>change(()=>{
+ for(const k of Object.keys(state.rules))state.rules[k]=Math.random()>.42;
+ let k;
+ do{k={on:true,when:pick(Object.keys(when)),delta:pick([-12,-8,-5,-3,0,3,5,8]),where:pick(Object.keys(where)),what:pick(Object.keys(what))}}
+ while(sentence(k)===sentence(state.custom));
+ state.custom=k
+},'事件不变，已按新法则重算 64 拍');
+$('pEdit').onclick=()=>{
+ const k={...state.custom};
+ function field(id,label,list){
+  return `<label>${label}<select id="${id}">${Object.entries(list).map(([a,b])=>`<option value="${a}">${b}</option>`).join('')}</select></label>`
+ }
+ open('自造一条法则','star',`<div id="pPreview"></div>
+ <div id="pFields">${field('pWhen','触发事件',when)}${field('pWhere','作用范围',where)}${field('pWhat','发生什么',what)}</div>
+ <label class="pDelta">时间偏移 <input type="range" id="pDelta" min="-12" max="12" step="1" value="${k.delta}"><output id="pDelay"></output></label>
+ <p class="fine">向左拉，让结果先于原因出现。闪耀与变暗分别增加或减去 40 点光度，随后衰减。恒星从诞生那一拍起持续增加 12 点光度。只计算第 0 至 63 拍内的部分。</p>
+ <div class="btns"><button class="secondary" id="pCancel">取消</button><button class="gold" id="pApply">写入宇宙</button></div>`,518);
+ function preview(){$('pPreview').textContent=sentence(k);$('pDelay').textContent=delayText(k.delta)}
+ for(const [key,id] of [['when','pWhen'],['where','pWhere'],['what','pWhat'],['delta','pDelta']]){
+  $(id).value=k[key];$(id).oninput=()=>{k[key]=key==='delta'?Number($(id).value):$(id).value;preview()}
+ }
+ $('pCancel').onclick=close;
+ $('pApply').onclick=()=>{close();change(()=>{state.custom={...k,on:true}},sentence(k))};preview()
+};
+function eventBook(){
+ const list=[...state.events,...state.ghosts].sort((a,b)=>a.t-b.t||a.id-b.id);
+ const line=e=>{
+  const ghost=state.ghosts.includes(e);
+  return `<div class="pEntry"><button data-jump="${e.t}">第 ${time(e.t)} 拍</button><span>${eventName(e)}${ghost?' · 已抹去':''}</span><button data-remove="${e.id}">${ghost?'遗忘':'抹去'}</button></div>`
+ };
+ open('事件簿','log',`<p class="desc">点拍数跳到事件发生时。「抹去」会移除事件和它的回声。「遗忘」会连同真空中的余光一起删除。</p>
+ <div class="scroller">${list.map(line).join('')||'<p>现在没有事件。点击星海进行第一次观测。</p>'}</div>
+ <p class="fine">真空记忆${state.rules.ghost?'已开启':'已关闭，重新开启会唤回余光'}。保留最近 32 条抹除记录。</p>
+ <div class="btns"><button class="secondary" id="pClear" ${list.length?'':'disabled'}>清空事件和记忆</button><button class="gold" id="pBack">返回宇宙</button></div>`,480);
+ $('pBack').onclick=close;
+ $('pClear').onclick=()=>{close();change(()=>{state.events=[];state.ghosts=[];state.t=0},'事件和记忆已清空，可撤销')};
+ for(const b of $('body').querySelectorAll('[data-jump]'))b.onclick=()=>{close();seek(+b.dataset.jump)};
+ for(const b of $('body').querySelectorAll('[data-remove]'))b.onclick=()=>{
+  const id=+b.dataset.remove,ent=state.events.find(e=>e.id===id);
+  close();change(()=>{
+   if(ent){
+    state.events=state.events.filter(e=>e.id!==id);
+    state.ghosts=[...state.ghosts,ent].slice(-32)
+   }else state.ghosts=state.ghosts.filter(e=>e.id!==id)
+  },ent?(state.rules.ghost?`已抹去事件，第 ${ent.t} 拍起仍有余光`:'已抹去事件'):'真空已遗忘这次干预')
+ }
+}
+$('pEvents').onclick=eventBook;
+$('pExplain').onclick=()=>{
+ const causes=topCauses(),t=state.t;
+ const line=f=>`<div class="pEntry"><b>${f.side} ${labels[f.type]}</b><span>${signed(f.value)}</span><button data-at="${f.source.t}">第 ${f.source.t} 拍 · ${eventName(f.source)}</button></div>`;
+ open(`第 ${t} 拍的光从哪里来？`,'chart',`<p>光度　A ${data.a[t].toFixed(1)}　B ${data.b[t].toFixed(1)}</p>
+ <p class="fine">以下列出背景光之外的贡献，按绝对值排序。点击右侧的源事件可跳到对应时刻。</p>
+ <div class="scroller">${causes.map(line).join('')||'只有背景光。'}</div>
+ <p class="fine">光度最低为 0。你能看到完整因果关系，五位研究者只能看到截至这一拍的光度、常规对照和有效事件日程。</p>`,530);
+ for(const b of $('body').querySelectorAll('[data-at]'))b.onclick=()=>{close();seek(+b.dataset.at)}
+};
+$('pObservers').innerHTML=names.map((name,i)=>`<button id="pWho${i}" style="--tone:${palette[i]}">${badge(i)}<b>${name}</b><small></small><strong></strong>${icon('right')}</button>`).join('');
+names.forEach((name,i)=>$('pWho'+i).onclick=()=>{
+ const [method,result,text]=details[i];
+ open(`${name} · ${method}`,'group',`<div class="infohead" style="--tone:${palette[i]}">${badge(i)}<div><b>${result}</b><p class="fine">第 0 至 ${state.t} 拍</p></div></div>
+ <p>${text}</p><div class="line"></div><p class="fine">研究者知道有效事件的日程和截至当前的两组光度。自造法则、抹除记录、未来光度及因果明细对他们保密。所有判断均由本地算法生成。</p>`,480)
+});
+function save(){
+ const {events,ghosts,custom:k,rules:r}=state;
+ const ids=(list,t)=>list.filter(e=>e.t===t).map(e=>`${e.id} ${eventName(e)}`).join(' / ');
+ const table=[['拍','A光度','B光度','A对照','B对照','有效事件','抹除记录','倒置因果','观测创世','互为梦境','真空记忆','自造启用','自造内容','贡献及源事件编号']];
+ data.causes.forEach((list,t)=>table.push([t,data.a[t],data.b[t],data.baseA[t],data.baseB[t],ids(events,t),ids(ghosts,t),r.future,r.look,r.echo,r.ghost,k.on,sentence(k),
+  list.map(f=>`${f.side} ${labels[f.type]} ${f.value.toFixed(4)} #${f.source.id}`).join(' / ')]));
+ downloadCSV('Genesis-Paradox.csv',table)
+}
+function help(){
+ open('悖论宇宙 · 虚构实验','paradox',`<div class="noticebox">先试一次改写过去。点「恢复初始」，在第 8 拍关闭再开启「倒置因果」。第 16 拍才会发生的爆发，为什么现在就有了光？</div>
+ <h3>给宇宙一双眼睛</h3><p>点击左右星海，或选 A、B 后点「观测」。观测创世开启时，每次观测都产生一颗金色恒星，从这一拍起光度增加 12。点「8 拍后引爆」安排一次未来脉冲，最后 8 拍须先往回拖。每个宇宙共享一份最多 32 个有效事件的日程。</p>
+ <h3>从时间线追查原因</h3><p>实线画出双生宇宙的光度，虚线是同一日程下只保留背景和直接脉冲的对照。三角表示脉冲，圆圈表示观测。拖动图表回溯，或用方向键逐拍查看。点图表下方的读数，能追溯每一点额外的光。播完 64 拍会从头循环。</p>
+ <h3>让历史发生矛盾</h3><p>脉冲初始光度为 42。倒置因果会在它之前 8 拍产生强度为 25 的预兆。互为梦境会让脉冲和观测生成的恒星每隔 5 拍向对方传递回声，每次保留上一次的 64%。瞬时波动每 3 拍衰减至约 37%，持续 12 拍，预兆在脉冲发生时截止。</p>
+ <p>在「事件簿」里抹去一个事件。开启真空记忆后，它从原定时刻起留下 9 点余光，直到你让宇宙遗忘。自造法则只由日程中的事件触发。改写会重算整段历史，撤销可恢复上次改写之前的状态。</p>
+ <h3>虚构的边界</h3><p>这里的拍和光度都是故事中的单位。星海、光桥与星点帮助辨认效应，精确值请读时间线。五位研究者分析的是这个虚构模型的输出。切换实验保留进度，刷新会重置。</p>`,585)
+}
+return {activate,help,save}
+};
+
+;
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
+ paradox:'<path d="M12 12C6-1 1 7.4 1 12s5 13 11 0C18-1 23 7.4 23 12s-5 13-11 0Z" transform="rotate(-19 12 12) scale(.96)" />',
+ dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.01M12 12h.01M16 16h.01"/>',
+ star:'<path d="M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM19 2v6m-3-3h6"/>',
+ ghost:'<path d="M5 20V9a7 7 0 0 1 14 0v11l-4-3-3 4-3-4zM9 9v2m6-2v2"/>',
+ clock:'<path d="M5 6V2M5 6h4M5 6a9 9 0 1 1-2 7M12 7v5l4 2"/>',
  waves:'<path d="M3 7q4-4 9 0t9 0M3 12q4-4 9 0t9 0M3 17q4-4 9 0t9 0"/>',
  atom:'<ellipse rx="10.5" ry="4" cx="12" cy="12" transform="rotate(-40 12 12)"/><ellipse rx="10.5" ry="4" cx="12" cy="12" transform="rotate(40 12 12)"/><circle r="1.5" cx="12" cy="12" fill="currentColor"/>',
  tune:'<path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>',

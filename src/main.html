@@ -4,12 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b11">
-<title>造物主计划 · 引力实验室</title>
+<title>造物主计划 · 电子双缝</title>
 <style>/*css*/</style>
 </head>
 <body>
 <header class="mainbar">
  <div class="brand"><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6"><circle cx="25" cy="25" r="17.8" opacity=".88" stroke-dasharray="30 5 36 6 30 4" transform="rotate(-22 25 25)"/><ellipse cx="25" cy="25" rx="26.1" ry="8.1" transform="rotate(-38 25 25)"/></g><g fill="currentColor"><path d="M25 11 Q26 24 37 25 Q26 26 25 39 Q24 26 13 25 Q24 24 25 11Z"/><circle cx="35" cy="10" r="2.5"/></g></svg><div><h1>造物主计划</h1><span>PROJECT GENESIS</span></div></div>
+ <nav id="realms" aria-label="实验尺度">
+  <button data-realm="gravity"><i data-i="orbit"></i>星系引力</button>
+  <button data-realm="electron"><i data-i="waves"></i>电子双缝</button>
+  <button data-realm="proton"><i data-i="atom"></i>质子内部</button>
+ </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
  <div class="status"><span class="lamp"></span><span id="status">运行中</span><b class="clock" id="clock">T + 008</b></div>
@@ -17,8 +22,12 @@
  <button id="parallel" class="splitButton"><i data-i="branch"></i>平行宇宙</button>
  <button id="god" class="gold"><i data-i="eye"></i>上帝面板</button>
  </div>
+ <div id="microActions" hidden>
+  <button class="textbtn" id="microHelp" title="实验指南" aria-label="微观实验指南"><i data-i="guide"></i><span>实验指南</span></button>
+  <button class="gold" id="microSave"><i data-i="save"></i>导出 CSV</button>
+ </div>
 </header>
-<main>
+<main id="gravityLab">
  <section class="panel sky" id="sky">
   <canvas id="world" aria-label="可交互的四行星引力场"></canvas>
   <div class="fieldShade"></div>
@@ -49,6 +58,25 @@
  <section class="panel logs">
   <div class="heading"><h2><i data-i="log"></i>实验日志</h2><button class="smallbtn" id="all">查看全部<i data-i="right"></i></button></div>
   <div id="stream"></div>
+ </section>
+</main>
+<main id="microLab" hidden>
+ <section id="microScene" class="panel">
+  <canvas id="apparatus" aria-label="粒子实验动态示意"></canvas>
+  <div class="sceneHeading"><h2 id="microTitle"></h2><div id="microNote"></div></div>
+  <div class="sceneTools"><button id="overlayToggle" title="切换显示方式"></button><button class="sq" id="microZoom" aria-label="放大实验画面"><i data-i="expand"></i></button></div>
+  <div id="instrumentBar" class="playbar"></div>
+ </section>
+ <section class="panel" id="instruments"></section>
+ <section class="panel" id="observations">
+  <div id="measurementTitle" class="heading"></div>
+  <div id="chartLegend"></div>
+  <div class="plot" id="microPlot"><canvas id="spectrum" aria-label="实验数据图"></canvas><div id="sampleTip" hidden></div></div>
+  <div id="plotFooter"></div>
+ </section>
+ <section class="panel" id="research">
+  <div class="heading"><h2><i data-i="group"></i>研究团队</h2><span id="evidenceNote"></span></div>
+  <div id="takes"></div>
  </section>
 </main>
 <dialog id="dialog" aria-labelledby="dialogTitle">

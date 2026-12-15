@@ -2,6 +2,9 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
+ waves:'<path d="M3 7q4-4 9 0t9 0M3 12q4-4 9 0t9 0M3 17q4-4 9 0t9 0"/>',
+ atom:'<ellipse rx="10.5" ry="4" cx="12" cy="12" transform="rotate(-40 12 12)"/><ellipse rx="10.5" ry="4" cx="12" cy="12" transform="rotate(40 12 12)"/><circle r="1.5" cx="12" cy="12" fill="currentColor"/>',
+ tune:'<path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>',
  branch:'<path d="M4 12h5c4 0 3-7 7-7h5m-4-3 4 3-4 3M9 12c4 0 3 7 7 7h5m-4-3 4 3-4 3"/><circle cx="4" cy="12" r="1.6"/>',
  guide:'<path d="M12 6C9 3 5 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2v15"/>',
  eye:'<path d="M1.5 12S5 4.7 12 4.7 22.5 12 22.5 12 19 19.3 12 19.3 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.3"/>',
@@ -273,7 +276,7 @@ function advance(v){
 function run(ts){
  if(!lastFrame)lastFrame=ts;
  if(ts-lastFrame>=1000/32){
-  if(running&&!modal.open&&!document.hidden){
+   if(running&&!modal.open&&!document.hidden&&!$('gravityLab').hidden){
    advance(Math.min(120,ts-lastFrame)*speed/3000);cosmos.draw();if(focusPlanet>=0)planetInfo();
   }
   lastFrame=ts;
@@ -295,7 +298,7 @@ function zoom(){
 }
 $('expand').onclick=zoom;
 document.addEventListener('keydown',e=>{
- if(modal.open)return;
+ if(modal.open||$('gravityLab').hidden)return;
  if(e.key==='Escape'&&document.body.classList.contains('zoomed'))zoom();
  if(e.code==='Space'&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();$('play').click()}
 });
@@ -455,4 +458,5 @@ new ResizeObserver(()=>{cosmos.resize();drawPlot();stream()}).observe($('sky'));
 new ResizeObserver(()=>{drawPlot();stream()}).observe($('plot'));
 for(let j=0;j<12;j++)lab.step();
 cosmos.reset(lab.law);cosmos.resize();setZoom(1);prepLegend();render();requestAnimationFrame(run);
+installMicro({icon,open,close,downloadCSV,names,palette,badge});
 })();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b11">
-<title>造物主计划 · 引力实验室</title>
+<title>造物主计划 · 电子双缝</title>
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#080b11;--panel:#0f141e;--line:#242c39;--sub:#97a3b6;--lo:#8490a4;--muted:#657187;--fg:#ebf0fa;--gold:#f7c475;--amber:#e7b465;--mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;--pad:clamp(16px,1.5vw,30px);--gap:clamp(14px,1.2vw,22px);--mx:clamp(18px,2.05vw,40px);--bar:clamp(70px,8.5vh,86px);--r:16px}
 html{background:var(--bg);font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;color:var(--fg);font-size:14px;-webkit-font-smoothing:antialiased}
@@ -340,11 +340,200 @@ select{background:#1c2533;border:1px solid #364054;border-radius:8px;font-size:1
  .pTable td:first-child{padding-left:2px}.kinds em{font-size:12px}.pairGrid .kinds em{font-size:12px}
  .universeCard .muteline{font-size:10px}.cardLaw{font-size:13px}
 }
+
+#realms,#microActions,#chartLegend,.chartActions,.knob,.metrics,.markerBox,#takes,#instruments,#research,#plotFooter,#microNote{display:flex;align-items:center}
+body{--accent:#73dcff;--shade:#122a3a}
+body[data-realm=proton]{--accent:#bda6ff;--shade:#29243d}
+body[data-realm=gravity]{--accent:var(--gold);--shade:#322920}
+#realms{background:#0c111a;border:1px solid #273040;border-radius:11px;padding:4px;gap:4px}
+#realms button{font-size:14px;color:#a6b2c6;height:33px;gap:7px;padding:0 clamp(10px,1.02vw,22px);border-radius:7px}
+#realms button[aria-pressed=true]{background:var(--shade);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)}
+#realms button .ico{width:18px}
+#realms button:hover{color:#fff}
+#microActions{gap:22px}
+body[data-realm=gravity] #realms{margin-left:clamp(14px,2vw,36px)}
+#microLab h2 .ico{color:var(--accent)}
+#microScene{padding:0;background:#070b17;isolation:isolate}
+#apparatus{position:absolute;inset:0;width:100%;height:100%}
+#microNote{color:#a2b2c8;letter-spacing:.02em;font-size:12px;gap:7px;margin-top:6px}
+#microNote:before{content:'';border-radius:50%;width:5px;height:5px;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+#overlayToggle{height:34px;padding:0 11px;border-radius:9px;font-size:12px;color:#c6d8ea}
+#overlayToggle .ico{width:16px}
+#instrumentBar .barText{padding:0 10px;font-size:13px;height:31px;border:1px solid #364258;border-radius:7px}
+#instrumentBar .barText:hover,#instrumentBar .barText.on{color:var(--accent);border-color:var(--accent)}
+#instrumentBar .segments button{font:14px var(--mono);padding:7px 9px}
+#instrumentBar .segments button.on,#instruments .segments button.on{color:var(--accent);background:var(--shade)}
+#instrumentBar .play{color:#0e2031;background:var(--accent)}
+#instrumentBar .play:hover{background:var(--accent)}
+.microFull{overflow:hidden}
+.microFull #microScene{position:fixed;inset:0;z-index:100;border-radius:0}
+#instruments,#research{flex-direction:column;align-items:stretch}
+#instruments{justify-content:space-between;gap:6px}
+#instruments b{font-weight:500;font-size:14px;color:#d7e1f1}
+#instruments .segments{background:#0a0f18;border:1px solid #263040;padding:3px;border-radius:8px}
+#instruments .segments button{font-size:13px;padding:5px 12px}
+.metrics{padding:13px 0 15px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.metrics>div{flex:1;min-width:0;padding-left:4.1%;border-left:1px solid #2a3342}
+.metrics>div:first-child{border:0;padding-left:0}
+.metrics small{display:block;font-size:12px;line-height:1.4;color:var(--sub);margin-bottom:6px}
+#instruments .metrics b{font:600 clamp(16px,1.25vw,25px) var(--mono);white-space:nowrap;color:#e5ecf7}
+#instruments .metrics div:first-child b{color:var(--accent)}
+.knob{gap:12px;font-size:13.5px;color:#c3cfe1;min-height:24px}
+.knob span{width:86px;flex:none}
+.knob input[type=range]{height:18px;min-width:0;accent-color:var(--accent);cursor:ew-resize;margin:0}
+.knob output{width:70px;text-align:right;font:600 14px var(--mono);color:#e8effc;flex:none}
+.knob:has(:disabled){opacity:.46}
+.markerBox{display:flex;flex-direction:column;align-items:stretch;gap:12px;background:#0a111d;border:1px solid #27364a;padding:11px 13px;border-radius:11px}
+#instruments .markerBox .knob span{color:var(--accent);font-size:13px}
+#instruments .markerBox .segments button{font-size:12px;padding:5px 9px}
+#visibility{font:14px var(--mono);color:var(--accent)}
+#instruments .markerBox .segments{border:0;background:none;padding:0}
+#instruments .markerBox .segments button.on{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)}
+#instruments .markerBox.protonBox{gap:8px;padding:10px 12px}
+#layers button{flex:1}
+#matter{font-size:12px;color:#afbed4;line-height:1.6;min-height:38px}
+#chartLegend{gap:18px;font-size:12px;color:#a4b3ca;margin:13px 0 6px}
+#chartLegend span{display:flex;gap:7px;align-items:center}
+#chartLegend small{margin-left:auto;font:12px var(--mono)}
+#chartLegend span:before{content:'';width:14px;height:3px;border-radius:2px;background:var(--tone)}
+body[data-realm=proton] #chartLegend span:before{width:7px;height:7px;border-radius:50%}
+#observations{padding-bottom:14px}
+.chartActions{gap:16px}
+.compareBtn{color:var(--accent);border-radius:7px;background:var(--shade);border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);font-size:13px;padding:5px 12px}
+#microPlot{min-height:70px}
+#spectrum{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+#sampleTip{position:absolute;padding:9px 13px;border-radius:9px;font:12px/1.7 var(--mono);background:#0b1320f2;border:1px solid #39475b;pointer-events:none;color:#becbdf}
+#plotFooter,#evidenceNote{font-size:12px;color:#8e9db5}
+#plotFooter{margin-top:9px;line-height:1.5}
+#research{padding-bottom:8px}
+#takes{flex:1;flex-direction:column;align-items:stretch;margin-top:8px}
+#takes button{flex:1;position:relative;display:grid;grid-template-columns:auto minmax(50px,.8fr) 1fr 1.1fr 14px;border-top:1px solid #222c3a;gap:10px;text-align:left;font-size:14px;min-height:0}
+#takes button:first-child{border-top:none}
+#takes button:hover{background:#ffffff06}
+#takes .avatar{width:clamp(24px,3.38vh,38px);border:0;border-radius:7px}
+#takes button>.ico{width:14px;height:14px;color:#748199}
+#takes .microMethod{color:var(--sub);font-size:13px}
+#takes .conclusion{color:var(--tone);font:600 14px var(--mono);text-align:right}
+.events tbody tr{cursor:pointer}
+.events tbody tr:hover{background:var(--shade)}
+.events button,.fine a{color:var(--accent)}
+@media(min-width:941px) and (max-height:815px){
+ #instruments{gap:4px;padding-top:13px;padding-bottom:13px}
+ .metrics{padding:9px 0 10px}.metrics small{margin-bottom:3px}
+ .knob{min-height:21px;font-size:13px}
+ .markerBox{padding:8px 10px;gap:6px}
+ #instruments .markerBox.protonBox{padding:7px 10px;gap:5px}
+ #instruments .segments button{padding-top:4px;padding-bottom:4px}
+ #takes{margin-top:4px}#takes button{font-size:13px}
+ #chartLegend{margin:7px 0 3px}#plotFooter{margin-top:5px}
+}
+@media(max-width:1210px){
+ #realms button{padding:0 10px;font-size:13px}
+ body[data-realm=gravity] #realms .ico{display:none}
+ body[data-realm=gravity] .barRight{gap:11px}
+ body[data-realm=gravity] .textbtn span{display:none}
+ #instruments .markerBox .segments button{padding:5px 6px}
+ #takes button{gap:6px;font-size:13px}
+ #takes .conclusion{font-size:13px}
+}
+@media(max-width:1050px){
+ body[data-realm=gravity] .status .clock{padding-right:0;border:0}
+ body[data-realm=gravity] #status,body[data-realm=gravity] .lamp{display:none}
+ .knob{gap:8px}.knob span{width:84px}
+}
+@media(max-width:940px){
+ #microLab{grid-template-rows:clamp(350px,55vw,468px) 399px 280px}
+ #microScene,#observations{grid-column:1/-1}
+ #instruments{grid-column:1;grid-row:2}
+ #research{grid-column:2;grid-row:2}
+ #microActions{gap:11px}
+ #realms .ico{display:none}
+ #instruments{gap:4px}
+ #takes button{grid-template-columns:30px 1fr 1.4fr 12px;grid-template-rows:auto auto;column-gap:9px;row-gap:3px;align-content:center}
+ #takes .avatar{grid-row:1/3;width:30px}
+ #takes b{grid-column:2;grid-row:1}
+ #takes .microMethod{font-size:12px;grid-column:2;grid-row:2}
+ #takes .conclusion{grid-column:3;grid-row:1/3}
+ #takes button>.ico{grid-column:4;grid-row:1/3}
+ .metrics{padding:10px 0}
+ .markerBox{gap:7px}
+}
+@media(max-width:940px){
+ :root{--bar:112px}
+ .mainbar{position:relative;padding-bottom:49px}
+ #realms,body[data-realm=gravity] #realms{position:absolute;left:var(--mx);right:var(--mx);bottom:9px;margin:0}
+ #realms button{flex:1;height:29px}
+ #realms .ico,body[data-realm=gravity] #realms .ico{display:block}
+ .mainbar h1{font-size:18px}.brand>svg{width:37px;height:37px}
+ .brand span{font-size:8px}
+ .brand{gap:8px}
+ .barRight .status .lamp,.barRight .status #status{display:inline}
+ #instruments .markerBox .segments button{padding:5px}
+}
+@media(max-width:765px){
+ #microLab{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(305px,69vw,432px) 406px 269px 285px}
+ #microLab>section{grid-column:1;grid-row:auto}
+ #microActions .gold{height:34px;font-size:12px}
+ .sceneTools button#overlayToggle{font-size:11px;gap:3px;padding:0 7px;height:31px}
+ #microNote{font-size:11px;margin-top:4px}
+ #instrumentBar{gap:6px;max-width:98%;padding:5px 7px}
+ #instrumentBar .segments button{padding:7px 6px;font-size:12px}
+ #instrumentBar .barText{padding:0 8px}
+ #instruments .markerBox .segments button{padding:5px 8px}
+ #microZoom .ico{width:15px}
+ #chartLegend{margin:10px 0 4px;gap:12px}
+ #plotFooter{font-size:11px}
+ #takes button{grid-template-columns:25px .85fr 1fr 1.2fr 14px;grid-template-rows:auto;gap:7px}
+ #takes button>*{grid-column:auto!important;grid-row:auto!important}
+ #takes .avatar{width:24px}
+ #evidenceNote{font-size:11px}
+ .chartActions{gap:9px}.chartActions button{font-size:12px}
+}
+@media(max-width:520px){
+ .sceneHeading h2,#microLab .heading h2{font-size:15px;gap:7px}
+ .sceneHeading h2 .ico,#microLab .heading h2 .ico{width:18px}
+ #instrumentBar{gap:4px;padding:5px 6px}
+ #instrumentBar .sq{width:27px;height:29px}
+ #instrumentBar .play{width:32px;height:32px}
+ #instrumentBar .sep{margin:0 2px}
+ #instrumentBar .barText{font-size:12px;padding:0 7px}
+ #chartLegend{gap:10px;font-size:11px}
+ #chartLegend small{font-size:10px}
+ #chartLegend span{gap:5px}
+ #takes .microMethod{font-size:11px}
+ #realms button{font-size:12px;gap:5px;padding:0 4px}
+ #realms .ico{width:15px}
+ #instruments .markerBox .segments button{padding:5px 6px}
+ #microActions .textbtn span{display:none}
+ #microActions{gap:7px}
+ #microActions .gold{padding:0 10px}
+}
+@media(max-width:376px){
+ #chartLegend{gap:7px;font-size:10px}
+ #instrumentBar .barText{padding:0 4px;font-size:11px}
+ #instrumentBar .segments button{padding:7px 4px;font-size:11px}
+ #instrumentBar{gap:3px}
+ #instruments .metrics b{font-size:14px}
+ #instruments .markerBox .segments button{font-size:11px}
+ #takes button{gap:3px;font-size:12px}
+ #takes .conclusion{font-size:12px}
+ .markerBox{padding:8px}
+ .knob span{width:80px}
+ .knob output{width:56px;font-size:13px}
+ #realms button{gap:4px}
+ #overlayToggle svg{display:none}
+ #plotFooter{font-size:10px}
+}
 </style>
 </head>
 <body>
 <header class="mainbar">
  <div class="brand"><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6"><circle cx="25" cy="25" r="17.8" opacity=".88" stroke-dasharray="30 5 36 6 30 4" transform="rotate(-22 25 25)"/><ellipse cx="25" cy="25" rx="26.1" ry="8.1" transform="rotate(-38 25 25)"/></g><g fill="currentColor"><path d="M25 11 Q26 24 37 25 Q26 26 25 39 Q24 26 13 25 Q24 24 25 11Z"/><circle cx="35" cy="10" r="2.5"/></g></svg><div><h1>造物主计划</h1><span>PROJECT GENESIS</span></div></div>
+ <nav id="realms" aria-label="实验尺度">
+  <button data-realm="gravity"><i data-i="orbit"></i>星系引力</button>
+  <button data-realm="electron"><i data-i="waves"></i>电子双缝</button>
+  <button data-realm="proton"><i data-i="atom"></i>质子内部</button>
+ </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
  <div class="status"><span class="lamp"></span><span id="status">运行中</span><b class="clock" id="clock">T + 008</b></div>
@@ -352,8 +541,12 @@ select{background:#1c2533;border:1px solid #364054;border-radius:8px;font-size:1
  <button id="parallel" class="splitButton"><i data-i="branch"></i>平行宇宙</button>
  <button id="god" class="gold"><i data-i="eye"></i>上帝面板</button>
  </div>
+ <div id="microActions" hidden>
+  <button class="textbtn" id="microHelp" title="实验指南" aria-label="微观实验指南"><i data-i="guide"></i><span>实验指南</span></button>
+  <button class="gold" id="microSave"><i data-i="save"></i>导出 CSV</button>
+ </div>
 </header>
-<main>
+<main id="gravityLab">
  <section class="panel sky" id="sky">
   <canvas id="world" aria-label="可交互的四行星引力场"></canvas>
   <div class="fieldShade"></div>
@@ -384,6 +577,25 @@ select{background:#1c2533;border:1px solid #364054;border-radius:8px;font-size:1
  <section class="panel logs">
   <div class="heading"><h2><i data-i="log"></i>实验日志</h2><button class="smallbtn" id="all">查看全部<i data-i="right"></i></button></div>
   <div id="stream"></div>
+ </section>
+</main>
+<main id="microLab" hidden>
+ <section id="microScene" class="panel">
+  <canvas id="apparatus" aria-label="粒子实验动态示意"></canvas>
+  <div class="sceneHeading"><h2 id="microTitle"></h2><div id="microNote"></div></div>
+  <div class="sceneTools"><button id="overlayToggle" title="切换显示方式"></button><button class="sq" id="microZoom" aria-label="放大实验画面"><i data-i="expand"></i></button></div>
+  <div id="instrumentBar" class="playbar"></div>
+ </section>
+ <section class="panel" id="instruments"></section>
+ <section class="panel" id="observations">
+  <div id="measurementTitle" class="heading"></div>
+  <div id="chartLegend"></div>
+  <div class="plot" id="microPlot"><canvas id="spectrum" aria-label="实验数据图"></canvas><div id="sampleTip" hidden></div></div>
+  <div id="plotFooter"></div>
+ </section>
+ <section class="panel" id="research">
+  <div class="heading"><h2><i data-i="group"></i>研究团队</h2><span id="evidenceNote"></span></div>
+  <div id="takes"></div>
  </section>
 </main>
 <dialog id="dialog" aria-labelledby="dialogTitle">
@@ -1262,10 +1474,925 @@ globalThis.GenesisParallel = function({lab,open,icon,fmt,eq,kindName,kindChoices
 };
 
 ;
+(() => {
+  'use strict';
+
+  const bins = 301;
+  const M = 0.93827208943;           // proton rest energy, GeV
+  const hbarc = 0.1973269804;        // GeV fm
+  const threshold = M + 0.1349768;  // lightest p + neutral pion final state, GeV
+  const minTheta = 3 * Math.PI / 180, maxTheta = 130 * Math.PI / 180;
+  const minX = .05;
+
+  function check(name, value, min, max) {
+    if (!Number.isFinite(value) || value < min || value > max) {
+      throw new RangeError(name + ' must be finite and in [' + min + ', ' + max + ']');
+    }
+  }
+
+  // Separate deterministic streams for the screen and each event scan.
+  function random(seed) {
+    if (!Number.isSafeInteger(seed)) throw new TypeError('Expected an integer seed');
+    let state = seed >>> 0;
+    return () => {
+      state = (state + 0x6D2B79F5) >>> 0;
+      let k = Math.imul(state ^ (state >>> 15), state | 1);
+      k ^= k + Math.imul(k ^ (k >>> 7), k | 61);
+      return ((k ^ (k >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Conditional distribution of detected electrons on a 12 mm screen 1 m
+  // downstream. Intensities are normalized separately, not absolute fluxes.
+  function distribution({
+    energy = 100, spacing = 100, width = 20, visibility = 1, phase = 0, slits = 'both'
+  } = {}) {
+    check('energy', energy, 20, 500);
+    check('spacing', spacing, 60, 200);
+    check('width', width, 8, 50);
+    check('visibility', visibility, 0, 1);
+    if (!Number.isFinite(phase)) throw new RangeError('Expected a finite phase in radians');
+    if (slits !== 'both' && slits !== 'single') throw new RangeError('Unknown slit setting');
+    const lambda = 1.22643 / Math.sqrt(energy); // nm, nonrelativistic electron
+    const fringe = 1000 * lambda / spacing;    // mm, paraxial two-slit spacing
+    const coherence = slits === 'both' ? visibility : 0;
+    const pdf = new Array(bins);
+    let total = 0;
+    for (let i = 0; i < bins; i++) {
+      const x = (i + .5) / bins * 12 - 6;
+      const u = Math.PI * Math.sin(Math.atan(x / 1000)) / lambda;
+      const alpha = width * u;
+      const envelope = alpha === 0 ? 1 : (Math.sin(alpha) / alpha) ** 2;
+      pdf[i] = envelope * (1 + coherence * Math.cos(2 * spacing * u + phase));
+      total += pdf[i];
+    }
+    for (let i = 0; i < bins; i++) pdf[i] /= total;
+    return { pdf, lambda, fringe };
+  }
+
+  function sampler(pdf, seed = 42) {
+    if (!pdf || !pdf.length) throw new RangeError('Empty probability array');
+    const rand = random(seed), cdf = new Float64Array(pdf.length);
+    let total = 0;
+    for (let i = 0; i < pdf.length; i++) {
+      if (!(pdf[i] >= 0) || !Number.isFinite(pdf[i])) throw new RangeError('Invalid probability');
+      cdf[i] = total += pdf[i];
+    }
+    if (!(total > 0) || !Number.isFinite(total)) throw new RangeError('Invalid total probability');
+    return () => {
+      const target = rand() * total;
+      let lo = 0, hi = cdf.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >>> 1;
+        if (target < cdf[mid]) hi = mid;
+        else lo = mid + 1;
+      }
+      // Vertical spread is illustrative, independent of the 1D diffraction law.
+      return { x:(lo + rand()) / cdf.length, y:(rand() + rand() + rand() + rand()) / 4, bin:lo };
+    };
+  }
+
+  // Rest-frame e-p kinematics, neglecting electron mass. For x below 1 and
+  // W < threshold this is a formal kinematic point, not a hadron-production event.
+  function scatter({ E, theta, x }) {
+    check('E', E, 2, 80);
+    check('theta', theta, minTheta, maxTheta);
+    check('x', x, minX, 1);
+    const ratio = 2 * E * Math.sin(theta / 2) ** 2 / (M * x);
+    const Ep = E / (1 + ratio);
+    const nu = Ep * ratio;
+    const q2 = 2 * M * x * nu;
+    const W = Math.sqrt(M * M + 2 * M * nu * (1 - x));
+    return { E, Ep, theta, q2, x, W, resolution:hbarc / Math.sqrt(q2), elastic:x === 1, nu, y:nu / E };
+  }
+
+  // Synthetic stratified examples, NOT a cross section or event-rate model.
+  // Cycle through elastic, pion threshold <= W < 2, and W >= 2 GeV.
+  // For the last stratum require Q² >= 1 GeV² if the beam permits it.
+  function scan(E, seed = 42, count = 300) {
+    check('E', E, 2, 80);
+    if (!Number.isSafeInteger(count) || count < 0) throw new RangeError('Invalid event count');
+    const rand = random(seed);
+    const S = 2 * M * E;
+    // A = 4 E² sin²(θ/2), D = W² - M²; Q² = A(S-D)/(S+A).
+    const minA = (2 * E * Math.sin(minTheta / 2)) ** 2;
+    const maxA = (2 * E * Math.sin(maxTheta / 2)) ** 2;
+    const pionD = threshold ** 2 - M ** 2, highD = 4 - M ** 2;
+    const disA = S > highD + 1 ? S / (S - highD - 1) : Infinity;
+    return Array.from({length:count}, (_, i) => {
+      const elastic = i % 3 === 0, high = i % 3 === 2;
+      const dis = high && disA < maxA;
+      const floor = elastic ? 0 : high ? highD : pionD;
+      // Solve the lower bounds on A before drawing an angle. This avoids
+      // rejected events and unbounded retries near the low-energy boundary.
+      const lower = Math.max(minA, floor * minX / (1 - minX - floor / S), dis ? disA : 0);
+      const A = lower * (maxA / lower) ** rand();
+      const theta = Math.max(minTheta, Math.min(maxTheta, 2 * Math.asin(Math.sqrt(A) / (2 * E))));
+      if (elastic) return scatter({ E, theta, x:1 });
+      const upper = Math.min(A * (1 - minX) / (minX + A / S),
+        high ? Infinity : highD, dis ? S - 1 - S / A : Infinity);
+      const D = floor + (upper - floor) * rand();
+      const q2 = A * (S - D) / (S + A);
+      return scatter({ E, theta, x:Math.max(minX, q2 / (D + q2)) });
+    });
+  }
+
+  globalThis.MicroPhysics = Object.freeze({ bins, M, hbarc, threshold, distribution, sampler, scatter, scan });
+})();
+
+;
+(() => {
+'use strict';
+const {distribution,M,bins,threshold,hbarc}=MicroPhysics;
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const clamp=v=>Math.min(1,Math.max(0,v));
+const f=v=>v.toFixed(2);
+function histogram(hits){
+ const counts=new Array(bins).fill(0);
+ for(const z of hits)counts[z.bin]++;
+ return counts
+}
+// Geometry and known phase only. None of these estimators receives the marker setting.
+function estimate({energy,spacing,width,phase,slits},hits){
+ const labels=['矩估计','反驳检验','后验均值','近期拟合','四态证据'];
+ if(slits==='single'||hits.length<12)return labels.map((name,i)=>[name,slits==='single'?'不可辨识':'等待样本',slits==='single'?'单缝没有两条可干涉的路径。仅从屏上落点也无法区分单缝和两缝完全去相干。':'至少积累 12 个落点，再估计条纹可见度。']);
+ const {pdf:p,lambda}=distribution({energy,spacing,width,phase,slits,visibility:0});
+ const t=p.map((_,i)=>Math.cos(2*Math.PI*spacing*Math.sin(Math.atan(((i+.5)/bins*12-6)/1000))/lambda+phase));
+ const m=sum(p.map((a,i)=>a*t[i])),m2=sum(p.map((a,i)=>a*t[i]**2));
+ const n=hits.length,counts=histogram(hits),recent=histogram(hits.slice(-256));
+ const a=sum(t.map((v,i)=>v*counts[i]))/n;
+ const moment=clamp((a-m)/Math.max(1e-10,m2-a*m));
+ const ls=[],lr=[];
+ for(let k=0;k<=100;k++){
+  const v=k/100;let s=0,r=0;
+  for(let i=0;i<bins;i++)if(counts[i]){
+   const log=Math.log(Math.max(1e-15,1+v*t[i]))-Math.log1p(v*m);
+   s+=counts[i]*log;r+=recent[i]*log
+  }
+  ls.push(s);lr.push(r)
+ }
+ const best=Math.max(...ls),match=ls.map((s,i)=>best-s<2?i/100:null).filter(x=>x!==null);
+ const w=ls.map(z=>Math.exp(z-best)),mean=sum(w.map((z,i)=>i*z))/(100*sum(w));
+ const short=lr.indexOf(Math.max(...lr))/100;
+ // Score independent blocks for strong fringes vs. no fringes.
+ let plus=0,minus=0;
+ for(let j=0;j+128<=n;j+=128){
+  let odds=0;
+  for(let k=j;k<j+128;k++)odds+=Math.log1p(.8*t[hits[k].bin])-Math.log1p(.8*m);
+  if(odds>3)plus++;if(odds< -3)minus++
+ }
+ const verdict=plus?(minus?'证据冲突':'支持强干涉'):(minus?'倾向无干涉':'证据不足');
+ return [
+  [labels[0],'V ≈ '+f(moment),'由落点的平均相位余弦反推干涉可见度 V。已校正单缝包络的贡献，并将估计限制在 0 到 1。'],
+  [labels[1],f(match[0])+'–'+f(match.at(-1)),'保留对数似然比最佳候选低不到 2 的 V 值。这里显示未被排除的范围，并非严格的置信区间。'],
+  [labels[2],'V ≈ '+f(mean),'把 0 到 1 等分为 101 个候选可见度，赋予相同先验，再根据整组落点的似然计算后验均值。'],
+  [labels[3],'V ≈ '+f(short),'只取最后 '+Math.min(256,n)+' 个落点，选择对数似然最大的 V。少量样本会使结果波动。'],
+  [labels[4],verdict,`每 128 个落点比较 V = 0.8 和 V = 0 两个具体假说。对数似然差超过 ±3 才分别记录。支持前者 ${plus} 组，支持后者 ${minus} 组。两者都出现就保留冲突。这是演示判据，不能由此断定电子具体经过了哪条缝。`]
+ ];
+}
+function category(z){
+ if(z.elastic)return '弹性散射';
+ if(z.W<threshold)return '未达阈值';
+ if(z.W>=2&&z.q2>=1)return '深度非弹性';
+ if(z.W<2)return '低 W 非弹性';
+ return '低 Q² 非弹性'
+}
+function reconstruct(E,theta,Ep){
+ const q2=4*E*Ep*Math.sin(theta/2)**2,nu=E-Ep;
+ return {q2,nu,x:q2/(2*M*nu),W:Math.sqrt(Math.max(0,M*M+2*M*nu-q2)),resolution:hbarc/Math.sqrt(q2)}
+}
+function proton({E,Ep,theta}){
+ const obs=reconstruct(E,theta,Ep),elastic=E/(1+2*E/M*Math.sin(theta/2)**2);
+ const bands=[-.02,.02].map(d=>reconstruct(E,theta,Math.min(elastic,Ep*(1+d))));
+ const low=bands[0].q2>=1,high=bands[1].W>=2;
+ const det=Ep*.02;
+ const like=z=>Math.exp(-.5*((Ep-z)/det)**2);
+ let alt=0,nAlt=0;
+ for(let j=0;j<95;j++){
+  const x=.05+.01*j,ep=E/(1+2*E/(M*x)*Math.sin(theta/2)**2);
+  if(reconstruct(E,theta,ep).W>=threshold){alt+=like(ep);nAlt++}
+ }
+ const post=like(elastic)/(like(elastic)+alt/Math.max(1,nAlt));
+ return [
+  ['动量转移','Q² '+f(obs.q2),`由出射电子反推 Q² = 4EE′ sin²(θ/2) = ${f(obs.q2)} GeV²。对应特征长度 ℏc/√Q² 约 ${obs.resolution.toFixed(4)} fm。`],
+  ['弹性检验',Math.abs(Ep-elastic)<1e-7?'符合弹性':'偏离弹性',`若质子保持完整，出射能量应为 ${elastic.toFixed(4)} GeV。当前 E′ 为 ${Ep.toFixed(4)} GeV。这里对比理想运动学数值。`],
+  ['弹性后验',!Number.isFinite(post)||!nAlt?'候选不足':(post*100).toFixed(1)+'%','示例模型假定两类先验各半，出射能量读数的高斯标准差为该读数的 2%。非弹性一侧等权取能产生新强子的 x 网格。此数值依赖人为先验，不代表实际碰撞概率。'],
+  ['读数敏感性',f(bands[0].x)+'–'+f(bands[1].x),'固定入射能量和角度，将出射能量上下扰动 2%，限制在弹性上界以内，反推 x 的区间。'],
+  ['深散射判据',low&&high?'稳定达标':obs.q2>=1&&obs.W>=2?'边界待核':'证据不足','把 Q² ≥ 1 GeV² 和 W ≥ 2 GeV 作为本实验的教学筛选条件。若 E′ 改变 ±2% 后仍满足两项，才记作稳定达标。单次事件无法确定击中了哪一种夸克。']
+ ]
+}
+globalThis.MicroAnalysis={histogram,estimate,category,reconstruct,proton};
+
+})();
+
+;
+(() => {
+'use strict';
+const {cos,sin,sqrt,PI,max,min,exp,abs}=Math,T=PI*2;
+const blue='#62dcff',cold='#a191ff',gold='#ffc266',pink='#ff7596';
+function rng(seed=7){return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)}
+function layer(w,h){const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);return c.getContext('2d')}
+function path(c,pts,col,weight=1,fill=false){
+ c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));
+ if(fill){c.closePath();c.fillStyle=col;c.fill()}else{c.strokeStyle=col;c.lineWidth=weight;c.stroke()}
+}
+function line(c,a,b,col,width){path(c,[a,b],col,width)}
+function orb(c,x,y,r,fill){c.beginPath();c.arc(x,y,r,0,T);c.fillStyle=fill;c.fill()}
+function ring(c,x,y,r,color,width=1,b=1,rot=0,s=0,e=T){
+ c.beginPath();c.ellipse(x,y,r,r*b,rot,s,e);c.strokeStyle=color;c.lineWidth=width;c.stroke();
+}
+function mist(c,x,y,r,color,p=.5){
+ c.save();c.globalCompositeOperation='lighter';c.globalAlpha*=p;
+ const g=c.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(.25,color+'78');g.addColorStop(.6,color+'20');g.addColorStop(1,color+'00');
+ c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore()
+}
+function text(c,x,y,s,color='#a7bfd6',size=12,align='center',bold=false){
+ c.save();c.font=(bold?'600 ':'')+size+'px "Segoe UI","Microsoft YaHei",sans-serif';c.fillStyle=color;c.textAlign=align;c.textBaseline='middle';
+ c.shadowColor='#020610';c.shadowBlur=4;c.fillText(s,x,y);c.restore()
+}
+function bead(c,x,y,r,col){
+ mist(c,x,y,r*3,col,.68);
+ const g=c.createRadialGradient(x-r*.32,y-r*.4,.01,x,y,r);
+ g.addColorStop(0,'#ffffff');g.addColorStop(.27,col);g.addColorStop(.71,col+'b0');g.addColorStop(.89,'#141833');g.addColorStop(1,col);
+ orb(c,x,y,r,g);ring(c,x,y,r,col,.8)
+}
+function grid(w,h){
+ const c=layer(w*1.5,h*1.5);c.scale(1.5,1.5);
+ c.fillStyle='#050914';c.fillRect(0,0,w,h);mist(c,w*.47,h*.49,h*.9,'#21487a',.37);
+ mist(c,w*.77,h*.4,h*.62,'#34266c',.27);
+ const r=rng();
+ for(let i=0;i<1200;i++){c.fillStyle=`rgba(168,202,255,${r()**3*.56})`;const sz=r()*.92+.15;c.fillRect(w*r(),h*r(),sz,sz)}
+ c.lineWidth=.65;
+ for(let i=-15;i<=15;i++){
+  line(c,[w*(.5+i*.027),h*.26],[w*(.5+i*.097),h],'#5072aa1e');
+  const y=h*(.26+Math.pow(abs(i)/15,1.8)*.74);if(i>=0)line(c,[0,y],[w,y],'#6384b914');
+ }
+ return c.canvas
+}
+class Scene {
+ constructor(canvas){this.el=canvas;this.ctx=canvas.getContext('2d')}
+ begin(){
+  const e=this.el,w=e.clientWidth,h=e.clientHeight;if(!w||!h)return false;
+  const scale=min(2,window.devicePixelRatio||1);
+  if(w!==this.w||h!==this.h||scale!==this.ratio){
+   e.width=w*scale;e.height=h*scale;this.w=w;this.h=h;this.ratio=scale;
+   this.bg=grid(w,h);this.key=null
+  }
+  const c=this.ctx;c.setTransform(scale,0,0,scale,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.drawImage(this.bg,0,0,w,h);
+  return true;
+ }
+}
+class WaveView extends Scene{
+ field(cfg,pdf){
+  // Display coordinates exaggerate both slit size and wave spacing.
+  const w=720,h=484,c=layer(w,h),im=c.createImageData(w,h),d=im.data;
+  const one=cfg.slits==='single',v=one?0:cfg.visibility;
+  const n=1000*1.22643/Math.sqrt(cfg.energy)/cfg.spacing;
+  const peak=max(...pdf);
+  for(let i=0;i<w;i++){
+   const t=i/w,m=1/(.12+.88*t),fade=Math.sqrt(1-t*.3),far=t*t;
+   for(let j=0;j<h;j++){
+    const y=j/h-.5,sy=.116*(1-t),z=(y-sy)*m,k=(y+sy)*m;
+    const ca=exp(-z*z*6),cb=one?0:exp(-k*k*6);
+    const phase=T*12*y/n/(.5+.5*t)+cfg.phase;
+    const strength=(ca*ca+cb*cb+2*ca*cb*v*cos(phase))*.25;
+    // Blend the schematic near field into the actual normalized detector profile.
+    const intensity=pdf[Math.floor(j/h*pdf.length)]/peak;
+    const s=sqrt(strength*(1-far)+intensity*far)*fade*max(0,min(1,(.5-abs(y))*12));
+    const p=(j*w+i)*4;d[p]=89+67*t;d[p+1]=201-66*t;d[p+2]=255;d[p+3]=s*155;
+   }
+  }
+  c.putImageData(im,0,0);this.light=c.canvas;
+  this.screen=layer(280,870);this.hitCount=0;
+ }
+ draw({cfg,pdf,hits,time,wave,flash}){
+  if(!this.begin())return;
+  const {w,h,ctx:c}=this,tiny=w<520,sy=h*(tiny?.48:.485),x0=w*.29,x1=w*.805,dh=h*(tiny?.54:.66),screenW=w*.132;
+  const key=JSON.stringify(cfg);
+  if(key!==this.key||hits.length<this.hitCount||this.bank!==hits){this.field(cfg,pdf);this.bank=hits;this.key=key}
+  const slit=dh*.116,open=dh*(.018+.00035*cfg.width);
+  const p=(u,v)=>[x0+(x1-x0)*u-v*w*.056,sy+v*dh];
+  const start=w*.119;
+  // Wedge of incoming electron probability amplitude.
+  c.save();c.globalCompositeOperation='lighter';
+  const beam=c.createLinearGradient(start,0,x0,0);beam.addColorStop(0,'#4dd4ff88');beam.addColorStop(1,'#3676ff0c');
+  path(c,[[start,sy],p(0,-.32),p(0,.32)],beam,1,true);
+  if(wave){
+   c.save();c.translate(x0+w*.028,sy-dh/2);c.transform(1,0,-.056*w/dh,1,0,0);
+   c.drawImage(this.light,0,0,x1-x0,dh);c.restore();
+   for(let a=(time*.32)% .16;a<1;a+=.16){
+    const x=start+(x0-start)*a;
+    ring(c,start,sy,x-start+.5,'#63dbffa3',1.15,1,0,-.49,.49);
+   }
+   const speed=.088*Math.sqrt(cfg.energy/100),period=max(.054,min(.148,.106*Math.sqrt(100/cfg.energy)));
+   for(const sign of cfg.slits==='both'?[-1,1]:[1]){
+    const gap=sign*.116;
+    for(let f=(time*speed+(sign<0?cfg.phase/T*period:0))%period;f<=1.34;f+=period){
+     c.beginPath();let pen=false;
+     for(let j=-44;j<=44;j++){
+      const a=j/44*1.13,u=f*cos(a),v=gap+f*sin(a)*.84;
+      if(u>1||abs(v)>.49){pen=false;continue}
+      const [xx,yy]=p(u,v);
+      if(pen)c.lineTo(xx,yy);else c.moveTo(xx,yy);pen=true
+     }
+     const g=c.createLinearGradient(0,sy-dh*.5,0,sy+dh*.5);
+     const col=sign<0?'#4adfff':cfg.visibility<.1&&cfg.slits==='both'?'#ffb477':'#b497ff';
+     g.addColorStop(0,col+'00');g.addColorStop(.5+gap,col+(f<.33?'c9':'7d'));g.addColorStop(1,col+'00');
+     c.strokeStyle=g;c.lineWidth=f<.3?1.45:1;c.stroke();
+    }
+   }
+  }
+  // Fine particles indicate the amplitude field, not measured paths.
+  const r=rng(34);
+  for(let i=0;i<740;i++){
+   const u=(r()+time*.035)%1, v=(r()+r()+r()-1.5)*.256*u+((i%2&&cfg.slits==='both')?-.116:.116)*(1-u);
+   const [x,y]=p(u,v);
+   c.fillStyle=i%3?'#a5e6ff99':'#c3b4ffb3';c.fillRect(x,y,r()*1.48+.3,.84)
+  }
+  c.restore();
+  // Machined source barrel.
+  const rr=min(w*.04,h*.074);
+  for(let i=0;i<5;i++){
+   const a=w*(.014+.0206*i),len=.025*w,rad=rr*[.84,1,.82,.72,.51][i];
+   const g=c.createLinearGradient(a,sy-rad,a,sy+rad);['#141b32','#8294ae','#344569','#071321','#485d81'].forEach((z,j)=>g.addColorStop(j/4,z));
+   c.fillStyle=g;c.fillRect(a,sy-rad,len,2*rad);
+   c.beginPath();c.ellipse(a+len,sy,rad*.25,rad,0,0,T);c.fillStyle='#0b1729';c.fill();c.strokeStyle=i===4?blue:'#8295b1';c.lineWidth=1.1;c.stroke();
+  }
+  mist(c,start,sy,rr*1.82,blue,.85);orb(c,start,sy,3.8,'#cbffff');
+  c.save();c.translate(x0,sy);c.transform(1,0,-w*.056/dh,1,0,0);
+  const barrier=w*.019;
+  function wall(a,b){
+   const g=c.createLinearGradient(-barrier,0,barrier*.42,0);
+   g.addColorStop(0,'#334466');g.addColorStop(.7,'#62738c');g.addColorStop(1,'#9aa9be');
+   c.fillStyle=g;c.fillRect(-barrier,a,barrier,b-a);
+   path(c,[[0,a],[barrier*.76,a+barrier*.3],[barrier*.76,b+barrier*.3],[0,b]],'#1c2a45',1,true);
+   line(c,[0,a],[0,b],'#7299c9',1);line(c,[-barrier,a],[0,a],'#b6c3ce',1.2);
+   for(let y=a+6;y<b;y+=6)line(c,[-barrier*.88,y],[-barrier*.47,y],'#121929aa',.8);
+  }
+  if(cfg.slits==='both'){wall(-dh*.49,-slit-open);wall(-slit+open,slit-open)}
+  else wall(-dh*.49,slit-open);
+  wall(slit+open,dh*.49);
+  for(const f of cfg.slits==='both'?[-1,1]:[1]){
+   mist(c,0,f*slit,rr*1.2,blue,.75);
+   const shade=cfg.slits==='both'&&cfg.visibility<1?(f===1?gold:blue):blue;
+   line(c,[0,f*slit-open],[0,f*slit+open],shade,2.8);
+   if(cfg.slits==='both'&&cfg.visibility<1){
+    ring(c,0,f*slit,open*1.76,shade,1.65,1.2);
+    text(c,barrier*1.8,f*slit,f===1?'B':'A',shade,11);
+   }
+  }
+  c.restore();
+  // A single persistent point per detected electron on the oblique sensor.
+  const sc=this.screen;
+  for(let i=this.hitCount;i<hits.length;i++){
+   const z=hits[i],x=z.y*280,y=z.x*870;
+   sc.fillStyle='#5598ff57';sc.fillRect(x-3,y-3,6,6);
+   sc.fillStyle=i%6?'#d9f7ffec':'#91d5ff';sc.fillRect(x-1.6,y-1.6,3.2,3.2)
+  }
+  this.hitCount=hits.length;
+  c.save();c.translate(...p(1,-.5));c.transform(1,.081*h/screenW,-w*.056/dh,1,0,0);
+  c.fillStyle='#0a1729f2';c.fillRect(0,0,screenW,dh);
+  for(let i=0;i<8;i++)line(c,[screenW*i/8,0],[screenW*i/8,dh],'#7ccaff18',.7);
+  for(let j=0;j<=12;j++){
+   const y=dh*j/12;line(c,[0,y],[screenW,y],'#9defff23',.8);line(c,[screenW+2,y],[screenW+6,y],'#aabddbba',1)
+  }
+  c.globalCompositeOperation='lighter';c.imageSmoothingQuality='high';c.drawImage(sc.canvas,0,0,screenW,dh);
+  if(hits.length&&flash>.01){
+   const z=hits.at(-1);mist(c,z.y*screenW,z.x*dh,17,gold,flash);orb(c,z.y*screenW,z.x*dh,2+flash,gold)
+  }
+  c.strokeStyle='#76c8ffad';c.strokeRect(0,0,screenW,dh);
+  line(c,[0,0],[0,dh],blue,1.8);line(c,[screenW,0],[screenW,dh],'#81b9d3',1.2);c.restore();
+  if(!tiny){
+   text(c,w*.075,sy+rr+22,'电子源',blue);
+   text(c,x0-w*.061,sy+.412*dh,cfg.slits==='both'?'双缝板':'单缝板','#a7bfd6',12,'right');
+   text(c,x1+screenW*.6,sy+dh*.5+h*.108,'探测屏',blue);
+   if(wave)text(c,w*.53,h*.126,'概率波示意','#93aed2',11);
+  }
+ }
+}
+globalThis.WaveView=WaveView;
+class ProtonView extends Scene{
+ constructor(el){
+  super(el);const r=rng(7309);
+  this.cloud=Array.from({length:4900},()=>[r()*T,Math.acos(2*r()-1),.35+.65*r()**.46,r()]);
+  this.sea=Array.from({length:16},(_,i)=>[T*i/16+.1*r(),.59+.35*r(),r()*T]);
+ }
+ draw(frame){
+  if(!this.begin())return;
+  if(frame.inside)this.core(frame);else this.eventView(frame)
+ }
+ core({time:t,layer:mode}){
+  const {w,h,ctx:c}=this,small=w<540,R=min(h*.338,w*.326),x=w/2,y=h*.475;
+  c.save();c.translate(x,y);
+  c.setLineDash([3,7]);ring(c,0,0,R*1.11,'#80bcff46');c.setLineDash([]);
+  for(let j=0;j<100;j++){
+   const a=T*j/100,r=R*1.14;line(c,[r*cos(a),r*sin(a)],[(r+(j%5?2:6))*cos(a),(r+(j%5?2:6))*sin(a)],j%5?'#739adc52':'#9ad2ff99',.9)
+  }
+  mist(c,0,0,R*1.55,cold,.48);mist(c,-R*.47,-R*.38,R*.86,'#237cff',.43);
+  // A volume of particles and flux textures, with no position inference.
+  c.globalCompositeOperation='lighter';
+  for(const [az,beta,m,s] of this.cloud){
+   const a=az+t*.077, v=sin(beta),f=1+.042*sin(beta*7-2*a+t*.41),b=beta+.09*sin(3*a+t*.31);
+   const u=sin(b)*cos(a),d=sin(b)*sin(a),k=R*m*f*(1+d*.086),yy=cos(b)*k;
+   c.globalAlpha=(.13+.75*s**3)*(.57+.28*d+.2*m);
+   c.fillStyle=yy>R*.3?'#ee8bff':u>0?'#afb5ff':'#60d3ff';
+   const sz=.4+s**4*1.54;c.fillRect(k*u,yy,sz,sz)
+  }
+  c.globalAlpha=1;
+  for(let j=0;j<47;j++){
+   const a=T*j/47, pts=[];
+   for(let k=0;k<=120;k++){
+    const b=k*T/120,rr=R*(.92+.05*sin(4*b+t*.46+a)+.055*cos(7*b-t*.17+3*a)+.027*sin(11*b+t*.35+a*4)),u=rr*cos(b),v=rr*sin(b)*(.38+.61*abs(cos(a*.5)));
+    pts.push([u*cos(a)+v*sin(a),v*cos(a)-u*sin(a)])
+   }
+   path(c,pts,j%2?'#7279ff2b':'#40c4ff22',.8)
+  }
+  const qs=[[-.435,-.215,blue,'u'],[.382,-.318,gold,'u'],[.079,.415,pink,'d']].map(([u,v,col,label],j)=>[R*(u+.065*sin(j*3+.48*t)),R*(v+.048*cos(j*4+.61*t)),col,label]);
+  const opacity=k=>mode==='all'||mode===k?1:.24;
+  c.globalAlpha=opacity('gluon');
+  for(let i=0;i<3;i++){
+   const [xa,ya,col]=qs[i],[xb,yb,col2]=qs[(i+1)%3];
+   const g=c.createLinearGradient(xa,ya,xb,yb);g.addColorStop(0,col);g.addColorStop(.52,'#c8acff');g.addColorStop(1,col2);
+   for(let strand=0;strand<21;strand++){
+    const pts=[],a=strand*3.89;
+    for(let j=0;j<=95;j++){
+     const u=j/95,v=sin(u*PI),z=a+t*(strand%2?1:-1)*.73+i+T*u*2;
+     const m=R*v*(.044+.11*strand/20),twist=7*u*T+t*1.4+strand*.55;
+     const x=xa*(1-u)+u*xb+m*(sin(z)+.63*cos(twist)),y=ya*(1-u)+u*yb+m*(cos(z*.82)+.63*sin(twist));
+     pts.push([x,y])
+    }
+    c.globalAlpha=opacity('gluon')*(strand<3?.63:.28);
+    path(c,pts,g,strand<3?1.45:.86)
+   }
+  }
+  c.globalAlpha=opacity('sea');
+  for(const [a,d,f] of this.sea){
+   const b=a+.17*cos(t*.35+f),u=cos(b)*R*d,v=sin(b)*R*d,k=R*.055;
+   mist(c,u,v,R*.119,blue,.8);
+   const [dx,dy]=[cos(f+t*.72)*k,sin(f+t*.72)*k];
+   line(c,[u+dx,v+dy],[u-dx,v-dy],'#afcfff82');
+   orb(c,u+dx,v+dy,R*.018,blue);ring(c,u-dx,v-dy,R*.021,pink,1.3)
+  }
+  c.globalCompositeOperation='source-over';c.globalAlpha=opacity('valence');
+  for(const [u,v,col,label] of qs){
+   mist(c,u,v,R*.45,col,.7);bead(c,u,v,R*.151,col);
+   text(c,u,v,label,'white',max(15,R*.175),'center',true)
+  }
+  c.globalAlpha=1;
+  if(!small){
+   const labels=[[-1,-.41,'价夸克  u / d',blue,'valence',qs[0][0]-R*.18,qs[0][1]], [1,-.26,'胶子场  g',cold,'gluon',R*.34,R*.07], [1,.52,'海夸克对  q q̄',pink,'sea',R*.62,R*.41]];
+   for(const [sign,pos,name,col,kind,tx,ty] of labels){
+    const a=sign*R*1.18,b=pos*R,l=sign*min(R*1.4,w*.5-94);if(abs(l)<R*.82)continue;
+    c.globalAlpha=opacity(kind);
+    path(c,[[tx,ty],[a,b],[l,b]],col+'97',.95);orb(c,tx,ty,2,col);
+    text(c,l+sign*7,b,name,col,12,sign===1?'left':'right')
+   }
+  }
+  c.restore()
+ }
+ eventView({time:t,event:e,progress:p,forbidden}){
+  const {ctx:c,w,h}=this,r=min(w*.413,h*.415),cx=w*.456,cy=h*.51;
+  c.save();c.translate(cx,cy);
+  for(let i=1;i<=6;i++)ring(c,0,0,r*i/6,'#7497cd33',.8);
+  for(let i=0;i<72;i++){
+   const a=i*T/72,s=.88+(i%3)*.032;
+   ring(c,0,0,r*s,i%3?'#6088d742':'#879edb76',r*.019,1,0,a+.008,a+.075);
+   if(i%6===0)line(c,[0,0],[r*cos(a),r*sin(a)],'#83a0d830',1)
+  }
+  mist(c,0,0,r*.6,cold,.45);
+  const ray=(a,ma,k,col,width)=>{
+   if(k<=0)return;
+   const zz=ma*k,x=zz*cos(a),y=zz*sin(a);
+   c.save();c.globalCompositeOperation='lighter';
+   const g=c.createLinearGradient(0,0,x,y);g.addColorStop(0,'#ffefe6');g.addColorStop(.19,col);g.addColorStop(1,col+'9f');
+   c.shadowColor=col;c.shadowBlur=9;line(c,[0,0],[x,y],g,width);c.restore();
+   mist(c,x,y,15,col,.66);orb(c,x,y,2.2,'#ffffff');
+  };
+  const incoming=min(1,p/.39),l=w*.395,hx=-(1-incoming)*l;
+  line(c,[-l,0],[0,0],'#4476a480');line(c,[-l,0],[hx,0],blue,2);
+  for(let i=0;i<9;i++)mist(c,hx-i*6,0,7+i*1.1,blue,.58/(1+i*.6));
+  text(c,-l*.82,-17,'e⁻  '+e.E.toFixed(1)+' GeV',blue,w<480?10:13);
+  const out=forbidden?0:min(1,max(0,(p-.39)/.44));
+  if(!out||e.elastic)bead(c,0,0,r*.078,gold);
+  if(out>0){
+   const a=-e.theta,xx=cos(a),yy=sin(a);
+   const qAngle=Math.atan2(-e.Ep*yy,e.E-e.Ep*xx);
+   const length=(a,z)=>min(r*z,(cy-27)/max(.001,-sin(a)),(h*.79-cy)/max(.001,sin(a)),w*.41/max(.001,abs(cos(a))));
+   const L=length(a,1.22),qb=length(qAngle,1.14);
+   ray(a,L,out,blue,2.5);
+   const n=e.elastic?1:16,rand=rng(17);
+   for(let i=0;i<n;i++){
+    const b=qAngle+(e.elastic?0:(rand()-.5)*1.2);
+    ray(b,min(length(b,1.32),qb*(e.elastic?1:.4+rand()*.93)),out,i%2?pink:gold,e.elastic?2.5:1)
+   }
+   c.setLineDash([3,5]);line(c,[0,0],[w*.47,0],'#a5bad967');c.setLineDash([]);
+   ring(c,0,0,r*.45,blue,1.1,1,0,a,0);
+   if(out>.62){
+    text(c,L*xx,L*yy-14,`e′  ${e.Ep.toFixed(2)} GeV`,blue,w<540?10:13);
+    text(c,r*.62*cos(a/2),r*.62*sin(a/2)+8,(e.theta*180/PI).toFixed(1)+'°','#aacdee',11);
+    text(c,qb*cos(qAngle),qb*sin(qAngle)+18,e.elastic?'p′ · 反冲质子':'X · 强子末态',gold,w<540?10:13);
+   }
+   const burst=exp(-((out-.15)**2)*18);
+   mist(c,0,0,r*(.35+.37*burst),gold,.5+burst);mist(c,0,0,r*.23,blue,.72+burst)
+  }
+  if(forbidden)text(c,0,r*.34,'低于强子产生阈值',gold,13);
+  c.restore()
+ }
+}
+globalThis.ProtonView=ProtonView;
+
+})();
+
+;
+globalThis.installMicro=function(options){
+'use strict';
+const {icon,open,close,downloadCSV,names,palette,badge}=options;
+const $=id=>document.getElementById(id),P=MicroPhysics,A=MicroAnalysis,PI=Math.PI;
+const degree=PI/180,blue='#6dd9ff',purple='#bd9aff',gold='#ffca7d',pink='#fe829e';
+const pretty=(v,d=2)=>Number(v.toFixed(d)).toString(),number=n=>n.toLocaleString('en-US');
+const dialog=$('dialog'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
+let current='',view,time=0,prevTS=0,dirty=true,clock=0,hover=null,points=[],takes=[];
+const electron={settings:{...before},seed:42,rate:80,running:!reduced,wave:true,reference:null,credit:0,flash:0};
+const proton={E:20,theta:24*degree,x:.3,inside:true,layer:'all',progress:1,running:!reduced,scanning:false,seed:42};
+const layers={all:['完整结构','质子有两个上价夸克和一个下价夸克。图中位置、大小和颜色均为示意。'],valence:['价夸克','两个上夸克各带 +⅔ e，一个下夸克带 −⅓ e，净电荷为 +1 e。'],gluon:['胶子','胶子参与传递强相互作用，也可以彼此作用。发光丝线是场的示意。'],sea:['海夸克','质子中还有夸克与反夸克的海。画面中的配对数不代表实际数目。']};
+const isWave=()=>current==='electron';
+const disabledEvent=()=>A.category(proton.event)==='未达阈值';
+const drawScene=()=>{
+ if(isWave())view.draw({...electron,time});
+ else view.draw({...proton,time,forbidden:disabledEvent()});
+};
+function add(count){
+ const e=electron,n=Math.min(count,20000-e.hits.length);
+ for(let i=0;i<n;i++){const hit=e.next();e.hits.push(hit);e.bins[hit.bin]++}
+ if(n>0)e.flash=1;
+ if(e.hits.length===20000)e.running=false;
+ dirty=true
+}
+function fresh(n=0){
+ const e=electron,s=e.settings;
+ e.cfg={...s,visibility:Math.sqrt(Math.max(0,1-s.marker**2))};
+ Object.assign(e,P.distribution(e.cfg));e.bins=e.pdf.map(()=>0);
+ e.next=P.sampler(e.pdf,e.seed);e.hits=[];e.credit=0;e.flash=0;add(n);
+}
+fresh(2400);
+function eventAt(v){
+ const p=proton;
+ p.event=v;p.E=v.E;p.theta=v.theta;p.x=v.x;p.progress=1;p.scanning=false;dirty=true
+}
+function scan(){
+ const p=proton;
+ p.set=P.scan(p.E,p.seed,180);p.index=0;
+}
+eventAt(P.scatter(proton));scan();
+const btn=(id,label,title,cls='')=>`<button id="${id}" class="${cls}" aria-label="${title}" title="${title}">${label}</button>`;
+const seg=(id,options,selected)=>`<div class="segments" id="${id}">${options.map(([v,name])=>`<button data-v="${v}" class="${v===selected?'on':''}" aria-pressed="${v===selected}">${name}</button>`).join('')}</div>`;
+function activate(id,v){
+ for(const b of $(id).children){const yes=b.dataset.v===String(v);b.classList.toggle('on',yes);b.setAttribute('aria-pressed',yes)}
+}
+function choose(id,fn){
+ $(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;activate(id,b.dataset.v);fn(b.dataset.v)};
+}
+const range=(id,title,start,end,step,value)=>`<label class="knob"><span>${title}</span><input type="range" id="${id}" aria-label="${title}" min="${start}" max="${end}" step="${step}" value="${value}"><output id="${id}Value"></output></label>`;
+const head=(title)=>`<div class="heading"><h2>${icon('tune')}${title}</h2>${btn('defaultMicro','恢复默认','恢复默认参数','smallbtn')}</div>`;
+const stat=(key,name)=>`<div><small>${name}</small><b id="${key}"></b></div>`;
+const swatch=(col,label)=>`<span style="--tone:${col}">${label}</span>`;
+function playUI(){
+ const e=electron,p=proton,w=isWave(),run=w?e.running:p.running;
+ const end=w&&e.hits.length>=20000;
+ $('mRun').innerHTML=icon(end?'reset':run?'pause':'play');
+ $('mRun').title=end?'从零重新发射':run?'暂停模拟':'继续模拟';
+ $('mRun').setAttribute('aria-label',$('mRun').title);
+ if(w){
+  for(const id of ['mOne','mLot'])$(id).disabled=end;
+  $('pin').disabled=!e.hits.length&&!e.reference;
+  $('overlayToggle').innerHTML=icon('waves')+(e.wave?'隐藏波纹':'显示波纹');
+  $('overlayToggle').setAttribute('aria-pressed',e.wave);
+ }else{
+  $('overlayToggle').innerHTML=icon(p.inside?'orbit':'atom')+(p.inside?'散射全景':'透视结构');
+  $('overlayToggle').setAttribute('aria-pressed',p.inside);
+  $('mShot').disabled=disabledEvent();$('mRun').disabled=!p.inside&&disabledEvent();
+  $('mSeries').classList.toggle('on',p.scanning);
+  $('mSeries').textContent=p.scanning?'停止扫描':'连续扫描';
+  for(const b of $('layers').children)b.setAttribute('aria-pressed',p.inside&&b.dataset.v===p.layer);
+ }
+ dirty=true
+}
+function experiment(){
+ const e=electron,s=e.settings;
+ $('microTitle').innerHTML=icon('waves')+'单电子干涉';
+ $('instrumentBar').innerHTML=btn('mClear',icon('reset'),'清空探测屏','sq')+btn('mRun','','暂停模拟','sq play')+
+  btn('mOne','发射 1 个','暂停并发射一个电子','barText')+btn('mLot','+1,000','追加一千个电子','barText')+
+  '<span class="sep"></span>'+seg('flux',[[10,'10/s'],[80,'80/s'],[400,'400/s']],e.rate);
+ $('instruments').innerHTML=head('双缝装置')+
+  `<div class="metrics">${stat('numHits','累计电子')}${stat('wl','波长 λ')}${stat('period','条纹间距')}</div>`+
+  `<div class="spread"><b>狭缝设置</b>${seg('slits',[['both','双缝'],['single','单缝']],s.slits)}</div>`+
+  range('energy','电子能量',20,500,5,s.energy)+range('spacing','缝间距',60,200,5,s.spacing)+range('width','单缝宽度',8,50,1,s.width)+
+  range('phase','相位差',-180,180,15,Math.round(s.phase/degree))+
+  `<div class="markerBox">${range('marker','路径可辨度 D',0,100,1,Math.round(s.marker*100))}
+  <div class="spread">${seg('markerSet',[[0,'未标记'],[80,'部分标记'],[100,'完全标记']],Math.round(s.marker*100))}<span id="visibility"></span></div></div>`;
+ $('measurementTitle').innerHTML=`<h2>${icon('chart')}落点分布</h2><div class="chartActions">${btn('pin',e.reference?'移除对照':'保留对照','锁定当前样本作对照','smallbtn')}${btn('demo','路径对照','切换标记并采集等量电子','compareBtn')}</div>`;
+ $('evidenceNote').textContent='只看落点估计 V';
+ $('mClear').onclick=()=>{e.running=false;fresh();playUI();refresh()};
+ $('mRun').onclick=()=>{if(e.hits.length===20000)fresh();e.running=!e.running;playUI()};
+ $('mOne').onclick=()=>{e.running=false;add(1);playUI();refresh()};
+ $('mLot').onclick=()=>{e.running=false;add(1000);playUI();refresh()};
+ $('overlayToggle').onclick=()=>{e.wave=!e.wave;playUI();refresh()};
+ choose('flux',v=>{e.rate=+v;if(e.hits.length<20000)e.running=true;playUI()});
+ function apply(change){
+  Object.assign(s,change);const count=e.hits.length;fresh(count);playUI();refresh();
+ }
+ choose('slits',v=>apply({slits:v}));
+ choose('markerSet',v=>{ $('marker').value=v;apply({marker:+v/100}) });
+ ['energy','spacing','width','phase','marker'].forEach(id=>{
+  $(id).oninput=()=>apply({[id]:+$(id).value*(id==='marker'?.01:id==='phase'?degree:1)})
+ });
+ $('defaultMicro').onclick=()=>{Object.assign(e,{settings:{...before},rate:80,reference:null,running:!reduced,wave:true});fresh(2400);experiment()};
+ function pin(){
+  return {hits:e.hits.slice(),bins:e.bins.slice(),cfg:{...e.cfg},pdf:e.pdf.slice(),seed:e.seed};
+ }
+ $('pin').onclick=()=>{e.reference=e.reference?null:pin();refresh()};
+ $('demo').onclick=()=>{
+  e.running=false;
+  if(s.slits==='single'){s.slits='both';s.marker=0;fresh(e.hits.length)}
+  if(!e.hits.length)add(2400);
+  e.reference=pin();s.marker=s.marker<.5?1:0;$('marker').value=s.marker*100;fresh(e.reference.hits.length);playUI();refresh()
+ };
+ playUI();refresh()
+}
+function waveData(){
+ const e=electron,s=e.settings,both=s.slits==='both';
+ $('microNote').textContent=`${both?'双缝':'单缝'} · 屏距 1 m · ${e.running?'发射中':e.hits.length>=20000?'采集完成':'已暂停'}`;
+ $('numHits').textContent=number(e.hits.length);
+ $('wl').textContent=e.lambda.toFixed(3)+' nm';
+ $('period').textContent=both&&s.marker<1?e.fringe.toFixed(2)+' mm':'—';
+ for(const z of ['energy','spacing','width','phase','marker']){
+  $(z+'Value').textContent=z==='phase'?Math.round(s.phase/degree)+'°':z==='marker'?Math.round(s.marker*100)+'%':s[z]+(z==='energy'?' eV':' nm');
+  $(z).disabled=!both&&!['energy','width'].includes(z);
+ }
+ activate('slits',s.slits);activate('markerSet',Math.round(s.marker*100));
+ for(const b of $('markerSet').children)b.disabled=!both;
+ $('visibility').textContent=both?'V = '+e.cfg.visibility.toFixed(2):'单缝';
+ $('instruments').querySelector('.markerBox').classList.toggle('inactive',!both);
+ $('chartLegend').innerHTML=swatch(blue,'模拟频率')+swatch(purple,'理论概率')+(e.reference?swatch(gold,'对照 · '+number(e.reference.hits.length)+' 个'):'');
+ $('pin').textContent=e.reference?'移除对照':'保留对照';$('pin').disabled=!e.hits.length&&!e.reference;
+ $('plotFooter').textContent=e.reference?`对照为${e.reference.cfg.slits==='both'?'双缝，D = '+Math.round(e.reference.cfg.marker*100)+'%':'单缝'} · ${e.reference.cfg.energy} eV · 缝宽 ${e.reference.cfg.width} nm。`:'调整参数会按相同种子与粒子数重新采样。点「路径对照」可比较标记前后。';
+ takes=A.estimate(s,e.hits);
+}
+function showStructure(v){
+ const p=proton;p.inside=v;
+ if(v){p.scanning=false;p.progress=1}
+ else if(p.progress>=1)p.running=false;
+ playUI();refresh();
+}
+function fire(series=false){
+ const p=proton;
+ if(!series&&disabledEvent())return;
+ if(series){eventAt(p.set[p.index++%p.set.length]);syncEvent()}
+ Object.assign(p,{inside:false,running:true,scanning:series,progress:0});playUI();refresh();
+}
+function syncEvent(){
+ const p=proton;
+ $('beam').value=p.E;$('theta').value=p.theta/degree;$('bjorken').value=p.x;
+}
+function protonUI(){
+ const p=proton;
+ $('instrumentBar').innerHTML=btn('mRun','','暂停模拟','sq play')+btn('mShot','单次碰撞','按当前参数发射电子','barText')+
+ btn('mSeries','连续扫描','重放散射图中的事件','barText')+'<span class="sep"></span>'+btn('mNext',icon('step'),'下一个事件','sq');
+ $('instruments').innerHTML=head('电子 · 质子散射')+
+  `<div class="metrics">${stat('momentum','Q² · GeV²')}${stat('mass','W · GeV')}${stat('resolve','分辨尺度')}</div>`+
+  `<div class="spread"><b>事件类型</b>${seg('eventKind',[['elastic','弹性'],['inelastic','非弹性']],p.event.elastic?'elastic':'inelastic')}</div>`+
+  range('beam','入射能量',2,80,1,p.E)+range('theta','散射角 θ',3,130,.1,p.theta/degree)+range('bjorken','Bjorken x',.05,1,.001,p.x)+
+  `<div class="markerBox protonBox">${seg('layers',Object.keys(layers).map(k=>[k,layers[k][0]]),p.layer)}<div id="matter"></div></div>`;
+ $('measurementTitle').innerHTML=`<h2>${icon('chart')}散射事件图</h2><div class="chartActions">${btn('events','事件表','查看全部散射事件','smallbtn')}${btn('rescan','重新采样','按当前能量重新抽取 180 个事件','compareBtn')}</div>`;
+ $('chartLegend').innerHTML=swatch(blue,'弹性')+swatch(gold,'非弹性')+swatch(pink,'深度非弹性')+swatch('#f8fbff','当前')+'<small>Q² / GeV²</small>';
+ $('evidenceNote').textContent='由出射电子反推';
+ $('overlayToggle').onclick=()=>showStructure(!p.inside);
+ $('mRun').onclick=()=>{
+  if(!p.inside&&p.progress>=1&&!p.running&&!disabledEvent()){fire();return}
+  p.running=!p.running;playUI();refresh()
+ };
+ $('mShot').onclick=()=>fire();
+ $('mSeries').onclick=()=>{if(p.scanning){p.scanning=false;p.running=false;playUI();refresh()}else fire(true)};
+ $('mNext').onclick=()=>{eventAt(p.set[p.index++%p.set.length]);syncEvent();fire()};
+ choose('layers',v=>{p.layer=v;showStructure(true)});
+ function change(data){
+  eventAt(P.scatter({...p,...data}));if(data.E)scan();
+  syncEvent();if(!p.inside)p.running=false;playUI();refresh()
+ }
+ choose('eventKind',v=>change({x:v==='elastic'?1:.3}));
+ $('theta').oninput=()=>change({theta:+$('theta').value*degree});
+ $('beam').oninput=()=>change({E:+$('beam').value});
+ $('bjorken').oninput=()=>change({x:+$('bjorken').value});
+ $('rescan').onclick=()=>{p.seed++;p.scanning=false;scan();playUI();refresh()};
+ $('events').onclick=table;
+ $('defaultMicro').onclick=()=>{Object.assign(p,{seed:42,layer:'all',running:!reduced,inside:true});eventAt(P.scatter({E:20,x:.3,theta:24*degree}));scan();protonUI()};
+ playUI();refresh()
+}
+function protonData(){
+ const p=proton,e=p.event,cat=A.category(e);
+ $('microTitle').innerHTML=icon('atom')+(p.inside?'质子内部':'电子散射');
+ $('microNote').textContent=p.inside?'组分示意 · '+layers[p.layer][0]:cat+' · 轨迹示意';
+ $('momentum').textContent=e.q2.toFixed(2);$('mass').textContent=e.W.toFixed(3);$('resolve').textContent=e.resolution.toFixed(3)+' fm';
+ $('beamValue').textContent=e.E+' GeV';$('thetaValue').textContent=pretty(e.theta/degree,1)+'°';$('bjorkenValue').textContent=e.x.toFixed(3);
+ activate('eventKind',e.elastic?'elastic':'inelastic');activate('layers',p.inside?p.layer:'');
+ $('matter').textContent=disabledEvent()?'该点低于新强子产生阈值。请减小 x、增大散射角或改用弹性散射。':p.inside?layers[p.layer][1]:`出射电子 E′ = ${e.Ep.toFixed(3)} GeV，质子获得 ${e.nu.toFixed(3)} GeV 能量。点击上方组分可看内部示意。`;
+ $('plotFooter').textContent=`${cat}　E′ = ${e.Ep.toFixed(3)} GeV　·　${p.set.length} 个合成事件，可点选。分布不代表截面。`;
+ takes=disabledEvent()?names.map(()=>['运动学检验','未达阈值','当前组合不能产生新的强子末态，已禁止发射。']):A.proton(e)
+}
+
+function plot(){
+ const cv=$('spectrum'),w=cv.clientWidth,h=cv.clientHeight,c=cv.getContext('2d'),k=Math.min(2,devicePixelRatio||1);
+ if(!w||!h)return;
+ cv.width=w*k;cv.height=h*k;c.scale(k,k);c.font='11px Consolas,monospace';c.lineWidth=1;
+ const L=42,R=w-15,T=12,B=h-23,W=R-L,H=B-T;
+ function label(s,x,y,align='center'){c.fillStyle='#95a5bd';c.textBaseline='middle';c.textAlign=align;c.fillText(s,x,y)}
+ function grid(y,s){c.setLineDash([3,4]);c.strokeStyle='#2c3a50';c.beginPath();c.moveTo(L,y);c.lineTo(R,y);c.stroke();c.setLineDash([]);label(s,L-7,y,'right')}
+ const tip=$('sampleTip');tip.hidden=!hover;
+ if(isWave()){
+  const e=electron,n=e.hits.length,total=P.bins,ref=e.reference,step=W/total;
+  const raw=e.bins.map(a=>a/(n||1)),r=ref?.bins.map(a=>a/ref.hits.length)||[];
+  const peak=Math.max(...e.pdf,...raw,...r)*1.05;
+  const y=q=>B-H*q/peak,x=i=>L+(i+.5)*step;
+  for(let j=0;j<=3;j++)grid(y(peak*j/3),pretty(100*peak*j/3,peak<.03?2:1)+'%');
+  const g=c.createLinearGradient(0,B,0,T);g.addColorStop(0,'#2165a4a1');g.addColorStop(1,'#74eeff');c.fillStyle=g;
+  raw.forEach((q,i)=>c.fillRect(x(i)-step*.4,y(q),Math.max(.7,step*.8),B-y(q)));
+  for(const [data,col] of [[r,gold],[e.pdf,purple]]){
+   c.beginPath();c.strokeStyle=col;c.lineWidth=1.7;data.forEach((z,i)=>i?c.lineTo(x(i),y(z)):c.moveTo(x(i),y(z)));c.stroke();
+  }
+  for(let j=0;j<=6;j++)label(j===6?'+6 mm':String(j*2-6),L+j*W/6,h-8,j===6?'right':'center');
+  if(hover){
+   const i=Math.max(0,Math.min(total-1,Math.floor((hover[0]-L)/step)));
+   c.strokeStyle='#c0e8ff88';c.lineWidth=1;c.beginPath();c.moveTo(x(i),T);c.lineTo(x(i),B);c.stroke();
+   tip.innerHTML=`<b>${((i+.5)/total*12-6).toFixed(2)} mm</b>　${e.bins[i]} 个<br>频率 ${(100*raw[i]).toFixed(2)}%<br>理论 ${(100*e.pdf[i]).toFixed(2)}%`+(ref?`<br>对照 ${(100*r[i]).toFixed(2)}%`:'')
+  }
+ }else{
+  const p=proton,maxExp=Math.max(1,Math.ceil(Math.log10(2*P.M*p.E))),minExp=Math.min(-1,Math.floor(Math.log10(Math.min(...p.set.map(z=>z.q2),p.event.q2))));
+  const x=z=>L+z*W,y=z=>B-H*(Math.log10(z)-minExp)/(maxExp-minExp);
+  for(let j=minExp;j<=maxExp;j++)if(h>150||j%2===0||j===minExp)grid(y(10**j),pretty(10**j,4));
+  for(let j=0;j<=5;j++)label(j===5?'1 · x':pretty(j/5,1),x(j/5),h-8,j===5?'right':'center');
+  c.lineWidth=1.15;c.strokeStyle='#8c97b788';c.setLineDash([4,4]);c.beginPath();
+  for(let j=1;j<=100;j++){
+   const xx=j/101,yy=Math.max(1,(4-P.M**2)*xx/(1-xx));
+   if(y(yy)>=T)c.lineTo(x(xx),y(yy))
+  }
+  c.stroke();c.setLineDash([]);
+  function dot(z,selected){
+   const col=selected?'white':z.elastic?blue:A.category(z)==='深度非弹性'?pink:gold;
+   c.beginPath();c.arc(x(z.x),y(z.q2),selected?5.7:2.2,0,2*PI);c.fillStyle=selected?'#111b2e':col+'c4';c.fill();
+   if(selected){c.strokeStyle=col;c.lineWidth=1.8;c.stroke()}
+  }
+  points=p.set.map(z=>{dot(z,false);return [x(z.x),y(z.q2)]});
+  dot(p.event,true);points.push([x(p.event.x),y(p.event.q2)]);
+  if(hover){
+   const index=nearest(hover);
+   if(index<0){tip.hidden=true;return}
+   const z=p.set[index]||p.event;
+   tip.innerHTML=`<b>${A.category(z)}</b><br>Q² = ${z.q2.toFixed(2)} GeV²<br>x = ${z.x.toFixed(3)}　θ = ${pretty(z.theta/degree,1)}°`
+  }
+ }
+ if(hover){
+  tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,hover[0]+(hover[0]<w*.48?15:-tip.offsetWidth-14)))+'px';
+  tip.style.top=Math.max(-32,Math.min(h-tip.offsetHeight,hover[1]-38))+'px'
+ }
+}
+function nearest([x,y]){
+ let d=14**2,idx=-1;
+ points.forEach(([u,v],i)=>{const dist=(u-x)**2+(v-y)**2;if(dist<d){idx=i;d=dist}});
+ return idx
+}
+function selectEvent(i){
+ if(i<0)return;
+ if(i===proton.set.length){fire();return}
+ eventAt(proton.set[i]);proton.index=i+1;syncEvent();fire()
+}
+function xy(e){
+ const b=$('spectrum').getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]
+}
+$('spectrum').onpointermove=e=>{hover=xy(e);plot()};
+$('spectrum').onpointerleave=()=>{hover=null;plot()};
+$('spectrum').onclick=e=>{if(!isWave())selectEvent(nearest(xy(e)))};
+function table(){
+ const p=proton;
+ open('散射事件表','log',`<p class="desc">合成样本 · 种子 ${p.seed} · 入射能量 ${p.E} GeV。点选一行可回放该事件。</p><div class="scroller"><table class="events"><thead><tr><th>序号</th><th>θ</th><th>E′ / GeV</th><th>x</th><th>Q² / GeV²</th><th>W / GeV</th><th>分类</th></tr></thead><tbody>${p.set.map((z,i)=>`<tr data-event="${i}"><td><button>${i+1}</button></td><td>${pretty(z.theta/degree,1)}°</td><td>${z.Ep.toFixed(3)}</td><td>${z.x.toFixed(3)}</td><td>${z.q2.toFixed(3)}</td><td>${z.W.toFixed(3)}</td><td>${A.category(z)}</td></tr>`).join('')}</tbody></table></div>`,690);
+ $('body').querySelectorAll('[data-event]').forEach(row=>row.onclick=()=>{close();selectEvent(+row.dataset.event)})
+}
+$('microSave').onclick=()=>{
+ if(isWave()){
+  const rows=[['组别','序号','横坐标_mm','屏幕纵向示意_比例','箱序号','箱概率','能量_eV','缝间距_nm','缝宽_nm','相位差_rad','狭缝','路径可辨度','种子']];
+  for(const [run,name] of [[electron,'当前'],[electron.reference,'对照']]){
+   if(!run)continue;
+   const z=run.cfg;run.hits.forEach(({x,y,bin},i)=>rows.push([name,i+1,x*12-6,y,bin,run.pdf[bin],z.energy,z.spacing,z.width,z.phase,z.slits,z.slits==='both'?z.marker:null,run.seed]))
+  }
+  downloadCSV('Genesis-Electrons-'+electron.hits.length+'.csv',rows)
+ }else{
+  const data=(z,i)=>[i,z.E,z.Ep,z.theta/degree,z.x,z.q2,z.W,z.resolution,z.nu,z.y,A.category(z),i==='当前'?null:proton.seed];
+  downloadCSV('Genesis-Proton-'+proton.seed+'.csv',[['事件','E_GeV','Ep_GeV','角度_deg','x','Q2_GeV2','W_GeV','特征长度_fm','能量转移_GeV','y','分类','采样种子'], data(proton.event,'当前'),...proton.set.map((z,i)=>data(z,i+1))])
+ }
+};
+$('microHelp').onclick=()=>{
+ const wave=isWave();
+ open(wave?'单电子双缝实验':'电子探测质子','guide',wave?`
+ <div class="noticebox">先按左下方的重置键清空探测屏，逐个发射，再按「+1,000」。点「路径对照」，看记录路径前后，同样多的电子如何形成不同的分布。</div>
+ <h3>哪些是测量，哪些是示意？</h3><p>屏上的每个亮点来自一次独立抽样。横坐标来自理论概率，另一个方向只用来分散亮点。波纹表示概率幅，器件比例与传播速度经过放大，没有为电子指定一条可见的经典路径。</p>
+ <h3>改变路径可辨度</h3><p>在理想的平衡双缝模型中，可见度 V = √(1 − D²)。路径标记越容易区分，干涉项越弱。完全标记仍有单缝衍射包络。这里的标记指物理装置和路径之间的关联，与是否有人查看无关。</p>
+ <h3>计算与对照</h3><p>屏距固定为 1 m，宽度 12 mm，划成 301 个区间。电子波长 λ ≈ 1.22643 / √E nm。远场强度正比于 sinc²(πa sin θ / λ) × [1 + V cos(2πd sin θ / λ + φ)]，a 是缝宽，d 是缝间距。单缝不含余弦项。概率在屏内归一化，图中不比较总通量。</p>
+ <p>默认以种子 42 预采集 2,400 个落点。最多累积 20,000 个。改参数会按原数量重新采样。保留对照可锁定一组读数，「路径对照」则自动暂停并建立等样本量对比。研究者已知几何和相位，只从落点估计 V。</p>
+ <p class="fine">延伸阅读　<a href="https://doi.org/10.1103/PhysRevLett.77.2154" target="_blank" rel="noopener noreferrer">Englert · 路径信息和干涉可见度</a></p>`:`
+ <div class="noticebox">先点「价夸克」「胶子」和「海夸克」查看各组分，再点「单次碰撞」切换到散射全景。试着改变入射能量、角度或 x，观察分辨尺度。</div>
+ <h3>怎样探测质子的内部？</h3><p>电子打到静止的质子上。由入射能量 E、出射能量 E′ 和散射角 θ 可重建动量转移 Q²、末态强子系统的不变质量 W 与 Bjorken x。特征长度 ℏc / √Q² 越小，能探测的结构越细。</p>
+ <p>忽略电子静质量，Q² = 4EE′ sin²(θ/2)，ν = E − E′，x = Q² / (2Mν)，W² = M² + 2Mν − Q²。固定 E、θ 和 x 后，E′ 由这些关系确定。实际实验往往由测得的 E′ 反推 x。</p>
+ <h3>如何读图？</h3><p>横轴是 x，纵轴为对数刻度的 Q²（GeV²）。虚线表示 Q² ≥ 1 GeV² 且 W ≥ 2 GeV 的教学筛选下界。x = 1 为弹性极限。非弹性强子末态低于质子与中性 π 介子的质量和时，暂停该事件的发射。</p>
+ <p>180 个散射样本为分层生成的教学数据，不能解释成真实截面。轨迹、喷射线、质子内部的颜色和位置均为示意。一次碰撞不能定位某一颗夸克。本实验没有求解量子色动力学。</p>
+ <p class="fine">延伸阅读　<a href="https://pdg.lbl.gov/2025/reviews/rpp2025-rev-structure-functions.pdf" target="_blank" rel="noopener noreferrer">PDG · 结构函数</a>　<a href="https://www.energy.gov/science/doe-explainsprotons" target="_blank" rel="noopener noreferrer">DOE · 质子</a></p>`,590)
+};
+function refresh(){
+ if(current==='gravity')return;
+ dirty=false;if(isWave())waveData();else protonData();
+ takes.forEach(([label,result],i)=>{
+  const row=$('take'+i);row.querySelector('.microMethod').textContent=label;row.querySelector('.conclusion').textContent=result
+ });
+ $('microSave').disabled=isWave()&&!electron.hits.length&&!electron.reference;
+ drawScene();plot()
+}
+$('takes').innerHTML=names.map((n,i)=>`<button id="take${i}" style="--tone:${palette[i]}">${badge(i)}<b>${n}</b><span class="microMethod"></span><span class="conclusion"></span>${icon('right')}</button>`).join('');
+names.forEach((name,i)=>$('take'+i).onclick=()=>{
+ const [method,result,detail]=takes[i];open(`${name} · ${method}`,'group',`<div class="infohead" style="--tone:${palette[i]}">${badge(i)}<div><b>${result}</b><p class="fine">${isWave()?number(electron.hits.length)+' 个落点':A.category(proton.event)}</p></div></div><p>${detail}</p><div class="line"></div><p class="fine">这些结论来自五种本地分析方法。${isWave()?'它们知道能量、狭缝和相位设置，但没有读取路径可辨度。':'研究者仅依据入射能量、出射能量和角度计算。'} F4SD 使用演示规则。</p>`,480)
+});
+function expand(){
+ const on=document.body.classList.toggle('microFull');
+ $('microZoom').innerHTML=icon(on?'shrink':'expand');
+ $('microZoom').setAttribute('aria-label',on?'还原画面':'放大实验画面')
+}
+$('microZoom').onclick=expand;
+function switchLab(name){
+ if(current===name)return;
+ if(dialog.open)close();
+ if(document.body.classList.contains('zoomed'))$('expand').click();
+ if(document.body.classList.contains('microFull'))expand();
+ current=name;const gravity=name==='gravity',w=isWave();
+ document.body.dataset.realm=name;
+ $('microLab').hidden=gravity;$('microActions').hidden=gravity;
+ $('gravityLab').hidden=!gravity;$('mode').hidden=!gravity;document.querySelector('.barRight').hidden=!gravity;
+ for(const b of $('realms').children)b.setAttribute('aria-pressed',b.dataset.realm===name);
+ document.title='造物主计划 · '+(gravity?'引力实验室':w?'电子双缝':'质子内部');
+ hover=null;
+ if(!gravity){
+  view=w?new WaveView($('apparatus')):new ProtonView($('apparatus'));
+  if(w)experiment();else protonUI()
+ }
+}
+$('realms').onclick=e=>{
+ const b=e.target.closest('[data-realm]');if(b&&current!==b.dataset.realm)location.hash=b.dataset.realm;
+};
+function fromHash(){const x=location.hash.slice(1);switchLab(['proton','gravity','electron'].includes(x)?x:'electron')}
+window.addEventListener('hashchange',fromHash);
+document.addEventListener('keydown',e=>{
+ if(dialog.open||current==='gravity')return;
+ if(e.key==='Escape'&&document.body.classList.contains('microFull'))expand();
+ if(e.code==='Space'&&!['BUTTON','INPUT','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();$('mRun').click()}
+});
+new ResizeObserver(()=>{if(current&&current!=='gravity'){drawScene();plot()}}).observe($('microScene'));
+new ResizeObserver(()=>{if(current&&current!=='gravity')plot()}).observe($('microPlot'));
+fromHash();
+function animate(ts){
+ requestAnimationFrame(animate);
+ const dt=Math.min(.12,(ts-prevTS)/1000);
+ if(current==='gravity'||document.hidden||dialog.open){prevTS=ts;return}
+ if(dt<.031)return;
+ prevTS=ts;
+ const wave=isWave(),s=wave?electron:proton;
+ if(!s.running&&(!wave||s.flash<=0)&&!dirty)return;
+ if(s.running)time+=dt;
+ if(wave){
+  if(s.running){
+   s.credit+=dt*s.rate;
+   const n=Math.floor(s.credit);
+   if(n){s.credit-=n;add(n);if(!s.running)playUI()}
+  }
+  s.flash=Math.max(0,s.flash-dt*2.8)
+ }else if(!s.inside&&s.running&&!disabledEvent()){
+  s.progress=Math.min(1,s.progress+dt*.54);
+  if(s.progress===1){
+   if(s.scanning){fire(true);return}
+   s.running=false;playUI()
+  }
+ }
+ if(dirty&&ts-clock>170){refresh();clock=ts}else drawScene()
+}
+requestAnimationFrame(animate);
+
+};
+
+;
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
+ waves:'<path d="M3 7q4-4 9 0t9 0M3 12q4-4 9 0t9 0M3 17q4-4 9 0t9 0"/>',
+ atom:'<ellipse rx="10.5" ry="4" cx="12" cy="12" transform="rotate(-40 12 12)"/><ellipse rx="10.5" ry="4" cx="12" cy="12" transform="rotate(40 12 12)"/><circle r="1.5" cx="12" cy="12" fill="currentColor"/>',
+ tune:'<path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>',
  branch:'<path d="M4 12h5c4 0 3-7 7-7h5m-4-3 4 3-4 3M9 12c4 0 3 7 7 7h5m-4-3 4 3-4 3"/><circle cx="4" cy="12" r="1.6"/>',
  guide:'<path d="M12 6C9 3 5 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2v15"/>',
  eye:'<path d="M1.5 12S5 4.7 12 4.7 22.5 12 22.5 12 19 19.3 12 19.3 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.3"/>',
@@ -1537,7 +2664,7 @@ function advance(v){
 function run(ts){
  if(!lastFrame)lastFrame=ts;
  if(ts-lastFrame>=1000/32){
-  if(running&&!modal.open&&!document.hidden){
+   if(running&&!modal.open&&!document.hidden&&!$('gravityLab').hidden){
    advance(Math.min(120,ts-lastFrame)*speed/3000);cosmos.draw();if(focusPlanet>=0)planetInfo();
   }
   lastFrame=ts;
@@ -1559,7 +2686,7 @@ function zoom(){
 }
 $('expand').onclick=zoom;
 document.addEventListener('keydown',e=>{
- if(modal.open)return;
+ if(modal.open||$('gravityLab').hidden)return;
  if(e.key==='Escape'&&document.body.classList.contains('zoomed'))zoom();
  if(e.code==='Space'&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();$('play').click()}
 });
@@ -1719,6 +2846,7 @@ new ResizeObserver(()=>{cosmos.resize();drawPlot();stream()}).observe($('sky'));
 new ResizeObserver(()=>{drawPlot();stream()}).observe($('plot'));
 for(let j=0;j<12;j++)lab.step();
 cosmos.reset(lab.law);cosmos.resize();setZoom(1);prepLegend();render();requestAnimationFrame(run);
+installMicro({icon,open,close,downloadCSV,names,palette,badge});
 })();
 </script>
 </body>

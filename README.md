@@ -1,12 +1,12 @@
 # 造物主计划 · Project Genesis
 
-**宇宙悄悄换了引力定律，谁会最先发现？**
+**从星系到夸克，五位研究者能从观测中推断出什么？**
 
-每位研究者带着 200 点预算开始实验。你可以随时改写定律，研究者只能根据仪器读数改选公式、修正参数。还可以从某一轮分出两个宇宙，比较同一组研究者在不同条件下的表现。
+让电子逐个穿过双缝，看看干涉条纹何时浮现。再把电子当作探针，用出射角度和能量推断质子发生了什么。回到星系尺度，你还可以悄悄改写引力定律，观察谁最先发现。
 
-[下载单文件实验室](https://github.com/mangooding/Project-Genesis/raw/refs/heads/main/index.html) · [模拟核心](src/engine.js) · [配对复验](src/pairs.js) · [MIT 许可证](LICENSE)
+[下载单文件实验室](https://github.com/mangooding/Project-Genesis/raw/refs/heads/main/index.html) · [微观模型](src/micro-engine.js) · [引力模型](src/engine.js) · [配对复验](src/pairs.js) · [MIT 许可证](LICENSE)
 
-![公式探索、行星轨迹与研究团队](docs/preview.png)
+![逐个电子在屏幕上累积成干涉条纹](docs/electron.png)
 
 ## 运行
 
@@ -14,12 +14,36 @@
 
 **在 Codex 桌面端预览**　安装 Node.js 18 或更新版本后，在项目目录执行 `node server.cjs`。Windows 也可双击 `start.cmd`。在内置浏览器中打开 [本机实验室](http://127.0.0.1:43127/)。该地址只在服务运行期间有效。服务仅监听本机回环地址，只提供构建好的网页。用 Ctrl+C 停止前台服务。如有端口冲突，可用 `node server.cjs 43128` 指定另一端口。
 
-## 第一次实验
+顶栏可以切换实验。离开时暂停，切回来保留本页进度，刷新会重置。地址末尾可以加 `#electron`、`#proton` 或 `#gravity` 直达对应实验。
+
+## 电子双缝
+
+1. 默认从 2,400 个模拟落点开始。点播放键旁的环形箭头清屏，点几次「发射 1 个」，然后点「+1,000」。对比探测屏上的散点、下方的频率直方图和理论曲线。
+2. 点「路径对照」同时保留当前读数和另一组等量样本。试着调节路径可辨度 D，或切到单缝，观察干涉项和衍射包络如何变化。要比较缝宽或相位，可先点「保留对照」。
+3. 点击研究者查看推断过程。五种方法只使用已知装置参数、相位和落点估计可见度，无法读取 D。点「导出 CSV」保存当前组及已保留的对照组。
+
+模拟采用远场近似，在 1 m 外的 12 mm 探测屏上归一化。每次调参都用相同种子、相同样本数重采样，配对样本共享随机数。两条路径平衡且标记理想时，取 [Englert 可辨度与可见度不等式](https://doi.org/10.1103/PhysRevLett.77.2154) 的等号情形 `V = √(1 − D²)`。动画中的波纹和装置比例为示意。
+
+## 质子内部与电子散射
+
+![质子组分示意和可回放的散射事件图](docs/proton.png)
+
+1. 分别点「价夸克」「胶子」「海夸克」，查看各组分。图中位置、大小和颜色仅用于辨认组分。[美国能源部的质子简介](https://www.energy.gov/science/doe-explainsprotons)介绍了这些组分的物理含义。
+2. 点「单次碰撞」，保持入射能量和散射角不变，切换弹性与非弹性，比较出射电子能量 E′、四动量转移平方的负值 Q²、强子末态不变质量 W 和特征长度 ℏc/√Q²。
+3. 从事件图或「事件表」点选一次散射，也可「连续扫描」。导出的 CSV 包含当前参数点和 180 个分层生成的教学样本。样本密度不代表真实截面。
+
+计算采用静止质子靶、忽略电子质量的[散射运动学](https://pdg.lbl.gov/2025/reviews/rpp2025-rev-structure-functions.pdf)。本实验用 Q² ≥ 1 GeV² 且 W ≥ 2 GeV 筛选深度非弹性示例。低于产生新强子阈值的非弹性参数点禁止发射。内部结构和末态轨迹是示意图，单个事件无法定位某颗夸克。
+
+## 星系引力
+
+![公式探索、行星轨迹与研究团队](docs/preview.png)
+
+在顶栏选择「星系引力」。每位研究者有 200 点预算，只能根据仪器读数改选公式、修正参数。
 
 1. 默认从第 12 轮进入「公式探索」。打开「上帝面板」，将幂律改为指数衰减，保留 n、G 和噪声，勾选显示真值后点「改写并运行」。
 2. 在「理论演化」中切换公式、指数和系数。点击研究者查看证据，点击行星查看位置半径、速度、加速度。加减按钮调节视野，中央百分比还原缩放。
 3. 在「对比结果」查看首次达标、连续确认和花费。想重做实验时可以从第 0 轮开始。顶栏可切换至固定幂律的经典「参数反演」模式。
-4. 刷新页面、重启或切换模式会清空当前记录。可在「实验日志 → 查看全部」中导出含原始读数、真值和干预时间的 CSV。
+4. 重启引力实验或切换引力研究模式会清空引力记录。可在「实验日志 → 查看全部」中导出含原始读数、真值和干预时间的 CSV。
 
 ## 平行宇宙
 
@@ -64,8 +88,8 @@ node build.cjs
 node build.cjs --check
 ```
 
-模型与统计分别位于 [engine.js](src/engine.js) 和 [pairs.js](src/pairs.js)，轨道计算与绘制位于 [cosmos.js](src/cosmos.js)，界面由 [ui.js](src/ui.js) 和 [parallel-ui.js](src/parallel-ui.js) 管理。
+微观实验的[模型](src/micro-engine.js)、[研究者](src/micro-analysis.js)、[画面](src/micro-view.js)和[交互](src/micro-ui.js)可以分别修改。引力模型与统计位于 [engine.js](src/engine.js) 和 [pairs.js](src/pairs.js)，轨道计算与绘制位于 [cosmos.js](src/cosmos.js)，界面由 [ui.js](src/ui.js) 和 [parallel-ui.js](src/parallel-ui.js) 管理。
 
 ## English
 
-Change gravity without notifying five simulated researchers. They infer the law from noisy measurements across three candidate families. Fork the same history into two universes and compare confirmation rates, time, spending and prediction errors over up to 100 paired trials. The Chinese-language interface runs offline in [index.html](index.html). For a local web preview, run `node server.cjs`. No API keys or external libraries are required.
+Build up a double-slit pattern one electron at a time, compare path marking at equal sample sizes, or explore a schematic proton and replay synthetic electron–proton scattering events. In the gravity lab, change the law without notifying five simulated researchers, then compare their inferences across up to 100 paired universes. The Chinese-language interface runs offline in [index.html](index.html). For a local web preview, run `node server.cjs`. No API keys or external libraries are required.

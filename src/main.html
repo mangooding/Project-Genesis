@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b11">
+<title>造物主计划 · 引力实验室</title>
+<style>/*css*/</style>
+</head>
+<body>
+<header class="mainbar">
+ <div class="brand"><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6"><circle cx="25" cy="25" r="17.8" opacity=".88" stroke-dasharray="30 5 36 6 30 4" transform="rotate(-22 25 25)"/><ellipse cx="25" cy="25" rx="26.1" ry="8.1" transform="rotate(-38 25 25)"/></g><g fill="currentColor"><path d="M25 11 Q26 24 37 25 Q26 26 25 39 Q24 26 13 25 Q24 24 25 11Z"/><circle cx="35" cy="10" r="2.5"/></g></svg><div><h1>造物主计划</h1><span>PROJECT GENESIS</span></div></div>
+ <div class="barRight">
+ <div class="status"><span class="lamp"></span><span id="status">运行中</span><b class="clock" id="clock">T + 008</b></div>
+ <button id="help" class="textbtn" title="实验指南"><i data-i="guide"></i><span>实验指南</span></button>
+ <button id="god" class="gold"><i data-i="eye"></i>上帝面板</button>
+ </div>
+</header>
+<main>
+ <section class="panel sky" id="sky">
+  <canvas id="world" aria-label="可交互的四行星引力场"></canvas>
+  <div class="fieldShade"></div>
+  <div class="sceneHeading"><h2><i data-i="orbit"></i>引力观测场</h2><div class="equation" id="equation"></div></div>
+  <div class="sceneTools"><button class="sq" id="tracks" data-tip="轨道与标记" title="轨道与标记" aria-label="轨道与标记" aria-pressed="true"><i data-i="track"></i></button><button class="sq" id="expand" aria-label="放大观测场" title="放大观测场"><i data-i="expand"></i></button></div>
+  <div id="targets"></div>
+  <div id="planetTip" hidden></div>
+  <div id="notice" hidden role="status"></div>
+  <div class="playbar">
+   <button class="sq" id="reset" title="重启实验" aria-label="重启实验"><i data-i="reset"></i></button>
+   <button class="sq play" id="play" aria-label="暂停"></button>
+   <button class="sq" id="step" title="前进一轮" aria-label="前进一轮"><i data-i="step"></i></button>
+   <span class="sep"></span>
+   <div id="speeds" class="segments"><button data-speed="1">1×</button><button data-speed="3">3×</button><button data-speed="10">10×</button></div>
+  </div>
+ </section>
+ <section class="panel team">
+  <div class="heading"><h2><i data-i="group"></i>研究团队</h2><button class="smallbtn" id="compare">对比结果<i data-i="right"></i></button></div>
+  <div class="teamhead"><span>研究者 / 策略</span><span id="inferred">推断 n</span><span>剩余预算</span><span></span></div>
+  <div id="members"></div>
+ </section>
+ <section class="panel graphs">
+  <div class="heading"><h2><i data-i="chart"></i>理论演化</h2><div class="segments" id="params"><button data-param="n">引力指数 n</button><button data-param="g">引力系数 G</button></div></div>
+  <div id="legend"></div>
+  <div class="plot" id="plot"><canvas id="chart" aria-label="五位研究者的历轮估计值曲线"></canvas><div id="readout" hidden></div></div>
+ </section>
+ <section class="panel logs">
+  <div class="heading"><h2><i data-i="log"></i>实验日志</h2><button class="smallbtn" id="all">查看全部<i data-i="right"></i></button></div>
+  <div id="stream"></div>
+ </section>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+ <div class="modalHead"><h2 id="dialogTitle"></h2><button class="sq" id="close" title="关闭" aria-label="关闭"><i data-i="x"></i></button></div>
+ <div id="body"></div>
+</dialog>
+<script>/*scripts*/</script>
+</body>
+</html>

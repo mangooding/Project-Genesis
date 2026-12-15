@@ -1,0 +1,19 @@
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+const read = name => fs.readFileSync(path.join(__dirname, 'src', name), 'utf8').replace(/\r\n/g, '\n');
+const html = read('main.html')
+  .replace('/*css*/', () => read('style.css'))
+  .replace('/*scripts*/', () => ['engine.js', 'cosmos.js', 'ui.js'].map(read).join('\n;\n'));
+const target = path.join(__dirname, 'index.html');
+
+if (process.argv.includes('--check')) {
+  if (fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n') !== html) {
+    throw new Error('index.html differs from src/. Run node build.cjs to regenerate it.');
+  }
+  console.log('index.html matches src/.');
+} else {
+  fs.writeFileSync(target, html);
+  console.log('Built index.html');
+}

@@ -31,9 +31,12 @@ function at(pos=cursor){
 function base(){return data[sideKey(cursor.side)][cursor.t]}
 function before(){return reference?.[sideKey(cursor.side)][cursor.t]}
 function index(){return route.findIndex(p=>same(p,cursor))}
-function priorAt(pos){
+function previous(pos){
  const s=flip(pos.side),t=pos.t-(s==='A'?data.dAB:data.dBA);
- return t>=0&&t<64?at({side:s,t}):null
+ return t>=0&&t<64?{side:s,t}:null
+}
+function priorAt(pos){
+ const p=previous(pos);return p?at(p):null
 }
 function projectChoice(){
  resolved=choice?M.resolveFree(data,choice.side,choice.t,choice.re,choice.im):null;
@@ -331,5 +334,11 @@ function help(){
  <p>从悖论宇宙借用事件日程，脉冲注入 1，观测注入 i。初始单独追踪第一个事件，叠加后可让多路振幅彼此抵消。思想实验使用单独的示例日程。移走源只作用于本页计算，不影响原事件簿。刷新重置。</p>
  <p class="fine">复数运算采用通常的数学定义，两个宇宙、逆时信号及观测规则均为虚构。本实验只计算第 0 至 63 拍，窗口外输入为零。图上数值按显示精度取整。</p>`,580)
 }
-return {activate,save,help}
+function sample(){
+ if(!source||bookKey!==JSON.stringify(getEvents())){loadBook();recompute(1)}
+ const origin=previous(cursor),prev=origin&&at(origin),now=at();
+ if(!prev||prev.re===null||now.re===null)return null;
+ return {point:[prev.re,prev.im,now.re,now.im],label:`${origin.side}${origin.t} → ${cursor.side}${cursor.t}`}
+}
+return {activate,save,help,sample}
 };

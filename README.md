@@ -12,7 +12,19 @@
 
 **离线使用**　保存 `index.html`，用现代浏览器打开。如果在 GitHub 上看到源码，可用文件页右上角的下载按钮。无需联网、安装 npm 包或配置模型密钥。
 
-**在 Codex 桌面端预览**　安装 Node.js 18 或更新版本后，在项目目录执行 `node server.cjs`。Windows 也可双击 `start.cmd`。在内置浏览器中打开 [本机实验室](http://127.0.0.1:43127/)。该地址只在服务运行期间有效。服务仅监听本机回环地址，只提供构建好的网页。用 Ctrl+C 停止前台服务。如有端口冲突，可用 `node server.cjs 43128` 指定另一端口。
+**Windows 一键启动**　双击 `start.cmd`。它会复用或启动本机服务，并在默认浏览器打开实验室。如果缺少 Node.js 或其他程序占用了端口，启动器会打开离线的 `index.html`。
+
+**在 Codex 桌面端预览**　需要 Node.js 18 或更新版本。用启动器或在项目目录执行 `node server.cjs` 后，在内置浏览器打开 [本机实验室](http://127.0.0.1:43127/)。服务仅监听本机回环地址，只提供构建好的网页。预览时保留服务窗口，用 Ctrl+C 停止。重启电脑后需重新启动服务。如果端口冲突，可用 `node server.cjs 43128` 并将链接端口改为 43128。
+
+## 四维投影
+
+在「双生投影」点「重合 0°」，A 和 B 的影子合成一个点。它们在四维中仍然相距 2。点「旋开 90°」，第四维的差异完整地出现在三维投影里。拖动画面只会移动相机。要改变投影本身，请调节 XW、YW、ZW 三个平面的旋转角度。
+
+![超立方体的两颗标记点、投影间距曲线与第四维反演](docs/projection.png)
+
+点「取虚数空间信号」，把上一跳和当前拍的复振幅组合成四维点。默认信号从 1 变成 0.80i，对应 (1, 0, 0, 0.8)。另一点把最后一项取反。试着在「虚数空间」改写相移，再回来重新取样。把现实想象成高维投影是虚构设定，坐标变换、[切片](src/projection-model.js)和[反演](src/projection-analysis.js)按几何关系计算。
+
+点「三维切片」，沿 w 扫过超立方体、正十六胞体或正二十四胞体。下图金点对应切片正好经过原顶点的位置，点它可以直接跳到那一层。点「查看推导」检查交点算法，或导出这一层的坐标。
 
 顶栏可以切换实验。离开时暂停，切回来保留本页进度，刷新会重置。地址末尾可以加 `#imaginary`、`#paradox`、`#electron`、`#proton` 或 `#gravity` 直达对应实验。默认进入电子双缝。
 
@@ -122,6 +134,8 @@ node build.cjs --check
 微观实验的[模型](src/micro-engine.js)、[研究者](src/micro-analysis.js)、[画面](src/micro-view.js)和[交互](src/micro-ui.js)可以分别修改。引力模型与统计位于 [engine.js](src/engine.js) 和 [pairs.js](src/pairs.js)，轨道计算与绘制位于 [cosmos.js](src/cosmos.js)，界面由 [ui.js](src/ui.js) 和 [parallel-ui.js](src/parallel-ui.js) 管理。
 
 ## English
+
+In Four-Dimensional Projection (`#projection`), separate two points that cast identical shadows, reconstruct their hidden coordinates from two views, or slice three regular 4D polytopes. Import consecutive complex amplitudes from Imaginary Space to try the same experiment with a signal and its mirror.
 
 In Imaginary Space (`#imaginary`), rotate a detector axis, cancel signals and solve a time loop. Five fictional experiments distinguish a vanishing projection from destructive interference, and a contradictory loop from one with infinitely many solutions.
 

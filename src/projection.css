@@ -1,0 +1,117 @@
+body[data-realm=projection]{--accent:#8ddffb;--shade:#163045}
+#projectionLab h2 .ico{color:var(--accent)}
+#dScope{padding:0;background:#060b16;isolation:isolate}
+#dScene,#dGraph{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#dScene:active{cursor:grabbing}
+#dGraph{cursor:crosshair;touch-action:pan-y}
+.dFull{overflow:hidden}
+.dFull #dScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#dCaption{color:#9fbbd2;margin-top:5px;font-size:12px;letter-spacing:.035em}
+#dMode,#dSolids{background:#090f1cd9;border:1px solid #2c3a4e;border-radius:10px;padding:3px;gap:2px}
+#dMode button,#dSolids button{flex:1;background:none;border:0;padding:6px 9px;font-size:13px}
+#dMode button[aria-pressed=true],#dSolids button[aria-pressed=true]{color:var(--accent);background:var(--shade)}
+#dBar{bottom:clamp(10px,1.8vh,22px);padding:5px 9px;gap:7px}
+#dBar .play{color:#062138;background:var(--accent)}
+#dBar .play:hover{background:#caf3ff}
+#dFirst,#dLast{padding:7px 11px;font-size:13px;border-radius:8px}
+#dFirst{color:#c7d9f1}
+#dLast{color:#ffdb9e;background:#f9be6721}
+#dFirst:hover,#dLast:hover{background:#ffffff24}
+#dControls,#dReport{justify-content:space-between;gap:7px}
+#dMetrics b{font:600 clamp(17px,1.42vw,24px) var(--mono);color:var(--accent);white-space:nowrap}
+#dMetrics>div:first-child b{color:var(--gold)}
+#dMetrics>div:last-child b{color:#edefff}
+#dKnobs{display:grid;gap:clamp(8px,1.6vh,20px)}
+#dKnobs .knob span{width:76px}
+#dKnobs .knob output{width:52px}
+#dHint,#dExplain{line-height:1.65;color:#afbdd0;font-size:13px;margin:0}
+#dHint{padding:9px 12px;border:1px solid #263345;border-radius:10px;background:#0a111d}
+#dPlot{padding-bottom:12px}
+#dGuide,#dKey{font-size:12px;color:#a3b2c7}
+#dKey,#dKey span,#dValues,#dActions{display:flex;align-items:center}
+#dKey{gap:18px;margin:11px 0 7px}
+#dKey span{gap:7px}
+#dKey span:before{content:"";width:17px;height:0;border-top:2px solid var(--accent)}
+#dKey span+span:before{border-top:2px dashed var(--gold)}
+#dPlot.cutting #dKey span+span:before{width:6px;height:6px;border:none;background:var(--gold);border-radius:50%}
+#dValues{gap:10px;line-height:1.5;flex-wrap:wrap}
+#dValues b{font:600 clamp(15px,1.25vw,21px) var(--mono);color:var(--gold);padding:8px 12px;border-radius:9px;background:#f5bf6910}
+#dValues b+b{color:var(--accent);background:#70cfff10}
+#dActions{justify-content:space-between;gap:6px}
+#dImport{gap:6px;min-height:32px}
+#dImport .ico{width:16px}
+.dMath{font:14px/1.75 var(--mono);padding:12px;background:#07101b;border:1px solid var(--line);border-radius:10px;color:#b4e6ff;overflow-wrap:anywhere}
+@media(min-width:941px) and (max-height:815px){
+ #dReport,#dControls{padding-top:13px;padding-bottom:13px}
+ #dMetrics{padding:9px 0}
+ #dKnobs{gap:8px}
+ #dHint{padding:6px 10px}
+ #dReport p{font-size:12.5px}
+}
+@media(min-width:941px){
+ body[data-realm=gravity] .barRight{margin-left:9px}
+}
+@media(min-width:941px) and (max-width:1760px){
+ body[data-realm=gravity] #realms .ico{display:none}
+ body[data-realm=gravity] #realms button{padding:0 7px}
+}
+@media(min-width:941px) and (max-width:1400px){
+ body[data-realm=gravity] .mode{margin-left:9px;padding:0 8px}
+ body[data-realm=gravity] #realms{margin-left:9px}
+ body[data-realm=gravity] #realms button{padding:0 6px;font-size:12px}
+ body[data-realm=gravity] .barRight{gap:8px}
+}
+@media(min-width:941px) and (max-width:1190px){
+ body[data-realm=gravity] #realms button{padding:0 4px}
+ body[data-realm=gravity] .brand>svg{display:none}
+ body[data-realm=gravity] .barRight{gap:7px}
+ #dSolids button{padding:6px 4px}
+}
+@media(max-width:940px){
+ #projectionLab{grid-template-rows:clamp(360px,55vw,465px) 404px 266px}
+ #dScope,#dPlot{grid-column:1/-1}
+ #dControls{grid-row:2;grid-column:1}
+ #dReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+ #dSolids button{padding:6px 3px}
+ #dKnobs{gap:10px}
+}
+@media(max-width:765px){
+ #projectionLab{grid-template-rows:clamp(355px,73vw,435px) 393px 246px 254px}
+ #dReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #realms .ico,body[data-realm=gravity] #realms .ico{display:none}
+ #dGuide{font-size:11px}
+ #dKnobs .knob{gap:6px}
+}
+@media(max-width:510px){
+ #dCaption{font-size:11px}
+ #dMode button{font-size:12px;padding:6px}
+ #dMode{gap:0}
+ #dScope .sceneTools{gap:5px}
+ #dScope h2{font-size:15px;gap:6px}
+ #dScope h2 .ico{width:17px}
+ #dBar{gap:4px;padding:5px}
+ #dBar .sep{margin:0 3px}
+ #dFirst,#dLast{padding:6px 9px;font-size:12px}
+ #dValues b{font-size:14px;padding:8px}
+ #dMetrics b{font-size:15px}
+ #dKey{gap:13px}
+}
+@media(max-width:410px){
+ :root{--bar:144px}
+ .mainbar{padding-bottom:81px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+ #realms button{font-size:12px}
+ #realms button .ico,body[data-realm=gravity] #realms button .ico{display:block;width:15px}
+ #dSolids button{font-size:12px}
+ #dKnobs .knob span{width:62px}
+ #dControls,#dReport,#dPlot{padding-left:12px;padding-right:12px}
+ #dScope .sceneTools{right:10px}
+ #dScope .sceneHeading{left:10px}
+ #dMode button{padding:6px 4px;font-size:11px}
+ #dScope h2 .ico{display:none}
+ #dHint,#dExplain{font-size:12px}
+ #dGuide{font-size:10px}
+ #dScope h2{font-size:14px}
+ #dValues{gap:5px}
+ #dImport{padding:5px 7px}
+}

@@ -16,6 +16,7 @@
   <button data-realm="proton"><i data-i="atom"></i>质子内部</button>
   <button data-realm="paradox"><i data-i="paradox"></i>悖论宇宙</button>
   <button data-realm="imaginary"><i data-i="plane"></i>虚数空间</button>
+  <button data-realm="projection"><i data-i="cube"></i>四维投影</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -153,6 +154,41 @@
   <div id="iPath"></div>
   <div id="iReport" role="status"><strong></strong><p></p></div>
   <div id="iActions"><button id="iCut" class="compareBtn">移走源事件</button><button id="iResolve" class="compareBtn" hidden>选一个解</button><button id="iBreakdown" class="smallbtn">查看推导<i data-i="right"></i></button></div>
+ </section>
+</main>
+<main id="projectionLab" hidden>
+ <section class="panel" id="dScope">
+  <canvas id="dScene" aria-label="四维几何体的三维投影，拖动改变相机方向"></canvas>
+  <div class="sceneHeading"><h2><i data-i="cube"></i><span id="dName"></span></h2><div id="dCaption"></div></div>
+  <div class="sceneTools">
+   <div class="segments" id="dMode" aria-label="观察方式"><button data-mode="shadow">双生投影</button><button data-mode="cut">三维切片</button></div>
+   <button id="dZoom" class="sq" aria-label="放大四维视图"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="dBar">
+   <button id="dCamera" class="sq" aria-label="复位相机" title="复位相机"><i data-i="reset"></i></button>
+   <button id="dPlay" class="sq play"></button><span class="sep"></span>
+   <button id="dFirst"></button><button id="dLast"></button>
+  </div>
+ </section>
+ <section class="panel" id="dControls">
+  <div class="heading"><h2><i data-i="tune"></i>四维旋转</h2><button class="smallbtn" id="dReset">恢复初始</button></div>
+  <div class="segments" id="dSolids" aria-label="四维几何体">
+   <button data-solid="cube">超立方体</button><button data-solid="cross">正十六胞体</button><button data-solid="cell24">正二十四胞体</button>
+  </div>
+  <div class="metrics" id="dMetrics"><div><small></small><b></b></div><div><small></small><b></b></div><div><small></small><b></b></div></div>
+  <div id="dKnobs"></div>
+  <div id="dHint"></div>
+ </section>
+ <section class="panel" id="dPlot">
+  <div class="heading"><h2><i data-i="chart"></i><span id="dChartTitle"></span></h2><span id="dGuide"></span></div>
+  <div id="dKey"><span></span><span></span></div>
+  <div class="plot"><canvas id="dGraph" role="slider" tabindex="0"></canvas></div>
+ </section>
+ <section class="panel" id="dReport">
+  <div class="heading"><h2><i data-i="branch"></i><span id="dTitle"></span></h2><button id="dTeam" class="smallbtn">研究团队<i data-i="right"></i></button></div>
+  <div id="dValues"></div>
+  <p id="dExplain"></p>
+  <div id="dActions"><button id="dImport" class="compareBtn"></button><button id="dProof" class="smallbtn">查看推导<i data-i="right"></i></button></div>
  </section>
 </main>
 <dialog id="dialog" aria-labelledby="dialogTitle">

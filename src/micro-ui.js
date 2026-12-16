@@ -7,6 +7,7 @@ const pretty=(v,d=2)=>Number(v.toFixed(d)).toString(),number=n=>n.toLocaleString
 const dialog=$('dialog'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const paradox=installParadox(options);
 const imaginary=installImaginary(options,paradox.events);
+const projection=installProjection(options,imaginary.sample);
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
 let current='',view,time=0,prevTS=0,dirty=true,clock=0,hover=null,points=[],takes=[];
 const electron={settings:{...before},seed:42,rate:80,running:!reduced,wave:true,reference:null,credit:0,flash:0};
@@ -274,6 +275,7 @@ function table(){
  $('body').querySelectorAll('[data-event]').forEach(row=>row.onclick=()=>{close();selectEvent(+row.dataset.event)})
 }
 $('microSave').onclick=()=>{
+ if(current==='projection')return projection.save();
  if(current==='imaginary')return imaginary.save();
  if(current==='paradox')return paradox.save();
  if(isWave()){
@@ -289,6 +291,7 @@ $('microSave').onclick=()=>{
  }
 };
 $('microHelp').onclick=()=>{
+ if(current==='projection')return projection.help();
  if(current==='imaginary')return imaginary.help();
  if(current==='paradox')return paradox.help();
  const wave=isWave();
@@ -330,17 +333,18 @@ function switchLab(name){
  if(dialog.open)close();
  if(document.body.classList.contains('zoomed'))$('expand').click();
  if(document.body.classList.contains('microFull'))expand();
- current=name;const gravity=name==='gravity',w=isWave(),dream=name==='paradox',plane=name==='imaginary';
+ current=name;const gravity=name==='gravity',w=isWave(),dream=name==='paradox',plane=name==='imaginary',four=name==='projection';
  document.body.dataset.realm=name;
- $('microLab').hidden=gravity||dream||plane;$('microActions').hidden=gravity;
+ $('microLab').hidden=gravity||dream||plane||four;$('microActions').hidden=gravity;
  $('microSave').disabled=false;
  paradox.activate(dream);
  imaginary.activate(plane);
+ projection.activate(four);
  $('gravityLab').hidden=!gravity;$('mode').hidden=!gravity;document.querySelector('.barRight').hidden=!gravity;
  for(const b of $('realms').children)b.setAttribute('aria-pressed',b.dataset.realm===name);
- document.title='造物主计划 · '+(gravity?'引力实验室':plane?'虚数空间':dream?'悖论宇宙':w?'电子双缝':'质子内部');
+ document.title='造物主计划 · '+(gravity?'引力实验室':four?'四维投影':plane?'虚数空间':dream?'悖论宇宙':w?'电子双缝':'质子内部');
  hover=null;
- if(!gravity&&!dream&&!plane){
+ if(!gravity&&!dream&&!plane&&!four){
   view=w?new WaveView($('apparatus')):new ProtonView($('apparatus'));
   if(w)experiment();else protonUI()
  }
@@ -348,7 +352,7 @@ function switchLab(name){
 $('realms').onclick=e=>{
  const b=e.target.closest('[data-realm]');if(b&&current!==b.dataset.realm)location.hash=b.dataset.realm;
 };
-function fromHash(){const x=location.hash.slice(1);switchLab(['proton','gravity','electron','paradox','imaginary'].includes(x)?x:'electron')}
+function fromHash(){const x=location.hash.slice(1);switchLab(['proton','gravity','electron','paradox','imaginary','projection'].includes(x)?x:'electron')}
 window.addEventListener('hashchange',fromHash);
 document.addEventListener('keydown',e=>{
  if(dialog.open||$('microLab').hidden)return;

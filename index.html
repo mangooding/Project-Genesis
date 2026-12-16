@@ -886,6 +886,124 @@ body[data-realm=imaginary]{--accent:#72edcf;--shade:#143432}
  .iRead b{font-size:14px}
  #iBar{gap:3px;padding:5px 7px}
 }
+
+body[data-realm=projection]{--accent:#8ddffb;--shade:#163045}
+#projectionLab h2 .ico{color:var(--accent)}
+#dScope{padding:0;background:#060b16;isolation:isolate}
+#dScene,#dGraph{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#dScene:active{cursor:grabbing}
+#dGraph{cursor:crosshair;touch-action:pan-y}
+.dFull{overflow:hidden}
+.dFull #dScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#dCaption{color:#9fbbd2;margin-top:5px;font-size:12px;letter-spacing:.035em}
+#dMode,#dSolids{background:#090f1cd9;border:1px solid #2c3a4e;border-radius:10px;padding:3px;gap:2px}
+#dMode button,#dSolids button{flex:1;background:none;border:0;padding:6px 9px;font-size:13px}
+#dMode button[aria-pressed=true],#dSolids button[aria-pressed=true]{color:var(--accent);background:var(--shade)}
+#dBar{bottom:clamp(10px,1.8vh,22px);padding:5px 9px;gap:7px}
+#dBar .play{color:#062138;background:var(--accent)}
+#dBar .play:hover{background:#caf3ff}
+#dFirst,#dLast{padding:7px 11px;font-size:13px;border-radius:8px}
+#dFirst{color:#c7d9f1}
+#dLast{color:#ffdb9e;background:#f9be6721}
+#dFirst:hover,#dLast:hover{background:#ffffff24}
+#dControls,#dReport{justify-content:space-between;gap:7px}
+#dMetrics b{font:600 clamp(17px,1.42vw,24px) var(--mono);color:var(--accent);white-space:nowrap}
+#dMetrics>div:first-child b{color:var(--gold)}
+#dMetrics>div:last-child b{color:#edefff}
+#dKnobs{display:grid;gap:clamp(8px,1.6vh,20px)}
+#dKnobs .knob span{width:76px}
+#dKnobs .knob output{width:52px}
+#dHint,#dExplain{line-height:1.65;color:#afbdd0;font-size:13px;margin:0}
+#dHint{padding:9px 12px;border:1px solid #263345;border-radius:10px;background:#0a111d}
+#dPlot{padding-bottom:12px}
+#dGuide,#dKey{font-size:12px;color:#a3b2c7}
+#dKey,#dKey span,#dValues,#dActions{display:flex;align-items:center}
+#dKey{gap:18px;margin:11px 0 7px}
+#dKey span{gap:7px}
+#dKey span:before{content:"";width:17px;height:0;border-top:2px solid var(--accent)}
+#dKey span+span:before{border-top:2px dashed var(--gold)}
+#dPlot.cutting #dKey span+span:before{width:6px;height:6px;border:none;background:var(--gold);border-radius:50%}
+#dValues{gap:10px;line-height:1.5;flex-wrap:wrap}
+#dValues b{font:600 clamp(15px,1.25vw,21px) var(--mono);color:var(--gold);padding:8px 12px;border-radius:9px;background:#f5bf6910}
+#dValues b+b{color:var(--accent);background:#70cfff10}
+#dActions{justify-content:space-between;gap:6px}
+#dImport{gap:6px;min-height:32px}
+#dImport .ico{width:16px}
+.dMath{font:14px/1.75 var(--mono);padding:12px;background:#07101b;border:1px solid var(--line);border-radius:10px;color:#b4e6ff;overflow-wrap:anywhere}
+@media(min-width:941px) and (max-height:815px){
+ #dReport,#dControls{padding-top:13px;padding-bottom:13px}
+ #dMetrics{padding:9px 0}
+ #dKnobs{gap:8px}
+ #dHint{padding:6px 10px}
+ #dReport p{font-size:12.5px}
+}
+@media(min-width:941px){
+ body[data-realm=gravity] .barRight{margin-left:9px}
+}
+@media(min-width:941px) and (max-width:1760px){
+ body[data-realm=gravity] #realms .ico{display:none}
+ body[data-realm=gravity] #realms button{padding:0 7px}
+}
+@media(min-width:941px) and (max-width:1400px){
+ body[data-realm=gravity] .mode{margin-left:9px;padding:0 8px}
+ body[data-realm=gravity] #realms{margin-left:9px}
+ body[data-realm=gravity] #realms button{padding:0 6px;font-size:12px}
+ body[data-realm=gravity] .barRight{gap:8px}
+}
+@media(min-width:941px) and (max-width:1190px){
+ body[data-realm=gravity] #realms button{padding:0 4px}
+ body[data-realm=gravity] .brand>svg{display:none}
+ body[data-realm=gravity] .barRight{gap:7px}
+ #dSolids button{padding:6px 4px}
+}
+@media(max-width:940px){
+ #projectionLab{grid-template-rows:clamp(360px,55vw,465px) 404px 266px}
+ #dScope,#dPlot{grid-column:1/-1}
+ #dControls{grid-row:2;grid-column:1}
+ #dReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+ #dSolids button{padding:6px 3px}
+ #dKnobs{gap:10px}
+}
+@media(max-width:765px){
+ #projectionLab{grid-template-rows:clamp(355px,73vw,435px) 393px 246px 254px}
+ #dReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #realms .ico,body[data-realm=gravity] #realms .ico{display:none}
+ #dGuide{font-size:11px}
+ #dKnobs .knob{gap:6px}
+}
+@media(max-width:510px){
+ #dCaption{font-size:11px}
+ #dMode button{font-size:12px;padding:6px}
+ #dMode{gap:0}
+ #dScope .sceneTools{gap:5px}
+ #dScope h2{font-size:15px;gap:6px}
+ #dScope h2 .ico{width:17px}
+ #dBar{gap:4px;padding:5px}
+ #dBar .sep{margin:0 3px}
+ #dFirst,#dLast{padding:6px 9px;font-size:12px}
+ #dValues b{font-size:14px;padding:8px}
+ #dMetrics b{font-size:15px}
+ #dKey{gap:13px}
+}
+@media(max-width:410px){
+ :root{--bar:144px}
+ .mainbar{padding-bottom:81px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+ #realms button{font-size:12px}
+ #realms button .ico,body[data-realm=gravity] #realms button .ico{display:block;width:15px}
+ #dSolids button{font-size:12px}
+ #dKnobs .knob span{width:62px}
+ #dControls,#dReport,#dPlot{padding-left:12px;padding-right:12px}
+ #dScope .sceneTools{right:10px}
+ #dScope .sceneHeading{left:10px}
+ #dMode button{padding:6px 4px;font-size:11px}
+ #dScope h2 .ico{display:none}
+ #dHint,#dExplain{font-size:12px}
+ #dGuide{font-size:10px}
+ #dScope h2{font-size:14px}
+ #dValues{gap:5px}
+ #dImport{padding:5px 7px}
+}
 </style>
 </head>
 <body>
@@ -897,6 +1015,7 @@ body[data-realm=imaginary]{--accent:#72edcf;--shade:#143432}
   <button data-realm="proton"><i data-i="atom"></i>质子内部</button>
   <button data-realm="paradox"><i data-i="paradox"></i>悖论宇宙</button>
   <button data-realm="imaginary"><i data-i="plane"></i>虚数空间</button>
+  <button data-realm="projection"><i data-i="cube"></i>四维投影</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -1034,6 +1153,41 @@ body[data-realm=imaginary]{--accent:#72edcf;--shade:#143432}
   <div id="iPath"></div>
   <div id="iReport" role="status"><strong></strong><p></p></div>
   <div id="iActions"><button id="iCut" class="compareBtn">移走源事件</button><button id="iResolve" class="compareBtn" hidden>选一个解</button><button id="iBreakdown" class="smallbtn">查看推导<i data-i="right"></i></button></div>
+ </section>
+</main>
+<main id="projectionLab" hidden>
+ <section class="panel" id="dScope">
+  <canvas id="dScene" aria-label="四维几何体的三维投影，拖动改变相机方向"></canvas>
+  <div class="sceneHeading"><h2><i data-i="cube"></i><span id="dName"></span></h2><div id="dCaption"></div></div>
+  <div class="sceneTools">
+   <div class="segments" id="dMode" aria-label="观察方式"><button data-mode="shadow">双生投影</button><button data-mode="cut">三维切片</button></div>
+   <button id="dZoom" class="sq" aria-label="放大四维视图"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="dBar">
+   <button id="dCamera" class="sq" aria-label="复位相机" title="复位相机"><i data-i="reset"></i></button>
+   <button id="dPlay" class="sq play"></button><span class="sep"></span>
+   <button id="dFirst"></button><button id="dLast"></button>
+  </div>
+ </section>
+ <section class="panel" id="dControls">
+  <div class="heading"><h2><i data-i="tune"></i>四维旋转</h2><button class="smallbtn" id="dReset">恢复初始</button></div>
+  <div class="segments" id="dSolids" aria-label="四维几何体">
+   <button data-solid="cube">超立方体</button><button data-solid="cross">正十六胞体</button><button data-solid="cell24">正二十四胞体</button>
+  </div>
+  <div class="metrics" id="dMetrics"><div><small></small><b></b></div><div><small></small><b></b></div><div><small></small><b></b></div></div>
+  <div id="dKnobs"></div>
+  <div id="dHint"></div>
+ </section>
+ <section class="panel" id="dPlot">
+  <div class="heading"><h2><i data-i="chart"></i><span id="dChartTitle"></span></h2><span id="dGuide"></span></div>
+  <div id="dKey"><span></span><span></span></div>
+  <div class="plot"><canvas id="dGraph" role="slider" tabindex="0"></canvas></div>
+ </section>
+ <section class="panel" id="dReport">
+  <div class="heading"><h2><i data-i="branch"></i><span id="dTitle"></span></h2><button id="dTeam" class="smallbtn">研究团队<i data-i="right"></i></button></div>
+  <div id="dValues"></div>
+  <p id="dExplain"></p>
+  <div id="dActions"><button id="dImport" class="compareBtn"></button><button id="dProof" class="smallbtn">查看推导<i data-i="right"></i></button></div>
  </section>
 </main>
 <dialog id="dialog" aria-labelledby="dialogTitle">
@@ -2452,6 +2606,7 @@ const pretty=(v,d=2)=>Number(v.toFixed(d)).toString(),number=n=>n.toLocaleString
 const dialog=$('dialog'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const paradox=installParadox(options);
 const imaginary=installImaginary(options,paradox.events);
+const projection=installProjection(options,imaginary.sample);
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
 let current='',view,time=0,prevTS=0,dirty=true,clock=0,hover=null,points=[],takes=[];
 const electron={settings:{...before},seed:42,rate:80,running:!reduced,wave:true,reference:null,credit:0,flash:0};
@@ -2719,6 +2874,7 @@ function table(){
  $('body').querySelectorAll('[data-event]').forEach(row=>row.onclick=()=>{close();selectEvent(+row.dataset.event)})
 }
 $('microSave').onclick=()=>{
+ if(current==='projection')return projection.save();
  if(current==='imaginary')return imaginary.save();
  if(current==='paradox')return paradox.save();
  if(isWave()){
@@ -2734,6 +2890,7 @@ $('microSave').onclick=()=>{
  }
 };
 $('microHelp').onclick=()=>{
+ if(current==='projection')return projection.help();
  if(current==='imaginary')return imaginary.help();
  if(current==='paradox')return paradox.help();
  const wave=isWave();
@@ -2775,17 +2932,18 @@ function switchLab(name){
  if(dialog.open)close();
  if(document.body.classList.contains('zoomed'))$('expand').click();
  if(document.body.classList.contains('microFull'))expand();
- current=name;const gravity=name==='gravity',w=isWave(),dream=name==='paradox',plane=name==='imaginary';
+ current=name;const gravity=name==='gravity',w=isWave(),dream=name==='paradox',plane=name==='imaginary',four=name==='projection';
  document.body.dataset.realm=name;
- $('microLab').hidden=gravity||dream||plane;$('microActions').hidden=gravity;
+ $('microLab').hidden=gravity||dream||plane||four;$('microActions').hidden=gravity;
  $('microSave').disabled=false;
  paradox.activate(dream);
  imaginary.activate(plane);
+ projection.activate(four);
  $('gravityLab').hidden=!gravity;$('mode').hidden=!gravity;document.querySelector('.barRight').hidden=!gravity;
  for(const b of $('realms').children)b.setAttribute('aria-pressed',b.dataset.realm===name);
- document.title='造物主计划 · '+(gravity?'引力实验室':plane?'虚数空间':dream?'悖论宇宙':w?'电子双缝':'质子内部');
+ document.title='造物主计划 · '+(gravity?'引力实验室':four?'四维投影':plane?'虚数空间':dream?'悖论宇宙':w?'电子双缝':'质子内部');
  hover=null;
- if(!gravity&&!dream&&!plane){
+ if(!gravity&&!dream&&!plane&&!four){
   view=w?new WaveView($('apparatus')):new ProtonView($('apparatus'));
   if(w)experiment();else protonUI()
  }
@@ -2793,7 +2951,7 @@ function switchLab(name){
 $('realms').onclick=e=>{
  const b=e.target.closest('[data-realm]');if(b&&current!==b.dataset.realm)location.hash=b.dataset.realm;
 };
-function fromHash(){const x=location.hash.slice(1);switchLab(['proton','gravity','electron','paradox','imaginary'].includes(x)?x:'electron')}
+function fromHash(){const x=location.hash.slice(1);switchLab(['proton','gravity','electron','paradox','imaginary','projection'].includes(x)?x:'electron')}
 window.addEventListener('hashchange',fromHash);
 document.addEventListener('keydown',e=>{
  if(dialog.open||$('microLab').hidden)return;
@@ -3871,9 +4029,12 @@ function at(pos=cursor){
 function base(){return data[sideKey(cursor.side)][cursor.t]}
 function before(){return reference?.[sideKey(cursor.side)][cursor.t]}
 function index(){return route.findIndex(p=>same(p,cursor))}
-function priorAt(pos){
+function previous(pos){
  const s=flip(pos.side),t=pos.t-(s==='A'?data.dAB:data.dBA);
- return t>=0&&t<64?at({side:s,t}):null
+ return t>=0&&t<64?{side:s,t}:null
+}
+function priorAt(pos){
+ const p=previous(pos);return p?at(p):null
 }
 function projectChoice(){
  resolved=choice?M.resolveFree(data,choice.side,choice.t,choice.re,choice.im):null;
@@ -4171,7 +4332,595 @@ function help(){
  <p>从悖论宇宙借用事件日程，脉冲注入 1，观测注入 i。初始单独追踪第一个事件，叠加后可让多路振幅彼此抵消。思想实验使用单独的示例日程。移走源只作用于本页计算，不影响原事件簿。刷新重置。</p>
  <p class="fine">复数运算采用通常的数学定义，两个宇宙、逆时信号及观测规则均为虚构。本实验只计算第 0 至 63 拍，窗口外输入为零。图上数值按显示精度取整。</p>`,580)
 }
-return {activate,save,help}
+function sample(){
+ if(!source||bookKey!==JSON.stringify(getEvents())){loadBook();recompute(1)}
+ const origin=previous(cursor),prev=origin&&at(origin),now=at();
+ if(!prev||prev.re===null||now.re===null)return null;
+ return {point:[prev.re,prev.im,now.re,now.im],label:`${origin.side}${origin.t} → ${cursor.side}${cursor.t}`}
+}
+return {activate,save,help,sample}
+};
+
+;
+(() => {
+  'use strict';
+  const axes = [0,1,2,3];
+  const planes = [['xw',0,3],['yw',1,3],['zw',2,3],['xy',0,1]];
+  const eps = 1e-9;
+
+  function solid(kind) {
+    const vertices = [], edges = [], faces = [];
+    if (kind === 'cube') {
+      // Each bit fixes a sign. Toggle one for an edge or two for a square.
+      for (let i=0;i<16;i++) {
+        vertices.push(axes.map(a => i & (1<<a) ? 1 : -1));
+        for (let a=1;a<=8;a*=2) if (!(i & a)) {
+          edges.push([i,i+a]);
+          for (let b=2*a;b<=8;b*=2) if (!(i & b)) faces.push([i,i+a,i+a+b,i+b]);
+        }
+      }
+    } else {
+      if (kind !== 'cross' && kind !== 'cell24') throw new RangeError('Unknown 4D solid');
+      for (const a of axes) for (const x of [-1,1]) {
+        if (kind === 'cross') vertices.push(axes.map(i => i === a ? 2*x : 0));
+        else for (let b=a+1;b<4;b++) for (const y of [-1,1]) {
+          vertices.push(axes.map(i => i === a ? x : i === b ? y : 0));
+        }
+      }
+      // Both have triangular faces. Each triple of nearest neighbours forms one.
+      const edgeSquared = kind === 'cross' ? 8 : 2;
+      const adjacent = vertices.map(p => vertices.map(q =>
+        axes.reduce((d,a) => d+(p[a]-q[a])**2,0) === edgeSquared));
+      for (let i=0;i<vertices.length;i++) for (let j=0;j<i;j++) if (adjacent[i][j]) {
+        edges.push([j,i]);
+        for (let k=0;k<j;k++) if (adjacent[i][k] && adjacent[j][k]) faces.push([k,j,i]);
+      }
+    }
+    return {vertices,edges,faces};
+  }
+
+  function rotate(point,angles = {}) {
+    const p = point.slice();
+    for (const [name,i,j] of planes) {
+      const angle = (angles[name] ?? 0) % 360;
+      if (!angle) continue;
+      const rad = angle*Math.PI/180;
+      const c = Math.abs(angle%180) === 90 ? 0 : Math.cos(rad);
+      const s = angle%180 === 0 ? 0 : Math.sin(rad);
+      const x = p[i], y = p[j];
+      p[i] = x*c-y*s;
+      p[j] = x*s+y*c;
+    }
+    return p;
+  }
+
+  const shadow = vertices => vertices.map(p => p.slice(0,3));
+
+  function cutPoints(vertices,edges,w) {
+    const points = [];
+    const add = p => {
+      if (!points.some(q => Math.abs(p[0]-q[0]) < eps && Math.abs(p[1]-q[1]) < eps &&
+                            Math.abs(p[2]-q[2]) < eps)) points.push(p);
+    };
+    // Add on-plane vertices once, including the ends of any coplanar edge.
+    const heights = vertices.map(p => p[3]-w);
+    heights.forEach((h,i) => { if (Math.abs(h) <= eps) add(vertices[i].slice(0,3)); });
+    for (const [i,j] of edges) {
+      const a = heights[i], b = heights[j];
+      if ((a > eps && b < -eps) || (b > eps && a < -eps)) {
+        const t = a/(a-b), p = vertices[i], q = vertices[j];
+        add([0,1,2].map(k => p[k]+t*(q[k]-p[k])));
+      }
+    }
+    return points;
+  }
+
+  const sub = (a,b) => [a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+  const dot = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+
+  function slice(points,links,w) {
+    const vertices = cutPoints(points,links,w), edges = [], faces = [];
+    const n = vertices.length, seen = new Set(), drawn = new Set();
+    if (n === 2) edges.push([0,1]);
+    // A supporting plane has all vertices on one side. Collect the entire
+    // coplanar polygon so that a square never gets a spurious diagonal.
+    for (let i=0;i<n-2;i++) for (let j=i+1;j<n-1;j++) {
+      const origin = vertices[i], u = sub(vertices[j],origin);
+      for (let k=j+1;k<n;k++) {
+        const normal = cross(u,sub(vertices[k],origin));
+        const length = Math.sqrt(dot(normal,normal));
+        if (length <= eps*Math.sqrt(dot(u,u))) continue;
+        const offset = dot(normal,origin), tolerance = eps*length;
+        const face = [];
+        let side = 0, valid = true;
+        for (let l=0;l<n;l++) {
+          const d = dot(normal,vertices[l])-offset;
+          if (Math.abs(d) <= tolerance) face.push(l);
+          else if (side*d < 0) { valid = false; break; }
+          else side = Math.sign(d);
+        }
+        if (!valid || seen.has(face.join())) continue;
+        seen.add(face.join());
+        const center = [0,1,2].map(a => face.reduce((sum,l) => sum+vertices[l][a],0)/face.length);
+        const v = cross(normal,u).map(t => (side > 0 ? -t : t)/length);
+        const angle = l => {
+          const delta = sub(vertices[l],center);
+          return Math.atan2(dot(v,delta),dot(u,delta));
+        };
+        face.sort((a,b) => angle(a)-angle(b));
+        faces.push(face);
+        face.forEach((a,l) => {
+          const b = face[(l+1)%face.length], key = Math.min(a,b)*n+Math.max(a,b);
+          if (!drawn.has(key)) { drawn.add(key); edges.push([a,b]); }
+        });
+      }
+    }
+    return {vertices,edges,faces};
+  }
+
+  globalThis.ProjectionModel = {solid,rotate,slice,shadow,cutPoints};
+})();
+
+;
+(() => {
+ 'use strict';
+ const {rotate,shadow,cutPoints}=ProjectionModel;
+ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+ const diff=(a,b)=>a.map((x,i)=>x-b[i]);
+ // The inputs are two 3D measurements and a known rotation. Never read the original w.
+ function recover(origin,observed,angles){
+  const project=p=>rotate(p,angles).slice(0,3);
+  const offset=project([...origin,0]),v=project([0,0,0,1]),delta=diff(observed,offset);
+  const strength=Math.hypot(...v);
+  const estimate=strength<1e-10?null:dot(delta,v)/dot(v,v);
+  const error=Math.hypot(...delta.map((d,i)=>d-v[i]*(estimate??0)));
+  return {offset,v,delta,strength,estimate,error}
+ }
+ function pair(point,angles){
+  const copy=[...point.slice(0,3),-point[3]];
+  const origins=shadow([point,copy]);
+  const probes=shadow([point,copy].map(p=>rotate(p,angles)));
+  const fits=probes.map((p,i)=>recover(origins[i],p,angles));
+  return {origins,probes,fits,actual:Math.abs(2*point[3]),visible:Math.hypot(...diff(...probes))}
+ }
+ // Between two consecutive vertex heights the same edges meet the slice.
+ // At a vertex several crossings can coincide. Keep those isolated values.
+ function profile(vertices,edges){
+  const heights=[-2,2,...vertices.map(p=>Math.min(2,Math.max(-2,p[3])))].sort((a,b)=>a-b);
+  const count=w=>cutPoints(vertices,edges,w).length;
+  const knots=heights.filter((h,i)=>!i||h-heights[i-1]>1e-9);
+  return knots.map((w,i)=>({w,at:count(w),after:i+1<knots.length?count((w+knots[i+1])/2):null}))
+ }
+ globalThis.ProjectionAnalysis={recover,pair,profile};
+})();
+
+;
+(() => {
+ 'use strict';
+ const tau=2*Math.PI,ice='#85ecff',gold='#ffcb85';
+ function surface(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,devicePixelRatio||1);
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+   canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
+  }
+  const c=canvas.getContext('2d');
+  c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+  return {c,w,h}
+ }
+ function line(c,a,b,color,size=1){
+  c.strokeStyle=color;c.lineWidth=size;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()
+ }
+ function dot(c,p,r,color){
+  c.beginPath();c.arc(p.x,p.y,r,0,tau);c.fillStyle=color;c.fill()
+ }
+ function glow(c,p,r,color){
+  const g=c.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
+  g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');
+  c.fillStyle=g;c.fillRect(p.x-r,p.y-r,r*2,r*2)
+ }
+ // Static sky and instrument markings can be shared across camera frames.
+ function sky(w,h){
+  const bg=document.createElement('canvas'),c=bg.getContext('2d');
+  bg.width=w;bg.height=h;
+  let seed=2081;
+  const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  const y=h*.476,x=w*.5,r=Math.min(w*.4,h*.42);
+  c.fillStyle='#050916';c.fillRect(0,0,w,h);
+  glow(c,{x:x-.69*r,y:y-.2*r},1.65*r,'#224c7b6c');
+  glow(c,{x:x+.69*r,y:y+.28*r},1.6*r,'#4e317365');
+  for(let i=0;i<w*h/280;i++){
+   const p={x:rnd()*w,y:rnd()*h},f=rnd();
+   if(f>.989)glow(c,p,6,'#7acfff70');
+   c.globalAlpha=.18+rnd()*.69;dot(c,p,.25+.97*f**9,i%5?'#bfdbff':gold)
+  }
+  c.globalAlpha=1;
+  c.save();c.translate(x,y);
+  for(const radius of [1.02,1.095,1.46]){
+   c.strokeStyle='#98caff20';c.lineWidth=.8;
+   c.beginPath();c.arc(0,0,r*radius,0,tau);c.stroke()
+  }
+  for(let i=0;i<120;i++){
+   c.rotate(tau/120);
+   line(c,{x:1.02*r,y:0},{x:1.02*r+(i%10?3:10),y:0},i%10?'#84bdf044':'#a0d8ff99')
+  }
+  c.rotate(-.21);
+  for(const n of [1.16,1.71,2.12]){
+   c.strokeStyle='#8cc2fc2a';c.beginPath();c.ellipse(0,0,r*n,r*n*.294,0,0,tau);c.stroke();
+   for(let i=0;i<270;i++){
+    const t=rnd()*tau,rx=r*n+(rnd()-.5)*18;
+    dot(c,{x:rx*Math.cos(t),y:.294*rx*Math.sin(t)},.4+rnd()*.55,i%4?'#8cc2fc55':'#e2d2ff6a')
+   }
+  }
+  c.restore();
+  return bg
+ }
+ function drawMesh(c,mesh,points,cut,ghost=false){
+  const color=p=>cut?'#75f5df':p.side>0?'#ffbf86':p.side<0?'#67eeff':'#ada5ff';
+  if(!ghost){
+   c.save();c.globalCompositeOperation='lighter';
+   const faces=mesh.faces.map(face=>{
+    const corners=face.map(i=>points[i]);
+    return {corners,depth:corners.reduce((sum,p)=>sum+p.z,0)/face.length}
+   }).sort((a,b)=>a.depth-b.depth);
+   for(const {corners,depth} of faces){
+    const [a,b,d]=corners;
+    const normal=(b.x-a.x)*(d.y-a.y)-(d.x-a.x)*(b.y-a.y);
+    if(Math.abs(normal)<.01)continue;
+    const shade=c.createLinearGradient(a.x,a.y,d.x,d.y);
+    shade.addColorStop(0,color(a));shade.addColorStop(.53,'#5b6af3');shade.addColorStop(1,color(d));
+    c.globalAlpha=(cut?.17:faces.length>40?.022:.055)*(1.15+.23*depth);
+    c.beginPath();for(const p of corners)c.lineTo(p.x,p.y);
+    c.closePath();c.fillStyle=shade;c.fill()
+   }
+   c.restore()
+  }
+  for(const [i,j] of mesh.edges){
+   const a=points[i],b=points[j];
+   if(ghost){line(c,a,b,'#a3c4ff20',.9);continue}
+   const g=c.createLinearGradient(a.x,a.y,b.x,b.y);
+   g.addColorStop(0,color(a));g.addColorStop(1,color(b));
+   const power=Math.max(.2,.69+(a.z+b.z)*.098);
+   c.globalAlpha=power*.14;line(c,a,b,g,5);
+   c.globalAlpha=Math.min(1,power);line(c,a,b,g,(cut?1.95:mesh.edges.length>50?.95:1.45)*(.9+power*.29))
+  }
+  c.globalAlpha=1;
+  if(ghost)return;
+  for(const p of points){
+   glow(c,p,13,color(p)+'a0');dot(c,p,2.2+.36*p.z,'#eeffff')
+  }
+ }
+ function mark(c,p,color,text){
+  glow(c,p,31,color+'cc');dot(c,p,9,color);dot(c,p,7.5,'#101c33');dot(c,p,4.6,color);dot(c,p,2.4,'white');
+  const dir=text==='B'?1:-1,px=p.x+dir*19,py=p.y+dir*16;
+  c.font='bold 14px Consolas,monospace';c.textAlign='center';c.textBaseline='middle';
+  c.lineWidth=4;c.strokeStyle='#070d19';c.strokeText(text,px,py);c.fillStyle=color;c.fillText(text,px,py)
+ }
+ class Scene{
+  constructor(canvas){this.canvas=canvas}
+  draw({model,rotated,section,pair,camera}){
+   const {w,h,c}=surface(this.canvas);if(!w||!h)return;
+   if(this.bg?.width!==w||this.bg?.height!==h)this.bg=sky(w,h);
+   c.drawImage(this.bg,0,0);
+   const {yaw,pitch}=camera,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+   const R=Math.max(...rotated.map(p=>Math.hypot(...p)),section?0:Math.hypot(...pair.origins[0],pair.actual/2));
+   const scale=Math.min(w*.415,(h-116)*.49)/R;
+   const project=([x,y,z],side=0)=>{
+    const depth=cy*z-sy*x;
+    return {x:w*.5+(cy*x+sy*z)*scale,y:h*.482-(cp*y-sp*depth)*scale,z:(sp*y+cp*depth)*2/R,side}
+   };
+   drawMesh(c,model,rotated.map((p,i)=>project(p,model.vertices[i][3])),false,!!section);
+   if(section){
+    drawMesh(c,section,section.vertices.map(p=>project(p)),true);
+    if(!section.vertices.length){
+     c.fillStyle='#dcf6ff';c.textAlign='center';c.font='15px sans-serif';c.fillText('这一层没有交点',w/2,h*.49)
+    }
+   }else{
+    const [a,b]=pair.probes.map(p=>project(p));
+    if(Math.hypot(a.x-b.x,a.y-b.y)<7)mark(c,a,'#efcaff','A·B');
+    else{
+     c.setLineDash([5,4]);line(c,a,b,'#fff7df',1.8);c.setLineDash([]);
+     mark(c,a,gold,'A');mark(c,b,ice,'B')
+    }
+   }
+   if(w>=470){
+    const base={x:42,y:h-48};
+    ['X','Y','Z'].forEach((name,i)=>{
+     const p=project([+(i===0),+(i===1),+(i===2)]),color=[gold,ice,'#c1acff'][i];
+     const dx=(p.x-w*.5)/scale,dy=(p.y-h*.482)/scale;
+     line(c,base,{x:base.x+dx*25,y:base.y+dy*25},color,1.4);
+     c.fillStyle=color;c.font='11px monospace';c.textAlign='center';c.fillText(name,base.x+dx*35,base.y+dy*35+3)
+    })
+   }
+  }
+ }
+ function graph(canvas,{cut,knots,angles,level,pair,section}){
+  const {c,w,h}=surface(canvas);if(!w||!h)return;
+  const l=39,r=w-14,top=16,bottom=h-27,max=cut?2:90;
+  const limit=cut?Math.max(...knots.map(k=>Math.max(k.at,k.after))):pair.actual||1;
+  const X=v=>l+(v+max)/(max*2)*(r-l),Y=v=>bottom-v/limit*(bottom-top);
+  const levelNow=cut?level:angles.xw;
+  const points=[];
+  if(cut){
+   for(let i=1;i<knots.length;i++){
+    const {after,w:start}=knots[i-1];
+    points.push({x:X(start),y:Y(after)},{x:X(knots[i].w),y:Y(after)})
+   }
+  }else{
+   const rad=Math.PI/180,k=Math.cos(angles.yw*rad)*Math.cos(angles.zw*rad);
+   for(let a=-90;a<=90;a++)points.push({x:X(a),y:Y(pair.actual*Math.sqrt(Math.max(0,1-(Math.cos(a*rad)*k)**2)))})
+  }
+  c.font='12px Consolas,monospace';c.fillStyle='#9aaac0';c.textAlign='right';
+  for(let i=0;i<=4;i++){
+   const n=cut?Math.round(limit*i/4):limit*i/4,y=Y(n);
+   line(c,{x:l,y},{x:r,y},'#34435899');
+   c.fillText(cut?String(n):n>999||n&&n<.01?n.toExponential(0):n.toFixed(2),l-7,y+4)
+  }
+  c.textAlign='center';
+  for(let i=-2;i<=2;i++){
+   const x=X(i*max/2);
+   line(c,{x,y:top},{x,y:bottom},'#31465c62');
+   c.fillText(i*max/2+(cut?'':'°'),x,bottom+19)
+  }
+  const grad=c.createLinearGradient(0,top,0,bottom);
+  grad.addColorStop(0,'#68d7ff49');grad.addColorStop(1,'#257fd505');
+  c.beginPath();points.forEach(p=>c.lineTo(p.x,p.y));c.strokeStyle=ice;c.lineWidth=2.1;c.stroke();
+  c.lineTo(r,bottom);c.lineTo(l,bottom);c.closePath();c.fillStyle=grad;c.fill();
+  if(cut)knots.filter(k=>k.at>0).forEach(k=>dot(c,{x:X(k.w),y:Y(k.at)},3,gold));
+  else{
+   c.setLineDash([7,5]);const y=Y(pair.actual);line(c,{x:l,y},{x:r,y},gold,1.4);c.setLineDash([])
+  }
+  const x=X(levelNow),y=Y(cut?section.vertices.length:pair.visible);
+  line(c,{x,y:5},{x,y:bottom},'#e6faff9c');
+  glow(c,{x,y},15,'#77e6ffd0');dot(c,{x,y},5,'#e7ffff');dot(c,{x,y},3,'#2584b4')
+  return (u,v)=>{
+   if(cut){
+    const gap=k=>Math.hypot(X(k.w)-u,Y(k.at)-v);
+    const match=knots.filter(k=>k.at>0&&gap(k)<=9).sort((a,b)=>gap(a)-gap(b))[0];
+    if(match)return {knot:match.w}
+   }
+   return {value:max*(2*(u-l)/(r-l)-1)}
+  }
+ }
+ globalThis.ProjectionView={Scene,graph};
+})();
+
+;
+globalThis.installProjection=function(options,readSignal){
+'use strict';
+const {icon,open,downloadCSV,names,palette,badge}=options;
+const $=id=>document.getElementById(id),canvas=$('dScene'),chart=$('dGraph');
+const M=ProjectionModel,A=ProjectionAnalysis,scene=new ProjectionView.Scene(canvas);
+const solids={cube:[-1,1,1,1],cross:[0,0,0,2],cell24:[1,0,0,1]};
+const solidNames={cube:'超立方体',cross:'正十六胞体',cell24:'正二十四胞体'};
+const home=()=>({yaw:.55,pitch:.37}),start=()=>({xw:34,yw:-18,zw:22});
+const f=(x,d=2)=>x==null?'未知':x!==0&&(Math.abs(x)<.5*10**-d||Math.abs(x)>=1000)?x.toExponential(1):(+x.toFixed(d)).toFixed(d);
+const vector=p=>'('+p.map(v=>f(v)).join(', ')+')';
+const set=(el,value)=>{if(el.textContent!==String(value))el.textContent=value};
+const label=(id,v)=>set($(id),v);
+const knobs=[['xw','XW 平面'],['yw','YW 平面'],['zw','ZW 平面'],['level','切片 w']];
+let kind='cube',model=M.solid(kind),camera=home(),angles=start(),cut=false,level=0,sample=null;
+let active=false,playing=false,frame,last,dir=1,state,readChart;
+const point=()=>sample?.point||solids[kind];
+const value=k=>k==='level'?level:angles[k];
+const steps=k=>k==='level'?[2,.01]:[90,1];
+const current=()=>cut?'level':'xw';
+$('dKnobs').innerHTML=knobs.map(([k,name])=>{
+ const [max,step]=steps(k);
+ return `<label class="knob"><span>${name}</span><input aria-label="${name}" type="range" id="d-${k}" min="${-max}" max="${max}" step="${step}"><output id="dv-${k}"></output></label>`
+}).join('');
+function sync(){
+ for(const b of $('dSolids').children)b.setAttribute('aria-pressed',b.dataset.solid===kind);
+ for(const b of $('dMode').children)b.setAttribute('aria-pressed',b.dataset.mode===(cut?'cut':'shadow'));
+ $('d-level').parentElement.hidden=!cut;
+ label('dName',solidNames[kind]);
+ label('dFirst',cut?'中心切片':'重合 0°');
+ label('dLast',cut?'移到边界':'旋开 90°');
+ label('dTitle',cut?'截面记录':'反推第四维');
+ label('dChartTitle',cut?'切片顶点数':'两点间距');
+ label('dGuide',cut?'点击选择切片 w':'点击改变 XW 角度');
+ label('dHint',cut?'拖动 w 穿过几何体。亮线是这一层的切面，暗线是整个物体的投影。':'拖动画面只会移动相机。试试「重合 0°」，再把第四维旋入视野。');
+ $('dImport').innerHTML=icon(cut?'eye':sample?'cube':'plane')+(cut?'看完整投影':sample?'换回顶点':'取虚数空间信号');
+ $('dPlot').classList.toggle('cutting',cut);
+ const key=$('dKey').children;
+ set(key[0],cut?'两层之间':'三维投影');set(key[1],cut?'穿过顶点时':'四维原距');
+ const max=steps(current())[0];
+ chart.setAttribute('aria-valuemin',-max);chart.setAttribute('aria-valuemax',max);
+ chart.setAttribute('aria-label',cut?'切片 w 坐标':'XW 平面旋转角度');
+ canvas.setAttribute('aria-label',(cut?'三维切片':'双生投影')+'，拖动改变相机方向');
+ syncPlay()
+}
+function syncPlay(){
+ const title=playing?'暂停':cut?'扫描切片':'旋转第四维';
+ $('dPlay').innerHTML=icon(playing?'pause':'play');
+ $('dPlay').setAttribute('aria-label',title);$('dPlay').title=title
+}
+function metrics(labels,values){
+ [...$('dMetrics').children].forEach((el,i)=>{set(el.firstElementChild,labels[i]);set(el.lastElementChild,values[i])})
+}
+function update(){
+ if(!active)return;
+ const rotated=model.vertices.map(p=>M.rotate(p,angles));
+ const section=cut?M.slice(rotated,model.edges,level):null;
+ const pair=A.pair(point(),angles),knots=cut?A.profile(rotated,model.edges):null;
+ state={model,rotated,section,pair,camera,cut,level,angles,knots};
+ for(const [k] of knobs){
+  const n=value(k);$('d-'+k).value=n;
+  label('dv-'+k,k==='level'?f(n):n+'°')
+ }
+ chart.setAttribute('aria-valuenow',value(current()));
+ const {actual,visible,fits}=pair;
+ let a,b,text;
+ if(cut){
+  const n=section.vertices.length,m=section.edges.length,r=section.faces.length;
+  const max=Math.max(...rotated.map(p=>p[3]));
+  label('dCaption','切片  w = '+f(level));
+  metrics(['顶点','棱','面'],[n,m,r]);
+  a='w = '+f(level);b='|w| ≤ '+f(max);
+  text=!n?'切片已穿过整个物体。这一层空无一物，沿 w 轴往回走就能再次遇到它。':
+   n===1?'只触到一个顶点。再向外移动一点，整片世界就会消失。':
+   r<=1?`边界上只剩${r===1?'一个多边形':'一条棱'}。朝中心移动，观察它怎样长出体积。`:
+   `这层有 ${r} 个面。顶点数 − 棱数 + 面数 = ${n} − ${m} + ${r} = ${n-m+r}。试着移到边界。`
+ }else{
+  const [first,second]=fits;
+  label('dCaption',sample?'信号 · '+sample.label:'双生点  A · B');
+  metrics(['四维原距','三维投影','可见比例'],[f(actual),f(visible),actual?Math.round(100*first.strength)+'%':'—']);
+  a='wₐ = '+f(first.estimate);b='wᵦ = '+f(second.estimate);
+  text=first.estimate===null?'两次观测都丢掉了 w。两个点投在同一个位置，仍可能相隔很远。旋开 90° 试试。':
+   actual===0?'这一拍的虚部为零，两个点完全重合。回到虚数空间，选取一个虚部非零的时刻。':
+   first.strength>.999999?`第四维的差异全部显现。三维间距恰好等于四维间距 ${f(actual)}，现在可以分辨两个点。`:
+   `对照零度和当前的两幅投影，能反推出 A、B 原来的 w。${first.strength<.18?'角度太小，微小读数误差也会被放大。':'试着重合它们，看看哪些信息会消失。'}`
+ }
+ $('dValues').innerHTML=`<b>${a}</b><b>${b}</b>`;label('dExplain',text);
+ scene.draw(state);readChart=ProjectionView.graph(chart,state)
+}
+function stop(){
+ playing=false;cancelAnimationFrame(frame);syncPlay()
+}
+function refresh(){stop();sync();update()}
+function change(k,n){
+ const [max,step]=steps(k);
+ const v=Math.max(-max,Math.min(max,Math.round(n/step)*step));
+ if(k==='level')level=+v.toFixed(2);else angles[k]=v;
+ update()
+}
+function tick(now){
+ if(!active||!playing)return;
+ frame=requestAnimationFrame(tick);
+ if(document.hidden||$('dialog').open){last=now;return}
+ if(now-last<32)return;
+ const k=current(),max=steps(k)[0],s=Math.min(.1,(now-last)/1000);
+ if(value(k)*dir>=max-1e-9)dir*=-1;
+ change(k,value(k)+dir*s*max*.32);last=now
+}
+$('dPlay').onclick=()=>{
+ if(playing){stop();return}
+ playing=true;syncPlay();last=performance.now();frame=requestAnimationFrame(tick)
+};
+$('dReset').onclick=()=>{
+ angles=start();camera=home();cut=false;sample=null;kind='cube';model=M.solid(kind);level=0;dir=1;refresh()
+};
+$('dCamera').onclick=()=>{camera=home();update()};
+$('dFirst').onclick=()=>{
+ if(cut)level=0;else angles={xw:0,yw:0,zw:0};
+ dir=1;refresh()
+};
+$('dLast').onclick=()=>{
+ if(cut)level=Math.min(2,Math.max(...state.rotated.map(p=>p[3])));
+ else angles={xw:90,yw:0,zw:0};
+ dir=-1;refresh()
+};
+$('dImport').onclick=()=>{
+ if(cut){cut=false;refresh();return}
+ if(sample){sample=null;refresh();return}
+ const snap=readSignal();
+ if(!snap){
+  open('无法配对这两拍','plane','<p>需要相邻两跳都有确定的复振幅。请回到虚数空间，选择路径中间的一拍。如果时间闭环有多解，请先选定一组解。</p>');return
+ }
+ sample=snap;angles={xw:0,yw:0,zw:0};dir=1;refresh()
+};
+for(const b of $('dSolids').children)b.onclick=()=>{kind=b.dataset.solid;model=M.solid(kind);sample=null;refresh()};
+for(const b of $('dMode').children)b.onclick=()=>{cut=b.dataset.mode==='cut';refresh()};
+for(const [k] of knobs)$('d-'+k).oninput=e=>{stop();change(k,+e.target.value)};
+function zoom(){
+ const on=document.body.classList.toggle('dFull');
+ $('dZoom').innerHTML=icon(on?'shrink':'expand');
+ $('dZoom').setAttribute('aria-label',on?'还原四维视图':'放大四维视图')
+}
+$('dZoom').onclick=zoom;
+function drag(el,move){
+ let start;
+ el.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  el.setPointerCapture(e.pointerId);
+  start={x:e.clientX,y:e.clientY,...camera};move(e,start)
+ };
+ el.onpointermove=e=>{if(start&&el.hasPointerCapture(e.pointerId))move(e,start)};
+ el.onlostpointercapture=()=>{start=null}
+}
+drag(canvas,(e,p)=>{
+ camera.yaw=p.yaw+(e.clientX-p.x)*.011;camera.pitch=p.pitch+(e.clientY-p.y)*.011;
+ scene.draw(state)
+});
+drag(chart,e=>{
+ if(playing)stop();
+ const r=chart.getBoundingClientRect(),hit=readChart(e.clientX-r.left,e.clientY-r.top);
+ if(hit.knot!==undefined){level=hit.knot;update()}
+ else change(current(),hit.value)
+});
+chart.onkeydown=e=>{
+ const k=current(),[max,step]=steps(k);
+ const moves={ArrowLeft:-step,ArrowRight:step,ArrowUp:step,ArrowDown:-step,Home:-max-value(k),End:max-value(k)};
+ if(Object.hasOwn(moves,e.key)){e.preventDefault();stop();change(k,value(k)+moves[e.key])}
+};
+document.addEventListener('keydown',e=>{
+ if(!active||$('dialog').open)return;
+ if(e.key==='Escape'&&document.body.classList.contains('dFull'))zoom();
+ if(e.code==='Space'&&!['BUTTON','INPUT','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();$('dPlay').click()}
+});
+const observer=new ResizeObserver(()=>{if(active)update()});
+observer.observe(canvas);observer.observe(chart);
+function activate(on){
+ if(!on&&document.body.classList.contains('dFull'))zoom();
+ active=on;$('projectionLab').hidden=!on;
+ if(on)refresh();else stop()
+}
+function help(){
+ open('四维投影 · 思想实验','cube',`<div class="noticebox">如果我们只能看到三维的影子，两个重合的点会是同一个吗？点「重合 0°」，再点「旋开 90°」。留意四维原距一直不变。</div>
+ <h3>转动相机，还是转动世界？</h3><p>拖动画面只改变观看三维影子的方向。滑杆按 XW、YW、ZW 的顺序旋转四维坐标，再丢掉 w。图表中的距离取自三维坐标，与屏幕上两点相隔的像素数无关。播放键来回扫描 XW，点下方曲线可以选取角度。</p>
+ <h3>让两拍信号变成一个点</h3><p>「取虚数空间信号」读取上一跳与这一拍的两个复数 (x + iy, z + iw)。它们共同定义 A = (x, y, z, w)。把第二个复数取共轭，就得到镜像 B = (x, y, z, −w)。再点「旋开 90°」显出原本看不见的虚部。取样只保留当时的读数，几何体作为参照。</p>
+ <h3>如果整个宇宙只活在某一层</h3><p>选「三维切片」，沿 w 轴扫描。切片只保留与该层相交的部分。图上金点标出切片穿过原顶点的时刻，点在两层之间可以查看其他截面。顶点数、棱数和面数只统计切片。</p>
+ <p class="fine">四维空间由两对实数坐标构成。投影、截面与反演按几何计算。把物理世界设想成它的影子属于虚构。</p>`,570)
+}
+$('dProof').onclick=()=>{
+ const {pair,section,rotated}=state;
+ if(cut){
+  const [lo,hi]=[Math.min,Math.max].map(fn=>fn(...rotated.map(p=>p[3])));
+  open('一条棱怎样留下一个点','cube',`<div class="noticebox">旋转后顶点的 w 范围为 ${f(lo,4)} 至 ${f(hi,4)}，当前切片在 ${f(level,4)}。</div>
+  <p>取每条棱的两端 P 和 Q。若这一层在两个端点之间，插值得到交点，再取前三个坐标。整条棱都在切片上时保留两个端点。</p>
+  <div class="dMath">t = (w − P.w) / (Q.w − P.w)<br>交点 = P + t (Q − P)</div>
+  <p>重合的交点合并后得到 ${section.vertices.length} 个点。取凸包并合并共面的多边形，得到 ${section.edges.length} 条棱、${section.faces.length} 个面。</p>`,510);
+  return
+ }
+ const {origins,probes,fits}=pair,{v,offset,delta,estimate,strength,error}=fits[0];
+ open('从两次投影找回 w','cube',`<div class="noticebox">${sample?'取样 '+sample.label+'，两次复振幅合成':'选取一对顶点，原始坐标为'} A = ${vector(point())}。B 只翻转最后一项的符号。下面的反推只使用投影和旋转角度。</div>
+ <h3>第一幅影子</h3><p>零度时，A 和 B 都在 ${vector(origins[0])}。把未知的 w 暂设为零，经过当前旋转后投到 ${vector(offset)}。</p>
+ <h3>第二幅影子</h3><p>当前 A 在 ${vector(probes[0])}，B 在 ${vector(probes[1])}。把第四维单位向量做同样的旋转和投影得到 v。A 相对上述零值预测的位移为 Δ。</p>
+ <div class="dMath">v = ${vector(v)}<br>Δ = ${vector(delta)}<br>|v| = ${f(strength,4)}<br>Δ = w v</div>
+ <p>${estimate===null?'当 v 为零时，任意 w 都能产生相同的影子，无法唯一求解。':'w = (Δ · v) / (v · v)。由此算出 A 的 w 为 '+f(estimate)+'，B 的 w 为 '+f(fits[1].estimate)+'。A 的拟合残差为 '+f(error<1e-12?0:error)+'。'}</p>`,540)
+};
+$('dTeam').onclick=()=>{
+ const {pair,section,rotated}=state;
+ const {strength,delta,v,estimate}=pair.fits[0],n=section?.vertices.length;
+ const axis=v.map(Math.abs).indexOf(Math.max(...v.map(Math.abs)));
+ const limit=Math.max(...rotated.map(p=>p[3]));
+ const rows=cut?[
+  ['交点',`从 ${model.edges.length} 条棱与这一层的交点出发，去重后还剩 ${n} 个。`],
+  ['不存在的世界',`检验「每一层都有物质」。这次物体只延伸到 |w| = ${f(limit,4)}。${n?'试着越过这个范围。':'当前切片已是反例。'}`],
+  ['镜像',`这个物体中心对称。已知这一层有 ${n} 个顶点，我预测相反的 w 也有 ${n} 个。`],
+  ['扫描',`若每次前进 0.01，可跨过很窄的区间。金点取自实际顶点高度，可以显示滑杆跳过的变化。`],
+  ['复核',section.faces.length>1?`用顶点、棱和面交叉检查，V − E + F = ${n-section.edges.length+section.faces.length}。`:'截面没有包围三维体积，不能套用封闭多面体的检验。']
+ ]:[
+  ['几何反演',estimate===null?'这次旋转无法将 w 带入三维。':`用三轴共同拟合，A 的 w 为 ${f(estimate)}，B 的 w 为 ${f(pair.fits[1].estimate)}。`],
+  ['零假设',`假设 A 的 w 为零。实际投影与预测相差 ${f(Math.hypot(...delta))}。${Math.hypot(...delta)>1e-9?'无噪声条件下可以排除这个假设。':'还无法排除这个假设。'}`],
+  ['读数的不确定性',`假设 w 的先验服从标准正态分布，三轴噪声独立且服从标准差 0.05 的零均值正态分布，则后验标准差为 ${f(1/Math.hypot(1,strength/.05),3)}。`],
+  ['单轴测量',estimate===null?'三个坐标对 w 都没有响应。':`优先读 ${'XYZ'[axis]} 轴，每单位 w 在该轴位移 ${f(v[axis],3)}，单轴反算为 ${f(delta[axis]/v[axis])}。`],
+  ['独立复核',estimate===null?'建议把 XW 旋到 90° 再观测一次。':`由投影间距除以可见比例得到 ${f(pair.visible/strength)}。与四维原距 ${f(pair.actual)} 对照。`]
+ ];
+ open('五位研究者 · 四维投影','group',rows.map(([title,text],i)=>`<div class="iReview" style="--tone:${palette[i]}">${badge(i)}<div><b>${names[i]} · ${title}</b><p>${text}</p></div></div>`).join(''),545)
+};
+function save(){
+ const {pair,section}=state;
+ const cfg=[solidNames[kind],angles.xw,angles.yw,angles.zw];
+ const rows=[['几何体','XW_deg','YW_deg','ZW_deg',...(cut?['切片w','顶点数','棱数','面数','顶点序号','x','y','z']:['来源','点','原x','原y','原z','原w','投影x','投影y','投影z','反推w','四维原距','三维投影间距'])]];
+ if(cut){
+  const base=[...cfg,level,section.vertices.length,section.edges.length,section.faces.length];
+  if(section.vertices.length)section.vertices.forEach((p,i)=>rows.push([...base,i+1,...p]));
+  else rows.push([...base,null,null,null,null])
+ }else pair.probes.forEach((p,i)=>rows.push([...cfg,sample?.label||'顶点','AB'[i],...pair.origins[i],point()[3]*(i?-1:1),...p,pair.fits[i].estimate,pair.actual,pair.visible]));
+ downloadCSV('Genesis-Projection.csv',rows)
+}
+return {activate,help,save}
 };
 
 ;
@@ -4179,6 +4928,7 @@ return {activate,save,help}
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
+ cube:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/><path opacity=".65" stroke-dasharray="2 2" d="M12 2v10m-9 5 9-5 9 5"/>',
  plane:'<path d="M2 15h20M9 22V2m-3 3 3-3 3 3m7 7 3 3-3 3M9 15l8-9m-5 0h5v5"/><path stroke-dasharray="2 3" d="M17 7v8"/>',
  prev:'<path d="M18.5 5.5 8 12l10.5 6.5z" fill="currentColor" stroke-width="1.3"/><path d="M5 5v14" stroke-width="2.3"/>',
  paradox:'<path d="M12 12C6-1 1 7.4 1 12s5 13 11 0C18-1 23 7.4 23 12s-5 13-11 0Z" transform="rotate(-19 12 12) scale(.96)" />',

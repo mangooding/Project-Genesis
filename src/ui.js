@@ -2,6 +2,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
+ cube:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/><path opacity=".65" stroke-dasharray="2 2" d="M12 2v10m-9 5 9-5 9 5"/>',
  plane:'<path d="M2 15h20M9 22V2m-3 3 3-3 3 3m7 7 3 3-3 3M9 15l8-9m-5 0h5v5"/><path stroke-dasharray="2 3" d="M17 7v8"/>',
  prev:'<path d="M18.5 5.5 8 12l10.5 6.5z" fill="currentColor" stroke-width="1.3"/><path d="M5 5v14" stroke-width="2.3"/>',
  paradox:'<path d="M12 12C6-1 1 7.4 1 12s5 13 11 0C18-1 23 7.4 23 12s-5 13-11 0Z" transform="rotate(-19 12 12) scale(.96)" />',

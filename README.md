@@ -16,6 +16,18 @@
 
 **在 Codex 桌面端预览**　需要 Node.js 18 或更新版本。用启动器或在项目目录执行 `node server.cjs` 后，在内置浏览器打开 [本机实验室](http://127.0.0.1:43127/)。服务仅监听本机回环地址，只提供构建好的网页。预览时保留服务窗口，用 Ctrl+C 停止。重启电脑后需重新启动服务。如果端口冲突，可用 `node server.cjs 43128` 并将链接端口改为 43128。
 
+## 可能性维度
+
+在「可能性」里点一次「封闭第 4 路」。默认八条历史同相，只有 A20 能出现。少了一条路，A20 的概率降到 87.5%，原来相互抵消的七个结局反而各有 1/56 的机会。点「推演 1,000 次」对照频率。点一个结局可以看到各路振幅如何首尾相接。
+
+![封闭第四路后，八个未来都能出现](docs/possibility.png)
+
+在这个虚构世界里，起点开始的四拍各有 A、B 两条候选历史。紧接着四拍的八个位置是脉冲可以落下的地方。A20 表示世界 A 的第 20 拍。路径和结局都按 A、B 交替的时间顺序编号。
+
+- 「读取记忆」为每条路径附加 90° × 当地记忆的相位。回到记忆维度改写过去，再回来观察分布。
+- 「抽取结局」只抽一次落点，不指定曾走过的路径。「写入」把这个脉冲加入悖论宇宙的事件簿，可以在那里撤销。点「追踪这束光」进入虚数空间，再到四维投影取样。批量推演只做统计。
+- [模型](src/possibility-model.js)用八点离散傅里叶变换叠加复振幅。开放路径平分输入概率。相干度 c 将相干结果与均匀分布混合，得到每个结局的概率 `c × |Z|² + (1 − c) / 8`。调整法则会重新计算并清空抽样统计。刷新页面会重置实验。
+
 ## 记忆维度
 
 两个世界此刻都没有光，它们收到下一束光时，会亮得一样吗？在「记忆维度」里点「熄灯」，再点「同光探测」。A 和 B 在第 8 拍分别写入 +1 和 −1，每拍保留 96%。第 16 拍照入振幅为 1 的光，响应分别约为 1.72 和 0.28。点「交换历史」，两边的读数也随之交换。
@@ -148,6 +160,8 @@ node build.cjs --check
 微观实验的[模型](src/micro-engine.js)、[研究者](src/micro-analysis.js)、[画面](src/micro-view.js)和[交互](src/micro-ui.js)可以分别修改。引力模型与统计位于 [engine.js](src/engine.js) 和 [pairs.js](src/pairs.js)，轨道计算与绘制位于 [cosmos.js](src/cosmos.js)，界面由 [ui.js](src/ui.js) 和 [parallel-ui.js](src/parallel-ui.js) 管理。
 
 ## English
+
+Possibility (`#possibility`) lets eight candidate histories interfere. Close one route to make seven impossible outcomes accessible. Import memory as phase shifts, sample an outcome, then write it as a pulse into the Paradox Universe and trace its effects.
 
 Memory (`#memory`) gives each world a hidden state that decays over time. Swap two histories, probe them with identical light, then let the memories modify complex sources at emission. You can carry the result into a four-dimensional projection or test whether a time loop still has a consistent solution.
 

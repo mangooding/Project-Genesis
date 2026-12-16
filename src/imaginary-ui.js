@@ -361,5 +361,10 @@ function sample(){
  if(!prev||prev.re===null||now.re===null)return null;
  return {point:[prev.re,prev.im,now.re,now.im],label:`${origin.side}${origin.t} → ${cursor.side}${cursor.t}`}
 }
-return {activate,save,help,sample,probe}
+function followPulse(id){
+ stop();cfg=plain();loadBook();
+ source=events.find(e=>e.id===id)||source;
+ $('iSource').value=source.id;recompute(1)
+}
+return {activate,save,help,sample,probe,followPulse}
 };

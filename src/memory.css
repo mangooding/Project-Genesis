@@ -59,22 +59,28 @@ body[data-realm=memory]{--accent:#ffc07d;--shade:#39281e}
  #memInsight p{font-size:12.5px}
  #memEditor{padding-top:8px}
 }
-@media(min-width:941px) and (max-width:1870px){
+@media(min-width:941px) and (max-width:2010px){
  body[data-realm=gravity] #realms .ico{display:none}
  body[data-realm=gravity] #realms button{padding:0 6px}
 }
-@media(min-width:941px) and (max-width:1360px){
+@media(min-width:941px) and (max-width:1500px){
  #realms button{font-size:13px;padding:0 8px}
  body[data-realm=gravity] #realms button{font-size:12px;padding:0 4px}
  body[data-realm=gravity] .textbtn span{display:none}
 }
-@media(min-width:941px) and (max-width:1200px){
+@media(min-width:941px) and (max-width:1270px){
  #realms button .ico,body[data-realm=gravity] #status,body[data-realm=gravity] .lamp{display:none}
  body[data-realm=gravity] .clock{border:0;padding-right:0}
 }
-@media(min-width:941px) and (max-width:1060px){
- body[data-realm=gravity] .clock{display:none}
+@media(min-width:941px) and (max-width:1150px){
  body[data-realm=gravity] #realms button{padding:0 3px}
+ body[data-realm=gravity] .barRight{gap:5px}
+ body[data-realm=gravity] .splitButton,body[data-realm=gravity] .gold{padding:0 8px}
+}
+@media(min-width:941px) and (max-width:1010px){
+ body[data-realm=gravity] .brand>div{display:none}
+ body[data-realm=gravity] .brand>svg{display:block;width:32px}
+ #realms button{padding:0 5px;font-size:12px}
 }
 @media(max-width:940px){
  #memoryLab{grid-template-rows:clamp(370px,58vw,480px) 383px 265px}
@@ -98,13 +104,11 @@ body[data-realm=memory]{--accent:#ffc07d;--shade:#39281e}
  #memLegend{gap:10px}
  #memLegend small{font-size:11px}
 }
-@media(max-width:530px){
+@media(max-width:550px){
  :root{--bar:144px}
  .mainbar{padding-bottom:81px}
- #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
- #realms button{grid-column:span 3;font-size:12px}
- #realms button:nth-child(n+5){grid-column:span 4}
- #realms button:nth-child(n+5) .ico,body[data-realm=gravity] #realms button:nth-child(n+5) .ico{display:block;width:15px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ #realms button{font-size:12px}
  #memRules,#memTrace,#memHistory{padding-left:12px;padding-right:12px}
  #memRules .knob{gap:6px}
  #memEditor{padding:9px 10px 6px}

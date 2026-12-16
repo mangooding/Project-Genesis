@@ -18,6 +18,7 @@
   <button data-realm="imaginary"><i data-i="plane"></i>虚数空间</button>
   <button data-realm="projection"><i data-i="cube"></i>四维投影</button>
   <button data-realm="memory"><i data-i="memory"></i>记忆维度</button>
+  <button data-realm="possibility"><i data-i="paths"></i>可能性</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -234,6 +235,45 @@
   <div class="heading"><h2><i data-i="branch"></i>因果联动</h2><button id="memTeam" class="smallbtn">研究团队<i data-i="right"></i></button></div>
   <div id="memInsight"><strong></strong><p></p></div>
   <div id="memActs"><button id="memLink" class="compareBtn" aria-pressed="false"></button><button id="memSend" class="smallbtn"></button></div>
+ </section>
+</main>
+<main id="possibilityLab" hidden>
+ <section class="panel" id="qScope">
+  <canvas id="qScene" aria-label="八条可能的历史在中心汇合，分向八个结局。点左侧路径选择，点右侧结局查概率。"></canvas>
+  <div class="sceneHeading"><h2><i data-i="paths"></i>未选之路</h2><div id="qCaption"></div></div>
+  <div class="sceneTools">
+   <button id="qCases"><i data-i="star"></i>思想实验</button>
+   <button id="qZoom" class="sq" aria-label="放大未选之路"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="qBar">
+   <button id="qCut"></button><span class="sep"></span>
+   <button id="qDraw"><i data-i="dice"></i>抽取结局</button>
+  </div>
+ </section>
+ <section class="panel" id="qRules">
+  <div class="heading"><h2><i data-i="tune"></i>可能性法则</h2><button class="smallbtn" id="qReset">恢复初始</button></div>
+  <div class="metrics">
+   <div><small>开放路径</small><b id="qCount"></b></div>
+   <div><small>可达结局</small><b id="qReach"></b></div>
+   <div><small>最高概率</small><b id="qMax"></b></div>
+  </div>
+  <div id="qPaths" aria-label="选择路径"></div>
+  <div id="qKnobs">
+   <label class="knob"><span id="qPhaseLabel">单路相位</span><input id="qPhase" type="range" min="-180" max="180" aria-label="单路相位"><output id="qPhaseVal"></output></label>
+   <label class="knob"><span>相邻相移</span><input id="qStep" type="range" min="-180" max="180" aria-label="相邻相移"><output id="qStepVal"></output></label>
+   <label class="knob"><span>相干度</span><input id="qCoherence" type="range" min="0" max="100" aria-label="相干度"><output id="qCoherenceVal"></output></label>
+  </div>
+  <div id="qLayer"><label>起点 <select id="qStart" aria-label="起始拍"></select></label><button class="compareBtn" id="qMemory" aria-pressed="false"><i data-i="memory"></i>读取记忆</button></div>
+ </section>
+ <section class="panel" id="qPlot">
+  <div class="heading"><h2><i data-i="chart"></i>结局分布</h2><button class="smallbtn" id="qMany">推演 1,000 次<i data-i="right"></i></button></div>
+  <div id="qLegend"><span>当前概率</span><span id="qRef">全部开放</span><small id="qNote"></small></div>
+  <div class="plot"><canvas id="qGraph" role="slider" tabindex="0" aria-label="选择结局" aria-valuemin="1" aria-valuemax="8"></canvas></div>
+ </section>
+ <section class="panel" id="qReport">
+  <div class="heading"><h2><i data-i="branch"></i><span id="qResult"></span></h2><button class="smallbtn" id="qTeam">研究团队<i data-i="right"></i></button></div>
+  <div id="qRead"><canvas id="qPolygon" aria-label="将各条路径的复振幅首尾相接"></canvas><div><strong id="qHeadline"></strong><p id="qText"></p></div></div>
+  <div id="qActions"><button class="compareBtn" id="qCommit">写入事件簿</button><button id="qVisit" class="smallbtn" hidden>去看事件</button><button class="smallbtn" id="qProof">查看推导<i data-i="right"></i></button></div>
  </section>
 </main>
 <dialog id="dialog" aria-labelledby="dialogTitle">

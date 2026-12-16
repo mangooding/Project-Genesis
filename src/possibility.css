@@ -1,0 +1,104 @@
+body[data-realm=possibility]{--accent:#c9aaff;--shade:#302447}
+#possibilityLab h2 .ico{color:var(--accent)}
+#qScope{padding:0;background:#050916;isolation:isolate}
+#qScene,#qGraph{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+#qGraph{cursor:crosshair}
+.qFull{overflow:hidden}
+.qFull #qScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#qCaption{margin-top:5px;font-size:12px;color:#bac4d9}
+#qCases{height:34px;border-radius:9px;color:#ebddff;font-size:13px;padding:0 10px;gap:6px}
+#qCases .ico{color:var(--gold);width:16px}
+#qBar{bottom:clamp(10px,1.8vh,22px);padding:6px 8px;gap:6px}
+#qBar button{padding:0 13px;font-size:13px;height:34px;gap:6px;border-radius:9px}
+#qBar .ico{width:17px}
+#qBar .sep{margin:0 2px}
+#qCut{color:#ffe2ac}
+#qCut:hover{background:#ffde9821}
+#qDraw{background:var(--accent);color:#1c102d;font-weight:600}
+#qDraw:hover{background:#e1cbff}
+#qRules,#qReport{justify-content:space-between;gap:7px}
+#qRules .metrics b{font:600 clamp(17px,1.42vw,24px) var(--mono);color:#eae6ff;white-space:nowrap}
+#qRules .metrics #qCount{color:var(--accent)}
+#qRules .metrics #qMax{color:var(--gold)}
+#qPaths{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+#qPaths button{height:34px;border-radius:8px;background:#161e2d;color:#d1d8f1;border:1px solid #344156;font:600 14px var(--mono)}
+#qPaths button.closed{background:#0c111a;color:#9d8498;text-decoration:line-through 1.5px #fd8ca4}
+#qPaths button:hover{border-color:var(--accent)}
+#qPaths button[aria-pressed=true]{background:#34291c;color:#ffda95;border-color:#b48850}
+#qKnobs{display:grid;gap:clamp(9px,1.75vh,21px)}
+#qKnobs output{width:48px}
+#qKnobs .knob span{width:80px}
+#qLayer,#qLayer label,#qLegend,#qLegend span,#qActions,#qRead{display:flex;align-items:center}
+#qLayer,#qActions{justify-content:space-between;gap:7px}
+#qLayer{border-top:1px solid var(--line);padding-top:14px}
+#qLayer label{font-size:13px;color:#bcc8db;gap:8px}
+#qStart{height:32px;padding:0 10px;font-size:13px}
+#qMemory{border:1px solid #344258;color:#bfcbdf;background:#141c2a;gap:6px;height:32px}
+#qMemory .ico{width:15px}
+#qMemory[aria-pressed=true]{border-color:#a37948;color:#ffcb8c;background:#32251e}
+#qPlot{padding-bottom:11px}
+#qLegend{gap:18px;margin:10px 0 5px;font-size:12px;color:#a7b7ce}
+#qLegend span{gap:6px}
+#qLegend span:before{content:"";width:8px;height:9px;border-radius:2px;background:var(--accent)}
+#qLegend span+span:before{border:1px dashed #cbb0f9;background:transparent}
+#qLegend.sampled span+span:before{border:1px solid #81f1df}
+#qNote{margin-left:auto;font-size:12px}
+#qRead{gap:15px}
+#qPolygon{width:clamp(74px,6.3vw,112px);height:clamp(74px,6.3vw,112px);flex:none;border-radius:12px;background:#0a0e1a;border:1px solid #2d3649}
+#qHeadline{color:#efdafe;font-size:15px}
+#qText{color:#b5c2d6;font-size:13px;line-height:1.65;margin-top:5px}
+#qCommit{min-height:32px}
+#possibilityLab button:disabled{opacity:.46;cursor:default}
+.qStories button{display:flex;gap:14px;text-align:left;justify-content:space-between;width:100%;padding:13px 8px;border-bottom:1px solid var(--line);white-space:normal}
+.qStories b{font:600 15px var(--mono);color:var(--accent)}
+.qStories span{flex:1}
+.qStories small{display:block;color:#aeb9cf;margin-top:5px;line-height:1.55}
+.qStories button:hover{background:#ffffff08}
+@media(min-width:941px) and (max-height:815px){
+ #qRules,#qReport{padding-top:13px;padding-bottom:13px}
+ #qRules .metrics{padding:10px 0}
+ #qLayer{padding-top:10px}
+ #qKnobs{gap:10px}
+ #qPolygon{width:78px;height:78px}
+ #qText{font-size:12.5px}
+}
+@media(max-width:1130px){
+ #qRead{gap:10px}
+ #qActions button{font-size:12px}
+ #qKnobs .knob{gap:8px}
+}
+@media(max-width:940px){
+ #possibilityLab{grid-template-rows:clamp(395px,62vw,485px) 380px 260px}
+ #qScope,#qPlot{grid-column:1/-1}
+ #qRules{grid-row:2;grid-column:1}
+ #qReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+ #qKnobs{gap:10px}
+}
+@media(max-width:765px){
+ #possibilityLab{grid-template-rows:clamp(373px,86vw,435px) 370px 245px 235px}
+ #qReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #qBar button{padding:0 9px;font-size:12px;height:31px}
+ #qLegend{gap:10px;font-size:11px}
+ #qNote{font-size:11px}
+ #qCases{height:31px;padding:0 7px}
+ #qPaths{gap:5px}
+ #qText{font-size:12.5px}
+ #qRules .metrics{padding:10px 0}
+}
+@media(max-width:430px){
+ #qRules,#qReport,#qPlot{padding-left:12px;padding-right:12px}
+ #qPaths button{height:31px}
+ #qCaption{font-size:11px}
+ #qNote{font-size:10px}
+ #qLegend{gap:7px}
+ #qBar{padding:5px}
+ #qRules .metrics b,#qResult{font-size:15px}
+ #qPolygon{width:65px;height:65px}
+ #qHeadline{font-size:14px}
+ #qText{font-size:12px}
+ #qActions button{padding:4px}
+ #qLayer label{font-size:12px}
+ #qStart{padding:0 6px}
+ #qMany{font-size:12px}
+ #qKnobs .knob span{width:76px}
+}

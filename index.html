@@ -1066,22 +1066,28 @@ body[data-realm=memory]{--accent:#ffc07d;--shade:#39281e}
  #memInsight p{font-size:12.5px}
  #memEditor{padding-top:8px}
 }
-@media(min-width:941px) and (max-width:1870px){
+@media(min-width:941px) and (max-width:2010px){
  body[data-realm=gravity] #realms .ico{display:none}
  body[data-realm=gravity] #realms button{padding:0 6px}
 }
-@media(min-width:941px) and (max-width:1360px){
+@media(min-width:941px) and (max-width:1500px){
  #realms button{font-size:13px;padding:0 8px}
  body[data-realm=gravity] #realms button{font-size:12px;padding:0 4px}
  body[data-realm=gravity] .textbtn span{display:none}
 }
-@media(min-width:941px) and (max-width:1200px){
+@media(min-width:941px) and (max-width:1270px){
  #realms button .ico,body[data-realm=gravity] #status,body[data-realm=gravity] .lamp{display:none}
  body[data-realm=gravity] .clock{border:0;padding-right:0}
 }
-@media(min-width:941px) and (max-width:1060px){
- body[data-realm=gravity] .clock{display:none}
+@media(min-width:941px) and (max-width:1150px){
  body[data-realm=gravity] #realms button{padding:0 3px}
+ body[data-realm=gravity] .barRight{gap:5px}
+ body[data-realm=gravity] .splitButton,body[data-realm=gravity] .gold{padding:0 8px}
+}
+@media(min-width:941px) and (max-width:1010px){
+ body[data-realm=gravity] .brand>div{display:none}
+ body[data-realm=gravity] .brand>svg{display:block;width:32px}
+ #realms button{padding:0 5px;font-size:12px}
 }
 @media(max-width:940px){
  #memoryLab{grid-template-rows:clamp(370px,58vw,480px) 383px 265px}
@@ -1105,13 +1111,11 @@ body[data-realm=memory]{--accent:#ffc07d;--shade:#39281e}
  #memLegend{gap:10px}
  #memLegend small{font-size:11px}
 }
-@media(max-width:530px){
+@media(max-width:550px){
  :root{--bar:144px}
  .mainbar{padding-bottom:81px}
- #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
- #realms button{grid-column:span 3;font-size:12px}
- #realms button:nth-child(n+5){grid-column:span 4}
- #realms button:nth-child(n+5) .ico,body[data-realm=gravity] #realms button:nth-child(n+5) .ico{display:block;width:15px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ #realms button{font-size:12px}
  #memRules,#memTrace,#memHistory{padding-left:12px;padding-right:12px}
  #memRules .knob{gap:6px}
  #memEditor{padding:9px 10px 6px}
@@ -1127,6 +1131,111 @@ body[data-realm=memory]{--accent:#ffc07d;--shade:#39281e}
  #memSides button{padding:5px 7px}
  #memMark{font-size:11px}
 }
+
+body[data-realm=possibility]{--accent:#c9aaff;--shade:#302447}
+#possibilityLab h2 .ico{color:var(--accent)}
+#qScope{padding:0;background:#050916;isolation:isolate}
+#qScene,#qGraph{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+#qGraph{cursor:crosshair}
+.qFull{overflow:hidden}
+.qFull #qScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#qCaption{margin-top:5px;font-size:12px;color:#bac4d9}
+#qCases{height:34px;border-radius:9px;color:#ebddff;font-size:13px;padding:0 10px;gap:6px}
+#qCases .ico{color:var(--gold);width:16px}
+#qBar{bottom:clamp(10px,1.8vh,22px);padding:6px 8px;gap:6px}
+#qBar button{padding:0 13px;font-size:13px;height:34px;gap:6px;border-radius:9px}
+#qBar .ico{width:17px}
+#qBar .sep{margin:0 2px}
+#qCut{color:#ffe2ac}
+#qCut:hover{background:#ffde9821}
+#qDraw{background:var(--accent);color:#1c102d;font-weight:600}
+#qDraw:hover{background:#e1cbff}
+#qRules,#qReport{justify-content:space-between;gap:7px}
+#qRules .metrics b{font:600 clamp(17px,1.42vw,24px) var(--mono);color:#eae6ff;white-space:nowrap}
+#qRules .metrics #qCount{color:var(--accent)}
+#qRules .metrics #qMax{color:var(--gold)}
+#qPaths{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+#qPaths button{height:34px;border-radius:8px;background:#161e2d;color:#d1d8f1;border:1px solid #344156;font:600 14px var(--mono)}
+#qPaths button.closed{background:#0c111a;color:#9d8498;text-decoration:line-through 1.5px #fd8ca4}
+#qPaths button:hover{border-color:var(--accent)}
+#qPaths button[aria-pressed=true]{background:#34291c;color:#ffda95;border-color:#b48850}
+#qKnobs{display:grid;gap:clamp(9px,1.75vh,21px)}
+#qKnobs output{width:48px}
+#qKnobs .knob span{width:80px}
+#qLayer,#qLayer label,#qLegend,#qLegend span,#qActions,#qRead{display:flex;align-items:center}
+#qLayer,#qActions{justify-content:space-between;gap:7px}
+#qLayer{border-top:1px solid var(--line);padding-top:14px}
+#qLayer label{font-size:13px;color:#bcc8db;gap:8px}
+#qStart{height:32px;padding:0 10px;font-size:13px}
+#qMemory{border:1px solid #344258;color:#bfcbdf;background:#141c2a;gap:6px;height:32px}
+#qMemory .ico{width:15px}
+#qMemory[aria-pressed=true]{border-color:#a37948;color:#ffcb8c;background:#32251e}
+#qPlot{padding-bottom:11px}
+#qLegend{gap:18px;margin:10px 0 5px;font-size:12px;color:#a7b7ce}
+#qLegend span{gap:6px}
+#qLegend span:before{content:"";width:8px;height:9px;border-radius:2px;background:var(--accent)}
+#qLegend span+span:before{border:1px dashed #cbb0f9;background:transparent}
+#qLegend.sampled span+span:before{border:1px solid #81f1df}
+#qNote{margin-left:auto;font-size:12px}
+#qRead{gap:15px}
+#qPolygon{width:clamp(74px,6.3vw,112px);height:clamp(74px,6.3vw,112px);flex:none;border-radius:12px;background:#0a0e1a;border:1px solid #2d3649}
+#qHeadline{color:#efdafe;font-size:15px}
+#qText{color:#b5c2d6;font-size:13px;line-height:1.65;margin-top:5px}
+#qCommit{min-height:32px}
+#possibilityLab button:disabled{opacity:.46;cursor:default}
+.qStories button{display:flex;gap:14px;text-align:left;justify-content:space-between;width:100%;padding:13px 8px;border-bottom:1px solid var(--line);white-space:normal}
+.qStories b{font:600 15px var(--mono);color:var(--accent)}
+.qStories span{flex:1}
+.qStories small{display:block;color:#aeb9cf;margin-top:5px;line-height:1.55}
+.qStories button:hover{background:#ffffff08}
+@media(min-width:941px) and (max-height:815px){
+ #qRules,#qReport{padding-top:13px;padding-bottom:13px}
+ #qRules .metrics{padding:10px 0}
+ #qLayer{padding-top:10px}
+ #qKnobs{gap:10px}
+ #qPolygon{width:78px;height:78px}
+ #qText{font-size:12.5px}
+}
+@media(max-width:1130px){
+ #qRead{gap:10px}
+ #qActions button{font-size:12px}
+ #qKnobs .knob{gap:8px}
+}
+@media(max-width:940px){
+ #possibilityLab{grid-template-rows:clamp(395px,62vw,485px) 380px 260px}
+ #qScope,#qPlot{grid-column:1/-1}
+ #qRules{grid-row:2;grid-column:1}
+ #qReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+ #qKnobs{gap:10px}
+}
+@media(max-width:765px){
+ #possibilityLab{grid-template-rows:clamp(373px,86vw,435px) 370px 245px 235px}
+ #qReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #qBar button{padding:0 9px;font-size:12px;height:31px}
+ #qLegend{gap:10px;font-size:11px}
+ #qNote{font-size:11px}
+ #qCases{height:31px;padding:0 7px}
+ #qPaths{gap:5px}
+ #qText{font-size:12.5px}
+ #qRules .metrics{padding:10px 0}
+}
+@media(max-width:430px){
+ #qRules,#qReport,#qPlot{padding-left:12px;padding-right:12px}
+ #qPaths button{height:31px}
+ #qCaption{font-size:11px}
+ #qNote{font-size:10px}
+ #qLegend{gap:7px}
+ #qBar{padding:5px}
+ #qRules .metrics b,#qResult{font-size:15px}
+ #qPolygon{width:65px;height:65px}
+ #qHeadline{font-size:14px}
+ #qText{font-size:12px}
+ #qActions button{padding:4px}
+ #qLayer label{font-size:12px}
+ #qStart{padding:0 6px}
+ #qMany{font-size:12px}
+ #qKnobs .knob span{width:76px}
+}
 </style>
 </head>
 <body>
@@ -1140,6 +1249,7 @@ body[data-realm=memory]{--accent:#ffc07d;--shade:#39281e}
   <button data-realm="imaginary"><i data-i="plane"></i>虚数空间</button>
   <button data-realm="projection"><i data-i="cube"></i>四维投影</button>
   <button data-realm="memory"><i data-i="memory"></i>记忆维度</button>
+  <button data-realm="possibility"><i data-i="paths"></i>可能性</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -1356,6 +1466,45 @@ body[data-realm=memory]{--accent:#ffc07d;--shade:#39281e}
   <div class="heading"><h2><i data-i="branch"></i>因果联动</h2><button id="memTeam" class="smallbtn">研究团队<i data-i="right"></i></button></div>
   <div id="memInsight"><strong></strong><p></p></div>
   <div id="memActs"><button id="memLink" class="compareBtn" aria-pressed="false"></button><button id="memSend" class="smallbtn"></button></div>
+ </section>
+</main>
+<main id="possibilityLab" hidden>
+ <section class="panel" id="qScope">
+  <canvas id="qScene" aria-label="八条可能的历史在中心汇合，分向八个结局。点左侧路径选择，点右侧结局查概率。"></canvas>
+  <div class="sceneHeading"><h2><i data-i="paths"></i>未选之路</h2><div id="qCaption"></div></div>
+  <div class="sceneTools">
+   <button id="qCases"><i data-i="star"></i>思想实验</button>
+   <button id="qZoom" class="sq" aria-label="放大未选之路"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="qBar">
+   <button id="qCut"></button><span class="sep"></span>
+   <button id="qDraw"><i data-i="dice"></i>抽取结局</button>
+  </div>
+ </section>
+ <section class="panel" id="qRules">
+  <div class="heading"><h2><i data-i="tune"></i>可能性法则</h2><button class="smallbtn" id="qReset">恢复初始</button></div>
+  <div class="metrics">
+   <div><small>开放路径</small><b id="qCount"></b></div>
+   <div><small>可达结局</small><b id="qReach"></b></div>
+   <div><small>最高概率</small><b id="qMax"></b></div>
+  </div>
+  <div id="qPaths" aria-label="选择路径"></div>
+  <div id="qKnobs">
+   <label class="knob"><span id="qPhaseLabel">单路相位</span><input id="qPhase" type="range" min="-180" max="180" aria-label="单路相位"><output id="qPhaseVal"></output></label>
+   <label class="knob"><span>相邻相移</span><input id="qStep" type="range" min="-180" max="180" aria-label="相邻相移"><output id="qStepVal"></output></label>
+   <label class="knob"><span>相干度</span><input id="qCoherence" type="range" min="0" max="100" aria-label="相干度"><output id="qCoherenceVal"></output></label>
+  </div>
+  <div id="qLayer"><label>起点 <select id="qStart" aria-label="起始拍"></select></label><button class="compareBtn" id="qMemory" aria-pressed="false"><i data-i="memory"></i>读取记忆</button></div>
+ </section>
+ <section class="panel" id="qPlot">
+  <div class="heading"><h2><i data-i="chart"></i>结局分布</h2><button class="smallbtn" id="qMany">推演 1,000 次<i data-i="right"></i></button></div>
+  <div id="qLegend"><span>当前概率</span><span id="qRef">全部开放</span><small id="qNote"></small></div>
+  <div class="plot"><canvas id="qGraph" role="slider" tabindex="0" aria-label="选择结局" aria-valuemin="1" aria-valuemax="8"></canvas></div>
+ </section>
+ <section class="panel" id="qReport">
+  <div class="heading"><h2><i data-i="branch"></i><span id="qResult"></span></h2><button class="smallbtn" id="qTeam">研究团队<i data-i="right"></i></button></div>
+  <div id="qRead"><canvas id="qPolygon" aria-label="将各条路径的复振幅首尾相接"></canvas><div><strong id="qHeadline"></strong><p id="qText"></p></div></div>
+  <div id="qActions"><button class="compareBtn" id="qCommit">写入事件簿</button><button id="qVisit" class="smallbtn" hidden>去看事件</button><button class="smallbtn" id="qProof">查看推导<i data-i="right"></i></button></div>
  </section>
 </main>
 <dialog id="dialog" aria-labelledby="dialogTitle">
@@ -2776,7 +2925,8 @@ const paradox=installParadox(options);
 const memory=installMemory(options,paradox.events);
 const imaginary=installImaginary(options,paradox.events,memory);
 const projection=installProjection(options,imaginary.sample);
-const labs={paradox,imaginary,projection,memory};
+const possibility=installPossibility(options,{paradox,imaginary,memory});
+const labs={paradox,imaginary,projection,memory,possibility};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
 let current='',view,time=0,prevTS=0,dirty=true,clock=0,hover=null,points=[],takes=[];
@@ -3607,7 +3757,7 @@ function compute(){
 function stop(){running=false;elapsed=0;flash=null;notify('')}
 function change(fn,msg){
  history.push(JSON.stringify(state));if(history.length>48)history.shift();
- stop();fn();compute();
+ stop();fn();if(active)compute();
  if(msg)notify(msg)
 }
 function seek(t){
@@ -3641,10 +3791,19 @@ function activate(on){
  if(!on){notify('');return}
  compute();last=performance.now();frame=requestAnimationFrame(tick)
 }
+const maxEvents=32;
+function recordPulse(side,t){
+ if(state.events.length>=maxEvents)return null;
+ const pulse={side,t,kind:'pulse',id:state.next};
+ change(()=>{
+  state.side=side;state.t=t;state.next++;state.events.push(pulse)
+ });
+ return {...pulse}
+}
 function create(kind,side=state.side){
  const t=state.t+(kind==='pulse'?8:0);
  if(t>63)return;
- if(state.events.length>=32){notify('事件已满，请在事件簿里抹去一些事件');return}
+ if(state.events.length>=maxEvents){notify('事件已满，请在事件簿里抹去一些事件');return}
  const old=data.a[state.t]+data.b[state.t];
  change(()=>{
   state.side=side;state.events.push({t,side,kind,id:state.next++});
@@ -3770,7 +3929,7 @@ function help(){
  <p>在「事件簿」里抹去一个事件。开启真空记忆后，它从原定时刻起留下 9 点余光，直到你让宇宙遗忘。自造法则只由日程中的事件触发。改写会重算整段历史，撤销可恢复上次改写之前的状态。</p>
  <h3>虚构的边界</h3><p>这里的拍和光度都是故事中的单位。星海、光桥与星点帮助辨认效应，精确值请读时间线。五位研究者分析的是这个虚构模型的输出。切换实验保留进度，刷新会重置。</p>`,585)
 }
-return {activate,help,save,events:()=>state.events.map(e=>({...e}))}
+return {activate,help,save,recordPulse,events:()=>state.events.map(e=>({...e}))}
 };
 
 ;
@@ -4529,7 +4688,12 @@ function sample(){
  if(!prev||prev.re===null||now.re===null)return null;
  return {point:[prev.re,prev.im,now.re,now.im],label:`${origin.side}${origin.t} → ${cursor.side}${cursor.t}`}
 }
-return {activate,save,help,sample,probe}
+function followPulse(id){
+ stop();cfg=plain();loadBook();
+ source=events.find(e=>e.id===id)||source;
+ $('iSource').value=source.id;recompute(1)
+}
+return {activate,save,help,sample,probe,followPulse}
 };
 
 ;
@@ -5521,7 +5685,472 @@ function save(){
  for(const s of ['A','B'])for(const p of data[s])rows.push([s,p.t,p.write,p.memory,p.gain,lit?p.gain:0,cfg.retention,cfg.coupling,lit,linked,t,side]);
  downloadCSV('Genesis-Memory.csv',rows)
 }
-return {activate,save,help,send,get field(){return linked?data:null}}
+return {activate,save,help,send,read:(side,t)=>data[side][t].memory,get field(){return linked?data:null}}
+};
+
+;
+(() => {
+  'use strict';
+  const n = 8;
+  const zeros = () => Array(n).fill(0);
+  const clean = v => Math.abs(v) < 32*Number.EPSILON ? 0 : v;
+  function eight(values,valid) {
+    return Array.isArray(values) && values.length === n && Array.from(values).every(valid);
+  }
+
+  function simulate({open = Array(n).fill(true), phases = zeros(), step = 0,
+                     coherence = 1, memory = zeros()} = {}) {
+    if (!eight(open,x => typeof x === 'boolean') || !open.includes(true)) {
+      throw new RangeError('Expected eight switches and at least one open history');
+    }
+    if (!Number.isFinite(step) || !eight(phases,Number.isFinite) ||
+        !eight(memory,x => Number.isFinite(x) && Math.abs(x)<=1) ||
+        !Number.isFinite(coherence) || coherence<0 || coherence>1) {
+      throw new RangeError('Expected finite angles, memories in [-1,1] and coherence in [0,1]');
+    }
+    const count = open.filter(Boolean).length;
+    const angles = phases.map((phase,k) => step*k + phase + 90*memory[k]);
+    if (!angles.every(Number.isFinite)) throw new RangeError('Phase overflow');
+    // Each active input has amplitude 1/sqrt(count). The unitary Fourier
+    // transform distributes it over all eight exits, including dark ones.
+    const scale = 1/Math.sqrt(n*count);
+    const outputs = angles.map((_,j) => {
+      let re = 0, im = 0;
+      const terms = angles.map((angle,k) => {
+        if (!open[k]) return {re:0,im:0};
+        const rad = ((angle%360 - 360*j*k/n)%360)*Math.PI/180;
+        const x = scale*clean(Math.cos(rad)), y = scale*clean(Math.sin(rad));
+        re += x;
+        im += y;
+        return {re:x,im:y};
+      });
+      re = clean(re);
+      im = clean(im);
+      const p = count===1 ? 1/n : coherence*(re*re+im*im) + (1-coherence)/n;
+      return {re,im,p,terms};
+    });
+    // Correct only the largest bin, leaving exact zeros and weak exits intact.
+    const peak = outputs.reduce((a,b) => a.p>=b.p ? a : b);
+    const rest = outputs.reduce((sum,out) => out===peak ? sum : sum+out.p,0);
+    peak.p = 1-rest;
+    return {count,angles,outputs};
+  }
+
+  function draw(outputs,u) {
+    if (!Number.isFinite(u) || u<0 || u>=1 ||
+        !eight(outputs,o => Number.isFinite(o?.p) && o.p>=0 && o.p<=1)) {
+      throw new RangeError('Expected eight probabilities and a draw in [0,1)');
+    }
+    let total = 0, last = -1, selected = -1;
+    for (let j=0;j<n;j++) {
+      const {p} = outputs[j];
+      if (!p) continue;
+      last = j;
+      total += p;
+      if (selected<0 && u<total) selected = j;
+    }
+    if (Math.abs(total-1)>1e-12) throw new RangeError('Probabilities must sum to one');
+    return selected<0 ? last : selected;
+  }
+
+  globalThis.PossibilityModel = {simulate,draw};
+})();
+
+;
+(() => {
+ 'use strict';
+ const tau=Math.PI*2,gold='#ffd28c',lilac='#c7a6ff',mint='#81f1df';
+ const spectrum=['#75dbff','#70faf7','#8dffda','#c1e2ff','#b9afff','#c495ff','#ef9fff','#ff9bbe'];
+ const pct=p=>p>0&&p<.0001?'<0.01%':p<1&&p>.9999?'>99.99%':+(100*p).toFixed(2)+'%';
+ function surface(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,devicePixelRatio||1);
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+   canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
+  }
+  const c=canvas.getContext('2d');
+  c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+  return {c,w,h}
+ }
+ function glow(c,x,y,r,color){
+  const g=c.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');
+  c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)
+ }
+ function dot(c,x,y,r,col){
+  c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill()
+ }
+ function ring(c,x,y,r,col,lw=1){
+  c.beginPath();c.arc(x,y,r,0,tau);c.lineWidth=lw;c.strokeStyle=col;c.stroke()
+ }
+ function starfield(w,h,x,y,r){
+  const sky=document.createElement('canvas'),c=sky.getContext('2d');
+  sky.width=w;sky.height=h;let seed=12980;
+  const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  c.fillStyle='#050916';c.fillRect(0,0,w,h);
+  glow(c,.2*w,.4*h,h*.71,'#0a52694c');glow(c,.67*w,.6*h,h*.86,'#46226a77');
+  for(let i=0;i<w*h/185;i++){
+   const u=random()*w,v=random()*h,a=random()**6;
+   if(a>.96)glow(c,u,v,6,'#94c7ff6b');
+   dot(c,u,v,.25+a,random()>.8?'#e2c7ff9a':'#b7ccff6c')
+  }
+  c.save();c.translate(x,y);c.rotate(.37);c.scale(1,1.34);
+  for(const n of [1.66,2.5,3.8]){
+   ring(c,0,0,n*r,'#bec6ff26',.8);
+   for(let i=0;i<440;i++){
+    const a=random()*tau,d=n*r+Math.pow(random(),2)*16;
+    dot(c,Math.cos(a)*d,Math.sin(a)*d,random()*.9,'#b9adff66')
+   }
+  }
+  c.restore();return sky
+ }
+ function gate(c,x,y,r,t){
+  c.save();c.translate(x,y);c.globalCompositeOperation='lighter';
+  glow(c,0,0,2.5*r,'#9871ff73');
+  for(let i=0;i<19;i++){
+   const a=i/19,rot=a*Math.PI+t*.12;
+   c.beginPath();c.ellipse(0,0,r*(1.26+.07*Math.cos(t+a*tau)),r*(.61+.18*Math.sin(3*rot)),rot,0,tau);
+   c.strokeStyle=i%3?'#c59bff66':'#9bf6ff95';c.lineWidth=.87;c.stroke()
+  }
+  for(let j=0;j<140;j++){
+   const a=t*(j%2?.29:-.34)+j*2.4,d=r*(1.42+.18*Math.cos(a*5+j));
+   dot(c,d*Math.cos(a),d*Math.sin(a),j%5?.69:1.16,'#cfdfffcb')
+  }
+  c.globalCompositeOperation='source-over';
+  ring(c,0,0,r*.79,'#f6f5ff',2);dot(c,0,0,r*.77,'#0b0920');
+  glow(c,0,0,r*.78,'#9c88ff92');
+  // A fine luminous iris encodes the eight input channels.
+  c.rotate(-t*.17);
+  for(let k=0;k<8;k++){
+   c.rotate(tau/8);c.strokeStyle=spectrum[k];c.lineWidth=1.3;
+   c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(r*.12,-r*.46,r*.62,0);c.stroke()
+  }
+  glow(c,0,0,r*.44,'#dac6ffef');dot(c,0,0,Math.max(2,r*.115),'white');c.restore()
+ }
+ function strand(c,point,color,on,weight,t,shift){
+  c.save();c.globalCompositeOperation='lighter';
+  const band=(amount,phase)=>{
+   c.beginPath();
+   for(let j=0;j<=70;j++){
+    const u=j/70,[x,y]=point(u);
+    c.lineTo(x,y+amount*Math.sin(u*Math.PI)*Math.sin(u*16-t*2+phase))
+   }
+  };
+  c.strokeStyle=color;
+  if(!on){
+   c.globalAlpha=.44;c.lineWidth=1.25;c.setLineDash([3,5]);band(0,0);c.stroke();c.restore();return
+  }
+  band(0,0);
+  for(const [width,alpha] of [[10,.045],[4,.13],[1.35,.69]]){
+   c.lineWidth=width;c.globalAlpha=alpha*weight;c.stroke()
+  }
+  c.globalAlpha=.23*weight;c.lineWidth=.84;
+  for(let j=0;j<5;j++){band((2+j)*weight,j*1.4+shift);c.stroke()}
+  for(let j=0;j<8;j++){
+   const u=(t*.23+shift+j/8)%1,[x,y]=point(u);
+   c.globalAlpha=.87*weight;dot(c,x,y,1.3,'#fdffff');
+   if(j%3===0)glow(c,x,y,7,color+'c8')
+  }
+  c.restore()
+ }
+ class Scene{
+  constructor(canvas){this.canvas=canvas}
+  draw(state,t){
+   const {w,h,c}=surface(this.canvas);if(!w||!h)return;
+   const {model,cfg,index,selected,labels,result}=state;
+   const small=w<540,cx=w*.50,cy=h*.5-2;
+   const r=Math.min(w*.087,h*.116),dy=Math.min((h-156)/7,w*.091);
+   const left=w*.068,end=w-(small?48:103),pin=(left+cx)/2;
+   if(this.bg?.width!==w||this.bg?.height!==h)this.bg=starfield(w,h,cx,cy,r);
+   c.drawImage(this.bg,0,0);
+   this.targets=[];
+   for(let i=0;i<8;i++){
+    const off=dy*(i-3.5),col=spectrum[i],on=cfg.open[i],angle=model.angles[i]*Math.PI/180;
+    const curve=u=>[left+(cx-left)*u,cy+off*Math.sin(u*Math.PI)**1.56];
+    strand(c,curve,on?col:'#596780',on,i===index?1.22:.84,t,(angle/tau%1+1)%1);
+    const p=model.outputs[i].p,y=cy+off;
+    const focus=result===i||selected===i;
+    const signal=p>0,color=signal?(result===i?gold:col):'#7983a9';
+    const out=u=>[cx+(end-cx)*u,cy+off*(1-Math.cos(u*Math.PI))*.5];
+    strand(c,out,color,signal,.56+.67*Math.sqrt(p),t,i/8);
+    if(signal){
+     glow(c,end,y,12+13*Math.sqrt(p),color+'d5');dot(c,end,y,3+3*Math.sqrt(p),color);dot(c,end,y,1.9,'white')
+    }else ring(c,end,y,4,'#7182a6',1.1);
+    if(focus)ring(c,end,y,Math.min(10,dy*.4),gold,1.3);
+    c.font=(focus?'bold ':'')+(small?'11':'13')+'px Consolas,monospace';
+    c.textBaseline='middle';c.textAlign='left';c.fillStyle=focus?gold:signal?'#e6ecff':'#92a1bc';
+    c.fillText(labels[i],end+14,y);
+    if(!small){
+     c.fillStyle=signal?color:'#75829c';c.textAlign='right';c.font='12px Consolas,monospace';c.fillText(pct(p),w-14,y)
+    }
+    this.targets.push({x:end,y,i,kind:'result',right:w})
+   }
+   glow(c,left,cy,r*.98,'#99baff96');ring(c,left,cy,r*.35,'#cffaff83');
+   glow(c,left,cy,r*.43,'#affefffa');dot(c,left,cy,Math.max(3,r*.145),'white');
+   gate(c,cx,cy,r,t);
+   const size=Math.min(12,dy*.38);
+   for(let i=0;i<8;i++){
+    const y=cy+(i-3.5)*dy,on=cfg.open[i],col=i===index?gold:on?spectrum[i]:'#6c7692';
+    if(i===index){glow(c,pin,y,size*2.25,gold+'99');ring(c,pin,y,size+3,gold+'ad')}
+    dot(c,pin,y,size,on?'#121934':'#090c16');ring(c,pin,y,size,col,1.25);
+    c.textAlign='center';c.fillStyle=col;c.font='bold '+(small?'11':'12')+'px Consolas,monospace';c.fillText(i+1,pin,y+.5);
+    if(!on){
+     c.beginPath();c.moveTo(pin-size,y+size);c.lineTo(pin+size,y-size);c.strokeStyle='#fd8ca4';c.stroke()
+    }
+    this.targets.push({x:pin,y,i,kind:'path',right:pin})
+   }
+  }
+  hit(e){
+   const rect=this.canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+   const dist=o=>Math.hypot(x-Math.max(o.x,Math.min(o.right,x)),y-o.y);
+   return this.targets?.filter(o=>dist(o)<21).sort((a,b)=>dist(a)-dist(b))[0]
+  }
+ }
+ function graph(canvas,{model,ref,selected,labels,hits,total}){
+  const {c,w,h}=surface(canvas);if(!w||!h)return;
+  const s=w/8,base=h-25,Y=p=>base-p*(base-20);
+  const width=Math.min(47,s*.51);
+  c.textAlign='center';c.font=(w<400?'10':'12')+'px Consolas,monospace';
+  for(let i=0;i<8;i++){
+   const x=s*(i+.5),p=model.outputs[i].p,y=Y(p),col=i===selected?gold:spectrum[i];
+   if(i===selected){c.fillStyle='#f4b8660c';c.fillRect(x-s*.48,0,s*.96,h)}
+   const grad=c.createLinearGradient(0,y-2,0,base+3);
+   grad.addColorStop(0,col);grad.addColorStop(1,col+'4a');
+   c.fillStyle=grad;c.fillRect(x-width/2,Math.min(base-1.5,y),width,Math.max(1.5,base-y));
+   const control=total?hits[i]/total:ref.outputs[i].p;
+   c.strokeStyle=total?mint:'#bca9e2';c.setLineDash(total?[]:[3,3]);
+   c.strokeRect(x-width*.65,Y(control),width*1.3,Math.max(1,base-Y(control)));c.setLineDash([]);
+   c.fillStyle=p===0?'#8c9ab3':col;
+   c.fillText(pct(p),x,Math.min(y,Y(control))-6,s-2);
+   c.fillStyle=i===selected?gold:'#c3cfe1';c.fillText(labels[i],x,h-6)
+  }
+  return x=>Math.min(7,Math.max(0,Math.floor(x/s)))
+ }
+ function polygon(canvas,output){
+  const {c,w,h}=surface(canvas);if(!w||!h)return;
+  const points=[[0,0]];
+  for(const z of output.terms){
+   const [x,y]=points.at(-1);points.push([x+z.re,y-z.im])
+  }
+  const bounds=[0,1].map(k=>[Math.min(...points.map(p=>p[k])),Math.max(...points.map(p=>p[k]))]);
+  const [[x0,x1],[y0,y1]]=bounds,scale=(Math.min(w,h)-19)/Math.max(x1-x0,y1-y0,.05);
+  c.translate(w/2-scale*(x1+x0)/2,h/2-scale*(y1+y0)/2);
+  points.forEach(([x,y],i)=>{
+   if(!i)return;
+   const [px,py]=points[i-1];if(px===x&&py===y)return;
+   c.beginPath();c.moveTo(px*scale,py*scale);c.lineTo(x*scale,y*scale);c.lineWidth=2;c.strokeStyle=spectrum[i-1];c.stroke();
+   dot(c,x*scale,y*scale,2.1,'white')
+  });
+  const [x,y]=points.at(-1);
+  c.setLineDash([3,2]);c.beginPath();c.moveTo(0,0);c.lineTo(x*scale,y*scale);c.strokeStyle=gold;c.lineWidth=1.6;c.stroke();
+  c.setLineDash([]);ring(c,0,0,4,'white');dot(c,x*scale,y*scale,3.5,gold)
+ }
+ globalThis.PossibilityView={Scene,graph,polygon,pct};
+})();
+
+;
+globalThis.installPossibility=function(options,labs){
+'use strict';
+const {paradox,imaginary,memory}=labs;
+const {icon,open,close,downloadCSV,names,badge,palette}=options;
+const $=id=>document.getElementById(id),canvas=$('qScene'),chart=$('qGraph'),modal=$('dialog');
+const {Scene,graph,polygon,pct}=PossibilityView,M=PossibilityModel;
+const scene=new Scene(canvas),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const eight=fn=>Array.from({length:8},(_,i)=>fn(i));
+const initial=()=>({open:eight(()=>true),phases:eight(()=>0),step:0,coherence:1,start:16,read:false});
+const f=v=>(+v.toFixed(4)).toString();
+const spot=(i,offset=4)=>({side:i%2?'B':'A',t:cfg.start+offset+Math.floor(i/2)});
+const tag=({side,t})=>side+t;
+let cfg=initial(),index=3,selected=1,trial=null,record=null,full=false;
+let hits=eight(()=>0),total=0,active=false,frame,last=0,clock=0,pick;
+let model,ref,state;
+const stories=[
+ ['少一条路，多七个结局','八路同相。封闭任意一路，观察七个原先不可能出现的结局。'],
+ ['让明天推迟一拍','把相邻相移设为 90°，八条路将一起指向 A 的下一拍。'],
+ ['两个同样真实的未来','让偶数路径转过 90°，两个结局各占一半。抽一次，或推演一千次。'],
+ ['当路径可以区分','把相干度降到零，八种结局等可能。此时再改动相位会怎样？'],
+ ['过去替未来选路','让记忆维度中的 A、B 给每条路附加相位。交换那边的历史，再回来比较。']
+];
+function clearDraw(){
+ trial=null;record=null;full=false;total=0;hits=eight(()=>0)
+}
+function memories(){
+ return eight(i=>{const {side,t}=spot(i,0);return cfg.read?memory.read(side,t):0})
+}
+function calculate(){
+ clearDraw();
+ cfg.memory=memories();
+ model=M.simulate(cfg);ref=M.simulate({...cfg,open:eight(()=>true)});
+ render()
+}
+function load(i){
+ cfg=initial();index=3;selected=1;
+ if(i===1){cfg.step=90;selected=2}
+ if(i===2){cfg.phases=eight(k=>k%2?90:0);selected=4}
+ if(i===3)cfg.coherence=0;
+ if(i===4){cfg.read=true;selected=4}
+ calculate()
+}
+function draw(){
+ if(!active)return;
+ scene.draw(state,clock);pick=graph(chart,state);polygon($('qPolygon'),model.outputs[selected])
+}
+function tick(now){
+ if(!active)return;
+ frame=requestAnimationFrame(tick);
+ if(document.hidden||modal.open||reduce.matches){last=now;return}
+ if(now-last<40)return;
+ clock+=Math.min(.12,(now-last)/1000);last=now;
+ scene.draw(state,clock)
+}
+function note(){
+ const out=model.outputs[selected],other=ref.outputs[selected],j=state.labels[selected];
+ if(record&&trial.j===selected)return ['已写入 '+tag(record),`事件 #${record.id} 已经成为脉冲。可在悖论宇宙撤销这次写入，或去虚数空间追踪。`];
+ if(full)return ['事件簿已满','请先到悖论宇宙移走一条事件，再写入这次抽取的结局。'];
+ if(trial&&trial.j===selected)return [`抽中了 ${j} · ${pct(out.p)}`,'可以把这次结局写成一次脉冲。只记录落点，不指定哪条路径曾经发生。'];
+ if(!cfg.coherence)return ['相位不再改变概率','现在只相加各路的概率，每个结局都占 12.5%。左图保留振幅相加的对照。'];
+ if(!out.p&&model.count===8&&cfg.step===0&&cfg.phases.every(x=>!x)&&!cfg.read)
+  return ['八条路，只有一个结局',`在 ${j}，八段振幅恰好围成闭环。封闭第 ${index+1} 路，这个结局就有机会出现。`];
+ if(!out.p)return ['所有贡献恰好相消',`各路振幅首尾相接回到原点。改变第 ${index+1} 路的相位，再看末端会移到哪里。`];
+ if(!other.p&&out.p>0)return ['原本不可能的结局',`全部开放时 ${j} 的概率为零。现在振幅不再相消，它出现的概率升到 ${pct(out.p)}。`];
+ if(model.count===1)return ['只剩一条路','没有第二条路参与干涉，每个结局都分到 1/8 的概率。'];
+ if(out.p===1)return ['所有路径都指向这里',`各路振幅同向叠加，${j} 是唯一可达的结局。试着改变其中一路的相位。`];
+ return [cfg.read?'记忆改变了路径的相位':'多条路通向同一处',`振幅之和的模长为 ${f(Math.hypot(out.re,out.im))}。${total?`在 ${total} 次推演中，${j} 出现了 ${hits[selected]} 次。`:'调整相干度，比较振幅相加和概率相加的区别。'}`]
+}
+function render(){
+ const labels=eight(i=>tag(spot(i))),n=model.outputs.filter(z=>z.p>0).length;
+ state={cfg,model,ref,index,selected,labels,hits,total,result:trial?.j};
+ $('qCaption').textContent=`第 ${cfg.start}–${cfg.start+3} 拍 → 第 ${cfg.start+4}–${cfg.start+7} 拍`;
+ $('qCount').textContent=model.count+' / 8';$('qReach').textContent=n+' / 8';
+ $('qMax').textContent=pct(Math.max(...model.outputs.map(z=>z.p)));
+ [...$('qPaths').children].forEach((b,i)=>{
+  b.setAttribute('aria-pressed',i===index);
+  b.classList.toggle('closed',!cfg.open[i]);
+  b.title=`第 ${i+1} 路 · ${tag(spot(i,0))} · ${cfg.open[i]?'开放':'已封闭'}`;
+  b.setAttribute('aria-label',b.title)
+ });
+ const locked=cfg.open[index]&&model.count===1;
+ $('qCut').disabled=locked;
+ $('qCut').textContent=locked?'至少留一路':`${cfg.open[index]?'封闭':'重开'}第 ${index+1} 路`;
+ $('qPhaseLabel').textContent=`第 ${index+1} 路相位`;
+ $('qPhase').disabled=!cfg.open[index];
+ for(const [id,v] of [['qPhase',cfg.phases[index]],['qStep',cfg.step],['qCoherence',Math.round(cfg.coherence*100)]]){
+  $(id).value=v;$(id+'Val').textContent=v+(id==='qCoherence'?'%':'°')
+ }
+ $('qStart').value=cfg.start;$('qMemory').setAttribute('aria-pressed',cfg.read);
+ $('qMemory').innerHTML=icon('memory')+(cfg.read?'记忆已接入':'读取记忆');
+ $('qRef').textContent=total?'推演频率':'全部开放';
+ $('qLegend').classList.toggle('sampled',!!total);
+ $('qNote').textContent=total?`${total.toLocaleString('en-US')} 次 · ${labels[selected]} 命中 ${hits[selected]} 次`:'点选结局查看振幅';
+ const detail=labels[selected]+' · '+pct(model.outputs[selected].p);
+ $('qResult').textContent=detail;
+ chart.setAttribute('aria-valuenow',selected+1);chart.setAttribute('aria-valuetext',detail);
+ const [title,body]=note();
+ $('qHeadline').textContent=title;$('qText').textContent=body;
+ $('qCommit').textContent=record?(selected===trial.j?'追踪这束光':'追踪 '+tag(record)):trial?'写入 '+labels[trial.j]+' 脉冲':'写入事件簿';
+ $('qCommit').disabled=!trial;
+ $('qCommit').title=record?'去虚数空间追踪脉冲':trial?'将本轮抽中的结局写成脉冲':'请先抽取结局';
+ $('qVisit').hidden=!record&&!full;
+ draw()
+}
+function activate(on){
+ if(!on&&document.body.classList.contains('qFull'))zoom();
+ active=on;$('possibilityLab').hidden=!on;cancelAnimationFrame(frame);
+ if(!active)return;
+ if(record&&!paradox.events().some(e=>e.id===record.id&&e.side===record.side&&e.t===record.t&&e.kind==='pulse'))record=null;
+ if(!model||memories().some((v,i)=>cfg.memory[i]!==v))calculate();else render();
+ last=performance.now();frame=requestAnimationFrame(tick)
+}
+function zoom(){
+ const on=document.body.classList.toggle('qFull');
+ $('qZoom').innerHTML=icon(on?'shrink':'expand');
+ $('qZoom').setAttribute('aria-label',on?'还原未选之路':'放大未选之路')
+}
+$('qPaths').innerHTML=eight(i=>`<button data-path="${i}">${i+1}</button>`).join('');
+$('qPaths').onclick=e=>{if(e.target.dataset.path!=null){index=+e.target.dataset.path;render()}};
+$('qZoom').onclick=zoom;
+$('qReset').onclick=()=>load(0);
+$('qCut').onclick=()=>{cfg.open[index]=!cfg.open[index];calculate()};
+$('qPhase').oninput=e=>{cfg.phases[index]=+e.target.value;calculate()};
+$('qStep').oninput=e=>{cfg.step=+e.target.value;calculate()};
+$('qCoherence').oninput=e=>{cfg.coherence=+e.target.value/100;calculate()};
+$('qMemory').onclick=()=>{cfg.read=!cfg.read;calculate()};
+$('qStart').innerHTML=Array.from({length:14},(_,i)=>`<option value="${4*i}">第 ${4*i} 拍</option>`).join('');
+$('qStart').onchange=e=>{cfg.start=+e.target.value;calculate()};
+$('qCases').onclick=()=>{
+ open('可能性维度 · 思想实验','paths',`<div class="qStories">${stories.map(([name,text],i)=>`<button data-possibility="${i}"><b>0${i+1}</b><span><strong>${name}</strong><small>${text}</small></span>${icon('right')}</button>`).join('')}</div>`,535);
+ document.querySelector('.qStories').onclick=e=>{const b=e.target.closest('button');if(b){close();load(+b.dataset.possibility)}}
+};
+canvas.onpointermove=e=>{canvas.style.cursor=scene.hit(e)?'pointer':'default'};
+canvas.onclick=e=>{
+ const hit=scene.hit(e);if(!hit)return;
+ if(hit.kind==='path')index=hit.i;else selected=hit.i;
+ render()
+};
+chart.onclick=e=>{selected=pick(e.clientX-chart.getBoundingClientRect().left);render()};
+chart.onkeydown=e=>{
+ const keys={ArrowLeft:selected-1,ArrowRight:selected+1,Home:0,End:7};
+ if(Object.hasOwn(keys,e.key)){e.preventDefault();selected=Math.max(0,Math.min(7,keys[e.key]));render()}
+};
+document.addEventListener('keydown',e=>{
+ if(active&&e.key==='Escape'&&!modal.open&&document.body.classList.contains('qFull'))zoom()
+});
+new ResizeObserver(draw).observe(canvas);new ResizeObserver(draw).observe(chart);
+$('qDraw').onclick=()=>{
+ const u=Math.random(),j=M.draw(model.outputs,u);
+ trial={u,j};selected=j;record=null;full=false;render()
+};
+$('qMany').onclick=()=>{
+ for(let i=0;i<1000;i++)hits[M.draw(model.outputs,Math.random())]++;
+ total+=1000;render()
+};
+$('qVisit').onclick=()=>{location.hash='paradox'};
+$('qCommit').onclick=()=>{
+ if(record){imaginary.followPulse(record.id);location.hash='imaginary';return}
+ if(!trial)return;
+ const {side,t}=spot(trial.j);
+ record=paradox.recordPulse(side,t);full=!record;selected=trial.j;render()
+};
+$('qProof').onclick=()=>{
+ const z=model.outputs[selected],p=z.re*z.re+z.im*z.im;
+ const terms=z.terms.map((q,i)=>`<tr><td>${i+1} · ${tag(spot(i,0))}</td><td>${cfg.open[i]?f(model.angles[i])+'°':'封闭'}</td><td>${f(q.re)}</td><td>${f(q.im)}</td></tr>`).join('');
+ open('振幅推导 · '+state.labels[selected],'paths',`<div class="noticebox">每段线代表一条路径的复振幅。白圈是起点，金点是终点。金点回到白圈时，相干部分恰好抵消。</div>
+ <p>路径 k 和结局 j 从 0 计数，当前 j = ${selected}。开放的每一路贡献长度 1/√(8 × ${model.count})。从表中相位减去 45° × j × k，得到这一路在该结局的方向。</p>
+ <div class="scroller"><table><thead><tr><th>路径</th><th>初相位</th><th>实部</th><th>虚部</th></tr></thead><tbody>${terms}</tbody></table></div>
+ <div class="dMath">Z = (${f(z.re)}) + (${f(z.im)}) i<br>|Z|² = ${f(p)}<br>P = ${f(cfg.coherence)} × |Z|² + ${f(1-cfg.coherence)} / 8 = ${pct(z.p)}</div>
+ <p class="fine">初相位 = 单路相位 + k × 相邻相移${cfg.read?' + 90° × 这一拍的记忆':''}。各项显示时取整到小数点后四位。${trial?`本次抽样数为 ${trial.u.toFixed(6)}，按 A、B 交替的时间顺序累加概率，抽中 ${state.labels[trial.j]}。`:''}</p>`,535)
+};
+$('qTeam').onclick=()=>{
+ const z=model.outputs[selected],sum=model.outputs.reduce((s,o)=>s+o.p,0);
+ const check=cfg.open[index]&&model.count===1?null:M.simulate({...cfg,open:cfg.open.map((v,i)=>i===index?!v:v)});
+ const label=state.labels[selected],p=z.p;
+ const rows=[
+  ['复振幅',`在 ${label} 处，所有路径相加得到实部 ${f(z.re)}、虚部 ${f(z.im)}。只对相干部分取模长平方。`],
+  ['反事实检验',check?`${cfg.open[index]?'封闭':'重开'}第 ${index+1} 路，其余参数不变，${label} 的概率会从 ${pct(p)} 变成 ${pct(check.outputs[selected].p)}。`:'只剩最后一路，选中一条已封闭的路再检验。'],
+  ['抽样与先验',total?`把命中 ${label} 视为一次成功。均匀先验下，后验均值为 (${hits[selected]} + 1) / (${total} + 2) = ${pct((hits[selected]+1)/(total+2))}。`:`先推演 1,000 次。即使一次也没抽中 ${label}，仅凭样本也未必能断定它不可能。`],
+  ['可辨路径',`相干度降至 0 时，每个结局都得到 12.5%。当前 ${label} 比这一基准${p>=.125?'高':'低'} ${f(Math.abs(p-.125)*100)} 个百分点。`],
+  ['独立复核',`八种概率之和为 ${f(sum)}。全部开放时 ${label} 的概率为 ${pct(ref.outputs[selected].p)}，当前为 ${pct(p)}。`]
+ ];
+ open('五位研究者 · 可能性','group',rows.map(([title,text],i)=>`<div class="iReview" style="--tone:${palette[i]}">${badge(i)}<div><b>${names[i]} · ${title}</b><p>${text}</p></div></div>`).join(''),540)
+};
+function help(){
+ open('可能性维度 · 虚构法则','paths',`<div class="noticebox">试试「少一条路，多七个结局」。八路全部开放时，只有 A20 能出现。封闭一路，另外七种结局会同时获得机会。再推演 1,000 次，看看它们各自出现了几次。</div>
+ <h3>可能性如何变成结局</h3><p>起点之后的四拍，A、B 两个世界各提供四条候选历史。接下来四拍有八个脉冲落点。左边的编号表示路径，右边的 A20 表示世界 A 的第 20 拍。点编号选择路径，点右边或图表查看结局。线条只示意输入与输出，所有开放路径都向每个结局贡献振幅。</p>
+ <h3>让可能性相遇</h3><p>全相干时先叠加复振幅，再计算模长平方。相干度为 0 时将各路的概率相加。中间值按比例混合两者。封闭路径后，余下路径平分输入。启用记忆会读取每条路径对应的记忆 M，额外旋转 90° × M。改变记忆后再回来，会按新值重算。</p>
+ <h3>哪一件事真正发生？</h3><p>抽取只决定结局，无法反推出走过哪条路。点「写入」后，该脉冲才进入悖论宇宙，可以在那里撤销。再点「追踪这束光」，进入虚数空间，或去记忆维度读取事件簿。批量推演不会写入事件。</p>
+ <p class="fine">调整法则会清空本页抽样，写入的事件仍保留。刷新重置全部实验。这是基于离散傅里叶变换设计的虚构世界。</p>`,545)
+}
+function save(){
+ const rows=[['路径','源宇宙','源拍','开放','单路相位_deg','相邻相移_deg','使用记忆','记忆','初相位_deg','相干度','结局宇宙','落点拍','贡献实部','贡献虚部','总实部','总虚部','结局概率','全开概率','推演总数','结局命中','抽样数','本轮抽中','写入事件编号']];
+ model.outputs.forEach(({re,im,p,terms},j)=>{
+  const out=spot(j);
+  terms.forEach((z,i)=>{
+   const source=spot(i,0);
+   rows.push([i+1,source.side,source.t,cfg.open[i],cfg.phases[i],cfg.step,cfg.read,cfg.memory[i],model.angles[i],cfg.coherence,out.side,out.t,z.re,z.im,re,im,p,ref.outputs[j].p,total,hits[j],trial?.u,trial?.j===j,trial?.j===j?record?.id:null])
+  })
+ });
+ downloadCSV('Genesis-Possibility.csv',rows)
+}
+return {activate,help,save}
 };
 
 ;
@@ -5529,6 +6158,7 @@ return {activate,save,help,send,get field(){return linked?data:null}}
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
+ paths:'<path d="M2 12c5 0 5-8 10-8s5 8 10 8M2 12c5 0 5 8 10 8s5-8 10-8M2 12h7m6 0h7"/><circle cx="12" cy="12" r="3"/>',
  memory:'<path d="M3 12a9 9 0 1 1 13 8M6 19a9 9 0 0 1-2-3M7 12a5 5 0 1 1 5 5H9m3 4h-2M12 12a1 1 0 0 1 1-1" stroke-linecap="round"/>',
  cube:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/><path opacity=".65" stroke-dasharray="2 2" d="M12 2v10m-9 5 9-5 9 5"/>',
  plane:'<path d="M2 15h20M9 22V2m-3 3 3-3 3 3m7 7 3 3-3 3M9 15l8-9m-5 0h5v5"/><path stroke-dasharray="2 3" d="M17 7v8"/>',

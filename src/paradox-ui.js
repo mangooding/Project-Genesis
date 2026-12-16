@@ -69,7 +69,7 @@ function compute(){
 function stop(){running=false;elapsed=0;flash=null;notify('')}
 function change(fn,msg){
  history.push(JSON.stringify(state));if(history.length>48)history.shift();
- stop();fn();compute();
+ stop();fn();if(active)compute();
  if(msg)notify(msg)
 }
 function seek(t){
@@ -103,10 +103,19 @@ function activate(on){
  if(!on){notify('');return}
  compute();last=performance.now();frame=requestAnimationFrame(tick)
 }
+const maxEvents=32;
+function recordPulse(side,t){
+ if(state.events.length>=maxEvents)return null;
+ const pulse={side,t,kind:'pulse',id:state.next};
+ change(()=>{
+  state.side=side;state.t=t;state.next++;state.events.push(pulse)
+ });
+ return {...pulse}
+}
 function create(kind,side=state.side){
  const t=state.t+(kind==='pulse'?8:0);
  if(t>63)return;
- if(state.events.length>=32){notify('事件已满，请在事件簿里抹去一些事件');return}
+ if(state.events.length>=maxEvents){notify('事件已满，请在事件簿里抹去一些事件');return}
  const old=data.a[state.t]+data.b[state.t];
  change(()=>{
   state.side=side;state.events.push({t,side,kind,id:state.next++});
@@ -232,5 +241,5 @@ function help(){
  <p>在「事件簿」里抹去一个事件。开启真空记忆后，它从原定时刻起留下 9 点余光，直到你让宇宙遗忘。自造法则只由日程中的事件触发。改写会重算整段历史，撤销可恢复上次改写之前的状态。</p>
  <h3>虚构的边界</h3><p>这里的拍和光度都是故事中的单位。星海、光桥与星点帮助辨认效应，精确值请读时间线。五位研究者分析的是这个虚构模型的输出。切换实验保留进度，刷新会重置。</p>`,585)
 }
-return {activate,help,save,events:()=>state.events.map(e=>({...e}))}
+return {activate,help,save,recordPulse,events:()=>state.events.map(e=>({...e}))}
 };

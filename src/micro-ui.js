@@ -6,8 +6,11 @@ const degree=PI/180,blue='#6dd9ff',purple='#bd9aff',gold='#ffca7d',pink='#fe829e
 const pretty=(v,d=2)=>Number(v.toFixed(d)).toString(),number=n=>n.toLocaleString('en-US');
 const dialog=$('dialog'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const paradox=installParadox(options);
-const imaginary=installImaginary(options,paradox.events);
+const memory=installMemory(options,paradox.events);
+const imaginary=installImaginary(options,paradox.events,memory);
 const projection=installProjection(options,imaginary.sample);
+const labs={paradox,imaginary,projection,memory};
+$('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
 let current='',view,time=0,prevTS=0,dirty=true,clock=0,hover=null,points=[],takes=[];
 const electron={settings:{...before},seed:42,rate:80,running:!reduced,wave:true,reference:null,credit:0,flash:0};
@@ -275,9 +278,7 @@ function table(){
  $('body').querySelectorAll('[data-event]').forEach(row=>row.onclick=()=>{close();selectEvent(+row.dataset.event)})
 }
 $('microSave').onclick=()=>{
- if(current==='projection')return projection.save();
- if(current==='imaginary')return imaginary.save();
- if(current==='paradox')return paradox.save();
+ if(labs[current])return labs[current].save();
  if(isWave()){
   const rows=[['组别','序号','横坐标_mm','屏幕纵向示意_比例','箱序号','箱概率','能量_eV','缝间距_nm','缝宽_nm','相位差_rad','狭缝','路径可辨度','种子']];
   for(const [run,name] of [[electron,'当前'],[electron.reference,'对照']]){
@@ -291,9 +292,7 @@ $('microSave').onclick=()=>{
  }
 };
 $('microHelp').onclick=()=>{
- if(current==='projection')return projection.help();
- if(current==='imaginary')return imaginary.help();
- if(current==='paradox')return paradox.help();
+ if(labs[current])return labs[current].help();
  const wave=isWave();
  open(wave?'单电子双缝实验':'电子探测质子','guide',wave?`
  <div class="noticebox">先按左下方的重置键清空探测屏，逐个发射，再按「+1,000」。点「路径对照」，看记录路径前后，同样多的电子如何形成不同的分布。</div>
@@ -333,18 +332,18 @@ function switchLab(name){
  if(dialog.open)close();
  if(document.body.classList.contains('zoomed'))$('expand').click();
  if(document.body.classList.contains('microFull'))expand();
- current=name;const gravity=name==='gravity',w=isWave(),dream=name==='paradox',plane=name==='imaginary',four=name==='projection';
+ current=name;const gravity=name==='gravity',w=isWave(),micro=w||name==='proton';
  document.body.dataset.realm=name;
- $('microLab').hidden=gravity||dream||plane||four;$('microActions').hidden=gravity;
+ $('microLab').hidden=!micro;$('microActions').hidden=gravity;
  $('microSave').disabled=false;
- paradox.activate(dream);
- imaginary.activate(plane);
- projection.activate(four);
+ for(const [key,lab] of Object.entries(labs))lab.activate(name===key);
  $('gravityLab').hidden=!gravity;$('mode').hidden=!gravity;document.querySelector('.barRight').hidden=!gravity;
- for(const b of $('realms').children)b.setAttribute('aria-pressed',b.dataset.realm===name);
- document.title='造物主计划 · '+(gravity?'引力实验室':four?'四维投影':plane?'虚数空间':dream?'悖论宇宙':w?'电子双缝':'质子内部');
+ for(const b of $('realms').children){
+  b.setAttribute('aria-pressed',b.dataset.realm===name);
+  if(b.dataset.realm===name)document.title='造物主计划 · '+(gravity?'引力实验室':b.textContent.trim())
+ }
  hover=null;
- if(!gravity&&!dream&&!plane&&!four){
+ if(micro){
   view=w?new WaveView($('apparatus')):new ProtonView($('apparatus'));
   if(w)experiment();else protonUI()
  }
@@ -352,7 +351,7 @@ function switchLab(name){
 $('realms').onclick=e=>{
  const b=e.target.closest('[data-realm]');if(b&&current!==b.dataset.realm)location.hash=b.dataset.realm;
 };
-function fromHash(){const x=location.hash.slice(1);switchLab(['proton','gravity','electron','paradox','imaginary','projection'].includes(x)?x:'electron')}
+function fromHash(){const x=location.hash.slice(1);switchLab([...$('realms').children].some(b=>b.dataset.realm===x)?x:'electron')}
 window.addEventListener('hashchange',fromHash);
 document.addEventListener('keydown',e=>{
  if(dialog.open||$('microLab').hidden)return;

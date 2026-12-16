@@ -1,0 +1,122 @@
+body[data-realm=memory]{--accent:#ffc07d;--shade:#39281e}
+#memoryLab{--ma:#ffb574;--mb:#70e7e0}
+#memoryLab h2 .ico{color:var(--accent)}
+#iMemory{pointer-events:auto;font-size:12px;color:#ffc78b;display:block;margin-top:4px;text-shadow:0 1px 4px black}
+#memScope{padding:0;background:#070a14;isolation:isolate}
+#memGraph,#memScene{position:absolute;inset:0;width:100%;height:100%}
+#memGraph{cursor:crosshair;touch-action:pan-y}
+.memFull{overflow:hidden}
+.memFull #memScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#memClock{color:#b5c1d4;font-size:12px;letter-spacing:.04em;margin-top:5px}
+#memCases{height:34px;border-radius:9px;color:#ffe5c7;font-size:13px;padding:0 11px;gap:6px}
+#memCases .ico{color:var(--accent);width:16px}
+.memOrb{position:absolute;top:calc(47% + var(--orb) + 11px);transform:translateX(-50%);text-align:center;font-size:13px;white-space:nowrap;letter-spacing:.05em;text-shadow:0 1px 6px #000}
+.memOrb b{display:block;margin-top:3px;font:600 clamp(17px,1.52vw,26px) var(--mono);color:#f6faff}
+#memOrbA{left:26%;color:var(--ma)}
+#memOrbB{left:74%;color:var(--mb)}
+#memBar{padding:5px 9px;gap:7px;bottom:clamp(10px,1.65vh,22px)}
+#memBar button:not(.sq){height:32px;font-size:13px;border-radius:8px;padding:0 10px}
+#memDark{background:#483324;color:#ffd4a5}
+#memSwap{color:#d8e4f8}
+#memBar button:not(.sq):hover{background:#ffffff1c}
+#memRules,#memTrace{justify-content:space-between;gap:7px}
+#memRules .metrics b{font:600 clamp(17px,1.4vw,24px) var(--mono);color:#e8f1ff;white-space:nowrap}
+#memRules .metrics #memA,#memSides button:first-child[aria-pressed=true]{color:var(--ma)}
+#memRules .metrics #memB,#memSides button:last-child[aria-pressed=true]{color:var(--mb)}
+#memRules .knob output{width:56px}
+#memEditor{background:#0a101a;border:1px solid #273344;border-radius:12px;padding:10px 14px 6px}
+#memWhere{font-size:13px;color:#d7e4f6;font-weight:500}
+#memSides{border:1px solid #283345;border-radius:8px;padding:2px}
+#memSides button{padding:5px 10px;font-size:12px}
+#memSides button[aria-pressed=true]{background:#263345}
+#memWrites{display:flex;gap:7px;margin:10px 0 5px}
+#memWrites button{flex:1;border-radius:7px;padding:6px 4px;border:1px solid #324156;color:#d7e5ff;background:#131e2d;font-size:13px}
+#memWrites button:not(:disabled):hover{border-color:#91abc9}
+#memWrites button:disabled,#memUndo:disabled{opacity:.42;cursor:default}
+#memUndo,#memMark{font-size:12px;color:var(--sub)}
+#memHistory{padding-bottom:10px}
+#memLegend,#memLegend span,#memActs{display:flex;align-items:center}
+#memLegend{gap:18px;margin:10px 0 6px;color:#adbace;font-size:12px}
+#memLegend span{gap:6px}
+#memLegend span:before{content:"";width:15px;border-top:2px solid var(--ma)}
+#memLegend span+span:before{border-color:var(--mb);border-top-style:dashed}
+#memLegend small{margin-left:auto;font-size:12px}
+#memActs{justify-content:space-between;gap:8px}
+#memLink{padding:7px 12px;gap:7px;font-size:12px;border:1px solid #354252;color:#b7c5d8;background:#151e2b}
+#memLink:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+#memLink[aria-pressed=true]{color:var(--mb);background:#122b30;border-color:#326460}
+#memSend{color:var(--accent)}
+#memInsight strong{font-size:16px;color:#ffd7a5;letter-spacing:.02em}
+#memInsight p{font-size:13px;color:#b8c7da;line-height:1.65;margin-top:6px}
+#memIdeas button{display:flex;gap:13px;text-align:left;justify-content:space-between;width:100%;padding:15px 8px;border-bottom:1px solid var(--line);white-space:normal}
+#memIdeas button b{font:600 15px var(--mono);color:var(--accent)}
+#memIdeas button span{flex:1}
+#memIdeas button small{display:block;color:#9baec4;margin-top:5px;line-height:1.6}
+#memIdeas button:hover{background:#ffffff08}
+@media(min-width:941px) and (max-height:815px){
+ #memRules,#memTrace{padding-top:13px;padding-bottom:13px}
+ #memRules .metrics{padding:9px 0}
+ #memInsight p{font-size:12.5px}
+ #memEditor{padding-top:8px}
+}
+@media(min-width:941px) and (max-width:1870px){
+ body[data-realm=gravity] #realms .ico{display:none}
+ body[data-realm=gravity] #realms button{padding:0 6px}
+}
+@media(min-width:941px) and (max-width:1360px){
+ #realms button{font-size:13px;padding:0 8px}
+ body[data-realm=gravity] #realms button{font-size:12px;padding:0 4px}
+ body[data-realm=gravity] .textbtn span{display:none}
+}
+@media(min-width:941px) and (max-width:1200px){
+ #realms button .ico,body[data-realm=gravity] #status,body[data-realm=gravity] .lamp{display:none}
+ body[data-realm=gravity] .clock{border:0;padding-right:0}
+}
+@media(min-width:941px) and (max-width:1060px){
+ body[data-realm=gravity] .clock{display:none}
+ body[data-realm=gravity] #realms button{padding:0 3px}
+}
+@media(max-width:940px){
+ #memoryLab{grid-template-rows:clamp(370px,58vw,480px) 383px 265px}
+ #memScope,#memHistory{grid-column:1/-1}
+ #memRules{grid-row:2;grid-column:1}
+ #memTrace{grid-row:2;grid-column:2;justify-content:space-evenly}
+ #realms button .ico,body[data-realm=gravity] #realms button .ico{display:none}
+ #realms button{padding:0 3px;font-size:12px}
+}
+@media(max-width:765px){
+ #memoryLab{grid-template-rows:clamp(348px,79vw,444px) 378px 255px 228px}
+ #memTrace{grid-row:4;grid-column:1;justify-content:space-between}
+ #memRules .metrics{padding:10px 0}
+ #memBar{gap:3px;padding:5px}
+ #memBar .sep{margin:0 3px}
+ #memBar button:not(.sq){font-size:12px;padding:0 6px}
+ #memBar .sq{width:28px}
+ #memBar .play{width:32px;height:32px}
+ #memCases{padding:0 7px;height:31px}
+ .memOrb{font-size:12px}
+ #memLegend{gap:10px}
+ #memLegend small{font-size:11px}
+}
+@media(max-width:530px){
+ :root{--bar:144px}
+ .mainbar{padding-bottom:81px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+ #realms button{grid-column:span 3;font-size:12px}
+ #realms button:nth-child(n+5){grid-column:span 4}
+ #realms button:nth-child(n+5) .ico,body[data-realm=gravity] #realms button:nth-child(n+5) .ico{display:block;width:15px}
+ #memRules,#memTrace,#memHistory{padding-left:12px;padding-right:12px}
+ #memRules .knob{gap:6px}
+ #memEditor{padding:9px 10px 6px}
+ #memClock,#iMemory{font-size:11px}
+ #memRules .metrics b{font-size:15px}
+ #memInsight p{font-size:12.5px}
+}
+@media(max-width:365px){
+ #memBar button:not(.sq){padding:0 4px}
+ #memLink{padding:7px}
+ #memLegend small{font-size:10px}
+ #memWhere,#memWrites button,#memSend{font-size:12px}
+ #memSides button{padding:5px 7px}
+ #memMark{font-size:11px}
+}

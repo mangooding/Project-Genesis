@@ -32,7 +32,10 @@
       if (source.id === omit) continue;
       const side = source.side === 'A' ? a : b;
       const pulse = source.kind === 'pulse';
-      side[source.t].push({source, hops:0, re:pulse ? 1 : 0, im:pulse ? 0 : 1});
+      // Memory acts at emission only. Propagation and loop coefficients stay unchanged.
+      const amplitude = source.amplitude ?? 1;
+      if (!Number.isFinite(amplitude)) throw new RangeError('Expected a finite source amplitude');
+      side[source.t].push({source, hops:0, re:pulse ? amplitude : 0, im:pulse ? 0 : amplitude});
     }
     function hop({source,hops,re,im}) {
       return {source, hops:hops+1, re:k.re*re-k.im*im, im:k.im*re+k.re*im};

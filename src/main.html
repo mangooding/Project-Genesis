@@ -17,6 +17,7 @@
   <button data-realm="paradox"><i data-i="paradox"></i>悖论宇宙</button>
   <button data-realm="imaginary"><i data-i="plane"></i>虚数空间</button>
   <button data-realm="projection"><i data-i="cube"></i>四维投影</button>
+  <button data-realm="memory"><i data-i="memory"></i>记忆维度</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -119,7 +120,7 @@
 <main id="imaginaryLab" hidden>
  <section class="panel" id="iScope">
   <canvas id="iPlane" aria-label="复平面，拖动旋转金色探测轴"></canvas>
-  <div class="sceneHeading"><h2><i data-i="plane"></i>复平面 <small>虚构实验</small></h2><div id="iStatus"></div></div>
+  <div class="sceneHeading"><h2><i data-i="plane"></i>复平面 <small>虚构实验</small></h2><div id="iStatus"></div><button id="iMemory" hidden></button></div>
   <div class="sceneTools">
    <button id="iStories"><i data-i="star"></i>思想实验</button>
    <button id="iZoom" class="sq" aria-label="放大复平面"><i data-i="expand"></i></button>
@@ -189,6 +190,50 @@
   <div id="dValues"></div>
   <p id="dExplain"></p>
   <div id="dActions"><button id="dImport" class="compareBtn"></button><button id="dProof" class="smallbtn">查看推导<i data-i="right"></i></button></div>
+ </section>
+</main>
+<main id="memoryLab" hidden>
+ <section class="panel" id="memScope">
+  <canvas id="memScene" aria-label="同一束光照入两个世界，比较响应的大小和正负"></canvas>
+  <div class="sceneHeading"><h2><i data-i="memory"></i>同光实验</h2><div id="memClock"></div></div>
+  <div class="sceneTools">
+   <button id="memCases"><i data-i="star"></i>思想实验</button>
+   <button id="memZoom" class="sq" aria-label="放大同光实验"><i data-i="expand"></i></button>
+  </div>
+  <div class="memOrb" id="memOrbA">世界 A<b></b></div>
+  <div class="memOrb" id="memOrbB">世界 B<b></b></div>
+  <div class="playbar" id="memBar">
+   <button id="memPrev" class="sq" aria-label="上一拍"><i data-i="prev"></i></button>
+   <button id="memPlay" class="sq play"></button>
+   <button id="memNext" class="sq" aria-label="下一拍"><i data-i="step"></i></button>
+   <span class="sep"></span>
+   <button id="memDark"></button><button id="memSwap">交换历史</button>
+  </div>
+ </section>
+ <section class="panel" id="memRules">
+  <div class="heading"><h2><i data-i="tune"></i>记忆法则</h2><button class="smallbtn" id="memReset">恢复初始</button></div>
+  <div class="metrics">
+   <div><small>A 的记忆</small><b id="memA"></b></div>
+   <div><small>B 的记忆</small><b id="memB"></b></div>
+   <div><small>响应差值</small><b id="memDelta"></b></div>
+  </div>
+  <label class="knob"><span>每拍保留率</span><input type="range" aria-label="每拍保留率" min="0" max="100" id="memRetention"><output id="memR"></output></label>
+  <label class="knob"><span>记忆影响力</span><input type="range" aria-label="记忆影响力" min="0" max="200" id="memCoupling"><output id="memK"></output></label>
+  <div id="memEditor">
+   <div class="heading"><b id="memWhere"></b><div class="segments" aria-label="选择世界" id="memSides"><button data-side="A">世界 A</button><button data-side="B">世界 B</button></div></div>
+   <div id="memWrites"><button data-write="1">写入 +1</button><button data-write="-1">写入 −1</button><button data-write="0">移除本拍</button></div>
+   <div class="heading"><span id="memMark"></span><button class="smallbtn" id="memUndo"><i data-i="reset"></i>撤销</button></div>
+  </div>
+ </section>
+ <section class="panel" id="memHistory">
+  <div class="heading"><h2><i data-i="chart"></i>记忆轨迹</h2><button id="memBook" class="smallbtn">读取事件簿<i data-i="right"></i></button></div>
+  <div id="memLegend"><span>世界 A</span><span>世界 B</span><small>点选任一拍改写过去</small></div>
+  <div class="plot"><canvas id="memGraph" role="slider" tabindex="0" aria-label="选择记忆时刻" aria-valuemin="0" aria-valuemax="63"></canvas></div>
+ </section>
+ <section class="panel" id="memTrace">
+  <div class="heading"><h2><i data-i="branch"></i>因果联动</h2><button id="memTeam" class="smallbtn">研究团队<i data-i="right"></i></button></div>
+  <div id="memInsight"><strong></strong><p></p></div>
+  <div id="memActs"><button id="memLink" class="compareBtn" aria-pressed="false"></button><button id="memSend" class="smallbtn"></button></div>
  </section>
 </main>
 <dialog id="dialog" aria-labelledby="dialogTitle">

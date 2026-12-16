@@ -16,6 +16,20 @@
 
 **在 Codex 桌面端预览**　需要 Node.js 18 或更新版本。用启动器或在项目目录执行 `node server.cjs` 后，在内置浏览器打开 [本机实验室](http://127.0.0.1:43127/)。服务仅监听本机回环地址，只提供构建好的网页。预览时保留服务窗口，用 Ctrl+C 停止。重启电脑后需重新启动服务。如果端口冲突，可用 `node server.cjs 43128` 并将链接端口改为 43128。
 
+## 记忆维度
+
+两个世界此刻都没有光，它们收到下一束光时，会亮得一样吗？在「记忆维度」里点「熄灯」，再点「同光探测」。A 和 B 在第 8 拍分别写入 +1 和 −1，每拍保留 96%。第 16 拍照入振幅为 1 的光，响应分别约为 1.72 和 0.28。点「交换历史」，两边的读数也随之交换。
+
+![两个世界的记忆轨迹和同光实验](docs/memory.png)
+
+[记忆法则](src/memory-model.js)给每个世界增加一项隐藏状态 M。每拍先计算 `M(t) = clamp(r × M(t−1) + u(t), −1, 1)`，再把当拍的源振幅乘以 `1 + κ × M(t)`。其中 r 控制记忆保留率，u 是当拍写入的总和，κ 决定记忆的影响力。探测本身不写入记忆。负响应代表相位翻转半圈。
+
+1. 「读取事件簿」把悖论宇宙的事件复制为记忆。脉冲写入 +1，观测写入 −1。点轨迹可以改写某一拍，原事件簿不受影响。
+2. 「接入虚数空间」对事件簿中每个源的初始振幅生效，传播途中不重复施加。也可以点「追踪 A 的光」，直接发送这一拍的单位脉冲。再到「四维投影」取样，就能把这段历史变成可旋转的坐标。
+3. 试试「思想实验」中的「一束光被过去吞没」。选世界 B，追踪它的光。切到时间闭环，把相移设为 0°、保留率设为 100%。回到记忆维度断开联动，再看同一对时刻如何从无穷多解变成无解。
+
+记忆是虚构的底层规则。它按拍号递增演化，逆因果传播可以把受记忆影响的信号送到更早的时刻。联动默认关闭，独立的虚数空间示例不受影响。页面内切换保留状态，刷新会重置。
+
 ## 四维投影
 
 在「双生投影」点「重合 0°」，A 和 B 的影子合成一个点。它们在四维中仍然相距 2。点「旋开 90°」，第四维的差异完整地出现在三维投影里。拖动画面只会移动相机。要改变投影本身，请调节 XW、YW、ZW 三个平面的旋转角度。
@@ -134,6 +148,8 @@ node build.cjs --check
 微观实验的[模型](src/micro-engine.js)、[研究者](src/micro-analysis.js)、[画面](src/micro-view.js)和[交互](src/micro-ui.js)可以分别修改。引力模型与统计位于 [engine.js](src/engine.js) 和 [pairs.js](src/pairs.js)，轨道计算与绘制位于 [cosmos.js](src/cosmos.js)，界面由 [ui.js](src/ui.js) 和 [parallel-ui.js](src/parallel-ui.js) 管理。
 
 ## English
+
+Memory (`#memory`) gives each world a hidden state that decays over time. Swap two histories, probe them with identical light, then let the memories modify complex sources at emission. You can carry the result into a four-dimensional projection or test whether a time loop still has a consistent solution.
 
 In Four-Dimensional Projection (`#projection`), separate two points that cast identical shadows, reconstruct their hidden coordinates from two views, or slice three regular 4D polytopes. Import consecutive complex amplitudes from Imaginary Space to try the same experiment with a signal and its mirror.
 

@@ -1,0 +1,118 @@
+#realms #dimensions{color:var(--gold);background:#f7c4750d}
+#realms #dimensions:hover{background:#f7c47522}
+#body .dimIntro,#body .dimFoot{color:#abbad0;font-size:13px;line-height:1.6;margin:0}
+#dimTable{width:100%;border-collapse:collapse;margin:14px auto}
+#dimTable :is(th,td){padding:10px 8px;text-align:left;white-space:normal;font-size:14px;border-bottom:1px solid #273346;color:#e4ebf9;line-height:1.45}
+#dimTable thead th{font-size:12px;color:#a1b2ca;background:#1b2534;font-weight:500}
+#dimTable :is(th,td):not(:nth-child(2)){white-space:nowrap}
+#dimTable th span{color:var(--gold);margin-right:10px;font:14px var(--mono)}
+#dimTable td small{display:block;color:#95a6c0;margin-top:3px;font-size:12px}
+#dimTable td:nth-child(3){color:#7ae2c8;font-size:13px}
+#dimTable .dimPlan td:nth-child(3){color:#a3b2c9}
+#dimTable .dimPartial td:nth-child(3){color:var(--gold)}
+#dimTable :is(th,td):last-child{text-align:center}
+#dimTable button{font-size:13px;padding:6px 10px;width:100%;border:1px solid #34445a;color:#c5dcfc;background:#182437;border-radius:7px}
+#dimTable button:hover{background:#284261}
+#dimTable tbody tr:hover{background:#ffffff04}
+body[data-realm=relation]{--accent:#7de5dc;--shade:#143438}
+#relationLab h2 .ico{color:var(--accent)}
+#rScope{padding:0;background:#070b14;isolation:isolate}
+#rScene,#rGraph{position:absolute;inset:0;width:100%;height:100%}
+#rScene{touch-action:none}
+#rGraph{cursor:crosshair;touch-action:pan-y}
+.rFull{overflow:hidden}
+.rFull #rScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#rCaption{font-size:12px;margin-top:6px;letter-spacing:.03em;color:#acbcd1}
+#rCases{font-size:13px;gap:6px;padding:0 10px;height:34px;border-radius:9px;color:#cfedea}
+#rCases .ico{width:16px;color:var(--accent)}
+#rBar{bottom:clamp(10px,1.6vh,23px);gap:7px;padding:5px 9px}
+#rTime{font:14px var(--mono);min-width:60px;text-align:center;white-space:nowrap}
+#rBridge{padding:7px 13px;border-radius:8px;color:#10252a;background:var(--accent);font-size:13px;font-weight:600}
+#rBridge:hover{filter:brightness(1.14)}
+#rRules,#rReport{justify-content:space-between;gap:7px}
+#rRules .metrics b{font:600 clamp(16px,1.35vw,22px) var(--mono);white-space:nowrap}
+#rRules .metrics #rFirst,#rValue{color:var(--accent)}
+.rRow,#rLegend,#rLegend span{display:flex;align-items:center;gap:8px}
+.rRow{font-size:13px;color:#c3cfe1;justify-content:space-between}
+.rRow select{background:#121e2c;border:1px solid #304054;border-radius:7px;padding:5px 8px;font:inherit;color:#e4efff;cursor:pointer}
+#rEvent{margin-left:5px}
+#rMemory[aria-pressed=false]{background:#172130;border-color:#354256;color:#b9c6d8}
+#rMemory .ico{width:15px;margin-right:4px}
+#rRules .knob output{width:50px}
+#rEditor{background:#0a101a;border:1px solid #273344;border-radius:12px;padding:10px 12px 6px}
+#rEditor b{margin-right:auto}
+#rLinks{margin:9px 0 4px;gap:7px}
+#rLinks button{flex:1;padding:6px 4px;background:#121d2d;border:1px solid #2a384b}
+#rLinks button:hover{border-color:#8ca2bc}
+#rLinks [aria-pressed=true]{background:#26364d;color:#eff5ff;border-color:#4a607e}
+#rLinks [data-link="1"][aria-pressed=true]{background:var(--shade);color:var(--accent);border-color:#37706e}
+#rLinks [data-link="-1"][aria-pressed=true]{background:#391e33;color:#ffa1ca;border-color:#754366}
+#rTip,#rUndo{font-size:12px;color:#a2b2c8}
+#relationLab button:disabled{opacity:.45;cursor:default}
+#rPlot{padding-bottom:10px}
+#rValue{font:600 17px var(--mono)}
+#rLegend{gap:17px;margin:10px 0 6px;color:#acbbd2;font-size:12px}
+#rLegend span:before{content:"";width:15px;border-top:2px solid var(--accent)}
+#rLegend span+span:before{border-color:var(--gold);border-top-style:dashed}
+#rLegend small{font-size:12px;margin-left:auto}
+#rPath{font-size:16px;color:#9ff4e6}
+#rText{font-size:13px;line-height:1.65;color:#bbc9de;margin-top:6px}
+@media(min-width:941px) and (max-height:815px){
+ #rRules,#rReport{padding-top:13px;padding-bottom:13px}
+ #rRules .metrics{padding:8px 0}
+}
+@media(min-width:941px) and (max-width:1700px){
+ #realms button{padding:0 7px;gap:5px;font-size:13px}
+}
+@media(min-width:941px) and (max-width:1380px){
+ #realms button .ico{display:none}
+ #realms button{padding:0 5px;font-size:12px}
+ body[data-realm=gravity]{--bar:112px}
+ body[data-realm=gravity] .mainbar{position:relative;padding-bottom:49px}
+ body[data-realm=gravity] #realms{position:absolute;left:var(--mx);right:var(--mx);bottom:9px;margin:0}
+ body[data-realm=gravity] #realms button{flex:1}
+}
+@media(max-width:940px){
+ #relationLab{grid-template-rows:clamp(370px,58vw,480px) 385px 256px}
+ #rScope,#rPlot{grid-column:1/-1}
+ #rRules{grid-row:2;grid-column:1}
+ #rReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+}
+@media(max-width:765px){
+ #relationLab{grid-template-rows:clamp(357px,80vw,444px) 378px 246px 230px}
+ #rReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #rBar{gap:3px;padding:5px}
+ #rBar .sep{margin:0 3px}
+ #rBar .sq{width:28px}
+ #rBar .play{width:32px;height:32px}
+ #rBridge,#rCases{font-size:12px;padding:0 7px;height:31px}
+ #rCaption{font-size:11px}
+ #rLegend{gap:9px}
+ #rLegend small{font-size:11px}
+ #dimTable td small{display:none}
+ #dimTable :is(td,th){padding:10px 4px;font-size:13px}
+}
+@media(max-width:640px){
+ :root{--bar:144px}
+ .mainbar{padding-bottom:81px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+ #realms button,body[data-realm=gravity] #realms button{font-size:clamp(11px,3.3vw,12px);padding:0}
+ #rRules,#rPlot,#rReport{padding-left:11px;padding-right:11px}
+ #rRules .knob{gap:6px}
+ #rEditor{padding:9px 10px 6px}
+ #rText{font-size:12.5px}
+ #body:has(#dimTable){padding:12px}
+ #dimTable th span{margin-right:5px}
+ #dimTable button{padding:6px 4px}
+ #dimTable :is(td,th),#dimTable td:nth-child(3),#dimTable button{font-size:12px}
+}
+@media(max-width:500px){
+ #dimTable :is(td,th){padding:10px 3px}
+ #dimTable th span{display:block;font-size:11px}
+ #dimTable tbody th{font-weight:500}
+ #dimTable td:nth-child(3){font-size:11px}
+ #body .dimIntro,#body .dimFoot{font-size:12px}
+ #rCases .ico{display:none}
+ #rRules .compareBtn{padding:6px}
+ #rEditor button,#rTime,#rTip{font-size:12px}
+}

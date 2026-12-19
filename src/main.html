@@ -10,15 +10,17 @@
 <body>
 <header class="mainbar">
  <div class="brand"><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6"><circle cx="25" cy="25" r="17.8" opacity=".88" stroke-dasharray="30 5 36 6 30 4" transform="rotate(-22 25 25)"/><ellipse cx="25" cy="25" rx="26.1" ry="8.1" transform="rotate(-38 25 25)"/></g><g fill="currentColor"><path d="M25 11 Q26 24 37 25 Q26 26 25 39 Q24 26 13 25 Q24 24 25 11Z"/><circle cx="35" cy="10" r="2.5"/></g></svg><div><h1>造物主计划</h1><span>PROJECT GENESIS</span></div></div>
- <nav id="realms" aria-label="实验尺度">
+ <nav id="realms" aria-label="维度与实验">
+  <button id="dimensions" aria-haspopup="dialog"><i data-i="catalog"></i>维度总表</button>
   <button data-realm="gravity"><i data-i="orbit"></i>星系引力</button>
   <button data-realm="electron"><i data-i="waves"></i>电子双缝</button>
   <button data-realm="proton"><i data-i="atom"></i>质子内部</button>
+  <button data-realm="projection"><i data-i="cube"></i>四维投影</button>
   <button data-realm="paradox"><i data-i="paradox"></i>悖论宇宙</button>
   <button data-realm="imaginary"><i data-i="plane"></i>虚数空间</button>
-  <button data-realm="projection"><i data-i="cube"></i>四维投影</button>
   <button data-realm="memory"><i data-i="memory"></i>记忆维度</button>
   <button data-realm="possibility"><i data-i="paths"></i>可能性</button>
+  <button data-realm="relation"><i data-i="relation"></i>关系</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -276,6 +278,64 @@
   <div id="qActions"><button class="compareBtn" id="qCommit">写入事件簿</button><button id="qVisit" class="smallbtn" hidden>去看事件</button><button class="smallbtn" id="qProof">查看推导<i data-i="right"></i></button></div>
  </section>
 </main>
+<main id="relationLab" hidden>
+ <section class="panel" id="rScope">
+  <canvas id="rScene" aria-label="两个世界的关系网。拖动星点改变位置，依次点选两个星点编辑连线。"></canvas>
+  <div class="sceneHeading"><h2><i data-i="relation"></i>关系网</h2><div id="rCaption"></div></div>
+  <div class="sceneTools">
+   <button id="rCases"><i data-i="star"></i>思想实验</button>
+   <button id="rZoom" class="sq" aria-label="放大关系网"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="rBar">
+   <button id="rRewind" class="sq" aria-label="回到发射拍"><i data-i="reset"></i></button>
+   <button id="rPlay" class="sq play"></button>
+   <button id="rStep" class="sq" aria-label="下一拍"><i data-i="step"></i></button>
+   <span id="rTime"></span><span class="sep"></span><button id="rBridge"></button>
+  </div>
+ </section>
+ <section class="panel" id="rRules">
+  <div class="heading"><h2><i data-i="tune"></i>关系法则</h2><button class="smallbtn" id="rReset">恢复初始</button></div>
+  <div class="metrics">
+   <div><small>图上间距</small><b id="rLength"></b></div>
+   <div><small>关系距离</small><b id="rHops"></b></div>
+   <div><small>首次收到</small><b id="rFirst"></b></div>
+  </div>
+  <div class="rRow"><label>发射源 <select id="rEvent" aria-label="选择发射脉冲"></select></label><button id="rMemory" class="compareBtn" aria-pressed="false"><i data-i="memory"></i>读取记忆</button></div>
+  <label class="knob"><span>每跳保留率</span><input type="range" id="rGain" aria-label="每跳保留率" min="0" max="100"><output id="rGainVal"></output></label>
+  <div id="rEditor">
+   <div class="rRow"><b>编辑连线</b><select id="rFrom" aria-label="连线一端"></select><span>↔</span><select id="rTo" aria-label="连线另一端"></select></div>
+   <div class="segments" id="rLinks"><button data-link="0">断开</button><button data-link="1">同相连接</button><button data-link="-1">反相连接</button></div>
+   <div class="rRow"><span id="rTip">拖动星点，或依次点选两端</span><button class="smallbtn" id="rUndo"><i data-i="reset"></i>撤销</button></div>
+  </div>
+ </section>
+ <section class="panel" id="rPlot">
+  <div class="heading"><h2><i data-i="chart"></i>接收振幅</h2><b id="rValue"></b></div>
+  <div id="rLegend"><span>当前</span><span id="rRef"></span><small>点选任一拍</small></div>
+  <div class="plot"><canvas id="rGraph" role="slider" tabindex="0" aria-label="查看接收时刻" aria-valuemin="0" aria-valuemax="63"></canvas></div>
+ </section>
+ <section class="panel" id="rReport">
+  <div class="heading"><h2><i data-i="branch"></i>传递路径</h2><button class="smallbtn" id="rTeam">研究团队<i data-i="right"></i></button></div>
+  <div><strong id="rPath"></strong><p id="rText"></p></div>
+  <div class="rRow"><button id="rSend" class="compareBtn">追踪首束光</button><button id="rProof" class="smallbtn">查看推导<i data-i="right"></i></button></div>
+ </section>
+</main>
+<template id="dimensionIndex">
+ <p class="dimIntro">按世界运行所需的规则编号。星系、电子和质子是研究对象，四维投影是观察空间的一种方法。</p>
+ <table id="dimTable" aria-label="底层维度与实现进度">
+  <thead><tr><th>底层维度</th><th>核心问题</th><th>当前进度</th><th>实验入口</th></tr></thead>
+  <tbody>
+   <tr><th scope="row"><span>01</span>空间</th><td>事物在哪里？<small>用坐标描述位置，观察不同维度的投影与切片。</small></td><td>已有模型</td><td><button data-go="projection">四维投影</button></td></tr>
+   <tr><th scope="row"><span>02</span>时间与因果</th><td>事件按什么顺序相互影响？<small>改变传播方向，检验时间闭环能否自洽。</small></td><td>已有模型</td><td><button data-go="paradox">悖论宇宙</button></td></tr>
+   <tr><th scope="row"><span>03</span>虚数</th><td>看不见的相位如何影响读数？<small>追踪复振幅、相消和不同探测轴上的投影。</small></td><td>已有模型</td><td><button data-go="imaginary">虚数空间</button></td></tr>
+   <tr><th scope="row"><span>04</span>记忆</th><td>过去留下什么？<small>写入的痕迹逐拍衰减，改变下一束光的响应。</small></td><td>已有模型</td><td><button data-go="memory">记忆维度</button></td></tr>
+   <tr><th scope="row"><span>05</span>可能性</th><td>哪些未来可以发生？<small>候选历史相互干涉，抽中的结局可写入事件簿。</small></td><td>已有模型</td><td><button data-go="possibility">可能性</button></td></tr>
+   <tr><th scope="row"><span>06</span>关系</th><td>谁能影响谁？<small>连接决定可达性，路径上的正负号决定信号相加还是相消。</small></td><td>已有模型</td><td><button data-go="relation">关系</button></td></tr>
+   <tr class="dimPlan"><th scope="row"><span>07</span>意识</th><td>世界能否感知自身？<small>尚未建立自我感知模型。</small></td><td>待探索</td><td>—</td></tr>
+   <tr class="dimPartial"><th scope="row"><span>08</span>法则</th><td>世界能否改写自己的规则？<small>目前由用户改写规则，世界尚不能自行改写。</small></td><td>部分实现</td><td><button data-go="paradox">悖论宇宙</button></td></tr>
+  </tbody>
+ </table>
+ <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>
+</template>
 <dialog id="dialog" aria-labelledby="dialogTitle">
  <div class="modalHead"><h2 id="dialogTitle"></h2><button class="sq" id="close" title="关闭" aria-label="关闭"><i data-i="x"></i></button></div>
  <div id="body"></div>

@@ -24,8 +24,8 @@ let cfg=plain(),events=[],source,stack=false,cut=false,example=false,bookKey;
 let data,reference,route=[],cursor={},choice=null,resolved=null;
 let active=false,running=false,frame,last=0,clock=0,elapsed=0,scene;
 let usedField=null;
-const field=()=>example===true?null:memory.field;
-const originLabel=()=>example==='probe'?'记忆探针':example?'示例':'事件簿';
+const field=()=>example===true||example==='relation'?null:memory.field;
+const originLabel=()=>example==='relation'?'关系网':example==='probe'?'记忆探针':example?'示例':'事件簿';
 function currentInputs(){
  const inputs=stack?events:[source];
  return usedField?MemoryModel.modulate(inputs,usedField):inputs
@@ -198,8 +198,9 @@ function insight(z){
  if(loop&&route.length===2)return ['闭环找到了唯一解',`绕行一圈乘以 k²。此时 1 − k² = ${complex(data.denominator)}，两端可以同时满足方程。`];
  if(h>0&&cursor.t<source.t)return [`结果早于原因 ${source.t-cursor.t} 拍`,`${eventName(source)} 沿逆向时间传至此处。移走源事件，检验这段过去会不会改变。`];
  if(z.terms.length>1)return ['多路信号在此相遇',`${z.terms.length} 路复振幅相加得到 ${complex(z)}。先相加，再投影到探测轴。`];
- if(h===2&&source.kind==='pulse'&&Math.abs(cfg.phase)===90)return ['两次转身，相位翻转',`i² = −1。相位转过半圈，原本的 ${f(usedField?.[source.side][source.t].gain??1)} 变成了 ${complex(z)}。`];
+ if(h===2&&source.kind==='pulse'&&Math.abs(cfg.phase)===90)return ['两次转身，相位翻转',`i² = −1。相位转过半圈，原本的 ${f(usedField?.[source.side][source.t].gain??source.amplitude??1)} 变成了 ${complex(z)}。`];
  if(Math.abs(z.projection)<eps*z.abs)return ['读数为零，信号还在',`振幅 ${complex(z)} 与探测轴垂直。拖动金色探测轴，让这束信号显现。`];
+ if(h===0&&example==='relation')return ['来自关系网的首束光',`接收振幅 ${complex(z)} 已作为新输入。这里不再重复施加记忆。`];
  if(h===0)return ['从这里出发',`${usedField?'记忆已调制源振幅':'脉冲注入 1，观测注入 i'}。点「下一跳」，看看 ${complex(z)} 越过两个宇宙的边界后会转向哪里。`];
  return [`第 ${h} 跳 · ${complex(z)}`,`沿 ${cfg.angle}° 的方向读到 ${f(z.projection)}。转动探测轴，只会改变读数，模长仍为 ${f(z.abs)}。`]
 }
@@ -351,9 +352,9 @@ function syncInputs(){
  if(usedField!==field()){choice=null;recompute();return true}
  return false
 }
-function probe({side,t}){
+function probe({side,t,amplitude}){
  stop();cfg=plain();bookKey=JSON.stringify(getEvents());
- loadInputs([{side,t,id:-3,kind:'pulse'}],'probe');recompute(1)
+ loadInputs([{side,t,id:-3,kind:'pulse',amplitude}],amplitude===undefined?'probe':'relation');recompute(1)
 }
 function sample(){
  syncInputs();

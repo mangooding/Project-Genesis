@@ -188,5 +188,5 @@ function save(){
  for(const s of ['A','B'])for(const p of data[s])rows.push([s,p.t,p.write,p.memory,p.gain,lit?p.gain:0,cfg.retention,cfg.coupling,lit,linked,t,side]);
  downloadCSV('Genesis-Memory.csv',rows)
 }
-return {activate,save,help,send,read:(side,t)=>data[side][t].memory,get field(){return linked?data:null}}
+return {activate,save,help,send,read:(side,t)=>data[side][t].memory,gain:(side,t)=>data[side][t].gain,get field(){return linked?data:null}}
 };

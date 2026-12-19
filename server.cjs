@@ -16,10 +16,13 @@ const server = http.createServer((req,res)=>{
   if (![`${host}:${port}`,`localhost:${port}`].includes(req.headers.host)) return res.writeHead(403).end();
   if (req.method!=='GET' && req.method!=='HEAD') return res.writeHead(405,{Allow:'GET, HEAD'}).end();
   if (req.url==='/favicon.ico') return res.writeHead(204).end();
-  if (!['/','/index.html'].includes(req.url.split('?')[0])) return res.writeHead(404).end();
-  fs.readFile(file,(err,data)=>{
+  const worker = req.url === '/preview-worker.js';
+  if (!worker && !['/','/index.html'].includes(req.url.split('?')[0])) return res.writeHead(404).end();
+  if (!worker) res.setHeader('Server-Timing','genesis-preview');
+  fs.readFile(worker ? path.join(__dirname,'preview-worker.js') : file,(err,data)=>{
     if (err) return res.writeHead(503).end('Run node build.cjs to rebuild the app.');
-    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Length':data.length});
+    const type = worker ? 'text/javascript' : 'text/html';
+    res.writeHead(200,{'Content-Type':type+'; charset=utf-8','Content-Length':data.length});
     res.end(data);
   });
 });

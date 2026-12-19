@@ -1236,20 +1236,141 @@ body[data-realm=possibility]{--accent:#c9aaff;--shade:#302447}
  #qMany{font-size:12px}
  #qKnobs .knob span{width:76px}
 }
+
+#realms #dimensions{color:var(--gold);background:#f7c4750d}
+#realms #dimensions:hover{background:#f7c47522}
+#body .dimIntro,#body .dimFoot{color:#abbad0;font-size:13px;line-height:1.6;margin:0}
+#dimTable{width:100%;border-collapse:collapse;margin:14px auto}
+#dimTable :is(th,td){padding:10px 8px;text-align:left;white-space:normal;font-size:14px;border-bottom:1px solid #273346;color:#e4ebf9;line-height:1.45}
+#dimTable thead th{font-size:12px;color:#a1b2ca;background:#1b2534;font-weight:500}
+#dimTable :is(th,td):not(:nth-child(2)){white-space:nowrap}
+#dimTable th span{color:var(--gold);margin-right:10px;font:14px var(--mono)}
+#dimTable td small{display:block;color:#95a6c0;margin-top:3px;font-size:12px}
+#dimTable td:nth-child(3){color:#7ae2c8;font-size:13px}
+#dimTable .dimPlan td:nth-child(3){color:#a3b2c9}
+#dimTable .dimPartial td:nth-child(3){color:var(--gold)}
+#dimTable :is(th,td):last-child{text-align:center}
+#dimTable button{font-size:13px;padding:6px 10px;width:100%;border:1px solid #34445a;color:#c5dcfc;background:#182437;border-radius:7px}
+#dimTable button:hover{background:#284261}
+#dimTable tbody tr:hover{background:#ffffff04}
+body[data-realm=relation]{--accent:#7de5dc;--shade:#143438}
+#relationLab h2 .ico{color:var(--accent)}
+#rScope{padding:0;background:#070b14;isolation:isolate}
+#rScene,#rGraph{position:absolute;inset:0;width:100%;height:100%}
+#rScene{touch-action:none}
+#rGraph{cursor:crosshair;touch-action:pan-y}
+.rFull{overflow:hidden}
+.rFull #rScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#rCaption{font-size:12px;margin-top:6px;letter-spacing:.03em;color:#acbcd1}
+#rCases{font-size:13px;gap:6px;padding:0 10px;height:34px;border-radius:9px;color:#cfedea}
+#rCases .ico{width:16px;color:var(--accent)}
+#rBar{bottom:clamp(10px,1.6vh,23px);gap:7px;padding:5px 9px}
+#rTime{font:14px var(--mono);min-width:60px;text-align:center;white-space:nowrap}
+#rBridge{padding:7px 13px;border-radius:8px;color:#10252a;background:var(--accent);font-size:13px;font-weight:600}
+#rBridge:hover{filter:brightness(1.14)}
+#rRules,#rReport{justify-content:space-between;gap:7px}
+#rRules .metrics b{font:600 clamp(16px,1.35vw,22px) var(--mono);white-space:nowrap}
+#rRules .metrics #rFirst,#rValue{color:var(--accent)}
+.rRow,#rLegend,#rLegend span{display:flex;align-items:center;gap:8px}
+.rRow{font-size:13px;color:#c3cfe1;justify-content:space-between}
+.rRow select{background:#121e2c;border:1px solid #304054;border-radius:7px;padding:5px 8px;font:inherit;color:#e4efff;cursor:pointer}
+#rEvent{margin-left:5px}
+#rMemory[aria-pressed=false]{background:#172130;border-color:#354256;color:#b9c6d8}
+#rMemory .ico{width:15px;margin-right:4px}
+#rRules .knob output{width:50px}
+#rEditor{background:#0a101a;border:1px solid #273344;border-radius:12px;padding:10px 12px 6px}
+#rEditor b{margin-right:auto}
+#rLinks{margin:9px 0 4px;gap:7px}
+#rLinks button{flex:1;padding:6px 4px;background:#121d2d;border:1px solid #2a384b}
+#rLinks button:hover{border-color:#8ca2bc}
+#rLinks [aria-pressed=true]{background:#26364d;color:#eff5ff;border-color:#4a607e}
+#rLinks [data-link="1"][aria-pressed=true]{background:var(--shade);color:var(--accent);border-color:#37706e}
+#rLinks [data-link="-1"][aria-pressed=true]{background:#391e33;color:#ffa1ca;border-color:#754366}
+#rTip,#rUndo{font-size:12px;color:#a2b2c8}
+#relationLab button:disabled{opacity:.45;cursor:default}
+#rPlot{padding-bottom:10px}
+#rValue{font:600 17px var(--mono)}
+#rLegend{gap:17px;margin:10px 0 6px;color:#acbbd2;font-size:12px}
+#rLegend span:before{content:"";width:15px;border-top:2px solid var(--accent)}
+#rLegend span+span:before{border-color:var(--gold);border-top-style:dashed}
+#rLegend small{font-size:12px;margin-left:auto}
+#rPath{font-size:16px;color:#9ff4e6}
+#rText{font-size:13px;line-height:1.65;color:#bbc9de;margin-top:6px}
+@media(min-width:941px) and (max-height:815px){
+ #rRules,#rReport{padding-top:13px;padding-bottom:13px}
+ #rRules .metrics{padding:8px 0}
+}
+@media(min-width:941px) and (max-width:1700px){
+ #realms button{padding:0 7px;gap:5px;font-size:13px}
+}
+@media(min-width:941px) and (max-width:1380px){
+ #realms button .ico{display:none}
+ #realms button{padding:0 5px;font-size:12px}
+ body[data-realm=gravity]{--bar:112px}
+ body[data-realm=gravity] .mainbar{position:relative;padding-bottom:49px}
+ body[data-realm=gravity] #realms{position:absolute;left:var(--mx);right:var(--mx);bottom:9px;margin:0}
+ body[data-realm=gravity] #realms button{flex:1}
+}
+@media(max-width:940px){
+ #relationLab{grid-template-rows:clamp(370px,58vw,480px) 385px 256px}
+ #rScope,#rPlot{grid-column:1/-1}
+ #rRules{grid-row:2;grid-column:1}
+ #rReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+}
+@media(max-width:765px){
+ #relationLab{grid-template-rows:clamp(357px,80vw,444px) 378px 246px 230px}
+ #rReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #rBar{gap:3px;padding:5px}
+ #rBar .sep{margin:0 3px}
+ #rBar .sq{width:28px}
+ #rBar .play{width:32px;height:32px}
+ #rBridge,#rCases{font-size:12px;padding:0 7px;height:31px}
+ #rCaption{font-size:11px}
+ #rLegend{gap:9px}
+ #rLegend small{font-size:11px}
+ #dimTable td small{display:none}
+ #dimTable :is(td,th){padding:10px 4px;font-size:13px}
+}
+@media(max-width:640px){
+ :root{--bar:144px}
+ .mainbar{padding-bottom:81px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+ #realms button,body[data-realm=gravity] #realms button{font-size:clamp(11px,3.3vw,12px);padding:0}
+ #rRules,#rPlot,#rReport{padding-left:11px;padding-right:11px}
+ #rRules .knob{gap:6px}
+ #rEditor{padding:9px 10px 6px}
+ #rText{font-size:12.5px}
+ #body:has(#dimTable){padding:12px}
+ #dimTable th span{margin-right:5px}
+ #dimTable button{padding:6px 4px}
+ #dimTable :is(td,th),#dimTable td:nth-child(3),#dimTable button{font-size:12px}
+}
+@media(max-width:500px){
+ #dimTable :is(td,th){padding:10px 3px}
+ #dimTable th span{display:block;font-size:11px}
+ #dimTable tbody th{font-weight:500}
+ #dimTable td:nth-child(3){font-size:11px}
+ #body .dimIntro,#body .dimFoot{font-size:12px}
+ #rCases .ico{display:none}
+ #rRules .compareBtn{padding:6px}
+ #rEditor button,#rTime,#rTip{font-size:12px}
+}
 </style>
 </head>
 <body>
 <header class="mainbar">
  <div class="brand"><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6"><circle cx="25" cy="25" r="17.8" opacity=".88" stroke-dasharray="30 5 36 6 30 4" transform="rotate(-22 25 25)"/><ellipse cx="25" cy="25" rx="26.1" ry="8.1" transform="rotate(-38 25 25)"/></g><g fill="currentColor"><path d="M25 11 Q26 24 37 25 Q26 26 25 39 Q24 26 13 25 Q24 24 25 11Z"/><circle cx="35" cy="10" r="2.5"/></g></svg><div><h1>造物主计划</h1><span>PROJECT GENESIS</span></div></div>
- <nav id="realms" aria-label="实验尺度">
+ <nav id="realms" aria-label="维度与实验">
+  <button id="dimensions" aria-haspopup="dialog"><i data-i="catalog"></i>维度总表</button>
   <button data-realm="gravity"><i data-i="orbit"></i>星系引力</button>
   <button data-realm="electron"><i data-i="waves"></i>电子双缝</button>
   <button data-realm="proton"><i data-i="atom"></i>质子内部</button>
+  <button data-realm="projection"><i data-i="cube"></i>四维投影</button>
   <button data-realm="paradox"><i data-i="paradox"></i>悖论宇宙</button>
   <button data-realm="imaginary"><i data-i="plane"></i>虚数空间</button>
-  <button data-realm="projection"><i data-i="cube"></i>四维投影</button>
   <button data-realm="memory"><i data-i="memory"></i>记忆维度</button>
   <button data-realm="possibility"><i data-i="paths"></i>可能性</button>
+  <button data-realm="relation"><i data-i="relation"></i>关系</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -1507,6 +1628,64 @@ body[data-realm=possibility]{--accent:#c9aaff;--shade:#302447}
   <div id="qActions"><button class="compareBtn" id="qCommit">写入事件簿</button><button id="qVisit" class="smallbtn" hidden>去看事件</button><button class="smallbtn" id="qProof">查看推导<i data-i="right"></i></button></div>
  </section>
 </main>
+<main id="relationLab" hidden>
+ <section class="panel" id="rScope">
+  <canvas id="rScene" aria-label="两个世界的关系网。拖动星点改变位置，依次点选两个星点编辑连线。"></canvas>
+  <div class="sceneHeading"><h2><i data-i="relation"></i>关系网</h2><div id="rCaption"></div></div>
+  <div class="sceneTools">
+   <button id="rCases"><i data-i="star"></i>思想实验</button>
+   <button id="rZoom" class="sq" aria-label="放大关系网"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="rBar">
+   <button id="rRewind" class="sq" aria-label="回到发射拍"><i data-i="reset"></i></button>
+   <button id="rPlay" class="sq play"></button>
+   <button id="rStep" class="sq" aria-label="下一拍"><i data-i="step"></i></button>
+   <span id="rTime"></span><span class="sep"></span><button id="rBridge"></button>
+  </div>
+ </section>
+ <section class="panel" id="rRules">
+  <div class="heading"><h2><i data-i="tune"></i>关系法则</h2><button class="smallbtn" id="rReset">恢复初始</button></div>
+  <div class="metrics">
+   <div><small>图上间距</small><b id="rLength"></b></div>
+   <div><small>关系距离</small><b id="rHops"></b></div>
+   <div><small>首次收到</small><b id="rFirst"></b></div>
+  </div>
+  <div class="rRow"><label>发射源 <select id="rEvent" aria-label="选择发射脉冲"></select></label><button id="rMemory" class="compareBtn" aria-pressed="false"><i data-i="memory"></i>读取记忆</button></div>
+  <label class="knob"><span>每跳保留率</span><input type="range" id="rGain" aria-label="每跳保留率" min="0" max="100"><output id="rGainVal"></output></label>
+  <div id="rEditor">
+   <div class="rRow"><b>编辑连线</b><select id="rFrom" aria-label="连线一端"></select><span>↔</span><select id="rTo" aria-label="连线另一端"></select></div>
+   <div class="segments" id="rLinks"><button data-link="0">断开</button><button data-link="1">同相连接</button><button data-link="-1">反相连接</button></div>
+   <div class="rRow"><span id="rTip">拖动星点，或依次点选两端</span><button class="smallbtn" id="rUndo"><i data-i="reset"></i>撤销</button></div>
+  </div>
+ </section>
+ <section class="panel" id="rPlot">
+  <div class="heading"><h2><i data-i="chart"></i>接收振幅</h2><b id="rValue"></b></div>
+  <div id="rLegend"><span>当前</span><span id="rRef"></span><small>点选任一拍</small></div>
+  <div class="plot"><canvas id="rGraph" role="slider" tabindex="0" aria-label="查看接收时刻" aria-valuemin="0" aria-valuemax="63"></canvas></div>
+ </section>
+ <section class="panel" id="rReport">
+  <div class="heading"><h2><i data-i="branch"></i>传递路径</h2><button class="smallbtn" id="rTeam">研究团队<i data-i="right"></i></button></div>
+  <div><strong id="rPath"></strong><p id="rText"></p></div>
+  <div class="rRow"><button id="rSend" class="compareBtn">追踪首束光</button><button id="rProof" class="smallbtn">查看推导<i data-i="right"></i></button></div>
+ </section>
+</main>
+<template id="dimensionIndex">
+ <p class="dimIntro">按世界运行所需的规则编号。星系、电子和质子是研究对象，四维投影是观察空间的一种方法。</p>
+ <table id="dimTable" aria-label="底层维度与实现进度">
+  <thead><tr><th>底层维度</th><th>核心问题</th><th>当前进度</th><th>实验入口</th></tr></thead>
+  <tbody>
+   <tr><th scope="row"><span>01</span>空间</th><td>事物在哪里？<small>用坐标描述位置，观察不同维度的投影与切片。</small></td><td>已有模型</td><td><button data-go="projection">四维投影</button></td></tr>
+   <tr><th scope="row"><span>02</span>时间与因果</th><td>事件按什么顺序相互影响？<small>改变传播方向，检验时间闭环能否自洽。</small></td><td>已有模型</td><td><button data-go="paradox">悖论宇宙</button></td></tr>
+   <tr><th scope="row"><span>03</span>虚数</th><td>看不见的相位如何影响读数？<small>追踪复振幅、相消和不同探测轴上的投影。</small></td><td>已有模型</td><td><button data-go="imaginary">虚数空间</button></td></tr>
+   <tr><th scope="row"><span>04</span>记忆</th><td>过去留下什么？<small>写入的痕迹逐拍衰减，改变下一束光的响应。</small></td><td>已有模型</td><td><button data-go="memory">记忆维度</button></td></tr>
+   <tr><th scope="row"><span>05</span>可能性</th><td>哪些未来可以发生？<small>候选历史相互干涉，抽中的结局可写入事件簿。</small></td><td>已有模型</td><td><button data-go="possibility">可能性</button></td></tr>
+   <tr><th scope="row"><span>06</span>关系</th><td>谁能影响谁？<small>连接决定可达性，路径上的正负号决定信号相加还是相消。</small></td><td>已有模型</td><td><button data-go="relation">关系</button></td></tr>
+   <tr class="dimPlan"><th scope="row"><span>07</span>意识</th><td>世界能否感知自身？<small>尚未建立自我感知模型。</small></td><td>待探索</td><td>—</td></tr>
+   <tr class="dimPartial"><th scope="row"><span>08</span>法则</th><td>世界能否改写自己的规则？<small>目前由用户改写规则，世界尚不能自行改写。</small></td><td>部分实现</td><td><button data-go="paradox">悖论宇宙</button></td></tr>
+  </tbody>
+ </table>
+ <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>
+</template>
 <dialog id="dialog" aria-labelledby="dialogTitle">
  <div class="modalHead"><h2 id="dialogTitle"></h2><button class="sq" id="close" title="关闭" aria-label="关闭"><i data-i="x"></i></button></div>
  <div id="body"></div>
@@ -2926,7 +3105,8 @@ const memory=installMemory(options,paradox.events);
 const imaginary=installImaginary(options,paradox.events,memory);
 const projection=installProjection(options,imaginary.sample);
 const possibility=installPossibility(options,{paradox,imaginary,memory});
-const labs={paradox,imaginary,projection,memory,possibility};
+const relation=installRelation(options,{paradox,imaginary,memory});
+const labs={paradox,imaginary,projection,memory,possibility,relation};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
 let current='',view,time=0,prevTS=0,dirty=true,clock=0,hover=null,points=[],takes=[];
@@ -3255,7 +3435,7 @@ function switchLab(name){
  $('microSave').disabled=false;
  for(const [key,lab] of Object.entries(labs))lab.activate(name===key);
  $('gravityLab').hidden=!gravity;$('mode').hidden=!gravity;document.querySelector('.barRight').hidden=!gravity;
- for(const b of $('realms').children){
+ for(const b of $('realms').querySelectorAll('button[data-realm]')){
   b.setAttribute('aria-pressed',b.dataset.realm===name);
   if(b.dataset.realm===name)document.title='造物主计划 · '+(gravity?'引力实验室':b.textContent.trim())
  }
@@ -3266,9 +3446,25 @@ function switchLab(name){
  }
 }
 $('realms').onclick=e=>{
- const b=e.target.closest('[data-realm]');if(b&&current!==b.dataset.realm)location.hash=b.dataset.realm;
+ const b=e.target.closest('button[data-realm]');if(b&&current!==b.dataset.realm)location.hash=b.dataset.realm;
 };
-function fromHash(){const x=location.hash.slice(1);switchLab([...$('realms').children].some(b=>b.dataset.realm===x)?x:'electron')}
+function showDimensions(){
+ open('底层维度总表','catalog',$('dimensionIndex').innerHTML,780);
+ $('dimTable').onclick=e=>{
+  const b=e.target.closest('button[data-go]');if(!b)return;
+  close();location.hash=b.dataset.go
+ }
+}
+$('dimensions').onclick=showDimensions;
+dialog.addEventListener('close',()=>{
+ if(location.hash==='#dimensions')history.replaceState(null,'','#'+current)
+});
+function fromHash(){
+ const x=location.hash.slice(1);
+ if(x==='dimensions'){if(!current)switchLab('relation');showDimensions();return}
+ if(dialog.open&&$('dimTable'))close();
+ switchLab([...$('realms').children].some(b=>b.dataset.realm===x)?x:'electron')
+}
 window.addEventListener('hashchange',fromHash);
 document.addEventListener('keydown',e=>{
  if(dialog.open||$('microLab').hidden)return;
@@ -4351,8 +4547,8 @@ let cfg=plain(),events=[],source,stack=false,cut=false,example=false,bookKey;
 let data,reference,route=[],cursor={},choice=null,resolved=null;
 let active=false,running=false,frame,last=0,clock=0,elapsed=0,scene;
 let usedField=null;
-const field=()=>example===true?null:memory.field;
-const originLabel=()=>example==='probe'?'记忆探针':example?'示例':'事件簿';
+const field=()=>example===true||example==='relation'?null:memory.field;
+const originLabel=()=>example==='relation'?'关系网':example==='probe'?'记忆探针':example?'示例':'事件簿';
 function currentInputs(){
  const inputs=stack?events:[source];
  return usedField?MemoryModel.modulate(inputs,usedField):inputs
@@ -4525,8 +4721,9 @@ function insight(z){
  if(loop&&route.length===2)return ['闭环找到了唯一解',`绕行一圈乘以 k²。此时 1 − k² = ${complex(data.denominator)}，两端可以同时满足方程。`];
  if(h>0&&cursor.t<source.t)return [`结果早于原因 ${source.t-cursor.t} 拍`,`${eventName(source)} 沿逆向时间传至此处。移走源事件，检验这段过去会不会改变。`];
  if(z.terms.length>1)return ['多路信号在此相遇',`${z.terms.length} 路复振幅相加得到 ${complex(z)}。先相加，再投影到探测轴。`];
- if(h===2&&source.kind==='pulse'&&Math.abs(cfg.phase)===90)return ['两次转身，相位翻转',`i² = −1。相位转过半圈，原本的 ${f(usedField?.[source.side][source.t].gain??1)} 变成了 ${complex(z)}。`];
+ if(h===2&&source.kind==='pulse'&&Math.abs(cfg.phase)===90)return ['两次转身，相位翻转',`i² = −1。相位转过半圈，原本的 ${f(usedField?.[source.side][source.t].gain??source.amplitude??1)} 变成了 ${complex(z)}。`];
  if(Math.abs(z.projection)<eps*z.abs)return ['读数为零，信号还在',`振幅 ${complex(z)} 与探测轴垂直。拖动金色探测轴，让这束信号显现。`];
+ if(h===0&&example==='relation')return ['来自关系网的首束光',`接收振幅 ${complex(z)} 已作为新输入。这里不再重复施加记忆。`];
  if(h===0)return ['从这里出发',`${usedField?'记忆已调制源振幅':'脉冲注入 1，观测注入 i'}。点「下一跳」，看看 ${complex(z)} 越过两个宇宙的边界后会转向哪里。`];
  return [`第 ${h} 跳 · ${complex(z)}`,`沿 ${cfg.angle}° 的方向读到 ${f(z.projection)}。转动探测轴，只会改变读数，模长仍为 ${f(z.abs)}。`]
 }
@@ -4678,9 +4875,9 @@ function syncInputs(){
  if(usedField!==field()){choice=null;recompute();return true}
  return false
 }
-function probe({side,t}){
+function probe({side,t,amplitude}){
  stop();cfg=plain();bookKey=JSON.stringify(getEvents());
- loadInputs([{side,t,id:-3,kind:'pulse'}],'probe');recompute(1)
+ loadInputs([{side,t,id:-3,kind:'pulse',amplitude}],amplitude===undefined?'probe':'relation');recompute(1)
 }
 function sample(){
  syncInputs();
@@ -5685,7 +5882,7 @@ function save(){
  for(const s of ['A','B'])for(const p of data[s])rows.push([s,p.t,p.write,p.memory,p.gain,lit?p.gain:0,cfg.retention,cfg.coupling,lit,linked,t,side]);
  downloadCSV('Genesis-Memory.csv',rows)
 }
-return {activate,save,help,send,read:(side,t)=>data[side][t].memory,get field(){return linked?data:null}}
+return {activate,save,help,send,read:(side,t)=>data[side][t].memory,gain:(side,t)=>data[side][t].gain,get field(){return linked?data:null}}
 };
 
 ;
@@ -6154,10 +6351,452 @@ return {activate,help,save}
 };
 
 ;
+(() => {
+  'use strict';
+  const nodes = 12, beats = 64;
+  const valid = i => Number.isInteger(i) && i >= 0 && i < nodes;
+  const zeros = () => Array(nodes).fill(0);
+
+  // Topological distance is independent of signs, attenuation and the time window.
+  function shortest(graph,source,target) {
+    const parent = Array(nodes).fill(-1), queue = [source];
+    parent[source] = source;
+    for (const a of queue) {
+      if (a === target) break;
+      for (const b of graph[a].keys()) if (parent[b] === -1) {
+        parent[b] = a;
+        queue.push(b);
+      }
+    }
+    if (parent[target] === -1) return [];
+    const path = [target];
+    for (let i=target; i!==source; i=parent[i]) path.push(parent[i]);
+    return path.reverse();
+  }
+
+  function simulate({edges,source=0,target=6,t=16,gain=.9,amplitude=1} = {}) {
+    if (!Array.isArray(edges) || !valid(source) || !valid(target)) {
+      throw new RangeError('Expected an edge list and nodes 0 through 11');
+    }
+    if (!Number.isInteger(t) || t<0 || t>=beats || !Number.isFinite(amplitude) ||
+        !Number.isFinite(gain) || gain<0 || gain>1) {
+      throw new RangeError('Expected a beat 0 through 63, finite amplitude and gain in [0,1]');
+    }
+    const graph = Array.from({length:nodes},()=>new Map());
+    for (const edge of edges) {
+      if (!Array.isArray(edge) || edge.length!==3) throw new RangeError('Expected [a,b,sign]');
+      const [a,b,sign] = edge;
+      if (!valid(a) || !valid(b) || a===b || graph[a].has(b) || (sign!==1 && sign!==-1)) {
+        throw new RangeError('Expected a unique undirected edge between distinct nodes with sign ±1');
+      }
+      graph[a].set(b,sign);
+      graph[b].set(a,sign);
+    }
+    const degree = graph.map(neighbors=>neighbors.size), path = shortest(graph,source,target);
+    const frames = Array.from({length:beats},zeros);
+    frames[t][source] = amplitude;
+    for (let k=t+1; k<beats; k++) {
+      const prev = frames[k-1], next = frames[k], scale = zeros();
+      for (let a=0; a<nodes; a++) {
+        if (!prev[a] || !degree[a]) continue;
+        const share = prev[a]*gain/degree[a];
+        for (const [b,sign] of graph[a]) {
+          next[b] += sign*share;
+          scale[b] += Math.abs(share);
+        }
+      }
+      // Cancel local roundoff without erasing a weak but isolated pulse.
+      for (let b=0; b<nodes; b++) {
+        if (Math.abs(next[b]) <= 32*Number.EPSILON*scale[b]) next[b] = 0;
+      }
+    }
+    const first = frames.findIndex(row=>row[target]!==0);
+    return {frames,distance:path.length ? path.length-1 : null,path,first:first<0 ? null : first,degree};
+  }
+  globalThis.RelationModel = {simulate};
+})();
+
+;
+(function(){
+ 'use strict';
+ const tau=Math.PI*2, mint='#7de5dc',gold='#ffc283',rose='#ff91b7';
+ const label=i=>(i<6?'A':'B')+(i%6);
+ function fit(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,devicePixelRatio||1);
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+   canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
+  }
+  const c=canvas.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+  return {c,w,h}
+ }
+ function dot(c,x,y,r,col){
+  c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill()
+ }
+ function glow(c,x,y,r,col){
+  const g=c.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');
+  c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
+ }
+ function line(c,a,b,col,width=1,dash=[]){
+  c.strokeStyle=col;c.lineWidth=width;c.setLineDash(dash);
+  c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke();c.setLineDash([])
+ }
+ function initial(){
+  const left=[[.225,.50],[.255,.12],[.285,.88],[.072,.29],[.105,.76],[.409,.34]];
+  return [...left,...left.map(([x,y])=>[1-x,1-y])]
+ }
+ function layout(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight,top=64,height=Math.max(1,h-top-79);
+  return {w,h,top,height}
+ }
+ function pick(canvas,positions,e,drag=false){
+  const {w,top,height}=layout(canvas),rect=canvas.getBoundingClientRect();
+  const x=e.clientX-rect.left,y=e.clientY-rect.top;
+  if(drag)return [Math.min(w-22,Math.max(22,x))/w,Math.min(.95,Math.max(.05,(y-top)/height))];
+  let best=-1,near=21;
+  positions.forEach(([u,v],i)=>{
+   const d=Math.hypot(x-u*w,y-top-v*height);
+   if(d<near){near=d;best=i}
+  });
+  return best
+ }
+ function scene(canvas,{positions,edges,source,target,from,to,pending,signal,progress,gain,degree}){
+  const {c,w,h}=fit(canvas),{top,height}=layout(canvas);
+  if(!w||!h)return;
+  const pts=positions.map(([x,y])=>[x*w,y*height+top]),small=w<470;
+  const colors=i=>i<6?gold:mint;
+  // A fixed sky makes the effect of dragging independent of the pulse.
+  let seed=7527;
+  function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  for(let j=0;j<Math.min(1250,w*h/650);j++){
+   c.globalAlpha=.12+random()*.44;dot(c,random()*w,random()*h,random()*.94,'#bcd5ff')
+  }
+  c.globalAlpha=1;
+  for(const i of [0,6]){
+   const [x,y]=pts[i],color=colors(i),r=Math.min(w*.23,height*.62);
+   glow(c,x,y,r*1.45,color+'19');
+   c.save();c.translate(x,y);c.rotate(i?.54:-.54);c.scale(1,.59);
+   for(let k=0;k<3;k++){
+    c.strokeStyle=color+'1c';c.beginPath();c.arc(0,0,r*(.65+.18*k),0,tau);c.stroke()
+   }
+   for(let k=0;k<360;k++){
+    const t=random()*tau,rr=r*(.21+.76*random());
+    dot(c,Math.cos(t)*rr,Math.sin(t)*rr,random()*1.3,color+'45')
+   }
+   c.restore()
+  }
+  const selected=(a,b)=>a===from&&b===to||a===to&&b===from;
+  if(pending===null&&!edges.some(([a,b])=>selected(a,b)))line(c,pts[from],pts[to],gold+'63',1,[3,7]);
+  for(const [a,b,sign] of edges){
+   const marked=selected(a,b)&&pending===null,neg=sign<0,col=neg?rose:a<6&&b<6?gold:mint;
+   const [x,y]=pts[a],[u,v]=pts[b];
+   if(marked)line(c,pts[a],pts[b],col+'24',7);
+   line(c,pts[a],pts[b],col+(marked?'eb':neg?'dc':'91'),marked?2:1.3,neg?[6,4]:[]);
+   if(neg){
+    const cx=(x+u)/2,cy=(y+v)/2;
+    dot(c,cx,cy,7,'#37182c');line(c,[cx-4,cy],[cx+4,cy],rose,1.8)
+   }
+   if(progress>0)for(const i of [a,b]){
+    const value=signal[i]*gain*sign/degree[i];if(!value)continue;
+    const t=i===a?progress:1-progress,px=x+(u-x)*t,py=y+(v-y)*t;
+    const light=value<0?rose:'#bcffff';
+    glow(c,px,py,13,light+'bf');dot(c,px,py,2.7,'#fff')
+   }
+  }
+  c.textAlign='center';c.textBaseline='middle';
+  pts.forEach(([x,y],i)=>{
+   const center=i===source||i===target,ring=pending===null?i===from||i===to:i===pending;
+   const v=signal[i],col=v<0?rose:colors(i),r=center?(small?10:13):5;
+   const energy=Math.min(1,Math.sqrt(Math.abs(v)));
+   glow(c,x,y,r*3+energy*36,col+(v?'b0':'50'));
+   if(ring||center){
+    c.strokeStyle=ring?'#f4f5df':col+'96';c.lineWidth=ring?1.3:1;
+    c.beginPath();c.arc(x,y,r+5,0,tau);c.stroke()
+   }
+   dot(c,x,y,r+1,'#070e1b');dot(c,x,y,r,col+(v?'ff':'ce'));
+   if(v)dot(c,x,y,r*(.32+.5*energy),'#fff');
+   c.font=(center?'600 ':'')+(small?11:13)+'px "Microsoft YaHei",sans-serif';
+   const text=label(i)+(center?(i===source?' 发射':' 接收'):'');
+   const tx=Math.max(23,Math.min(w-23,x)),ty=y+(y>top+height*.7?-1:1)*(center?r+19:17);
+   c.lineWidth=4;c.strokeStyle='#090e19';c.strokeText(text,tx,ty);
+   c.fillStyle=center?colors(i):'#b9c9dd';c.fillText(text,tx,ty)
+  })
+ }
+ const left=45,right=15;
+ function timeAt(canvas,e){
+  return Math.max(0,Math.min(63,Math.round(63*(e.clientX-canvas.getBoundingClientRect().left-left)/(canvas.clientWidth-left-right))))
+ }
+ function graph(canvas,now,reference,target,t,at){
+  const {c,w,h}=fit(canvas);if(!w||!h)return;
+  const peak=Math.max(.01,...[now,reference].flatMap(o=>o.frames.map(v=>Math.abs(v[target]))));
+  const mid=(h-16)/2,x=k=>left+(w-left-right)*k/63,y=v=>mid-v*(mid-12)/peak;
+  c.font='11px Consolas, monospace';c.textAlign='right';c.textBaseline='middle';
+  for(const v of [peak,0,-peak]){
+   line(c,[left,y(v)],[w-right,y(v)],v?'#233044':'#405066');
+   c.fillStyle='#94a5bf';c.fillText(v?v.toFixed(2):'0',left-6,y(v))
+  }
+  c.textAlign='center';
+  for(const k of [0,16,32,48,63])c.fillText(k,x(k),h-7);
+  line(c,[x(at),6],[x(at),h-22],gold+'77',1,[3,4]);
+  for(const o of [reference,now]){
+   const ref=o===reference;
+   c.lineWidth=ref?1.6:2;c.strokeStyle=ref?gold:mint;c.setLineDash(ref?[5,4]:[]);
+   c.beginPath();o.frames.forEach((v,k)=>c.lineTo(x(k),y(v[target])));c.stroke()
+  }
+  line(c,[x(t),5],[x(t),h-22],'#e6f6ff90');
+  dot(c,x(t),y(now.frames[t][target]),5,'#122533');dot(c,x(t),y(now.frames[t][target]),3,mint)
+ }
+ globalThis.RelationView={initial,label,pick,scene,graph,timeAt}
+})();
+
+;
+globalThis.installRelation=function(options,labs){
+ 'use strict';
+ const {icon,open,close,downloadCSV,names,palette,badge}=options;
+ const {paradox,imaginary,memory}=labs,V=RelationView,{label}=V;
+ const $=id=>document.getElementById(id),canvas=$('rScene'),graph=$('rGraph');
+ const fmt=v=>v!==0&&Math.abs(v)<.0005?v.toExponential(2):v.toFixed(3);
+ const cluster=[[0,1,1],[0,2,1],[1,3,1],[2,4,1],[3,4,1],[1,5,1],[2,5,1]];
+ const islands=[...cluster,...cluster.map(([a,b,s])=>[a+6,b+6,s])];
+ const diamond=[[0,1,1],[0,2,1],[1,6,1],[2,6,-1]];
+ const stories=[
+  ['相望，却无法抵达','把两颗主星拖到一起。距离再近，没有连线，另一边也收不到光。',islands,0,6],
+  ['一步跨过两个世界','保留原有位置，只接通 A0 与 B0。看看光需要几拍。',[...islands,[0,6,1]],0,6],
+  ['两条路，一片黑暗','两条路一样长，其中一条反相。将 A2 与 B0 改为同相，看看光会不会出现。',diamond,2,6],
+  ['最早的光走了远路','两条两跳路径彼此抵消，第三条路多走一跳，反而先被看见。',[...diamond,[0,3,1],[3,4,1],[4,6,1]],2,6]
+ ];
+ let positions=V.initial(),edges=islands,from=0,to=6,pending=null,history=[];
+ let pulses,event,source,target,t,gain=.9,useMemory=false,amplitude,out,ref;
+ let active=false,running=false,raf,elapsed=0,last,drag=null;
+ const stepMs=820,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const nodes=Array.from({length:12},(_,i)=>label(i));
+ const pair=(a,b,i,j)=>(a===i&&b===j)||(a===j&&b===i);
+ const signOf=(i,j)=>edges.find(([a,b])=>pair(a,b,i,j))?.[2]??0;
+ function changed(i,j,sign){
+  const list=edges.filter(([a,b])=>!pair(a,b,i,j));
+  if(sign)list.push([i,j,sign]);
+  return list
+ }
+ function syncSource(reset=false){
+  pulses=paradox.events().filter(e=>e.kind==='pulse');
+  if(!pulses.length)pulses.push({side:'A',t:16,id:-1});
+  const old=event;
+  event=(!reset&&pulses.find(e=>e.id===old?.id))||pulses[0];
+  $('rEvent').replaceChildren(...pulses.map(e=>new Option(`${e.id===-1?'示例 ':''}${e.side} · 第 ${e.t} 拍`,e.id)));
+  $('rEvent').value=event.id;
+  if(reset||!old||event.t!==old.t||event.side!==old.side)t=event.t
+ }
+ function length(){
+  const [x,y]=positions[0],[u,v]=positions[6];
+  return Math.round(Math.hypot((x-u)*1000,(y-v)*480))
+ }
+ function scene(){
+  if(!active)return;
+  V.scene(canvas,{positions,edges,source,target,from,to,pending,signal:out.frames[t],progress:reduced?0:elapsed/stepMs,gain,degree:out.degree});
+  $('rLength').textContent=length()
+ }
+ function draw(){
+  scene();V.graph(graph,out,ref,target,t,event.t);
+  $('rTime').textContent=`第 ${t} 拍`;
+  graph.setAttribute('aria-valuenow',t);
+  const value=fmt(out.frames[t][target]);
+  $('rValue').textContent=label(target)+'  '+value;
+  graph.setAttribute('aria-valuetext',`第 ${t} 拍，接收振幅 ${value}`);
+  $('rStep').disabled=t===63;
+  $('rPlay').disabled=t===63&&event.t===63
+ }
+ function report(){
+  const {first,distance:d}=out,earliest=d===null?null:event.t+d;
+  const selection=signOf(from,to),pairName=label(from)+' ↔ '+label(to);
+  let title,text;
+  if(d===null){
+   title='两颗主星之间没有路';text='拖动主星，图上间距会变。点「直连两端」，让光直接跨过两个世界。'
+  }else if(earliest>63){
+   title='最早也要到第 '+earliest+' 拍';text='观测只到第 63 拍。换一束更早发射的光，再检查有没有信号。'
+  }else if(!gain||!amplitude){
+   title=gain?'记忆抹去了发射信号':'每走一步，振幅归零';text=gain?'关闭「读取记忆」后再看，发射源将恢复单位振幅。':'两端仍有通路，调高每跳保留率就能重新传递信号。'
+  }else if(first===null){
+   title='有路，光却相消了';text=`第 ${earliest} 拍，各路振幅之和为 0，到第 63 拍仍未收到光。试把 ${pairName} ${selection<0?'改为同相':'换成反相'}。`
+  }else{
+   title=first>earliest?'最短的路上，光相消了':`${label(source)} → ${label(target)} · ${d} 跳`;
+   text=(first>earliest?`第 ${earliest} 拍的接收振幅为 0。`:`第 ${event.t} 拍发射，`)+`第 ${first} 拍首次收到光，振幅 ${fmt(out.frames[first][target])}。`+(first===earliest?'拖远主星，再看抵达时间。':'')
+  }
+  $('rPath').textContent=title;$('rText').textContent=text;
+  $('rSend').disabled=first===null;
+  $('rSend').title=first===null?'目前没有可追踪的光':'将首个非零振幅送入虚数空间';
+  $('rHops').textContent=d===null?'不可达':d+' 跳';
+  $('rFirst').textContent=first===null?'—':`第 ${first} 拍`
+ }
+ function editControls(){
+  $('rFrom').value=from;$('rTo').value=to;
+  for(const key of ['rFrom','rTo'])for(const o of $(key).options)o.disabled=+o.value===(key==='rFrom'?to:from);
+  $('rTip').textContent=pending===null?'拖动星点，或依次点选两端':`已选 ${label(pending)}，请点另一端`;
+  for(const b of $('rLinks').children){
+   b.setAttribute('aria-pressed',+b.dataset.link===signOf(from,to));b.disabled=pending!==null
+  }
+  $('rUndo').disabled=!history.length;
+  $('rBridge').textContent=signOf(0,6)?'断开直连':'直连两端';
+  $('rRef').textContent=(signOf(from,to)?'断开':'同相接通')+` ${label(from)}–${label(to)}`
+ }
+ function compute(time='auto'){
+  stop();
+  source=event.side==='A'?0:6;target=6-source;
+  amplitude=useMemory?memory.gain(event.side,event.t):1;
+  const params={source,target,t:event.t,gain,amplitude};
+  out=RelationModel.simulate({...params,edges});
+  ref=RelationModel.simulate({...params,edges:changed(from,to,signOf(from,to)?0:1)});
+  if(time==='auto')t=out.first??Math.min(63,event.t+(out.distance??0));
+  $('rCaption').textContent=`${label(source)} → ${label(target)} · 第 ${event.t} 拍发射`+(useMemory?' ×'+fmt(amplitude):'');
+  $('rGain').value=Math.round(gain*100);$('rGainVal').textContent=$('rGain').value+'%';
+  $('rMemory').setAttribute('aria-pressed',useMemory);
+  editControls();report();draw()
+ }
+ function alter(i,j,sign){
+  if(signOf(i,j)===sign)return;
+  history.push({edges,from:i,to:j});if(history.length>50)history.shift();
+  from=i;to=j;pending=null;edges=changed(i,j,sign);compute()
+ }
+ function preset(i){
+  [,,edges,from,to]=stories[i];history=[];pending=null;positions=V.initial();gain=.9;useMemory=false;
+  syncSource(true);compute()
+ }
+
+ function playButton(){
+  $('rPlay').innerHTML=icon(running?'pause':'play');
+  $('rPlay').setAttribute('aria-label',running?'暂停传播':'播放传播')
+ }
+ function stop(){cancelAnimationFrame(raf);running=false;elapsed=0;playButton()}
+ function seek(k){stop();t=Math.min(63,Math.max(0,k));draw()}
+ function tick(now){
+  if(!running)return;
+  if(!document.hidden&&!$('dialog').open){
+   elapsed+=Math.min(100,now-last);
+   if(elapsed>=stepMs){elapsed-=stepMs;t++;if(t>=63)stop();draw()}
+   else if(!reduced)scene()
+  }
+  last=now;if(running)raf=requestAnimationFrame(tick)
+ }
+ function zoom(){
+  const full=document.body.classList.toggle('rFull');
+  $('rZoom').innerHTML=icon(full?'shrink':'expand');
+  $('rZoom').setAttribute('aria-label',full?'退出放大':'放大关系网')
+ }
+ function activate(on){
+  active=on;$('relationLab').hidden=!on;
+  if(!on){stop();drag=null;pending=null;if(document.body.classList.contains('rFull'))zoom();return}
+  syncSource();compute('keep')
+ }
+ $('rZoom').onclick=zoom;
+ document.addEventListener('keydown',e=>{
+  if(!active||$('dialog').open||e.key!=='Escape')return;
+  if(document.body.classList.contains('rFull'))zoom();
+  pending=null;editControls();scene()
+ });
+ $('rPlay').onclick=()=>{
+  if(running){stop();scene();return}
+  if(t===63||t===out.first)seek(event.t);
+  if(t===63)return;
+  running=true;last=performance.now();playButton();raf=requestAnimationFrame(tick)
+ };
+ $('rStep').onclick=()=>seek(t+1);
+ $('rRewind').onclick=()=>seek(event.t);
+ graph.onclick=e=>seek(V.timeAt(graph,e));
+ graph.onkeydown=e=>{
+  const k={ArrowLeft:t-1,ArrowRight:t+1,ArrowUp:t+1,ArrowDown:t-1,Home:0,End:63}[e.key];
+  if(k!==undefined){e.preventDefault();seek(k)}
+ };
+ $('rReset').onclick=()=>preset(0);
+ $('rBridge').onclick=()=>alter(0,6,signOf(0,6)?0:1);
+ $('rMemory').onclick=()=>{useMemory=!useMemory;compute()};
+ $('rGain').oninput=e=>{gain=Number(e.target.value)/100;compute()};
+ $('rEvent').onchange=e=>{event=pulses.find(p=>p.id===Number(e.target.value));compute()};
+ $('rUndo').onclick=()=>{
+  if(!history.length)return;
+  ({edges,from,to}=history.pop());pending=null;compute()
+ };
+ for(const key of ['rFrom','rTo']){
+  $(key).replaceChildren(...nodes.map((name,i)=>new Option(name,i)));
+  $(key).onchange=()=>{from=+$('rFrom').value;to=+$('rTo').value;pending=null;compute('keep')}
+ }
+ $('rLinks').onclick=e=>{if(e.target.dataset.link!==undefined)alter(from,to,+e.target.dataset.link)};
+ canvas.onpointerdown=e=>{
+  if(e.button!==0||!e.isPrimary)return;
+  const i=V.pick(canvas,positions,e);if(i<0){pending=null;editControls();scene();return}
+  drag={i,x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId)
+ };
+ canvas.onpointermove=e=>{
+  if(!e.isPrimary)return;
+  if(!drag){canvas.style.cursor=V.pick(canvas,positions,e)<0?'default':'grab';return}
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4)return;
+  drag.moved=true;canvas.style.cursor='grabbing';positions[drag.i]=V.pick(canvas,positions,e,true);scene()
+ };
+ canvas.onpointerup=e=>{
+  if(!drag||!e.isPrimary)return;
+  const {i,moved}=drag;drag=null;canvas.style.cursor='grab';if(moved)return;
+  if(pending===null||pending===i){pending=pending===null?i:null;editControls();scene();return}
+  from=pending;to=i;pending=null;compute('keep')
+ };
+ canvas.onpointercancel=()=>{drag=null};
+ $('rSend').onclick=()=>{
+  const k=out.first;if(k===null)return;
+  imaginary.probe({side:label(target)[0],t:k,amplitude:out.frames[k][target]});location.hash='imaginary'
+ };
+ $('rCases').onclick=()=>{
+  open('关系 · 思想实验','star','<div class="qStories" id="rStories">'+stories.map(([name,desc],i)=>`<button data-case="${i}"><b>0${i+1}</b><span>${name}<small>${desc}</small></span>${icon('right')}</button>`).join('')+'</div><p class="fine">选择实验会重置布局与连线，采用事件簿中的首个脉冲。</p>');
+  $('rStories').onclick=e=>{const b=e.target.closest('button');if(b){close();preset(+b.dataset.case)}}
+ };
+
+ const route=()=>out.path.map(label).join(' → ')||'无通路';
+ $('rProof').onclick=()=>{
+  const k=out.distance!==null&&event.t+out.distance<=63?event.t+out.distance:null;
+  const beats=[...new Set([k,out.first,t])].filter(b=>b!==null&&b>event.t).sort((a,b)=>a-b);
+  const rows=beats.map(b=>{
+   const terms=[];
+   for(const [i,j,s] of edges){
+    const a=i===target?j:j===target?i:null;
+    if(a!==null&&out.frames[b-1][a])terms.push(`${label(a)} 贡献 ${fmt(s*gain*out.frames[b-1][a]/out.degree[a])}`)
+   }
+   return `<h3>第 ${b} 拍 · 合计 ${fmt(out.frames[b][target])}</h3><p>${terms.join('，')||'没有信号传入。'}</p>`
+  });
+  open('从连线推到振幅','relation',`<div class="noticebox">一条最短路　${route()}</div>
+   <p>在第 ${event.t} 拍，${label(source)} 发出 ${fmt(amplitude)}。每一拍，星点将振幅均分给所有相邻星点，乘以 ${gain}。反相连线再乘以 −1。</p>
+   <div class="dMath">下一拍的接收振幅 = Σ（邻点振幅 × 保留率 × 符号 ÷ 邻点的连线数）</div>
+   ${rows.join('')}<p class="fine">接收端为 ${label(target)}。最短路仅计算跳数。振幅逐拍累加所有路径的贡献，包括折返路径。显示值经过舍入。</p>`,550)
+ };
+ $('rTeam').onclick=()=>{
+  const rows=[
+   ['空间',`两颗主星相距 ${length()} 个图上单位。移动位置不会改变相邻星点的名单。`],
+   ['最短路',out.distance===null?'从发射端出发，走遍能到的星点也找不到接收端。':`只数跳数，最快可以沿 ${route()} 前进。`],
+   ['相位',`网中有 ${edges.filter(e=>e[2]<0).length} 条反相连线。第 ${t} 拍，${label(target)} 的合振幅是 ${fmt(out.frames[t][target])}。`],
+   ['记忆',`第 ${event.t} 拍的发射振幅是 ${fmt(amplitude)}。${useMemory?'它已计入当地记忆。':'打开「读取记忆」可改变发射振幅。'}`],
+   ['对照',`只改一条连线，${$('rRef').textContent}。${ref.first===null?'在观测窗口内收不到光。':`首次收到光的时刻为第 ${ref.first} 拍。`}`]
+  ];
+  open('五位研究者 · 关系','group',rows.map(([title,text],i)=>`<div class="iReview" style="--tone:${palette[i]}">${badge(i)}<div><b>${names[i]} · ${title}</b><p>${text}</p></div></div>`).join(''),530)
+ };
+ function help(){
+  open('关系维度 · 虚构法则','relation',`<div class="noticebox">把 A0 拖到 B0 旁边，光仍然无法抵达。再点「直连两端」，两个世界只差一拍。</div>
+   <h3>谁能影响谁？</h3><p>图上间距来自 1000 × 480 的坐标平面。关系距离只看最少走几条连线。依次点两颗星，或用下拉框选两端，就能断开、同相连接或反相连接。浅金色点线代表尚未接通的选区，粉色虚线代表反相。</p>
+   <h3>有路就会有光吗？</h3><p>每拍将振幅均分给邻点，再乘每跳保留率。反相连接改变正负号。同拍到达的振幅可能相消。「首次收到」取第 0 到 63 拍中接收振幅首次非零的时刻。曲线上的金色虚线展示只改变所选连线的结果。</p>
+   <h3>从另一条历史发射</h3><p>发射源取自悖论宇宙的事件簿。没有脉冲时使用 A 世界第 16 拍的示例。可读取发射地的记忆，将接收的首个非零振幅送入虚数空间，继续追踪。切换实验保留本页设置，刷新后还原。</p>`,560)
+ }
+ function save(){
+  const rows=[['拍',...nodes,'接收端','对照振幅','对照操作','发射端','发射拍','读取记忆','每跳保留率','图上间距','关系距离','首次收到','连线与符号']];
+  const links=edges.map(([i,j,s])=>`${label(i)} ${label(j)} ${s}`).join(' | ');
+  out.frames.forEach((row,k)=>rows.push([k,...row,label(target),ref.frames[k][target],$('rRef').textContent,label(source),event.t,useMemory,gain,length(),out.distance,out.first,links]));
+  downloadCSV('Genesis-Relation.csv',rows)
+ }
+ const resize=new ResizeObserver(()=>{if(active)draw()});
+ resize.observe(graph);resize.observe(canvas);
+ return {activate,help,save}
+};
+
+;
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
+ catalog:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/>',
+ relation:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7.5-4.5M8 13l7.5 4.5M18 8v8"/>',
  paths:'<path d="M2 12c5 0 5-8 10-8s5 8 10 8M2 12c5 0 5 8 10 8s5-8 10-8M2 12h7m6 0h7"/><circle cx="12" cy="12" r="3"/>',
  memory:'<path d="M3 12a9 9 0 1 1 13 8M6 19a9 9 0 0 1-2-3M7 12a5 5 0 1 1 5 5H9m3 4h-2M12 12a1 1 0 0 1 1-1" stroke-linecap="round"/>',
  cube:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/><path opacity=".65" stroke-dasharray="2 2" d="M12 2v10m-9 5 9-5 9 5"/>',
@@ -6625,6 +7264,32 @@ new ResizeObserver(()=>{drawPlot();stream()}).observe($('plot'));
 for(let j=0;j<12;j++)lab.step();
 cosmos.reset(lab.law);cosmos.resize();setZoom(1);prepLegend();render();requestAnimationFrame(run);
 installMicro({icon,open,close,downloadCSV,names,palette,badge});
+})();
+
+;
+(() => {
+  'use strict';
+  if (location.protocol !== 'http:' || !['127.0.0.1','localhost'].includes(location.hostname) ||
+      !['/','/index.html'].includes(location.pathname) || location.search || !navigator.serviceWorker) return;
+
+  if (document.body.hasAttribute('data-genesis-offline')) {
+    const note = document.createElement('button');
+    note.id = 'previewStatus';
+    note.textContent = '正在使用离线副本，启动本机服务后刷新可更新。 ×';
+    note.title = '关闭提示';
+    note.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99;max-width:calc(100% - 24px);white-space:normal;padding:9px 14px;color:var(--gold);background:var(--panel);border:1px solid var(--amber);border-radius:10px;font-size:13px';
+    note.onclick = () => note.remove();
+    document.body.append(note);
+    return;
+  }
+
+  // Only our local server opts in. Opening the same HTML on another site does nothing.
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (nav?.serverTiming?.some(entry => entry.name === 'genesis-preview')) {
+    navigator.serviceWorker.register('/preview-worker.js').catch(() => {
+      console.warn('此浏览器未启用本机离线副本。仍可直接打开 index.html。');
+    });
+  }
 })();
 </script>
 </body>

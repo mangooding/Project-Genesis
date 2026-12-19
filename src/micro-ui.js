@@ -10,7 +10,8 @@ const memory=installMemory(options,paradox.events);
 const imaginary=installImaginary(options,paradox.events,memory);
 const projection=installProjection(options,imaginary.sample);
 const possibility=installPossibility(options,{paradox,imaginary,memory});
-const labs={paradox,imaginary,projection,memory,possibility};
+const relation=installRelation(options,{paradox,imaginary,memory});
+const labs={paradox,imaginary,projection,memory,possibility,relation};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
 let current='',view,time=0,prevTS=0,dirty=true,clock=0,hover=null,points=[],takes=[];
@@ -339,7 +340,7 @@ function switchLab(name){
  $('microSave').disabled=false;
  for(const [key,lab] of Object.entries(labs))lab.activate(name===key);
  $('gravityLab').hidden=!gravity;$('mode').hidden=!gravity;document.querySelector('.barRight').hidden=!gravity;
- for(const b of $('realms').children){
+ for(const b of $('realms').querySelectorAll('button[data-realm]')){
   b.setAttribute('aria-pressed',b.dataset.realm===name);
   if(b.dataset.realm===name)document.title='造物主计划 · '+(gravity?'引力实验室':b.textContent.trim())
  }
@@ -350,9 +351,25 @@ function switchLab(name){
  }
 }
 $('realms').onclick=e=>{
- const b=e.target.closest('[data-realm]');if(b&&current!==b.dataset.realm)location.hash=b.dataset.realm;
+ const b=e.target.closest('button[data-realm]');if(b&&current!==b.dataset.realm)location.hash=b.dataset.realm;
 };
-function fromHash(){const x=location.hash.slice(1);switchLab([...$('realms').children].some(b=>b.dataset.realm===x)?x:'electron')}
+function showDimensions(){
+ open('底层维度总表','catalog',$('dimensionIndex').innerHTML,780);
+ $('dimTable').onclick=e=>{
+  const b=e.target.closest('button[data-go]');if(!b)return;
+  close();location.hash=b.dataset.go
+ }
+}
+$('dimensions').onclick=showDimensions;
+dialog.addEventListener('close',()=>{
+ if(location.hash==='#dimensions')history.replaceState(null,'','#'+current)
+});
+function fromHash(){
+ const x=location.hash.slice(1);
+ if(x==='dimensions'){if(!current)switchLab('relation');showDimensions();return}
+ if(dialog.open&&$('dimTable'))close();
+ switchLab([...$('realms').children].some(b=>b.dataset.realm===x)?x:'electron')
+}
 window.addEventListener('hashchange',fromHash);
 document.addEventListener('keydown',e=>{
  if(dialog.open||$('microLab').hidden)return;

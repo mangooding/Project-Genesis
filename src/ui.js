@@ -4,6 +4,7 @@ const $=id=>document.getElementById(id);
 const paths={
  catalog:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/>',
  laws:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v5l-9 5v-5l9-5"/>',
+ will:'<circle cx="12" cy="12" r="9.5"/><path d="m16.5 6-2.9 7.6L7 18l3.2-7.8z"/><circle cx="12" cy="12" r=".6"/>',
  relation:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7.5-4.5M8 13l7.5 4.5M18 8v8"/>',
  paths:'<path d="M2 12c5 0 5-8 10-8s5 8 10 8M2 12c5 0 5 8 10 8s5-8 10-8M2 12h7m6 0h7"/><circle cx="12" cy="12" r="3"/>',
  memory:'<path d="M3 12a9 9 0 1 1 13 8M6 19a9 9 0 0 1-2-3M7 12a5 5 0 1 1 5 5H9m3 4h-2M12 12a1 1 0 0 1 1-1" stroke-linecap="round"/>',

@@ -1,0 +1,125 @@
+body[data-realm=will]{--accent:#71e4dc;--shade:#143538}
+#willLab h2 .ico{color:var(--accent)}
+#willScope{isolation:isolate;padding:0;background:#060a14}
+#willScene{position:absolute;width:100%;height:100%;inset:0}
+.willFull{overflow:hidden}
+.willFull #willScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#willCaption{color:#b9cbe1;font-size:12px;margin-top:6px}
+#willCases{font-size:13px;padding:0 10px;height:34px;gap:6px;border-radius:9px;color:#d6f5eb}
+#willCases .ico{color:var(--accent);width:16px}
+#willBar{padding:6px 9px;bottom:clamp(10px,1.6vh,26px);gap:7px}
+#willRound{font:14px var(--mono);color:#e4eaff;min-width:68px;text-align:center;white-space:nowrap}
+#willAuto{border-radius:8px;color:#09231f;background:var(--accent);font-size:13px;padding:8px 14px;font-weight:600}
+#willAuto[aria-pressed=true]{background:#ffca87}
+#willAuto:hover{filter:brightness(1.1)}
+#willRules,#willReport,#willScores{justify-content:space-between;gap:8px}
+.willRow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:#b9c8dc}
+#willOrigin{border-bottom:1px solid var(--line);padding-bottom:10px}
+#willSource{font-size:12px;color:#b9c8de}
+#willLoad{font-size:12px;color:var(--accent)}
+#willSwap{border:1px solid #374356;font-size:21px;color:#d2daea;margin-top:23px}
+#willPast label{display:flex;flex:1;flex-direction:column;gap:6px;color:#ffc478}
+#willPast label:last-child{color:#61e7d7}
+#willPast select{font:inherit;border:1px solid #34415b;background:#101a28;color:#e6efff;border-radius:8px;cursor:pointer;padding:7px}
+#willNow b{font-weight:500}
+#willNow small{color:#96a7bf;font-size:12px}
+#willEnv{margin-top:7px;padding:3px;border-radius:9px;border:1px solid #263247;background:#0a101a}
+#willEnv button{flex:1;padding:6px 4px}
+#willEnv [aria-pressed=true]{background:var(--shade);color:var(--accent);box-shadow:inset 0 0 0 1px #70efd63b}
+#willRules .knob output{width:68px}
+#willRules .knob span{width:72px}
+.will0{--who:#ffc478}
+.will1{--who:#61e7d7}
+#willTable{width:100%;table-layout:fixed;border-collapse:collapse}
+#willTable :is(td,th){padding:9px 12px;vertical-align:middle;font-size:13px;font-weight:400;text-align:left;border-bottom:1px solid var(--line);color:#a6b6ce}
+#willTable thead th{font-size:12px}
+#willTable th:first-child{padding-left:0}
+#willTable tbody th{color:var(--who);font-weight:500}
+#willTable th b{font-size:15px;margin-right:4px}
+#willTable td span{font:600 15px var(--mono)}
+#willTable td.picked{color:var(--who)}
+#willTable td div{background:#273044;height:4px;border-radius:2px;overflow:hidden;margin-top:6px}
+#willTable td i{display:block;height:100%;background:var(--who);opacity:.45}
+#willTable td.picked i{opacity:1}
+#willNote{font-size:12px;color:#a5b8ce}
+#willFinding{font-size:16px;color:#aff3ef}
+#willReason{color:#c1cce1;font-size:13px;line-height:1.7;margin-top:6px}
+#willApply span{margin-right:auto;color:#aabbce}
+#willApply button{padding:7px 12px}
+#willReplayA{color:#ffcc92;background:#352619;border-color:#664c37}
+#willHistory{margin-top:12px;width:100%}
+#willHistory :is(td,th){white-space:normal;text-align:left;font-size:13px;line-height:1.5;padding:8px 4px}
+#willHistory td b{color:var(--who)}
+#willHistory td small{display:block;margin-top:2px;color:var(--sub)}
+@media(min-width:941px) and (max-height:815px){
+ #willRules,#willScores,#willReport{padding-top:13px;padding-bottom:13px;gap:6px}
+ #willOrigin{padding-bottom:6px}
+ #willTable :is(td,th){padding:7px 8px}
+ #willReason{font-size:12.5px;line-height:1.6}
+}
+@media(min-width:941px) and (max-width:1150px){
+ #realms button{font-size:12px;padding:0 2px}
+ #realms{gap:1px}
+ #microActions .textbtn span{display:none}
+}
+@media(min-width:1151px) and (max-width:1500px){
+ #realms button .ico{display:none}
+ #realms button{padding:0 clamp(4px,calc(2vw - 18px),10px)}
+}
+@media(min-width:1501px) and (max-width:1850px){
+ #realms button{padding:0 6px;gap:4px;font-size:13px}
+ #realms button .ico{width:16px}
+}
+@media(min-width:1851px) and (max-width:2040px){
+ #realms button{padding:0 10px}
+}
+@media(min-width:941px) and (max-width:1530px){
+ body[data-realm=gravity] #realms button{padding:0 3px}
+}
+@media(min-width:2011px) and (max-width:2460px){
+ body[data-realm=gravity] #realms button{padding:0 6px;gap:4px}
+}
+@media(max-width:940px){
+ #willLab{grid-template-rows:clamp(398px,59vw,490px) 385px 266px}
+ #willScope,#willScores{grid-column:1/-1}
+ #willRules{grid-row:2;grid-column:1}
+ #willReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+}
+@media(max-width:765px){
+ #willLab{grid-template-rows:clamp(374px,89vw,474px) 376px 242px 235px}
+ #willReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #willRules,#willReport,#willScores{padding-left:12px;padding-right:12px}
+ #willBar{gap:5px;padding:5px 7px}
+ #willBar .sq{width:28px}
+ #willRound{font-size:13px;min-width:61px}
+ #willCases{font-size:12px;padding:0 7px;height:30px}
+ #willCaption{font-size:11px}
+ #willTable :is(td,th){padding:7px 4px}
+ #willTable th:first-child{width:28%}
+ #willTable td span{font-size:14px}
+ #willNote,#willReason{font-size:12px}
+}
+@media(max-width:720px){
+ :root{--bar:144px}
+ .mainbar{padding-bottom:81px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:minmax(34px,.83fr) repeat(6,minmax(0,1fr));gap:2px}
+ #realms button,body[data-realm=gravity] #realms button{font-size:clamp(10px,3vw,12px);padding:0}
+ #realms #dimensions{grid-row:span 2;white-space:normal;height:100%;line-height:1.6}
+ #realms #dimensions span{max-width:2.1em}
+}
+@media(max-width:460px){
+ #willCases .ico{display:none}
+ #willTable :is(th,td){font-size:11px}
+ #willTable tbody th b{font-size:12px;margin:0}
+ #willTable td span{font-size:13px}
+ #willHistory :is(td,th){font-size:12px}
+ #willApply button{font-size:12px;padding:7px 9px}
+ #willSource,#willNow small{font-size:11px}
+ #lawReport .lawRow button{font-size:12px;padding:6px}
+}
+@media(max-width:355px){
+ #willTable :is(th,td){padding-left:2px;padding-right:2px}
+ #willRules .knob{gap:5px}
+ #willNote,#willNote button{font-size:11px}
+ #lawReport .lawRow{gap:2px}
+}

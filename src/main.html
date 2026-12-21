@@ -23,6 +23,7 @@
   <button data-realm="relation"><i data-i="relation"></i>关系</button>
   <button data-realm="awareness"><i data-i="eye"></i>意识</button>
   <button data-realm="laws"><i data-i="laws"></i>法则</button>
+  <button data-realm="will"><i data-i="will"></i>意志</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -407,7 +408,50 @@
  <section class="panel" id="lawReport">
   <div class="heading"><h2><i data-i="branch"></i>演化记录</h2><button class="smallbtn" id="lawTeam">研究团队<i data-i="right"></i></button></div>
   <div aria-live="polite"><strong id="lawFinding"></strong><p id="lawReason"></p></div>
-  <div class="lawRow"><button id="lawSend" class="compareBtn">交给意识验证</button><button id="lawHistory" class="smallbtn">历代推演<i data-i="right"></i></button></div>
+  <div class="lawRow"><button id="lawSend" class="compareBtn">交给意识验证</button><button id="lawRestore" class="smallbtn" hidden>还原原实验</button><button id="lawHistory" class="smallbtn">历代推演<i data-i="right"></i></button></div>
+ </section>
+</main>
+<main id="willLab" hidden>
+ <section class="panel" id="willScope">
+  <canvas id="willScene" role="img" aria-label="甲乙两个世界在三个目标之间的选择轨迹"></canvas>
+  <div class="sceneHeading"><h2><i data-i="will"></i>意志的分岔</h2><div id="willCaption"></div></div>
+  <div class="sceneTools">
+   <button id="willCases"><i data-i="star"></i>思想实验</button>
+   <button id="willZoom" class="sq" aria-label="放大选择轨迹"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="willBar">
+   <button id="willBack" class="sq" aria-label="退回上一轮"><i data-i="prev"></i></button>
+   <span id="willRound"></span>
+   <button id="willNext" class="sq" aria-label="下一轮"><i data-i="step"></i></button>
+   <span class="sep"></span><button id="willAuto">自动推演</button>
+  </div>
+ </section>
+ <section class="panel" id="willRules">
+  <div class="heading"><h2><i data-i="tune"></i>共同起点</h2><button class="smallbtn" id="willReset">恢复初始</button></div>
+  <div class="willRow" id="willOrigin"><span id="willSource"></span><button class="smallbtn" id="willLoad">读入 08 法则</button></div>
+  <div id="willPast" class="willRow">
+   <label>甲的过去<select id="willPastA"></select></label>
+   <button id="willSwap" class="sq" aria-label="交换过去并从第一轮重算" title="交换过去并从第一轮重算">⇄</button>
+   <label>乙的过去<select id="willPastB"></select></label>
+  </div>
+  <div id="willNow">
+   <div class="willRow"><b>共同经历</b><small>改变过去会从第一轮重算</small></div>
+   <div class="segments" id="willEnv" role="group" aria-label="本轮共同经历">
+    <button data-env="normal">平常</button><button data-env="eclipse">日蚀</button><button data-env="mirror">回放</button><button data-env="echo">余响</button>
+   </div>
+  </div>
+  <label class="knob"><span>记忆保留</span><input id="willKeep" type="range" min="0" max="100" aria-label="记忆保留"><output id="willKeepVal"></output></label>
+  <label class="knob"><span>坚持原目标</span><input id="willBias" type="range" min="0" max="100" aria-label="坚持原目标"><output id="willBiasVal"></output></label>
+ </section>
+ <section class="panel" id="willScores">
+  <div class="heading"><h2><i data-i="chart"></i>目标优先级</h2><button class="smallbtn" id="willLog">逐轮记录<i data-i="right"></i></button></div>
+  <table id="willTable" aria-label="两个世界的目标优先级，单位为分"><thead><tr><th>本轮选择</th><th>争取亮度</th><th>辨认自我</th><th>抑制回声</th></tr></thead><tbody></tbody></table>
+  <div class="willRow" id="willNote"><span id="willSame"></span><button class="smallbtn" id="willProof">查看推导<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="willReport">
+  <div class="heading"><h2><i data-i="branch"></i>选择的后果</h2><button class="smallbtn" id="willTeam">研究团队<i data-i="right"></i></button></div>
+  <div id="willConclusion" aria-live="polite"><strong id="willFinding"></strong><p id="willReason"></p></div>
+  <div class="willRow" id="willApply"><span>在 08 复演</span><button class="compareBtn" id="willReplayA">甲的选择</button><button class="compareBtn" id="willReplayB">乙的选择</button></div>
  </section>
 </main>
 <template id="dimensionIndex">
@@ -423,6 +467,7 @@
    <tr><th scope="row"><span>06</span>关系</th><td>谁能影响谁？<small>连接决定可达性，路径上的正负号决定信号相加还是相消。</small></td><td>已有模型</td><td><button data-go="relation">关系</button></td></tr>
    <tr><th scope="row"><span>07</span>意识</th><td>世界能否认出自己的行动？<small>反转发射相位，检验自我判断能否区分自身和外界。</small></td><td>已有模型</td><td><button data-go="awareness">意识</button></td></tr>
    <tr><th scope="row"><span>08</span>法则</th><td>世界能否改写自己的规则？<small>在三条传播法则中逐代试改，按目标和门槛决定是否保留。</small></td><td>已有模型</td><td><button data-go="laws">法则</button></td></tr>
+   <tr><th scope="row"><span>09</span>意志</th><td>世界如何决定要追求什么？<small>两个世界根据经历选择目标，再用选择改变下一轮法则。</small></td><td>已有模型</td><td><button data-go="will">意志</button></td></tr>
   </tbody>
  </table>
  <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>

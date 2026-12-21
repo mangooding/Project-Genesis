@@ -21,6 +21,7 @@ globalThis.installLaws=function(options,labs){
   ['孤岛','两座孤岛之间没有连线。改变传播法则，能凭空造出一条路吗？',[[0,1,1],[0,3,1],[1,3,1],[6,2,1],[6,4,1],[2,4,1]],'light',0]
  ];
  let net,origin,goal,cost,initial,current,trial,log=[],beat=1,phase=1,active=false,auto,play;
+ let startMask=0,backup=null;
  const score=V.score;
  const variant=(mask,r)=>r[mask&r[0]?3:2];
  const trace=world=>phase===1?world.positive:world.negative;
@@ -68,7 +69,7 @@ globalThis.installLaws=function(options,labs){
  }
  function refresh(mask,focus=false){
   trial=M.step({...net,mask,goal,cost});current=trial.before;
-  initial=mask===0?current:M.simulate({...net,mask:0,goal});
+  initial=mask===startMask?current:M.simulate({...net,mask:startMask,goal});
   if(focus)beat=bestBeat(current);
   if(!trial.accepted)stopAuto();
   $('lawCaption').textContent=`${origin} · 每跳保留 ${Math.round(net.gain*100)}%`;
@@ -91,11 +92,28 @@ globalThis.installLaws=function(options,labs){
   log.push({from:before.mask,to:after.mask,rule:rules.find(r=>r[0]===bit),goal,cost,before:before.score,after:after.score,points:candidates.map(c=>c.score)});
   refresh(after.mask,true)
  }
- function start(name,wiring,aim='light',threshold=0,first=false){
+ function start(name,wiring,aim='light',threshold=0,first=false,mask=0){
   stop();origin=name;net=wiring;goal=aim;cost=threshold;phase=1;log=[];
-  refresh(0,true);
+  startMask=mask;refresh(mask,true);
   if(first&&trial.accepted)advance()
  }
+ function seed(useCurrent=false){
+  if(useCurrent&&current)return {edges:net.edges.map(e=>e.slice()),gain:net.gain,mask:current.mask,cost};
+  const edges=stories[0][2].map(e=>e.slice()),gain=.9;
+  return {edges,gain,mask:M.step({edges,gain}).after.mask,cost:0}
+ }
+ // Replay one decision without discarding the experiment the user left in 08.
+ function replay({edges,gain,cost:gate},mask,aim,name){
+  if(!backup)backup=current?{net,origin,goal,cost,log,beat,phase,startMask,mask:current.mask}:{};
+  $('lawRestore').hidden=false;
+  start(name,{edges,gain},aim,gate,true,mask)
+ }
+ $('lawRestore').onclick=()=>{
+  stop();const saved=backup;backup=null;$('lawRestore').hidden=true;
+  if(!saved?.net){preset(0);return}
+  ({net,origin,goal,cost,log,beat,phase,startMask}=saved);
+  refresh(saved.mask)
+ };
  function preset(i){
   const [name,,edges,aim,threshold]=stories[i];
   start(name,{edges,gain:.9},aim,threshold,true)
@@ -121,7 +139,7 @@ globalThis.installLaws=function(options,labs){
  $('lawUndo').onclick=()=>{
   stop();const previous=log.pop();if(previous)refresh(previous.from,true)
  };
- $('lawReset').onclick=()=>start(origin,net,goal,cost);
+ $('lawReset').onclick=()=>start(origin,net,goal,cost,false,startMask);
  $('lawGoals').onclick=e=>{
   const aim=e.target.dataset.goal;if(!aim||aim===goal)return;
   stop();goal=aim;refresh(current.mask,true)
@@ -216,5 +234,5 @@ globalThis.installLaws=function(options,labs){
  }
  const resize=new ResizeObserver(()=>{if(active)draw()});
  resize.observe(graph);resize.observe($('lawScene'));
- return {activate,help,save}
+ return {activate,help,save,seed,replay,fullName}
 };

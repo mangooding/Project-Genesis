@@ -1568,6 +1568,132 @@ body[data-realm=laws]{--accent:#ffb283;--shade:#39251f}
  #lawActions,#lawRules .knob{gap:5px}
  #lawFinding{font-size:15px}
 }
+
+body[data-realm=will]{--accent:#71e4dc;--shade:#143538}
+#willLab h2 .ico{color:var(--accent)}
+#willScope{isolation:isolate;padding:0;background:#060a14}
+#willScene{position:absolute;width:100%;height:100%;inset:0}
+.willFull{overflow:hidden}
+.willFull #willScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#willCaption{color:#b9cbe1;font-size:12px;margin-top:6px}
+#willCases{font-size:13px;padding:0 10px;height:34px;gap:6px;border-radius:9px;color:#d6f5eb}
+#willCases .ico{color:var(--accent);width:16px}
+#willBar{padding:6px 9px;bottom:clamp(10px,1.6vh,26px);gap:7px}
+#willRound{font:14px var(--mono);color:#e4eaff;min-width:68px;text-align:center;white-space:nowrap}
+#willAuto{border-radius:8px;color:#09231f;background:var(--accent);font-size:13px;padding:8px 14px;font-weight:600}
+#willAuto[aria-pressed=true]{background:#ffca87}
+#willAuto:hover{filter:brightness(1.1)}
+#willRules,#willReport,#willScores{justify-content:space-between;gap:8px}
+.willRow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:#b9c8dc}
+#willOrigin{border-bottom:1px solid var(--line);padding-bottom:10px}
+#willSource{font-size:12px;color:#b9c8de}
+#willLoad{font-size:12px;color:var(--accent)}
+#willSwap{border:1px solid #374356;font-size:21px;color:#d2daea;margin-top:23px}
+#willPast label{display:flex;flex:1;flex-direction:column;gap:6px;color:#ffc478}
+#willPast label:last-child{color:#61e7d7}
+#willPast select{font:inherit;border:1px solid #34415b;background:#101a28;color:#e6efff;border-radius:8px;cursor:pointer;padding:7px}
+#willNow b{font-weight:500}
+#willNow small{color:#96a7bf;font-size:12px}
+#willEnv{margin-top:7px;padding:3px;border-radius:9px;border:1px solid #263247;background:#0a101a}
+#willEnv button{flex:1;padding:6px 4px}
+#willEnv [aria-pressed=true]{background:var(--shade);color:var(--accent);box-shadow:inset 0 0 0 1px #70efd63b}
+#willRules .knob output{width:68px}
+#willRules .knob span{width:72px}
+.will0{--who:#ffc478}
+.will1{--who:#61e7d7}
+#willTable{width:100%;table-layout:fixed;border-collapse:collapse}
+#willTable :is(td,th){padding:9px 12px;vertical-align:middle;font-size:13px;font-weight:400;text-align:left;border-bottom:1px solid var(--line);color:#a6b6ce}
+#willTable thead th{font-size:12px}
+#willTable th:first-child{padding-left:0}
+#willTable tbody th{color:var(--who);font-weight:500}
+#willTable th b{font-size:15px;margin-right:4px}
+#willTable td span{font:600 15px var(--mono)}
+#willTable td.picked{color:var(--who)}
+#willTable td div{background:#273044;height:4px;border-radius:2px;overflow:hidden;margin-top:6px}
+#willTable td i{display:block;height:100%;background:var(--who);opacity:.45}
+#willTable td.picked i{opacity:1}
+#willNote{font-size:12px;color:#a5b8ce}
+#willFinding{font-size:16px;color:#aff3ef}
+#willReason{color:#c1cce1;font-size:13px;line-height:1.7;margin-top:6px}
+#willApply span{margin-right:auto;color:#aabbce}
+#willApply button{padding:7px 12px}
+#willReplayA{color:#ffcc92;background:#352619;border-color:#664c37}
+#willHistory{margin-top:12px;width:100%}
+#willHistory :is(td,th){white-space:normal;text-align:left;font-size:13px;line-height:1.5;padding:8px 4px}
+#willHistory td b{color:var(--who)}
+#willHistory td small{display:block;margin-top:2px;color:var(--sub)}
+@media(min-width:941px) and (max-height:815px){
+ #willRules,#willScores,#willReport{padding-top:13px;padding-bottom:13px;gap:6px}
+ #willOrigin{padding-bottom:6px}
+ #willTable :is(td,th){padding:7px 8px}
+ #willReason{font-size:12.5px;line-height:1.6}
+}
+@media(min-width:941px) and (max-width:1150px){
+ #realms button{font-size:12px;padding:0 2px}
+ #realms{gap:1px}
+ #microActions .textbtn span{display:none}
+}
+@media(min-width:1151px) and (max-width:1500px){
+ #realms button .ico{display:none}
+ #realms button{padding:0 clamp(4px,calc(2vw - 18px),10px)}
+}
+@media(min-width:1501px) and (max-width:1850px){
+ #realms button{padding:0 6px;gap:4px;font-size:13px}
+ #realms button .ico{width:16px}
+}
+@media(min-width:1851px) and (max-width:2040px){
+ #realms button{padding:0 10px}
+}
+@media(min-width:941px) and (max-width:1530px){
+ body[data-realm=gravity] #realms button{padding:0 3px}
+}
+@media(min-width:2011px) and (max-width:2460px){
+ body[data-realm=gravity] #realms button{padding:0 6px;gap:4px}
+}
+@media(max-width:940px){
+ #willLab{grid-template-rows:clamp(398px,59vw,490px) 385px 266px}
+ #willScope,#willScores{grid-column:1/-1}
+ #willRules{grid-row:2;grid-column:1}
+ #willReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+}
+@media(max-width:765px){
+ #willLab{grid-template-rows:clamp(374px,89vw,474px) 376px 242px 235px}
+ #willReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #willRules,#willReport,#willScores{padding-left:12px;padding-right:12px}
+ #willBar{gap:5px;padding:5px 7px}
+ #willBar .sq{width:28px}
+ #willRound{font-size:13px;min-width:61px}
+ #willCases{font-size:12px;padding:0 7px;height:30px}
+ #willCaption{font-size:11px}
+ #willTable :is(td,th){padding:7px 4px}
+ #willTable th:first-child{width:28%}
+ #willTable td span{font-size:14px}
+ #willNote,#willReason{font-size:12px}
+}
+@media(max-width:720px){
+ :root{--bar:144px}
+ .mainbar{padding-bottom:81px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:minmax(34px,.83fr) repeat(6,minmax(0,1fr));gap:2px}
+ #realms button,body[data-realm=gravity] #realms button{font-size:clamp(10px,3vw,12px);padding:0}
+ #realms #dimensions{grid-row:span 2;white-space:normal;height:100%;line-height:1.6}
+ #realms #dimensions span{max-width:2.1em}
+}
+@media(max-width:460px){
+ #willCases .ico{display:none}
+ #willTable :is(th,td){font-size:11px}
+ #willTable tbody th b{font-size:12px;margin:0}
+ #willTable td span{font-size:13px}
+ #willHistory :is(td,th){font-size:12px}
+ #willApply button{font-size:12px;padding:7px 9px}
+ #willSource,#willNow small{font-size:11px}
+ #lawReport .lawRow button{font-size:12px;padding:6px}
+}
+@media(max-width:355px){
+ #willTable :is(th,td){padding-left:2px;padding-right:2px}
+ #willRules .knob{gap:5px}
+ #willNote,#willNote button{font-size:11px}
+ #lawReport .lawRow{gap:2px}
+}
 </style>
 </head>
 <body>
@@ -1586,6 +1712,7 @@ body[data-realm=laws]{--accent:#ffb283;--shade:#39251f}
   <button data-realm="relation"><i data-i="relation"></i>关系</button>
   <button data-realm="awareness"><i data-i="eye"></i>意识</button>
   <button data-realm="laws"><i data-i="laws"></i>法则</button>
+  <button data-realm="will"><i data-i="will"></i>意志</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -1970,7 +2097,50 @@ body[data-realm=laws]{--accent:#ffb283;--shade:#39251f}
  <section class="panel" id="lawReport">
   <div class="heading"><h2><i data-i="branch"></i>演化记录</h2><button class="smallbtn" id="lawTeam">研究团队<i data-i="right"></i></button></div>
   <div aria-live="polite"><strong id="lawFinding"></strong><p id="lawReason"></p></div>
-  <div class="lawRow"><button id="lawSend" class="compareBtn">交给意识验证</button><button id="lawHistory" class="smallbtn">历代推演<i data-i="right"></i></button></div>
+  <div class="lawRow"><button id="lawSend" class="compareBtn">交给意识验证</button><button id="lawRestore" class="smallbtn" hidden>还原原实验</button><button id="lawHistory" class="smallbtn">历代推演<i data-i="right"></i></button></div>
+ </section>
+</main>
+<main id="willLab" hidden>
+ <section class="panel" id="willScope">
+  <canvas id="willScene" role="img" aria-label="甲乙两个世界在三个目标之间的选择轨迹"></canvas>
+  <div class="sceneHeading"><h2><i data-i="will"></i>意志的分岔</h2><div id="willCaption"></div></div>
+  <div class="sceneTools">
+   <button id="willCases"><i data-i="star"></i>思想实验</button>
+   <button id="willZoom" class="sq" aria-label="放大选择轨迹"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="willBar">
+   <button id="willBack" class="sq" aria-label="退回上一轮"><i data-i="prev"></i></button>
+   <span id="willRound"></span>
+   <button id="willNext" class="sq" aria-label="下一轮"><i data-i="step"></i></button>
+   <span class="sep"></span><button id="willAuto">自动推演</button>
+  </div>
+ </section>
+ <section class="panel" id="willRules">
+  <div class="heading"><h2><i data-i="tune"></i>共同起点</h2><button class="smallbtn" id="willReset">恢复初始</button></div>
+  <div class="willRow" id="willOrigin"><span id="willSource"></span><button class="smallbtn" id="willLoad">读入 08 法则</button></div>
+  <div id="willPast" class="willRow">
+   <label>甲的过去<select id="willPastA"></select></label>
+   <button id="willSwap" class="sq" aria-label="交换过去并从第一轮重算" title="交换过去并从第一轮重算">⇄</button>
+   <label>乙的过去<select id="willPastB"></select></label>
+  </div>
+  <div id="willNow">
+   <div class="willRow"><b>共同经历</b><small>改变过去会从第一轮重算</small></div>
+   <div class="segments" id="willEnv" role="group" aria-label="本轮共同经历">
+    <button data-env="normal">平常</button><button data-env="eclipse">日蚀</button><button data-env="mirror">回放</button><button data-env="echo">余响</button>
+   </div>
+  </div>
+  <label class="knob"><span>记忆保留</span><input id="willKeep" type="range" min="0" max="100" aria-label="记忆保留"><output id="willKeepVal"></output></label>
+  <label class="knob"><span>坚持原目标</span><input id="willBias" type="range" min="0" max="100" aria-label="坚持原目标"><output id="willBiasVal"></output></label>
+ </section>
+ <section class="panel" id="willScores">
+  <div class="heading"><h2><i data-i="chart"></i>目标优先级</h2><button class="smallbtn" id="willLog">逐轮记录<i data-i="right"></i></button></div>
+  <table id="willTable" aria-label="两个世界的目标优先级，单位为分"><thead><tr><th>本轮选择</th><th>争取亮度</th><th>辨认自我</th><th>抑制回声</th></tr></thead><tbody></tbody></table>
+  <div class="willRow" id="willNote"><span id="willSame"></span><button class="smallbtn" id="willProof">查看推导<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="willReport">
+  <div class="heading"><h2><i data-i="branch"></i>选择的后果</h2><button class="smallbtn" id="willTeam">研究团队<i data-i="right"></i></button></div>
+  <div id="willConclusion" aria-live="polite"><strong id="willFinding"></strong><p id="willReason"></p></div>
+  <div class="willRow" id="willApply"><span>在 08 复演</span><button class="compareBtn" id="willReplayA">甲的选择</button><button class="compareBtn" id="willReplayB">乙的选择</button></div>
  </section>
 </main>
 <template id="dimensionIndex">
@@ -1986,6 +2156,7 @@ body[data-realm=laws]{--accent:#ffb283;--shade:#39251f}
    <tr><th scope="row"><span>06</span>关系</th><td>谁能影响谁？<small>连接决定可达性，路径上的正负号决定信号相加还是相消。</small></td><td>已有模型</td><td><button data-go="relation">关系</button></td></tr>
    <tr><th scope="row"><span>07</span>意识</th><td>世界能否认出自己的行动？<small>反转发射相位，检验自我判断能否区分自身和外界。</small></td><td>已有模型</td><td><button data-go="awareness">意识</button></td></tr>
    <tr><th scope="row"><span>08</span>法则</th><td>世界能否改写自己的规则？<small>在三条传播法则中逐代试改，按目标和门槛决定是否保留。</small></td><td>已有模型</td><td><button data-go="laws">法则</button></td></tr>
+   <tr><th scope="row"><span>09</span>意志</th><td>世界如何决定要追求什么？<small>两个世界根据经历选择目标，再用选择改变下一轮法则。</small></td><td>已有模型</td><td><button data-go="will">意志</button></td></tr>
   </tbody>
  </table>
  <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>
@@ -3412,7 +3583,8 @@ const possibility=installPossibility(options,{paradox,imaginary,memory});
 const relation=installRelation(options,{paradox,imaginary,memory});
 const awareness=installAwareness(options,relation);
 const laws=installLaws(options,{relation,awareness});
-const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws};
+const will=installWill(options,laws);
+const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will};
 $('rInspect').onclick=()=>{awareness.importNetwork();location.hash='awareness'};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
@@ -7805,6 +7977,7 @@ globalThis.installLaws=function(options,labs){
   ['孤岛','两座孤岛之间没有连线。改变传播法则，能凭空造出一条路吗？',[[0,1,1],[0,3,1],[1,3,1],[6,2,1],[6,4,1],[2,4,1]],'light',0]
  ];
  let net,origin,goal,cost,initial,current,trial,log=[],beat=1,phase=1,active=false,auto,play;
+ let startMask=0,backup=null;
  const score=V.score;
  const variant=(mask,r)=>r[mask&r[0]?3:2];
  const trace=world=>phase===1?world.positive:world.negative;
@@ -7852,7 +8025,7 @@ globalThis.installLaws=function(options,labs){
  }
  function refresh(mask,focus=false){
   trial=M.step({...net,mask,goal,cost});current=trial.before;
-  initial=mask===0?current:M.simulate({...net,mask:0,goal});
+  initial=mask===startMask?current:M.simulate({...net,mask:startMask,goal});
   if(focus)beat=bestBeat(current);
   if(!trial.accepted)stopAuto();
   $('lawCaption').textContent=`${origin} · 每跳保留 ${Math.round(net.gain*100)}%`;
@@ -7875,11 +8048,28 @@ globalThis.installLaws=function(options,labs){
   log.push({from:before.mask,to:after.mask,rule:rules.find(r=>r[0]===bit),goal,cost,before:before.score,after:after.score,points:candidates.map(c=>c.score)});
   refresh(after.mask,true)
  }
- function start(name,wiring,aim='light',threshold=0,first=false){
+ function start(name,wiring,aim='light',threshold=0,first=false,mask=0){
   stop();origin=name;net=wiring;goal=aim;cost=threshold;phase=1;log=[];
-  refresh(0,true);
+  startMask=mask;refresh(mask,true);
   if(first&&trial.accepted)advance()
  }
+ function seed(useCurrent=false){
+  if(useCurrent&&current)return {edges:net.edges.map(e=>e.slice()),gain:net.gain,mask:current.mask,cost};
+  const edges=stories[0][2].map(e=>e.slice()),gain=.9;
+  return {edges,gain,mask:M.step({edges,gain}).after.mask,cost:0}
+ }
+ // Replay one decision without discarding the experiment the user left in 08.
+ function replay({edges,gain,cost:gate},mask,aim,name){
+  if(!backup)backup=current?{net,origin,goal,cost,log,beat,phase,startMask,mask:current.mask}:{};
+  $('lawRestore').hidden=false;
+  start(name,{edges,gain},aim,gate,true,mask)
+ }
+ $('lawRestore').onclick=()=>{
+  stop();const saved=backup;backup=null;$('lawRestore').hidden=true;
+  if(!saved?.net){preset(0);return}
+  ({net,origin,goal,cost,log,beat,phase,startMask}=saved);
+  refresh(saved.mask)
+ };
  function preset(i){
   const [name,,edges,aim,threshold]=stories[i];
   start(name,{edges,gain:.9},aim,threshold,true)
@@ -7905,7 +8095,7 @@ globalThis.installLaws=function(options,labs){
  $('lawUndo').onclick=()=>{
   stop();const previous=log.pop();if(previous)refresh(previous.from,true)
  };
- $('lawReset').onclick=()=>start(origin,net,goal,cost);
+ $('lawReset').onclick=()=>start(origin,net,goal,cost,false,startMask);
  $('lawGoals').onclick=e=>{
   const aim=e.target.dataset.goal;if(!aim||aim===goal)return;
   stop();goal=aim;refresh(current.mask,true)
@@ -8000,6 +8190,381 @@ globalThis.installLaws=function(options,labs){
  }
  const resize=new ResizeObserver(()=>{if(active)draw()});
  resize.observe(graph);resize.observe($('lawScene'));
+ return {activate,help,save,seed,replay,fullName}
+};
+
+;
+(() => {
+  'use strict';
+  const goals=['light','self','quiet'];
+  const inUnit=x=>Number.isFinite(x)&&x>=0&&x<=1;
+  const clamp=x=>Math.max(0,Math.min(1,x));
+  const total=row=>row.reduce((sum,x)=>sum+Math.abs(x),0);
+
+  function transform(row,name){
+    if(name==='eclipse')return row.map(x=>x*.05);
+    if(name==='echo'){
+      let last=0;
+      return row.map(x=>last=Math.max(-1,Math.min(1,x+.85*last)));
+    }
+    return row.slice();
+  }
+
+  // Experience changes the two readings used to pick a goal, not the network.
+  function experience({positive,negative}={},name='normal'){
+    if(!['normal','eclipse','mirror','echo'].includes(name))throw new RangeError('Unknown experience');
+    for(const row of [positive,negative]){
+      if(!Array.isArray(row)||row.length!==12)throw new RangeError('Expected two 12-beat traces');
+      for(const x of row)if(!Number.isFinite(x)||Math.abs(x)>1)throw new RangeError('Expected amplitudes in [-1,1]');
+    }
+    positive=transform(positive,name);
+    negative=name==='mirror'?positive.slice():transform(negative,name);
+    const {self}=AwarenessModel.infer({prediction:Array(12).fill(0),positive,negative});
+    const peak=Math.max(...positive.map(Math.abs)),strength=total(positive);
+    const both=strength+total(negative);
+    // Silence contains no evidence of an action-independent signal.
+    const needs=[1-peak,both?1-2*total(self)/both:0,(strength-peak)/6].map(clamp);
+    return {positive,negative,needs};
+  }
+
+  function start({edges,gain=.9,mask=1,past='eclipse'}={}){
+    const {needs}=experience(LawsModel.simulate({edges,gain,mask}),past);
+    return {mask,memory:needs,goal:null};
+  }
+
+  function step({edges,gain=.9,state,experience:name='normal',retention=.75,inertia=.06,cost=0}={}){
+    if(!Number.isInteger(state?.mask)||!Array.isArray(state.memory)||state.memory.length!==3||
+       state.goal!==null&&!goals.includes(state.goal))throw new RangeError('Invalid will state');
+    for(const v of state.memory)if(!inUnit(v))throw new RangeError('Invalid memory');
+    if(!inUnit(retention)||!inUnit(inertia))throw new RangeError('Expected retention and inertia in [0,1]');
+    const world={edges,gain,mask:state.mask};
+    const sensed=experience(LawsModel.simulate(world),name);
+    const memory=sensed.needs.map((v,i)=>retention*state.memory[i]+(1-retention)*v);
+    // Inertia favors the previous goal for this decision only. It never enters memory.
+    const priorities=memory.map((v,i)=>v+(goals[i]===state.goal?inertia:0));
+    const goal=goals[priorities.indexOf(Math.max(...priorities))];
+    const trial=LawsModel.step({...world,goal,cost});
+    return {state:{mask:trial.after.mask,memory,goal},...sensed,priorities,trial};
+  }
+  globalThis.WillModel={start,step,experience};
+})();
+
+;
+(function(){
+ 'use strict';
+ const tau=2*Math.PI,colors=['#ffc478','#61e7d7'];
+ const vertexColors=['#ffe59c','#95b5ff','#d6a1ff'];
+ const mix=([x,y],[a,b],t)=>[x+(a-x)*t,y+(b-y)*t];
+ function dot(c,x,y,r,ink){
+  c.fillStyle=ink;c.beginPath();c.arc(x,y,r,0,tau);c.fill()
+ }
+ function glow(c,x,y,r,ink){
+  const g=c.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,ink);g.addColorStop(1,ink.slice(0,7)+'00');
+  c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
+ }
+ function line(c,p,q,color,width=1){
+  c.lineWidth=width;c.strokeStyle=color;c.beginPath();c.moveTo(...p);c.lineTo(...q);c.stroke()
+ }
+ function background(w,h,d,points,cx,cy,rad){
+  const layer=document.createElement('canvas');layer.width=Math.round(w*d);layer.height=Math.round(h*d);
+  const c=layer.getContext('2d');c.scale(d,d);c.fillStyle='#060a14';c.fillRect(0,0,w,h);
+  let seed=9064;const rand=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+  for(let i=0;i<Math.min(2100,w*h/330);i++){
+   c.globalAlpha=.14+rand()*.55;dot(c,rand()*w,rand()*h,.18+rand()**4*1.15,'#d9e6ff')
+  }
+  c.globalAlpha=1;c.globalCompositeOperation='lighter';
+  const size=Math.min(rad,w*.31);
+  glow(c,cx,cy,size*1.6,'#29437c3b');
+  c.save();c.translate(cx,cy);c.scale((points[2][0]-cx)/(.866*rad),1);
+  for(let i=0;i<3;i++){
+   const col=vertexColors[i];
+   c.save();c.rotate((i-1)*tau/3);
+   for(let j=0;j<14;j++){
+    c.beginPath();c.ellipse(0,0,rad*(1.45+j*.021),rad*(.34+j*.021),.18+j*.028,0,tau);
+    c.lineWidth=.65;c.strokeStyle=col+(j===6?'45':'12');c.stroke()
+   }
+   for(let j=0;j<1300;j++){
+    const a=tau*rand(),offset=(rand()+rand()-1)*.22;
+    const x=Math.cos(a)*(1.6+offset)*rad,y=Math.sin(a)*(.47+offset)*rad;
+    c.globalAlpha=(.14+rand()**3*.62)*(Math.abs(x)>rad*.75?1:.4);
+    dot(c,.94*x-.34*y,.34*x+.94*y,.2+rand()**4*1.2,col)
+   }
+   c.globalAlpha=1;c.restore()
+  }
+  for(let i=0;i<5;i++){
+   c.beginPath();c.arc(0,0,rad*[.33,.67,1,1.03,1.13][i],0,tau);c.lineWidth=i===2?1.3:.7;
+   c.strokeStyle=i===2?'#85baff5e':'#839bee35';c.stroke()
+  }
+  for(let j=0;j<120;j++){
+   c.rotate(tau/120);line(c,[rad*1.03,0],[rad*(j%10===0?1.1:1.06),0],'#a7beff61',.9)
+  }
+  c.restore();
+  for(let i=0;i<3;i++){
+   const a=points[i],b=points[(i+1)%3],p=points[(i+2)%3],col=vertexColors[i];
+   glow(c,...a,rad*.8,col+'26');
+   const edge=c.createLinearGradient(...a,...b);edge.addColorStop(0,col);edge.addColorStop(1,vertexColors[(i+1)%3]);
+   c.globalAlpha=.65;line(c,a,b,edge,1.4);c.globalAlpha=1;
+   for(let k=1;k<9;k++)line(c,mix(a,b,k/9),mix(a,p,k/9),col+'22',.8);
+   c.setLineDash([3,5]);line(c,a,mix(b,p,.5),col+'62',.8);c.setLineDash([]);
+   glow(c,...a,22,col+'b5');glow(c,...a,9,col+'ce');dot(c,...a,3,'#ffffff')
+  }
+  c.globalCompositeOperation='source-over';
+  c.font=`600 ${w<500?12:14}px "Microsoft YaHei",sans-serif`;
+  c.textBaseline='middle';c.textAlign='center';
+  for(const [i,text] of ['争取亮度','辨认自我','抑制回声'].entries()){
+   const [x,y]=points[i],ty=y+(i===0?-19:24);
+   c.lineWidth=5;c.strokeStyle='#090e1b';c.strokeText(text,x,ty);
+   c.fillStyle=vertexColors[i];c.fillText(text,x,ty)
+  }
+  return layer
+ }
+ function scene(canvas){
+  let bg,key;
+  return function(rounds){
+   const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,devicePixelRatio||1);
+   if(!w||!h)return;
+   const stamp=[w,h,d].join('-'),small=w<500;
+   const top=Math.max(85,h*.184),bottom=Math.max(111,h*.234);
+   const rad=Math.max(50,Math.min((h-top-bottom)/1.5,w*.34));
+   const half=Math.min(w*.33,rad*1.35),cx=w/2,cy=(top+h-bottom)/2+rad*.25;
+   const points=[[cx,cy-rad],[cx-half,cy+rad*.5],[cx+half,cy+rad*.5]];
+   if(stamp!==key){
+    key=stamp;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+    bg=background(w,h,d,points,cx,cy,rad)
+   }
+   const c=canvas.getContext('2d');
+   c.setTransform(d,0,0,d,0,0);c.drawImage(bg,0,0,w,h);
+   function place(weights){
+    const sum=weights.reduce((a,b)=>a+b,0);
+    if(!sum)return [cx,cy];
+    return [0,1].map(axis=>weights.reduce((v,p,i)=>v+points[i][axis]*(p/sum),0))
+   }
+   const coords=[0,1].map(i=>rounds.map(round=>place(round.results[i].priorities)));
+   const tips=coords.map(path=>path.at(-1));
+   const distance=Math.hypot(tips[0][0]-tips[1][0],tips[0][1]-tips[1][1]);
+   for(let i=0;i<2;i++){
+    const col=colors[i],path=coords[i],tip=tips[i],goal=rounds.at(-1).results[i].state.goal;
+    const focus=points[['light','self','quiet'].indexOf(goal)];
+    c.save();c.globalCompositeOperation='lighter';
+    c.globalAlpha=.48;line(c,tip,focus,col,2.4);
+    for(let k=1;k<path.length;k++){
+     c.globalAlpha=.15+.75*(k/path.length);
+     line(c,path[k-1],path[k],col,1.7);dot(c,...path[k-1],2.5,col)
+    }
+    c.restore()
+   }
+   const radius=small?10:12;
+   // Overlapping decisions share a two-tone marker. The plotted positions stay exact.
+   if(distance<1){
+    const [x,y]=tips[0];
+    glow(c,x,y,42,'#defaffac');dot(c,x,y,radius+7,'#081526');
+    for(let i=0;i<2;i++){
+     c.beginPath();c.arc(x,y,radius+6,i*Math.PI,Math.PI*(i+1));c.strokeStyle=colors[i];c.lineWidth=2;c.stroke()
+    }
+    c.font='600 12px "Microsoft YaHei",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText('甲乙',x,y);
+    return
+   }
+   for(let i=0;i<2;i++){
+    const [x,y]=tips[i],col=colors[i];
+    const dx=distance<radius*3?(i===0?-1:1)*(radius+6):0;
+    glow(c,x,y,40,col+'99');dot(c,x,y,3,'#fff');
+    if(dx)line(c,[x,y],[x+dx,y],col);
+    dot(c,x+dx,y,radius+1,col);dot(c,x+dx,y,radius-1,'#081122');
+    c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;c.font=`600 ${radius+1}px "Microsoft YaHei",sans-serif`;
+    c.fillText(i?'乙':'甲',x+dx,y)
+   }
+  }
+ }
+ globalThis.WillView={scene}
+})();
+
+;
+globalThis.installWill=function(options,laws){
+ 'use strict';
+ const {icon,open,close,downloadCSV,names,palette,badge}=options;
+ const M=WillModel,$=id=>document.getElementById(id),paint=WillView.scene($('willScene'));
+ const actors=['甲','乙'],goals=['light','self','quiet'],namesOf={light:'争取亮度',self:'辨认自我',quiet:'抑制回声'};
+ const env={normal:'平常',eclipse:'日蚀',mirror:'回放',echo:'余响'};
+ const stories=[
+  ['同一刻，两种选择','相同的信号，日蚀和余响两段过去。交换过去，再看选择是否也随之互换。','eclipse','echo','normal',75,6],
+  ['失忆之后','两段旧经历都被抹去。逐渐提高记忆保留率，找到选择开始分岔的位置。','eclipse','echo','normal',0,6],
+  ['镜中留下的疑问','甲曾在反相发射后仍看到原样回放。它还会试着辨认自己吗？','mirror','normal','normal',75,6],
+  ['不肯改变的世界','双方都格外坚持上一轮的决定。推演几轮，再把坚持原目标降到零。','eclipse','echo','normal',75,85]
+ ];
+ const cap=24,points=v=>(100*v).toFixed(1),val=v=>Number(v.toFixed(4)).toString();
+ let seed,source,pasts,first,rounds=[],config,timer,active=false;
+ const current=()=>rounds.at(-1);
+ const objective=r=>namesOf[r.state.goal];
+ const startOf=i=>i===0?first:rounds[i-1].results.map(r=>r.state);
+ const hasSameInput=pair=>['positive','negative'].every(k=>pair[0][k].every((x,i)=>x===pair[1][k][i]));
+ function change({trial:t}){
+  if(!t.accepted)return t.improvement>1e-10?'未过门槛，保留原法则':'沿用原法则';
+  const on=t.after.mask&t.bit;
+  if(t.bit===1)return on?'把均分改为复制':'把复制改为均分';
+  if(t.bit===2)return on?'抹去相位正负':'恢复相位正负';
+  return on?'让星点只响应一次':'允许星点反复响应'
+ }
+ function stop(){
+  clearInterval(timer);timer=null;$('willAuto').textContent='自动推演';$('willAuto').setAttribute('aria-pressed','false')
+ }
+ function draw(){
+  if(!active||!rounds.length)return;
+  paint(rounds)
+ }
+ function render(){
+  const {results}=current(),[a,b]=results,same=hasSameInput(results);
+  const limit=rounds.length===cap;
+  if(limit)stop();
+  $('willBack').disabled=rounds.length===1;
+  $('willNext').disabled=limit;$('willAuto').disabled=limit;
+  $('willRound').textContent=`第 ${rounds.length} 轮`;
+  $('willCaption').textContent=limit?'已完成 24 轮 · 可回看记录':`甲 · ${objective(a)}　乙 · ${objective(b)}`;
+  $('willScene').setAttribute('aria-label',`第 ${rounds.length} 轮。甲选择${objective(a)}，乙选择${objective(b)}。圆点靠近优先级更高的目标。`);
+  $('willSource').textContent=source+' · '+laws.fullName(seed.mask);
+  $('willSource').title=`起点为 ${laws.fullName(seed.mask)}，每跳保留 ${Math.round(seed.gain*100)}%，改写门槛 ${seed.cost} 分`;
+  $('willPastA').value=pasts[0];$('willPastB').value=pasts[1];
+  $('willSwap').disabled=pasts[0]===pasts[1];
+  for(const b of $('willEnv').children)b.setAttribute('aria-pressed',b.dataset.env===config.experience);
+  $('willKeep').value=Math.round(config.retention*100);$('willKeepVal').textContent=$('willKeep').value+'%';
+  $('willBias').value=Math.round(config.inertia*100);$('willBiasVal').textContent='+'+$('willBias').value+' 分';
+  const max=Math.max(1,...results.flatMap(r=>r.priorities));
+  $('willTable').tBodies[0].innerHTML=results.map((r,i)=>`<tr class="will${i}">
+   <th scope="row"><b>${actors[i]}</b> ${objective(r)}</th>
+   ${r.priorities.map((v,k)=>`<td class="${r.state.goal===goals[k]?'picked':''}"><span>${points(v)}</span><div><i style="width:${v*100/max}%"></i></div></td>`).join('')}
+   </tr>`).join('');
+  $('willSame').textContent=same?'正反两次，双方读数均相同':'同一环境，双方读数已有差异';
+  const agree=a.state.goal===b.state.goal,oneLaw=a.state.mask===b.state.mask;
+  let finding=agree?'双方都选择了'+objective(a):same?'读数相同，选择却不同':'两条不同的路';
+  if(agree&&rounds.length>1&&startOf(rounds.length-1)[0].goal!==startOf(rounds.length-1)[1].goal)finding='两种意愿重新汇合';
+  if(!agree&&oneLaw)finding='意愿不同，法则仍然相同';
+  const history=rounds.length===1?(config.retention===0?'旧经历的权重为零。':`甲曾经历${env[pasts[0]]}，乙曾经历${env[pasts[1]]}。`):'';
+  const text=change(a)===change(b)?`双方都${change(a)}。`:`甲${change(a)}，乙${change(b)}。`;
+  $('willFinding').textContent=finding;
+  $('willReason').textContent=history+text+(limit?'本次推演结束。':oneLaw?'':'下一轮将按各自的新法则接收信号。');
+  draw()
+ }
+ // Inputs rerun only the displayed round. Earlier states are never inferred from a later choice.
+ function compute(append=false){
+  if(append&&rounds.length===cap)return;
+  const i=append?rounds.length:rounds.length-1;
+  const results=startOf(i).map(state=>M.step({...seed,state,...config}));
+  rounds[i]={config:{...config},results};render()
+ }
+ function restart(){
+  stop();first=pasts.map(past=>M.start({...seed,past}));rounds=[];compute(true)
+ }
+ function preset(i){
+  const [,,a,b,experience,keep,bias]=stories[i];
+  seed=laws.seed();source='默认';pasts=[a,b];config={experience,retention:keep/100,inertia:bias/100};restart()
+ }
+ function replay(i){
+  stop();const r=current().results[i];
+  laws.replay(seed,r.trial.before.mask,r.state.goal,`意志${actors[i]} · 第 ${rounds.length} 轮`);
+  location.hash='laws'
+ }
+ $('willReplayA').onclick=()=>replay(0);
+ $('willReplayB').onclick=()=>replay(1);
+ $('willReset').onclick=()=>preset(0);
+ $('willLoad').title='复制 08 当前的连线、保留率、法则和门槛，重新开始';
+ $('willLoad').onclick=()=>{seed=laws.seed(true);source='08';restart()};
+ $('willSwap').onclick=()=>{pasts.reverse();restart()};
+ ['willPastA','willPastB'].forEach((key,i)=>{
+  $(key).replaceChildren(...Object.entries(env).map(([v,name])=>new Option(name,v)));
+  $(key).onchange=e=>{pasts[i]=e.target.value;restart()}
+ });
+ $('willEnv').onclick=e=>{
+  if(!e.target.dataset.env)return;stop();config.experience=e.target.dataset.env;compute()
+ };
+ $('willKeep').oninput=e=>{stop();config.retention=+e.target.value/100;compute()};
+ $('willBias').oninput=e=>{stop();config.inertia=+e.target.value/100;compute()};
+ $('willNext').onclick=()=>{stop();compute(true)};
+ $('willBack').onclick=()=>{
+  stop();if(rounds.length<2)return;
+  rounds.pop();config={...current().config};render()
+ };
+ $('willAuto').onclick=()=>{
+  if(timer){stop();return}
+  $('willAuto').textContent='暂停推演';$('willAuto').setAttribute('aria-pressed','true');
+  timer=setInterval(()=>{if(!document.hidden&&!$('dialog').open)compute(true)},1300);
+  compute(true)
+ };
+ function zoom(){
+  const full=document.body.classList.toggle('willFull');
+  $('willZoom').setAttribute('aria-label',full?'退出放大':'放大选择轨迹');
+  $('willZoom').innerHTML=icon(full?'shrink':'expand')
+ }
+ $('willZoom').onclick=zoom;
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('dialog').open&&document.body.classList.contains('willFull'))zoom()
+ });
+ $('willCases').onclick=()=>{
+  stop();
+  open('意志 · 思想实验','star','<div class="qStories" id="willStories">'+stories.map(([name,desc],i)=>`<button data-case="${i}"><b>0${i+1}</b><span>${name}<small>${desc}</small></span>${icon('right')}</button>`).join('')+'</div><p class="fine">选择场景会从默认法则重新开始，清空本页推演记录。</p>');
+  $('willStories').onclick=e=>{const b=e.target.closest('button');if(b){close();preset(+b.dataset.case)}}
+ };
+
+ function math(){
+  return `<h3>读数怎样变成选择？</h3>
+   <p>沿用 08 的网络，从 A0 正反各发一次脉冲，记录 B0 的十二拍。日蚀只留下 5% 的振幅。回放让两次测量收到同一段正相信号。余响将上一拍输出的 85% 叠入下一拍，限在 −1 到 +1。平常则直接使用原读数。</p>
+   <p>缺光程度取 1 减去正相振幅绝对值的峰值。辨认需求取 1 减去正反读数逐拍之差的绝对值总和与两次读数绝对值总和的比值。完全无光时，辨认需求设为零。回声负担取正相振幅绝对值之和减去峰值，再除以 6，最高为 1。</p>
+   <div class="dMath">新记忆 = 保留率 × 旧记忆 + (1 − 保留率) × 本轮需求<br>优先级 = 100 × 新记忆 + 坚持加分</div>
+   <p>加分仅给上一轮选择的目标，不写回记忆，第一轮没有加分。最高分胜出，同分依次优先亮度、辨认、抑制回声。比较时使用未舍入的值。</p>`
+ }
+ $('willProof').onclick=()=>{
+  stop();
+  const previous=startOf(rounds.length-1);
+  const rows=current().results.map((r,i)=>{
+   const old=previous[i],k=goals.indexOf(r.state.goal),bonus=old.goal===r.state.goal?config.inertia:0;
+   return `<h3>${actors[i]} · ${objective(r)}</h3>
+    <p>旧记忆 ${old.memory.map(points).join(' / ')}　　本轮需求 ${r.needs.map(points).join(' / ')}</p>
+    <div class="dMath">${points(old.memory[k])} × ${val(config.retention)} + ${points(r.needs[k])} × ${val(1-config.retention)} + ${points(bonus)} ≈ ${points(r.priorities[k])} 分</div>
+    <p>选择前　${laws.fullName(old.mask)}<br>选择后　${laws.fullName(r.state.mask)}<br>当前法则 ${val(r.trial.before.score)} 分，最佳候选 ${val(r.trial.before.score+r.trial.improvement)} 分，须提高超过 ${seed.cost} 分。</p>`
+  }).join('');
+  open('本轮判断依据','will','<p class="fine">三项依次为争取亮度、辨认自我、抑制回声。记忆与需求按百分制显示。下方的法则得分由 08 单独计算。</p>'+rows+math(),605)
+ };
+ $('willLog').onclick=()=>{
+  stop();
+  const rows=rounds.map((entry,i)=>`<tr><td>${i+1}</td><td>${env[entry.config.experience]}</td>`+entry.results.map((r,k)=>`<td class="will${k}"><b>${objective(r)}</b><small>${change(r)}</small></td>`).join('')+'</tr>').join('');
+  open('意志 · 逐轮记录','chart',`<p>两者起点均为${laws.fullName(seed.mask)}，改写门槛 ${seed.cost} 分。甲的初始经历为${env[pasts[0]]}，乙为${env[pasts[1]]}。</p>
+   <table id="willHistory"><thead><tr><th>轮</th><th>环境</th><th>甲</th><th>乙</th></tr></thead><tbody>${rows}</tbody></table>`,575)
+ };
+ $('willTeam').onclick=()=>{
+  stop();
+  const [a,b]=current().results;
+  const rows=[
+   ['共同条件',hasSameInput([a,b])?'这轮十二拍的正反读数逐项相同。若选择仍然不同，要检查记忆和上一轮目标。':'两者面对相同环境，但法则可能不同。先比较各自的接收振幅。'],
+   ['反例','回到第一轮，把记忆保留调至零。如果两个起点相同的世界仍选择不同，就要重新检查模型。'],
+   ['先前经历',`本轮旧记忆权重 ${points(config.retention)}%，新证据权重 ${points(1-config.retention)}%。这是设定的比重。`],
+   ['执行',`甲${change(a)}，乙${change(b)}。提出一个目标，并不保证能找到满足门槛的新规则。`],
+   ['意志的边界','这两个世界能选择目标。谁规定了它们只能渴望亮度、自我辨认和安静？']
+  ];
+  open('五位研究者 · 意志','group',rows.map(([title,text],i)=>`<div class="iReview" style="--tone:${palette[i]}">${badge(i)}<div><b>${names[i]} · ${title}</b><p>${text}</p></div></div>`).join(''),535)
+ };
+ function help(){
+  stop();
+  open('意志维度 · 同源实验','will',`<div class="noticebox">先看第一轮。点「⇄」交换过去，再把记忆保留调到零。观察选择能否互换，又能否重合。</div>
+   <h3>三个方向</h3><p>每个圆点代表一个世界。它越靠近一个顶点，对应目标所占的比重越高。重合时显示「甲乙」。连线留下每轮的选择轨迹。点下一轮，看看选择怎样改变将来的读数。</p>
+   <p>两个世界使用同一张关系网，以各自的过去建立初始记忆。它们把选出的目标交给 08，在原网络上试改一条法则。环境只改变感受到的光，不会改动 08 的评分方法。新法则从下一轮开始影响感觉。</p>
+   ${math()}
+   <h3>复演与重算</h3><p>切换过去或读入 08 会重新开始。改变环境和滑块只重算当前轮。退回上一轮会撤销末轮，最多推演 ${cap} 轮。切换维度保留进度，刷新会重置。点甲或乙的选择可在 08 复演，点「还原原实验」可取回之前的法则实验。</p>
+   <p class="fine">这里模拟从经历中形成偏好的机制。三个候选目标和判断方法仍由程序设定，无法据此证明自由意志。</p>`,580)
+ }
+ function save(){
+  const rows=[['轮','世界','初始经历','本轮环境','记忆保留','坚持加分设定','上一目标','旧记忆亮度','旧记忆辨认','旧记忆安静','缺光','难辨','余响','亮度分','辨认分','抑制回声分','选择','原法则','新法则','门槛','每跳保留率','本轮正相十二拍','本轮反相十二拍','连线与符号']];
+  const links=seed.edges.map(([a,b,s])=>[a,b,s].join(' ')).join(' | ');
+  rounds.forEach(({results,config:cfg},i)=>{
+   const prev=startOf(i);
+   results.forEach((r,j)=>rows.push([i+1,actors[j],env[pasts[j]],env[cfg.experience],cfg.retention,cfg.inertia*100,namesOf[prev[j].goal]||'',...prev[j].memory,...r.needs,...r.priorities.map(x=>x*100),objective(r),laws.fullName(prev[j].mask),laws.fullName(r.state.mask),seed.cost,seed.gain,JSON.stringify(r.positive),JSON.stringify(r.negative),links]))
+  });
+  downloadCSV('Genesis-Will.csv',rows)
+ }
+ function activate(on){
+  active=on;$('willLab').hidden=!on;
+  if(!on){stop();if(document.body.classList.contains('willFull'))zoom();return}
+  if(!rounds.length)preset(0);else draw()
+ }
+ new ResizeObserver(draw).observe($('willScene'));
  return {activate,help,save}
 };
 
@@ -8010,6 +8575,7 @@ const $=id=>document.getElementById(id);
 const paths={
  catalog:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/>',
  laws:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v5l-9 5v-5l9-5"/>',
+ will:'<circle cx="12" cy="12" r="9.5"/><path d="m16.5 6-2.9 7.6L7 18l3.2-7.8z"/><circle cx="12" cy="12" r=".6"/>',
  relation:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7.5-4.5M8 13l7.5 4.5M18 8v8"/>',
  paths:'<path d="M2 12c5 0 5-8 10-8s5 8 10 8M2 12c5 0 5 8 10 8s5-8 10-8M2 12h7m6 0h7"/><circle cx="12" cy="12" r="3"/>',
  memory:'<path d="M3 12a9 9 0 1 1 13 8M6 19a9 9 0 0 1-2-3M7 12a5 5 0 1 1 5 5H9m3 4h-2M12 12a1 1 0 0 1 1-1" stroke-linecap="round"/>',

@@ -1,0 +1,94 @@
+body[data-realm=meaning]{--accent:#cfb3ff;--shade:#302547}
+#meaningLab h2 .ico{color:var(--accent)}
+#meaningScope{isolation:isolate;padding:0;background:#070b16}
+#meaningScene{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;touch-action:pan-y}
+#meaningScene:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.meaningFull{overflow:hidden}
+.meaningFull #meaningScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#meaningCases{font-size:13px;padding:0 10px;height:34px;gap:6px;border-radius:9px;color:#e3dff9}
+#meaningCases .ico{width:16px;color:var(--accent)}
+#meaningLegend{position:absolute;top:calc(var(--pad) + 42px);left:var(--pad);pointer-events:none;z-index:2;display:flex;align-items:center;gap:18px;color:#acbdd5;font-size:13px}
+#meaningLegend span:not(:first-child){display:flex;align-items:center;gap:7px}
+#meaningLegend span:nth-child(2){color:#d1b6ff}
+#meaningLegend span:nth-child(3){color:#70eaf0}
+#meaningLegend span:nth-child(2)::before,#meaningLegend span:nth-child(3)::before{content:"";width:20px;border-top:2px solid}
+#meaningLegend span:nth-child(3)::before{border-top-style:dashed}
+#meaningLegend b{font:600 16px var(--mono)}
+#meaningBar{padding:5px 9px;bottom:clamp(12px,1.8vh,24px);gap:7px}
+#meaningHorizon{font-size:14px;color:#edf0ff;min-width:84px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+#meaningJump,#meaningCommit{border-radius:8px;font-size:13px;background:var(--accent);color:#211733;font-weight:600;padding:8px 14px}
+#meaningJump{min-width:100px}
+#meaningJump:hover,#meaningCommit:hover{filter:brightness(1.1)}
+#meaningRules,#meaningScores,#meaningReport{justify-content:space-between;gap:8px}
+.meaningRow{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#adbed5;font-size:13px}
+#meaningOrigin{border-bottom:1px solid var(--line);padding-bottom:10px}
+#meaningOrigin,#meaningTurn,#meaningNote{font-size:12px}
+#meaningRules .meaningRow :is(b,label){font-size:14px;color:#dbe4f7;font-weight:500}
+#meaningLoad,#meaningShare{color:var(--accent)}
+#meaningActors{margin:10px 0 8px;padding:3px;border-radius:10px;border:1px solid #263247;background:#0a101a}
+#meaningActors button{flex:1;padding:8px 4px}
+#meaningActors [aria-pressed=true]{color:var(--accent);background:var(--shade);box-shadow:inset 0 0 0 1px #caaaff4c}
+#meaningProposal,#meaningReason{color:#c0cce1;font-size:13px;line-height:1.65}
+#meaningProposal{min-height:3.3em}
+#meaningWeight{accent-color:var(--accent);margin:12px 0 3px}
+#meaningPresets button{font-size:12px;padding:5px 8px;border-radius:6px;color:#acbcd6}
+#meaningPresets button:hover,#meaningPresets button[aria-pressed=true]{color:var(--accent);background:var(--shade)}
+#meaningFinding{font-size:17px}
+#meaningReason{margin-top:6px}
+#meaningTable td{font-size:15px}
+#meaningTable tbody th{color:#dfe8ff;font-size:14px}
+#meaningTable td:last-child{font-weight:bold}
+:is(#meaningLab,#meaningHistory) .gain{color:#76e7bf}
+:is(#meaningLab,#meaningHistory) .loss{color:#ff9f97}
+:is(#meaningLab,#meaningHistory) .even{color:#d2dbec}
+#meaningHistory{margin:14px 0}
+#meaningHistory :is(th,td){text-align:left;font-size:13px;line-height:1.4;white-space:normal;padding:7px 4px}
+#meaningHistory td{font-family:inherit}
+#meaningHistory small{display:block;color:#9eadc2}
+#meaningHistory button{color:#d5baff;padding:6px}
+#meaningHistory [aria-current]{background:#9268bf29}
+@media(min-width:941px) and (max-height:815px){
+ #meaningRules,#meaningReport,#meaningScores{padding-top:13px;padding-bottom:13px;gap:5px}
+ #meaningOrigin{padding-bottom:5px}
+ #meaningTable :is(td,th){padding:8px 6px}
+}
+@media(max-width:940px){
+ #meaningLab{grid-template-rows:clamp(400px,60vw,500px) 366px 260px}
+ #meaningScope,#meaningScores{grid-column:1/-1}
+ #meaningRules{grid-row:2;grid-column:1}
+ #meaningReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+}
+@media(max-width:765px){
+ #meaningLab{grid-template-rows:clamp(368px,88vw,470px) 354px 230px 226px}
+ #meaningReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #meaningRules,#meaningScores,#meaningReport{padding-left:12px;padding-right:12px}
+ #meaningCases{font-size:12px;height:30px;padding:0 7px}
+ #meaningLegend{font-size:12px;gap:12px;top:57px}
+ #meaningLegend b{font-size:14px}
+ #meaningHistory :is(th,td){font-size:12px}
+}
+@media(max-width:460px){
+ #meaningCases .ico{display:none}
+ #meaningLegend span:first-child{display:none}
+ #meaningLegend span:not(:first-child){gap:4px}
+ #meaningLegend span:not(:first-child)::before{width:13px}
+ #meaningBar{padding:5px;gap:4px}
+ #meaningBar .sq{width:27px}
+ #meaningHorizon{font-size:13px;min-width:76px}
+ #meaningJump{font-size:12px;min-width:86px;padding:8px 7px}
+ #meaningTable :is(td,th){padding:9px 3px;font-size:11px}
+ #meaningTable tbody th,#meaningTable td{font-size:12px}
+ #meaningNote,#meaningOrigin .smallbtn,#meaningScores .smallbtn,#meaningTeam{font-size:12px}
+ #meaningHistory :is(th,td){font-size:11px;padding:6px 2px}
+ #meaningHistory button{padding:4px 2px}
+}
+@media(max-width:355px){
+ #meaningScope .sceneHeading{left:10px}
+ #meaningScope .sceneTools{right:10px}
+ #meaningScope h2{font-size:15px;gap:4px}
+ #meaningLegend{gap:8px;left:10px;font-size:11px}
+ #meaningLegend b{font-size:12px}
+ #meaningNote,#meaningScores .smallbtn{font-size:11px}
+ #meaningReport h2{font-size:15px;gap:4px}
+ #meaningRules .meaningRow :is(b,label){font-size:13px}
+}

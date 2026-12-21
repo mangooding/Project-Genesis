@@ -102,10 +102,10 @@ body[data-realm=will]{--accent:#71e4dc;--shade:#143538}
 @media(max-width:720px){
  :root{--bar:144px}
  .mainbar{padding-bottom:81px}
- #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:minmax(34px,.83fr) repeat(6,minmax(0,1fr));gap:2px}
- #realms button,body[data-realm=gravity] #realms button{font-size:clamp(10px,3vw,12px);padding:0}
- #realms #dimensions{grid-row:span 2;white-space:normal;height:100%;line-height:1.6}
- #realms #dimensions span{max-width:2.1em}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+ #realms button,body[data-realm=gravity] #realms button{font-size:clamp(9px,2.95vw,12px);padding:0}
+ #realms #dimensions{grid-row:auto;white-space:nowrap;height:29px;padding:0}
+ #realms #dimensions span{max-width:none}
 }
 @media(max-width:460px){
  #willCases .ico{display:none}

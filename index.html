@@ -1673,10 +1673,10 @@ body[data-realm=will]{--accent:#71e4dc;--shade:#143538}
 @media(max-width:720px){
  :root{--bar:144px}
  .mainbar{padding-bottom:81px}
- #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:minmax(34px,.83fr) repeat(6,minmax(0,1fr));gap:2px}
- #realms button,body[data-realm=gravity] #realms button{font-size:clamp(10px,3vw,12px);padding:0}
- #realms #dimensions{grid-row:span 2;white-space:normal;height:100%;line-height:1.6}
- #realms #dimensions span{max-width:2.1em}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+ #realms button,body[data-realm=gravity] #realms button{font-size:clamp(9px,2.95vw,12px);padding:0}
+ #realms #dimensions{grid-row:auto;white-space:nowrap;height:29px;padding:0}
+ #realms #dimensions span{max-width:none}
 }
 @media(max-width:460px){
  #willCases .ico{display:none}
@@ -1693,6 +1693,101 @@ body[data-realm=will]{--accent:#71e4dc;--shade:#143538}
  #willRules .knob{gap:5px}
  #willNote,#willNote button{font-size:11px}
  #lawReport .lawRow{gap:2px}
+}
+
+body[data-realm=meaning]{--accent:#cfb3ff;--shade:#302547}
+#meaningLab h2 .ico{color:var(--accent)}
+#meaningScope{isolation:isolate;padding:0;background:#070b16}
+#meaningScene{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;touch-action:pan-y}
+#meaningScene:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.meaningFull{overflow:hidden}
+.meaningFull #meaningScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#meaningCases{font-size:13px;padding:0 10px;height:34px;gap:6px;border-radius:9px;color:#e3dff9}
+#meaningCases .ico{width:16px;color:var(--accent)}
+#meaningLegend{position:absolute;top:calc(var(--pad) + 42px);left:var(--pad);pointer-events:none;z-index:2;display:flex;align-items:center;gap:18px;color:#acbdd5;font-size:13px}
+#meaningLegend span:not(:first-child){display:flex;align-items:center;gap:7px}
+#meaningLegend span:nth-child(2){color:#d1b6ff}
+#meaningLegend span:nth-child(3){color:#70eaf0}
+#meaningLegend span:nth-child(2)::before,#meaningLegend span:nth-child(3)::before{content:"";width:20px;border-top:2px solid}
+#meaningLegend span:nth-child(3)::before{border-top-style:dashed}
+#meaningLegend b{font:600 16px var(--mono)}
+#meaningBar{padding:5px 9px;bottom:clamp(12px,1.8vh,24px);gap:7px}
+#meaningHorizon{font-size:14px;color:#edf0ff;min-width:84px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+#meaningJump,#meaningCommit{border-radius:8px;font-size:13px;background:var(--accent);color:#211733;font-weight:600;padding:8px 14px}
+#meaningJump{min-width:100px}
+#meaningJump:hover,#meaningCommit:hover{filter:brightness(1.1)}
+#meaningRules,#meaningScores,#meaningReport{justify-content:space-between;gap:8px}
+.meaningRow{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#adbed5;font-size:13px}
+#meaningOrigin{border-bottom:1px solid var(--line);padding-bottom:10px}
+#meaningOrigin,#meaningTurn,#meaningNote{font-size:12px}
+#meaningRules .meaningRow :is(b,label){font-size:14px;color:#dbe4f7;font-weight:500}
+#meaningLoad,#meaningShare{color:var(--accent)}
+#meaningActors{margin:10px 0 8px;padding:3px;border-radius:10px;border:1px solid #263247;background:#0a101a}
+#meaningActors button{flex:1;padding:8px 4px}
+#meaningActors [aria-pressed=true]{color:var(--accent);background:var(--shade);box-shadow:inset 0 0 0 1px #caaaff4c}
+#meaningProposal,#meaningReason{color:#c0cce1;font-size:13px;line-height:1.65}
+#meaningProposal{min-height:3.3em}
+#meaningWeight{accent-color:var(--accent);margin:12px 0 3px}
+#meaningPresets button{font-size:12px;padding:5px 8px;border-radius:6px;color:#acbcd6}
+#meaningPresets button:hover,#meaningPresets button[aria-pressed=true]{color:var(--accent);background:var(--shade)}
+#meaningFinding{font-size:17px}
+#meaningReason{margin-top:6px}
+#meaningTable td{font-size:15px}
+#meaningTable tbody th{color:#dfe8ff;font-size:14px}
+#meaningTable td:last-child{font-weight:bold}
+:is(#meaningLab,#meaningHistory) .gain{color:#76e7bf}
+:is(#meaningLab,#meaningHistory) .loss{color:#ff9f97}
+:is(#meaningLab,#meaningHistory) .even{color:#d2dbec}
+#meaningHistory{margin:14px 0}
+#meaningHistory :is(th,td){text-align:left;font-size:13px;line-height:1.4;white-space:normal;padding:7px 4px}
+#meaningHistory td{font-family:inherit}
+#meaningHistory small{display:block;color:#9eadc2}
+#meaningHistory button{color:#d5baff;padding:6px}
+#meaningHistory [aria-current]{background:#9268bf29}
+@media(min-width:941px) and (max-height:815px){
+ #meaningRules,#meaningReport,#meaningScores{padding-top:13px;padding-bottom:13px;gap:5px}
+ #meaningOrigin{padding-bottom:5px}
+ #meaningTable :is(td,th){padding:8px 6px}
+}
+@media(max-width:940px){
+ #meaningLab{grid-template-rows:clamp(400px,60vw,500px) 366px 260px}
+ #meaningScope,#meaningScores{grid-column:1/-1}
+ #meaningRules{grid-row:2;grid-column:1}
+ #meaningReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+}
+@media(max-width:765px){
+ #meaningLab{grid-template-rows:clamp(368px,88vw,470px) 354px 230px 226px}
+ #meaningReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #meaningRules,#meaningScores,#meaningReport{padding-left:12px;padding-right:12px}
+ #meaningCases{font-size:12px;height:30px;padding:0 7px}
+ #meaningLegend{font-size:12px;gap:12px;top:57px}
+ #meaningLegend b{font-size:14px}
+ #meaningHistory :is(th,td){font-size:12px}
+}
+@media(max-width:460px){
+ #meaningCases .ico{display:none}
+ #meaningLegend span:first-child{display:none}
+ #meaningLegend span:not(:first-child){gap:4px}
+ #meaningLegend span:not(:first-child)::before{width:13px}
+ #meaningBar{padding:5px;gap:4px}
+ #meaningBar .sq{width:27px}
+ #meaningHorizon{font-size:13px;min-width:76px}
+ #meaningJump{font-size:12px;min-width:86px;padding:8px 7px}
+ #meaningTable :is(td,th){padding:9px 3px;font-size:11px}
+ #meaningTable tbody th,#meaningTable td{font-size:12px}
+ #meaningNote,#meaningOrigin .smallbtn,#meaningScores .smallbtn,#meaningTeam{font-size:12px}
+ #meaningHistory :is(th,td){font-size:11px;padding:6px 2px}
+ #meaningHistory button{padding:4px 2px}
+}
+@media(max-width:355px){
+ #meaningScope .sceneHeading{left:10px}
+ #meaningScope .sceneTools{right:10px}
+ #meaningScope h2{font-size:15px;gap:4px}
+ #meaningLegend{gap:8px;left:10px;font-size:11px}
+ #meaningLegend b{font-size:12px}
+ #meaningNote,#meaningScores .smallbtn{font-size:11px}
+ #meaningReport h2{font-size:15px;gap:4px}
+ #meaningRules .meaningRow :is(b,label){font-size:13px}
 }
 </style>
 </head>
@@ -1713,6 +1808,7 @@ body[data-realm=will]{--accent:#71e4dc;--shade:#143538}
   <button data-realm="awareness"><i data-i="eye"></i>意识</button>
   <button data-realm="laws"><i data-i="laws"></i>法则</button>
   <button data-realm="will"><i data-i="will"></i>意志</button>
+  <button data-realm="meaning"><i data-i="meaning"></i>意义</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -2143,6 +2239,55 @@ body[data-realm=will]{--accent:#71e4dc;--shade:#143538}
   <div class="willRow" id="willApply"><span>在 08 复演</span><button class="compareBtn" id="willReplayA">甲的选择</button><button class="compareBtn" id="willReplayB">乙的选择</button></div>
  </section>
 </main>
+<main id="meaningLab" hidden>
+ <section class="panel" id="meaningScope">
+  <div class="sceneHeading"><h2><i data-i="meaning"></i>一念，两条未来</h2></div>
+  <div class="sceneTools">
+   <button id="meaningCases"><i data-i="star"></i>思想实验</button>
+   <button id="meaningZoom" class="sq" aria-label="放大两条未来"><i data-i="expand"></i></button>
+  </div>
+  <div id="meaningLegend">
+   <span>加权均分</span><span>采纳 <b id="meaningTaken"></b></span><span>跳过 <b id="meaningSkipped"></b></span>
+   <span>净差 <b id="meaningNet"></b></span>
+  </div>
+  <canvas id="meaningScene" role="slider" tabindex="0" aria-label="从第一轮看到第几轮" aria-valuemin="1" aria-valuemax="12"></canvas>
+  <div id="meaningBar" class="playbar">
+   <button id="meaningBack" class="sq" aria-label="少看一轮"><i data-i="prev"></i></button>
+   <span id="meaningHorizon"></span>
+   <button id="meaningNext" class="sq" aria-label="多看一轮"><i data-i="step"></i></button>
+   <span class="sep"></span><button id="meaningJump"></button>
+  </div>
+ </section>
+ <section class="panel" id="meaningRules">
+  <div class="heading"><h2><i data-i="tune"></i>衡量这次选择</h2><button class="smallbtn" id="meaningReset">恢复初始</button></div>
+  <div class="meaningRow" id="meaningOrigin"><span id="meaningSource"></span><button id="meaningLoad" class="smallbtn">读入 09 意志</button></div>
+  <div>
+   <div class="meaningRow"><b>谁来改写法则？</b><span id="meaningTurn"></span></div>
+   <div id="meaningActors" class="segments" role="group" aria-label="先由谁来改写法则">
+    <button data-actor="0"></button><button data-actor="1"></button>
+   </div>
+   <p id="meaningProposal"></p>
+  </div>
+  <div>
+   <div class="meaningRow"><label for="meaningWeight">谁的目标更重要？</label><output for="meaningWeight" id="meaningShare"></output></div>
+   <input id="meaningWeight" type="range" min="0" max="100" value="50" aria-label="乙的权重">
+   <div class="meaningRow" id="meaningPresets"><button data-weight="0">只看甲</button><button data-weight="50">同等看重</button><button data-weight="100">只看乙</button></div>
+  </div>
+ </section>
+ <section class="panel" id="meaningScores">
+  <div class="heading"><h2><i data-i="chart"></i>谁从中受益？</h2><button id="meaningDetails" class="smallbtn">逐轮对照<i data-i="right"></i></button></div>
+  <table id="meaningTable" aria-label="按各自最初的目标计算两条未来的平均得分"><thead><tr><th>最初的目标</th><th>采纳均分</th><th>跳过均分</th><th>得失</th></tr></thead><tbody></tbody></table>
+  <div class="meaningRow"><span id="meaningNote"></span><button class="smallbtn" id="meaningProof">查看推导<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="meaningReport">
+  <div class="heading"><h2><i data-i="branch"></i>这次改写值得吗？</h2><button class="smallbtn" id="meaningTeam">研究团队<i data-i="right"></i></button></div>
+  <div aria-live="polite">
+   <strong id="meaningFinding"></strong>
+   <p id="meaningReason"></p>
+  </div>
+  <div class="meaningRow"><button class="smallbtn" id="meaningUndo">撤销上次决定</button><button id="meaningCommit"></button></div>
+ </section>
+</main>
 <template id="dimensionIndex">
  <p class="dimIntro">按世界运行所需的规则编号。星系、电子和质子是研究对象，四维投影是观察空间的一种方法。</p>
  <table id="dimTable" aria-label="底层维度与实现进度">
@@ -2157,6 +2302,7 @@ body[data-realm=will]{--accent:#71e4dc;--shade:#143538}
    <tr><th scope="row"><span>07</span>意识</th><td>世界能否认出自己的行动？<small>反转发射相位，检验自我判断能否区分自身和外界。</small></td><td>已有模型</td><td><button data-go="awareness">意识</button></td></tr>
    <tr><th scope="row"><span>08</span>法则</th><td>世界能否改写自己的规则？<small>在三条传播法则中逐代试改，按目标和门槛决定是否保留。</small></td><td>已有模型</td><td><button data-go="laws">法则</button></td></tr>
    <tr><th scope="row"><span>09</span>意志</th><td>世界如何决定要追求什么？<small>两个世界根据经历选择目标，再用选择改变下一轮法则。</small></td><td>已有模型</td><td><button data-go="will">意志</button></td></tr>
+   <tr><th scope="row"><span>10</span>意义</th><td>一次选择，究竟对谁值得？<small>对照采纳与跳过的两条未来，衡量双方得失，再作决定。</small></td><td>已有模型</td><td><button data-go="meaning">意义</button></td></tr>
   </tbody>
  </table>
  <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>
@@ -3584,7 +3730,8 @@ const relation=installRelation(options,{paradox,imaginary,memory});
 const awareness=installAwareness(options,relation);
 const laws=installLaws(options,{relation,awareness});
 const will=installWill(options,laws);
-const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will};
+const meaning=installMeaning(options,{laws,will});
+const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning};
 $('rInspect').onclick=()=>{awareness.importNetwork();location.hash='awareness'};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
@@ -8454,9 +8601,20 @@ globalThis.installWill=function(options,laws){
  function restart(){
   stop();first=pasts.map(past=>M.start({...seed,past}));rounds=[];compute(true)
  }
- function preset(i){
+ function scenario(i){
   const [,,a,b,experience,keep,bias]=stories[i];
-  seed=laws.seed();source='默认';pasts=[a,b];config={experience,retention:keep/100,inertia:bias/100};restart()
+  return {seed:laws.seed(),pasts:[a,b],config:{experience,retention:keep/100,inertia:bias/100}}
+ }
+ function preset(i){
+  ({seed,pasts,config}=scenario(i));source='默认';restart()
+ }
+ // A fork in 10 begins before the displayed decision, without advancing 09.
+ function snapshot(useCurrent=false){
+  if(useCurrent&&rounds.length){
+   return structuredClone({seed,config,states:startOf(rounds.length-1),round:rounds.length})
+  }
+  const initial=scenario(0);
+  return {seed:initial.seed,config:initial.config,states:initial.pasts.map(past=>M.start({...initial.seed,past})),round:1}
  }
  function replay(i){
   stop();const r=current().results[i];
@@ -8565,6 +8723,371 @@ globalThis.installWill=function(options,laws){
   if(!rounds.length)preset(0);else draw()
  }
  new ResizeObserver(draw).observe($('willScene'));
+ return {activate,help,save,snapshot,change,namesOf}
+};
+
+;
+(() => {
+  'use strict';
+  const count=12;
+  const clean=x=>Math.abs(x)<1e-12?0:x;
+  const compare=(a,b)=>a.map((x,i)=>clean(x-b[i]));
+
+  function simulate({seed,states,config,actor=0}={}){
+    if((actor!==0&&actor!==1)||!Array.isArray(states)||states.length!==2||!states[0]||!states[1]){
+      throw new RangeError('Expected two will states and an opening speaker of 0 or 1');
+    }
+    const decide=state=>WillModel.step({...seed,...config,state});
+    const opening=states.map(decide);
+    // Both judges keep their opening goals even when their later wishes change.
+    const scores=new Map();
+    function assess(mask){
+      if(!scores.has(mask)){
+        scores.set(mask,opening.map(({state})=>LawsModel.simulate({...seed,mask,goal:state.goal}).score));
+      }
+      return scores.get(mask).slice();
+    }
+    // Withhold only the opening change. Both worlds remember making the choice.
+    function branch(mask){
+      let pair=opening;
+      return (speaker,turn)=>{
+        if(turn){
+          pair=pair.map(({state})=>decide({...state,mask}));
+          mask=pair[speaker].state.mask;
+        }
+        return {mask,goal:pair[speaker].state.goal,scores:assess(mask)};
+      };
+    }
+    const {before,after}=opening[actor].trial;
+    const adopt=branch(after.mask),withhold=branch(before.mask);
+    const rounds=Array.from({length:count},(_,i)=>{
+      const speaker=(actor+i)%2;
+      const taken=adopt(speaker,i),skipped=withhold(speaker,i);
+      return {speaker,taken,skipped,delta:compare(taken.scores,skipped.scores)};
+    });
+    return {opening,rounds};
+  }
+
+  function value(rounds,horizon,weight=.5){
+    if(!Array.isArray(rounds)||!Number.isInteger(horizon)||horizon<1||horizon>Math.min(count,rounds.length)||
+       !Number.isFinite(weight)||weight<0||weight>1){
+      throw new RangeError('Expected 1 to 12 available rounds and a weight in [0,1]');
+    }
+    const part=rounds.slice(0,horizon);
+    const mean=key=>[0,1].map(i=>part.reduce((sum,r)=>sum+r[key].scores[i],0)/horizon);
+    const taken=mean('taken'),skipped=mean('skipped'),delta=compare(taken,skipped);
+    const net=clean((1-weight)*delta[0]+weight*delta[1]);
+    return {taken,skipped,delta,net};
+  }
+
+  // Commit just the first intervention, not every decision in a forecast.
+  function advance({opening,rounds},horizon,weight){
+    const {net}=value(rounds,horizon,weight);
+    const first=rounds[0],mask=net>0?first.taken.mask:first.skipped.mask;
+    const states=opening.map(({state})=>({...state,mask,memory:state.memory.slice()}));
+    return {actor:1-first.speaker,states};
+  }
+
+  globalThis.MeaningModel={simulate,value,advance};
+})();
+
+;
+(function(){
+ 'use strict';
+ const colors=['#c8a3ff','#56dfe8'];
+ function dot(c,x,y,r,color){
+  c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle=color;c.fill()
+ }
+ function halo(c,x,y,r,color){
+  const g=c.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');
+  c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)
+ }
+ function backdrop(w,h,d){
+  const sky=document.createElement('canvas');sky.width=Math.round(w*d);sky.height=Math.round(h*d);
+  const c=sky.getContext('2d');c.scale(d,d);c.fillStyle='#070b16';c.fillRect(0,0,w,h);
+  halo(c,w*.25,h*.25,w*.52,'#54398a4d');halo(c,w*.8,h*.76,w*.53,'#12567842');
+  let n=870;
+  const random=()=>{n=n*16807%2147483647;return n/2147483647};
+  for(let i=0;i<Math.min(2400,w*h/390);i++){
+   c.globalAlpha=.11+random()*.58;
+   dot(c,w*random(),h*random(),.22+1.05*random()**5,'#ddebff')
+  }
+  return sky
+ }
+ function scene(canvas,onSelect){
+  const c=canvas.getContext('2d');
+  let sky,left,step;
+  const choose=e=>{
+   if(!step)return;
+   const px=e.clientX-canvas.getBoundingClientRect().left;
+   onSelect(1+Math.max(0,Math.min(11,Math.round((px-left)/step))))
+  };
+  canvas.onpointerdown=e=>{
+   if(e.button!==0||!e.isPrimary)return;
+   canvas.setPointerCapture(e.pointerId);choose(e)
+  };
+  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))choose(e)};
+  canvas.onkeydown=e=>{
+   const t=+canvas.getAttribute('aria-valuenow');
+   const target={ArrowLeft:t-1,ArrowRight:t+1,Home:1,End:12,ArrowUp:t+1,ArrowDown:t-1}[e.key];
+   if(target!==undefined){e.preventDefault();onSelect(Math.min(12,Math.max(target,1)))}
+  };
+  return (data,horizon)=>{
+   const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio||1,2);
+   if(!w||!h)return;
+   const small=w<500,top=small?103:114,bottom=h-(small?97:108);
+   left=small?33:52;step=(w-left-(small?22:40))/11;
+   const right=left+11*step,x=i=>left+step*i,mark=horizon-1;
+   if(!sky||canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+    sky=backdrop(w,h,d);canvas.width=sky.width;canvas.height=sky.height
+   }
+   c.setTransform(d,0,0,d,0,0);c.drawImage(sky,0,0,w,h);
+   const all=data.flat(),min=Math.min(...all),max=Math.max(...all);
+   const tick=Math.max(1,Math.ceil((max-min)/4)),low=Math.max(0,Math.floor(min-tick*.4));
+   const high=low+tick*Math.max(3,Math.ceil((max-low)/tick));
+   const y=v=>bottom-(v-low)/(high-low)*(bottom-top);
+   c.font=`${small?10:12}px Consolas, monospace`;c.textBaseline='middle';c.textAlign='right';
+   c.lineWidth=1;
+   for(let j=low;j<=high;j+=tick){
+    c.fillStyle='#9fadc5';c.fillText(j,left-11,y(j));
+    c.fillStyle='#acbcff21';c.fillRect(left,y(j),right-left,1)
+   }
+   c.textAlign='center';
+   for(let i=0;i<12;i++){
+    c.fillStyle=i===mark?'#e4e8ff40':'#94a8e714';c.fillRect(x(i),top-9,1,bottom-top+18);
+    if(i===mark)dot(c,x(i),bottom+23,small?10:12,'#dbc7ff');
+    c.fillStyle=i===mark?'#19122b':'#abbcd6';c.fillText(i+1,x(i),bottom+23)
+   }
+   // Both paths use the same running averages as the table. Each strand
+   // meets every measured point, with no vertical overshoot on the main line.
+   function trace(row,offset){
+    c.beginPath();c.moveTo(left,y(row[0]));
+    for(let i=1;i<row.length;i++){
+     const a=y(row[i-1]),b=y(row[i]);
+     c.bezierCurveTo(x(i-1)+.39*step,a+offset,x(i)-.39*step,b+offset,x(i),b)
+    }
+    c.stroke()
+   }
+   c.save();c.globalCompositeOperation='lighter';
+   data.forEach((row,k)=>{
+    const color=colors[k];
+    c.strokeStyle=color+'0b';c.lineWidth=1;
+    for(let j=-10;j<=10;j++)trace(row,j*Math.min(2,step*.043));
+    c.shadowBlur=13;c.shadowColor=color;c.strokeStyle=color+'de';c.lineWidth=2;
+    if(k)c.setLineDash([5,4]);
+    trace(row,0);c.setLineDash([]);c.shadowBlur=0;
+    row.forEach((v,i)=>{
+     halo(c,x(i),y(v),i===mark?32:12,color+'57');
+     dot(c,x(i),y(v),i===mark?4:2.4,color)
+    })
+   });
+   c.restore();
+   const a=y(data[0][mark]),b=y(data[1][mark]);
+   c.lineWidth=1;c.strokeStyle='#f0e5ff';
+   for(const py of new Set([a,b])){
+    c.beginPath();c.arc(x(mark),py,8,0,Math.PI*2);c.stroke()
+   }
+   if(Math.abs(a-b)>22){
+    c.strokeStyle='#e4e7ffaf';c.setLineDash([2,3]);c.beginPath();
+    c.moveTo(x(mark),Math.min(a,b)+9);c.lineTo(x(mark),Math.max(a,b)-9);c.stroke();c.setLineDash([])
+   }
+  }
+ }
+ globalThis.MeaningView={scene}
+})();
+
+;
+globalThis.installMeaning=function(options,labs){
+ 'use strict';
+ const {icon,open,close,downloadCSV,names,palette,badge}=options;
+ const {laws,will}=labs,M=MeaningModel,$=id=>document.getElementById(id);
+ const paint=MeaningView.scene($('meaningScene'),seek),who=['甲','乙'],goals=will.namesOf;
+ const stories=[
+  ['一束光值得多久？','甲想让光更早抵达。先看眼前的得失，再跳到判断翻转的那一轮。',0,1,50],
+  ['听不见反相的世界','只看乙的得分。甲争取来的亮度，对想辨清信号、消除回声的乙意味着什么？',0,1,100],
+  ['如果先让乙决定','乙想让每颗星只响应一次。看到第四轮，甲的目标也会受益吗？',1,4,50],
+  ['无法改写的宇宙','把改写门槛提高到 100 分。两条未来完全重合，还有什么差别可归给这次选择？',0,12,50,100],
+  ['不再追光的甲','第五轮，两个甲的愿望第一次分开。点「逐轮对照」，看哪一个甲还想让世界更亮。',0,5,50]
+ ];
+ const fmt=x=>x.toFixed(2);
+ const signed=x=>x===0?'0.00':(x>0?'+':'−')+(Math.abs(x)<.005?Math.abs(x).toExponential(1):fmt(Math.abs(x)));
+ const tone=x=>x>0?'gain':x<0?'loss':'even';
+ const verdict=x=>x>0?'采纳':x<0?'跳过':'持平';
+ const log=[];
+ let active=false,source,seed,config,states,actor,horizon,weight,sim,means;
+ const combine=pair=>(1-weight)*pair[0]+weight*pair[1];
+ const scores=()=>means[horizon-1];
+ const actorName=i=>`${who[i]} · ${goals[sim.opening[i].state.goal]}`;
+ function draw(){
+  if(!active||!means)return;
+  paint(['taken','skipped'].map(k=>means.map(m=>combine(m[k]))),horizon)
+ }
+ function reversal(){
+  const sign=Math.sign(means[0].net);
+  return means.findIndex(m=>m.net*sign<0)+1
+ }
+ function target(){
+  const flip=reversal();
+  return horizon===1?(flip||12):1
+ }
+ function render(){
+  const {taken,skipped,delta,net}=scores(),opening=sim.opening[actor];
+  const flip=reversal(),change=will.change(opening);
+  $('meaningTaken').textContent=fmt(combine(taken));$('meaningSkipped').textContent=fmt(combine(skipped));
+  $('meaningNet').textContent=signed(net);$('meaningNet').className=tone(net);
+  $('meaningHorizon').textContent=`看到第 ${horizon} 轮`;
+  $('meaningBack').disabled=horizon===1;$('meaningNext').disabled=horizon===12;
+  $('meaningJump').textContent=horizon!==1?'只看首轮':flip?`第 ${flip} 轮反转`:'看完 12 轮';
+  $('meaningScene').setAttribute('aria-valuenow',horizon);
+  $('meaningScene').setAttribute('aria-valuetext',`看到第 ${horizon} 轮，采纳均分 ${fmt(combine(taken))}，跳过均分 ${fmt(combine(skipped))}，净得失 ${signed(net)}`);
+  $('meaningTurn').textContent=`第 ${log.length+1} 次决定`;
+  $('meaningSource').textContent=source;
+  for(const b of $('meaningActors').children){
+   const i=+b.dataset.actor;
+   b.textContent=actorName(i);b.setAttribute('aria-pressed',i===actor)
+  }
+  $('meaningProposal').textContent=opening.trial.accepted?
+    `${who[actor]}提议${change}。另一条未来只跳过这一次改写。`:
+    `${who[actor]}${change}。没有改写，两条未来将会重合。`;
+  const share=Math.round(weight*100);
+  $('meaningWeight').value=share;
+  $('meaningShare').textContent=`甲 ${100-share}%　乙 ${share}%`;
+  for(const b of $('meaningPresets').children)b.setAttribute('aria-pressed',+b.dataset.weight===share);
+  $('meaningTable').tBodies[0].innerHTML=who.map((_,i)=>`<tr>
+   <th scope="row">${actorName(i)}</th><td>${fmt(taken[i])}</td><td>${fmt(skipped[i])}</td>
+   <td class="${tone(delta[i])}">${signed(delta[i])}</td></tr>`).join('');
+  $('meaningNote').textContent=`前 ${horizon} 轮均分 · 采纳减去跳过`;
+  $('meaningFinding').className=tone(net);
+  $('meaningFinding').textContent=`${net>0?'值得采纳':net<0?'建议跳过':'得失相抵'}　${signed(net)} 分`;
+  const last=sim.rounds[horizon-1];
+  let reason;
+  if(!opening.trial.accepted)reason='08 的改写条件未满足。两条未来从同一条法则出发，每轮的得分都一样。';
+  else if(last.taken.goal!==last.skipped.goal)reason=`第 ${horizon} 轮，${who[last.speaker]}的愿望也分岔了。首轮采纳，${who[last.speaker]}现在想${goals[last.taken.goal]}。首轮跳过，${who[last.speaker]}现在想${goals[last.skipped.goal]}。`;
+  else if(flip&&horizon===1)reason=`眼下${verdict(net)}更好。看到第 ${flip} 轮，判断就会反转。继续往后看，双方的愿望也可能改变。`;
+  else if(flip&&net*means[0].net<0&&delta[0]*delta[1]<0)reason=`首轮${verdict(means[0].net)}更好。算到第 ${horizon} 轮，${who[delta[0]<0?0:1]}的加权损失${net<0?'超过':'低于'}${who[delta[0]>0?0:1]}的加权收益。`;
+  else if(!net)reason='按当前权重，两条未来得分相同。双方各自的经历仍可能不同。平分时沿用原法则。';
+  else if(delta[0]*delta[1]<0)reason=`${who[delta[0]>0?0:1]}受益，${who[delta[0]<0?0:1]}受损。试着改变双方的权重，看看决定会不会改变。`;
+  else reason=`按双方最初的目标衡量，${delta.every(v=>v>=0)?'采纳':'跳过'}这次改写，双方都不会吃亏。`;
+  $('meaningReason').textContent=reason;
+  $('meaningUndo').disabled=!log.length;
+  $('meaningCommit').textContent=(net>0?'采纳':'跳过')+'并继续';
+  draw()
+ }
+ function weigh(share){
+  weight=share/100;means=sim.rounds.map((_,i)=>M.value(sim.rounds,i+1,weight));render()
+ }
+ function forecast(){
+  sim=M.simulate({seed,states,config,actor});weigh(Math.round(weight*100))
+ }
+ function begin(index,load=false){
+  const [,,speaker,h,w,cost]=stories[index];
+  const input=will.snapshot(load);
+  seed=input.seed;states=input.states;config=input.config;
+  if(cost!==undefined)seed.cost=cost;
+  source=load?`09 意志 · 第 ${input.round} 轮`:cost?'门槛 100 分':'日蚀的甲 · 余响的乙';
+  actor=speaker;horizon=h;weight=w/100;log.length=0;forecast()
+ }
+ function seek(i){
+  if(i!==horizon&&i>=1&&i<=12){horizon=i;render()}
+ }
+ $('meaningReset').onclick=()=>begin(0);
+ $('meaningLoad').onclick=()=>begin(0,true);
+ $('meaningActors').onclick=e=>{if(e.target.dataset.actor!==undefined){actor=+e.target.dataset.actor;forecast()}};
+ $('meaningWeight').oninput=e=>weigh(+e.target.value);
+ $('meaningPresets').onclick=e=>{if(e.target.dataset.weight!==undefined)weigh(+e.target.dataset.weight)};
+ $('meaningNext').onclick=()=>seek(horizon+1);
+ $('meaningBack').onclick=()=>seek(horizon-1);
+ $('meaningJump').onclick=()=>seek(target());
+ $('meaningCommit').onclick=()=>{
+  log.push({actor,horizon,weight,states,net:scores().net});
+  ({states,actor}=M.advance(sim,horizon,weight));forecast()
+ };
+ $('meaningUndo').onclick=()=>{
+  if(!log.length)return;
+  ({states,actor,horizon,weight}=log.pop());forecast()
+ };
+ function zoom(){
+  const full=document.body.classList.toggle('meaningFull');
+  $('meaningZoom').setAttribute('aria-label',full?'退出放大':'放大两条未来');
+  $('meaningZoom').innerHTML=icon(full?'shrink':'expand')
+ }
+ $('meaningZoom').onclick=zoom;
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('dialog').open&&document.body.classList.contains('meaningFull'))zoom()
+ });
+ $('meaningCases').onclick=()=>{
+  open('意义 · 思想实验','star','<div class="qStories" id="meaningStories">'+stories.map(([name,desc],i)=>`<button data-case="${i}"><b>0${i+1}</b><span>${name}<small>${desc}</small></span>${icon('right')}</button>`).join('')+'</div><p class="fine">选择场景会重新开始本页实验，保留 09 的进度。</p>');
+  $('meaningStories').onclick=e=>{const b=e.target.closest('button');if(b){close();begin(+b.dataset.case)}}
+ };
+
+ $('meaningDetails').onclick=()=>{
+  const short={light:'亮度',quiet:'安静',self:'辨认'};
+  const cell=r=>`<td>${short[r.goal]}<small>${laws.fullName(r.mask)}</small></td>`;
+  const rows=sim.rounds.map((r,i)=>`<tr ${i+1===horizon?'aria-current="true"':''}>
+    <th scope="row"><button data-horizon="${i+1}">${i+1} · ${who[r.speaker]}</button></th>${cell(r.taken)}${cell(r.skipped)}
+    <td class="${tone(means[i].net)}">${signed(means[i].net)}</td></tr>`).join('');
+  const decisions=log.map((item,i)=>`第 ${i+1} 次　${who[item.actor]}　${item.net>0?'采纳':'跳过'}　${signed(item.net)} 分　看 ${item.horizon} 轮`).join('<br>');
+  open('两条未来 · 逐轮对照','chart',`<p>每行显示当轮决策者追求的目标和生效的法则。最后一列按双方开局目标计算，取从首轮到该轮的加权平均差。点轮数可回到图中。</p>
+    <table id="meaningHistory"><thead><tr><th>轮 · 谁</th><th>首轮采纳</th><th>首轮跳过</th><th>平均差</th></tr></thead><tbody>${rows}</tbody></table>
+    ${decisions?'<h3>你已执行的决定</h3><p>'+decisions+'</p>':''}`,630);
+  $('meaningHistory').onclick=e=>{const b=e.target.closest('button');if(b){close();seek(+b.dataset.horizon)}}
+ };
+ $('meaningProof').onclick=()=>{
+  const {taken,skipped,delta,net}=scores(),share=Math.round(100*weight);
+  const detail=who.map((_,i)=>`<h3>${actorName(i)}</h3><p>采纳后前 ${horizon} 轮的均分为 ${fmt(taken[i])}，跳过后为 ${fmt(skipped[i])}，相差 ${signed(delta[i])} 分。</p>`).join('');
+  const r=sim.rounds[0];
+  open('一次改写的净得失','meaning',`<p>两条未来共享一张关系网。第一轮由${who[actor]}决定，之后轮流改写。</p>
+   <div class="dMath">采纳　${laws.fullName(r.taken.mask)}<br>跳过　${laws.fullName(r.skipped.mask)}</div>
+   ${detail}<h3>按双方权重合并</h3>
+   <div class="dMath">${100-share}% × (${signed(delta[0])}) + ${share}% × (${signed(delta[1])}) ≈ ${signed(net)} 分</div>
+   <p>亮度奖励尽早收到强光。辨认只看随发射相位翻转的分量。安静还会扣除回声的影响。沿用 08 的计分规则，各轮等权。页面保留两位小数，计算使用原值。</p>
+   <p class="fine">权重由你指定。正分采纳，负分跳过，平分时保留原法则。小于 10⁻¹² 分的差异视为零。</p>`,550)
+ };
+ $('meaningTeam').onclick=()=>{
+  const {delta}=scores(),flip=reversal(),disagree=sim.rounds.findIndex(r=>r.taken.goal!==r.skipped.goal);
+  const rows=[
+   ['相同的起点','只阻止第一次改写，连线、记忆和轮流决策的顺序都保持一致。后来的不同可以追溯到这次干预。'],
+   ['对照实验','试试「无法改写的宇宙」。若第一轮根本无法改写，此后两条未来还会分开吗？'],
+   ['权重',`甲的得失是 ${signed(delta[0])} 分，乙是 ${signed(delta[1])} 分。给谁更高的权重，是价值判断，不能从这些读数直接推导。`],
+   ['观察期限',flip?`在同一组权重下，看到第 ${flip} 轮就会得到与首轮相反的判断。`:'在这十二轮里，还没有出现与首轮正负相反的判断。'],
+   ['最初的愿望',disagree>=0?`第 ${disagree+1} 轮，两条未来里同一个决策者想要的东西不同了。此刻还应该用最初的愿望衡量它吗？`:'如果两条路最终得到相同的分数，走过的过程本身有价值吗？']
+  ];
+  open('五位研究者 · 意义','group',rows.map(([title,text],i)=>`<div class="iReview" style="--tone:${palette[i]}">${badge(i)}<div><b>${names[i]} · ${title}</b><p>${text}</p></div></div>`).join(''),535)
+ };
+ function help(){
+  open('意义维度 · 如果当时没有改写','meaning',`<div class="noticebox">用默认设置，点「第 4 轮反转」。再点「只看甲」和「只看乙」。同一个决定，对谁值得，又能值得多久？</div>
+   <h3>一念分出两条未来</h3>
+   <p>甲和乙各自按 09 的记忆选定目标。选谁先决定，就从谁的法则出发。紫色实线采纳这次改写，青色虚线只跳过这一次。此后双方共用各自分支的法则，在相同环境中更新记忆，轮流按 08、09 的规则决定是否改写。</p>
+   <h3>看到第几轮？</h3>
+   <p>点按或拖动图表，也可选中图表后用左右方向键。每个点表示从第一轮到该轮的加权均分。读数越高，双方开局时的目标实现得越好。切换决策者会重算两条未来，改变评价权重与观察期限只影响判断。</p>
+   <h3>让判断影响下一次决定</h3>
+   <p>点「采纳并继续」或「跳过并继续」，只执行第一轮。净得失为正时采纳，否则沿用原法则。双方保留自己的新记忆，下一次默认由另一方决定，重新选择目标，重新展望十二轮。点「撤销上次决定」可退回。</p>
+   <p>「读入 09 意志」会复制该页当前轮开始时双方的状态和设置。未打开过 09 时使用默认首轮。读入、恢复初始或切换思想实验会重置本页决定记录，09 保持原样。导出包含本次预测和此前已执行的决定。</p>
+   <p class="fine">这是一种虚构的衡量方式。目标、权重和观察期限都是假设，分数只对这组假设有效。</p>`,570)
+ }
+ function save(){
+  const rows=[['第几次决定','执行情况','看几轮','甲权重','乙权重','甲起始状态','乙起始状态','甲初始目标','乙初始目标','预测轮','决策者','采纳目标','采纳法则','采纳甲分','采纳乙分','跳过目标','跳过法则','跳过甲分','跳过乙分','截至该轮甲平均差','截至该轮乙平均差','截至该轮加权平均差','记忆保留','坚持','环境','传播保留率','门槛','连线']];
+  const edges=JSON.stringify(seed.edges);
+  [...log,{states,actor,horizon,weight}].forEach((entry,index)=>{
+   const current=index===log.length;
+   const forecast=current?sim:M.simulate({seed,config,states:entry.states,actor:entry.actor});
+   const meta=[index+1,current?'未执行':entry.net>0?'采纳':'跳过',entry.horizon,1-entry.weight,entry.weight,
+    ...entry.states.map(s=>JSON.stringify(s)),...forecast.opening.map(r=>goals[r.state.goal])];
+   forecast.rounds.forEach(({speaker,taken,skipped},i)=>{
+    const {delta,net}=M.value(forecast.rounds,i+1,entry.weight);
+    rows.push([...meta,i+1,who[speaker],goals[taken.goal],laws.fullName(taken.mask),...taken.scores,
+     goals[skipped.goal],laws.fullName(skipped.mask),...skipped.scores,...delta,net,config.retention,config.inertia,config.experience,seed.gain,seed.cost,edges])
+   })
+  });
+  downloadCSV('Genesis-Meaning.csv',rows)
+ }
+ function activate(on){
+  active=on;$('meaningLab').hidden=!on;
+  if(!on){if(document.body.classList.contains('meaningFull'))zoom();return}
+  if(!sim)begin(0);else draw()
+ }
+ new ResizeObserver(draw).observe($('meaningScene'));
  return {activate,help,save}
 };
 
@@ -8576,6 +9099,7 @@ const paths={
  catalog:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/>',
  laws:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v5l-9 5v-5l9-5"/>',
  will:'<circle cx="12" cy="12" r="9.5"/><path d="m16.5 6-2.9 7.6L7 18l3.2-7.8z"/><circle cx="12" cy="12" r=".6"/>',
+ meaning:'<path d="M12 3v18m-4 0h8M3 7l18-2M5 7l-4 8h8L5 7Zm14-2-4 8h8l-4-8Z"/><circle cx="12" cy="6" r="1.6"/>',
  relation:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7.5-4.5M8 13l7.5 4.5M18 8v8"/>',
  paths:'<path d="M2 12c5 0 5-8 10-8s5 8 10 8M2 12c5 0 5 8 10 8s5-8 10-8M2 12h7m6 0h7"/><circle cx="12" cy="12" r="3"/>',
  memory:'<path d="M3 12a9 9 0 1 1 13 8M6 19a9 9 0 0 1-2-3M7 12a5 5 0 1 1 5 5H9m3 4h-2M12 12a1 1 0 0 1 1-1" stroke-linecap="round"/>',

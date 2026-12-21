@@ -72,9 +72,20 @@ globalThis.installWill=function(options,laws){
  function restart(){
   stop();first=pasts.map(past=>M.start({...seed,past}));rounds=[];compute(true)
  }
- function preset(i){
+ function scenario(i){
   const [,,a,b,experience,keep,bias]=stories[i];
-  seed=laws.seed();source='默认';pasts=[a,b];config={experience,retention:keep/100,inertia:bias/100};restart()
+  return {seed:laws.seed(),pasts:[a,b],config:{experience,retention:keep/100,inertia:bias/100}}
+ }
+ function preset(i){
+  ({seed,pasts,config}=scenario(i));source='默认';restart()
+ }
+ // A fork in 10 begins before the displayed decision, without advancing 09.
+ function snapshot(useCurrent=false){
+  if(useCurrent&&rounds.length){
+   return structuredClone({seed,config,states:startOf(rounds.length-1),round:rounds.length})
+  }
+  const initial=scenario(0);
+  return {seed:initial.seed,config:initial.config,states:initial.pasts.map(past=>M.start({...initial.seed,past})),round:1}
  }
  function replay(i){
   stop();const r=current().results[i];
@@ -183,5 +194,5 @@ globalThis.installWill=function(options,laws){
   if(!rounds.length)preset(0);else draw()
  }
  new ResizeObserver(draw).observe($('willScene'));
- return {activate,help,save}
+ return {activate,help,save,snapshot,change,namesOf}
 };

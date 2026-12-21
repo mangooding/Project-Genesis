@@ -13,17 +13,25 @@ globalThis.installAwareness=function(options,relation){
   ['陌生的身体','通路变了。用两次测量更新自我模型，再看看下一轮预测。','invert','none']
  ];
  let prediction=base,priorAmbient=empty,channel='off',external='replay',revealed=false,learned=false;
- let own,background,positive,negative,result,index=0,networkKey,active=false,timer;
+ let own,background,positive,negative,result,index=0,networkKey,active=false,timer,trial;
  const fmt=v=>v==null?'—':v===0?'0.000':(v>0?'+':'')+(Math.abs(v)<.0005?v.toExponential(1):v.toFixed(3));
  const peak=row=>Math.max(...row.map(Math.abs));
  const traces=()=>[prediction,positive,negative];
  const namesOf={direct:'直连',off:'断开',invert:'反相直连',network:'06 关系网',none:'无',replay:'固定回放',inverse:'反相回放',mirror:'同步模仿'};
- function observe(action){return M.observe({own,external:background,action,mirror:external==='mirror'})}
+ function observe(action){
+  // A transferred world may erase phase. Use its actual second reading.
+  if(channel==='laws'&&action===-1){
+   const fixed=external==='mirror'?background.map(x=>-x):background;
+   return M.observe({own:trial.negative,external:fixed,action:1})
+  }
+  return M.observe({own,external:background,action,mirror:external==='mirror'})
+ }
  function begin(){
   pause();
   if(channel==='network'){
    const wiring=relation.network();networkKey=JSON.stringify(wiring);own=M.response(wiring)
-  }else own={direct:base,off:empty,invert:inverse}[channel];
+  }else if(channel==='laws')own=trial.positive;
+  else own={direct:base,off:empty,invert:inverse}[channel];
   background={none:empty,replay:base,inverse,mirror:base}[external];
   positive=observe(1);negative=null;
   index=Math.max(0,positive.findIndex(Boolean));
@@ -34,6 +42,14 @@ globalThis.installAwareness=function(options,relation){
  }
  function importNetwork(){
   channel='network';external='none';revealed=true;begin()
+ }
+ function importTrial(world,generation){
+  trial={positive:world.positive.slice(),negative:world.negative.slice(),folded:!!(world.mask&2)};
+  namesOf.laws='08 第 '+generation+' 代';
+  const select=$('aChannel');
+  select.querySelector('[value="laws"]')?.remove();
+  select.add(new Option(namesOf.laws,'laws'));
+  channel='laws';external='none';revealed=false;begin()
  }
  // Only the observer's two measurements and its stored prediction reach this function.
  function conclusion({kind,error}){
@@ -61,7 +77,7 @@ globalThis.installAwareness=function(options,relation){
   const [voice,title,reason]=conclusion(result);
   $('aVoice').textContent=voice;$('aFinding').textContent=title;
   $('aReason').textContent=reason;
-  $('aCaption').textContent=(negative?'反相发射 −1':'正相发射 +1')+' · '+(learned?'已更新模型':'初始模型');
+  $('aCaption').textContent=(negative?'反相发射 −1':'正相发射 +1')+' · '+(channel==='laws'?namesOf.laws:learned?'已更新模型':'初始模型');
   $('aProbe').textContent=negative?'再测一轮':'反相试探';
   $('aLearn').disabled=!negative;
   $('aLearn').title=negative?'将随动作改变的十二拍分量用作下轮预测':'完成反相试探后可更新预测';
@@ -74,6 +90,10 @@ globalThis.installAwareness=function(options,relation){
   $('aReveal').setAttribute('aria-expanded',revealed);
   $('aWiring').innerHTML=(channel==='network'?'去改连线':'使用关系网')+icon('right');
   $('aWiring').title=channel==='network'?'返回 06 调整连线和保留率':'改用 06 当前关系网，关闭外界信号，保留学到的预测';
+  if(channel==='laws'){
+   $('aWiring').innerHTML='返回法则'+icon('right');
+   $('aWiring').title='返回 08，继续演化或传入新一代读数'
+  }
   if(!revealed){
    $('aSecret').querySelector('p').textContent=negative?'世界已经给出判断。揭开光源，看看有没有另一种解释。':'世界只知道自己的动作和收到的光。先让它做一次判断，再揭开光源核对。'
   }
@@ -81,8 +101,9 @@ globalThis.installAwareness=function(options,relation){
  function truth(){
   if(!revealed)return;
   const factor=negative?-1:1;
-  const a=own[index]*factor,b=background[index]*(external==='mirror'?factor:1);
+  const a=channel==='laws'&&negative?trial.negative[index]:own[index]*factor,b=background[index]*(external==='mirror'?factor:1);
   const note=external==='mirror'?'外界也会同步反相，这一部分会被误认成自身。':
+   channel==='laws'?(trial.folded?'通路抹去正负，自己的信号也会被归入固定分量。':'通路保留正负，反相会翻转自身信号。'):
    channel==='network'?'只取 06 的连线和保留率，由 A0 发射，在 B0 测量。':
    external==='none'?'这一轮没有外界光源。':'回放的是初始直连信号，不受这次动作影响。';
   $('aTruth').textContent=`第 ${index+1} 拍，自身 ${fmt(a)}，外界 ${fmt(b)}。${note}`
@@ -133,7 +154,7 @@ globalThis.installAwareness=function(options,relation){
  $('aReveal').onclick=()=>{revealed=!revealed;setup();truth()};
  $('aChannel').onchange=e=>{channel=e.target.value;begin()};
  $('aExternal').onchange=e=>{external=e.target.value;begin()};
- $('aWiring').onclick=()=>{if(channel==='network')location.hash='relation';else importNetwork()};
+ $('aWiring').onclick=()=>{if(channel==='laws')location.hash='laws';else if(channel==='network')location.hash='relation';else importNetwork()};
  $('aReset').onclick=()=>preset(0);
  function zoom(){
   const full=document.body.classList.toggle('aFull');
@@ -181,6 +202,7 @@ globalThis.installAwareness=function(options,relation){
    <h3>主动试探</h3>
    <p>点「反相试探」让世界在同样条件下改发 −1。比较两次测量，找出随动作改变的分量和保持固定的分量。更新模型后，前者成为新的自身预测，两者相加用来预测下一轮正相读数。</p>
    <h3>检验自我的边界</h3>
+   <p>从「08 法则」点「交给意识验证」，会收到同一代的正相、反相读数。即使没有外部光源，抹去符号的通路也能产生完全相同的两次读数。揭开光源可核对这个判断。</p>
    <p>点「揭开光源」查看真实构成。固定回放始终重放初始直连的十二拍，反相回放将它们变号，同步模仿则跟着动作变号。更改设置会开始新一轮，保留学到的预测。</p>
    <p>「使用关系网」用第 06 项当前的连线与保留率替代自身通路，并关闭外界信号。始终以 A0 为源、B0 为眼，独立发射单位脉冲。换实验再回来仍保留模型，刷新页面或恢复初始会重置。</p>`,565)
  }
@@ -201,5 +223,5 @@ globalThis.installAwareness=function(options,relation){
  }
  const resize=new ResizeObserver(()=>{if(active)draw()});
  resize.observe(canvas);resize.observe(graph);
- return {activate,help,save,importNetwork}
+ return {activate,help,save,importNetwork,importTrial}
 };

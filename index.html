@@ -1449,6 +1449,125 @@ body[data-realm=awareness]{--accent:#c6adff;--shade:#2b2243}
  #rReport .rRow button{font-size:12px}
  #rSend{padding:6px 7px}
 }
+
+body[data-realm=laws]{--accent:#ffb283;--shade:#39251f}
+#lawsLab{--old:#83bcff;--new:#ffb283}
+#lawsLab h2 .ico{color:var(--accent)}
+#lawScope{padding:0;background:#070914;isolation:isolate}
+#lawScene,#lawGraph{position:absolute;inset:0;width:100%;height:100%}
+#lawGraph{touch-action:pan-y;cursor:crosshair}
+.lawFull{overflow:hidden}
+.lawFull #lawScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#lawCaption{font-size:12px;margin-top:6px;color:#a5b9d6}
+#lawCases{height:34px;gap:6px;padding:0 11px;border-radius:9px;color:#ffe1c6;font-size:13px}
+#lawCases .ico{color:var(--accent);width:16px}
+#lawBar{padding:5px 9px;gap:6px;bottom:clamp(10px,1.6vh,20px)}
+#lawBar .play{width:34px;height:34px}
+#lawTime{font:14px var(--mono);color:#cee0f5;white-space:nowrap}
+#lawBar .sep{margin:0 4px}
+#lawPhase button{padding:6px 8px}
+#lawsLab .segments [aria-pressed=true]{color:var(--accent);background:#493026;box-shadow:inset 0 0 0 1px #ffb2833d}
+#lawRules,#lawReport{justify-content:space-between;gap:7px}
+#lawGoals{background:#0a1019;border:1px solid #263143;border-radius:10px;padding:3px}
+#lawGoals button{flex:1;font-size:13px;padding:7px 3px}
+#lawGoalText{font-size:12px;color:#aabbd2;line-height:1.6;margin:7px 0 0}
+#lawRules .knob span{width:auto}
+#lawRules .knob output{width:56px}
+#lawChoices{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+#lawChoices :is(td,th){font-weight:400;line-height:1.4;text-align:left;padding:8px 4px;font-size:13px;border-bottom:1px solid #243044}
+#lawChoices th{color:#96a7c2;font-size:12px}
+#lawChoices td{color:#c1ccdd}
+#lawChoices td:nth-child(2){font-weight:600;color:#e3edff}
+#lawChoices :is(td,th):last-child{text-align:right;padding-right:8px}
+#lawChoices td:last-child{font:600 14px var(--mono)}
+#lawChoices td:first-child{color:#9eafca;padding-left:8px}
+#lawChoices .chosen{background:#ec98680f}
+#lawChoices .chosen td:first-child{box-shadow:inset 2px 0 var(--accent)}
+#lawChoices .chosen td:nth-child(n+3){color:var(--accent)}
+.lawRow,#lawLegend,#lawLegend span{display:flex;align-items:center;gap:8px}
+.lawRow{justify-content:space-between}
+#lawActions button:not(.smallbtn),#lawSend{padding:8px 12px;border-radius:8px;font-size:13px}
+#lawNext{background:var(--accent);color:#271307;border:0;font-weight:600}
+#lawNext:not(:disabled):hover{filter:brightness(1.1)}
+#lawAuto{color:#f3e4d9;background:#1e2531;border:1px solid #374257}
+#lawAuto:hover,#lawAuto[aria-pressed=true]{color:var(--accent);border-color:#bd825f}
+#lawUndo{margin-left:auto}
+#lawPlot{padding-bottom:12px}
+#lawLegend{font-size:12px;margin:10px 0 5px;gap:18px;color:#c8d6eb;font-variant-numeric:tabular-nums}
+#lawLegend span:before{content:"";width:16px;border-top:2px dashed var(--old)}
+#lawLegend span+span:before{border-color:var(--new);border-top-style:solid}
+#lawLegend small{margin-left:auto;color:var(--sub);font-size:12px}
+#lawFinding{font-size:16px;color:#ffcbab}
+#lawReason{font-size:13px;color:#bdcde0;line-height:1.65;margin-top:6px}
+#lawLog{margin:12px 0;width:100%}
+#lawLog :is(td,th){font-size:13px;padding:7px 4px;text-align:left;white-space:normal}
+#lawLog :is(td,th):last-child{text-align:right;color:var(--accent)}
+@media(min-width:941px) and (max-height:830px){
+ #lawRules,#lawReport{padding-top:13px;padding-bottom:13px;gap:5px}
+ #lawChoices :is(td,th){padding:6px 4px}
+ #lawReason{font-size:12.5px}
+ #lawGoals button{padding:6px 2px}
+}
+@media(min-width:941px) and (max-width:1090px){
+ #realms button{font-size:12px;padding:0 2px}
+ #realms{gap:2px}
+}
+@media(min-width:1430px) and (max-width:1630px){
+ #realms button{gap:4px;padding:0 4px}
+ #realms button .ico{width:16px}
+}
+@media(min-width:1871px) and (max-width:2020px){
+ #realms button{padding:0 12px}
+}
+@media(min-width:2011px){
+ body[data-realm=gravity] #realms button{padding:0 clamp(8px,calc(3vw - 62px),18px);gap:4px}
+}
+@media(max-width:940px){
+ #lawsLab{grid-template-rows:clamp(394px,59vw,480px) 389px 264px}
+ #lawScope,#lawPlot{grid-column:1/-1}
+ #lawRules{grid-row:2;grid-column:1}
+ #lawReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+ #lawChoices :is(th,td){padding:6px 4px}
+}
+@media(max-width:765px){
+ #lawsLab{grid-template-rows:clamp(357px,83vw,445px) 382px 248px 236px}
+ #lawReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #lawBar{gap:3px;padding:5px 7px}
+ #lawBar .sq{width:28px}
+ #lawPhase button{font-size:12px;padding:6px}
+ #lawTime{font-size:12px}
+ #lawCaption{font-size:11px}
+ #lawCases{height:30px;padding:0 7px;font-size:12px}
+ #lawLegend{gap:10px}
+ #lawLegend span{gap:5px}
+ #lawLegend small{font-size:11px}
+ #lawReason{font-size:12.5px}
+}
+@media(max-width:680px){
+ :root{--bar:144px}
+ .mainbar{padding-bottom:81px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+ #realms button,body[data-realm=gravity] #realms button{font-size:clamp(11px,3.3vw,12px);padding:0}
+ #realms #dimensions{grid-row:auto;height:29px;white-space:nowrap;padding:0}
+ #realms #dimensions span{max-width:none}
+ #lawRules,#lawPlot,#lawReport{padding-left:12px;padding-right:12px}
+}
+@media(max-width:460px){
+ #lawCases .ico{display:none}
+ #lawChoices :is(td,th){font-size:12px}
+ #lawActions button:not(.smallbtn),#lawSend{font-size:12px;padding:8px 9px}
+ #lawGoals button{font-size:12px}
+ #lawLegend{font-size:11px}
+ #lawNetwork{font-size:12px}
+ #lawScene{touch-action:pan-y}
+ #lawLog :is(td,th){font-size:11px}
+}
+@media(max-width:365px){
+ #lawLegend small{display:none}
+ #lawCaption{max-width:148px;line-height:1.25}
+ #lawActions,#lawRules .knob{gap:5px}
+ #lawFinding{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -1466,6 +1585,7 @@ body[data-realm=awareness]{--accent:#c6adff;--shade:#2b2243}
   <button data-realm="possibility"><i data-i="paths"></i>可能性</button>
   <button data-realm="relation"><i data-i="relation"></i>关系</button>
   <button data-realm="awareness"><i data-i="eye"></i>意识</button>
+  <button data-realm="laws"><i data-i="laws"></i>法则</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -1811,6 +1931,48 @@ body[data-realm=awareness]{--accent:#c6adff;--shade:#2b2243}
   <div class="aRow"><button id="aReveal" class="compareBtn">揭开光源</button><button class="smallbtn" id="aWiring">使用关系网<i data-i="right"></i></button></div>
  </section>
 </main>
+<main id="lawsLab" hidden>
+ <section class="panel" id="lawScope">
+  <canvas id="lawScene" role="img" aria-label="同一张关系网中的初始世界和演化世界"></canvas>
+  <div class="sceneHeading"><h2><i data-i="laws"></i>双生宇宙</h2><div id="lawCaption"></div></div>
+  <div class="sceneTools">
+   <button id="lawCases"><i data-i="star"></i>思想实验</button>
+   <button id="lawZoom" class="sq" aria-label="放大双生宇宙"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="lawBar">
+   <button id="lawPlay" class="sq play" aria-label="播放传播"><i data-i="play"></i></button>
+   <button id="lawStep" class="sq" aria-label="下一拍"><i data-i="step"></i></button>
+   <span id="lawTime"></span><span class="sep"></span>
+   <div id="lawPhase" class="segments" role="group" aria-label="发射相位">
+    <button data-phase="1">正相</button><button data-phase="-1">反相</button>
+   </div>
+  </div>
+ </section>
+ <section class="panel" id="lawRules">
+  <div class="heading"><h2><i data-i="tune"></i>演化条件</h2><button class="smallbtn" id="lawReset">回到第 0 代</button></div>
+  <div>
+   <div id="lawGoals" class="segments" role="group" aria-label="演化目标"><button data-goal="light">争取亮度</button><button data-goal="self">辨认自我</button><button data-goal="quiet">抑制回声</button></div>
+   <p id="lawGoalText"></p>
+  </div>
+  <label class="knob"><span>改写门槛</span><input type="range" id="lawCost" min="0" max="100" step="1" value="0" aria-label="改写门槛"><output id="lawCostVal">0 分</output></label>
+  <table id="lawChoices" aria-label="下一代候选规则与得分"><thead><tr><th>法则</th><th>当前</th><th>尝试改成</th><th>试算得分</th></tr></thead><tbody></tbody></table>
+  <div class="lawRow" id="lawActions">
+   <button id="lawNext" class="compareBtn">演化一代</button>
+   <button id="lawAuto">自动演化</button>
+   <button id="lawUndo" class="smallbtn"><i data-i="reset"></i>撤销</button>
+  </div>
+ </section>
+ <section class="panel" id="lawPlot">
+  <div class="heading"><h2><i data-i="chart"></i>接收振幅</h2><button class="smallbtn" id="lawNetwork">读入 06 关系网<i data-i="right"></i></button></div>
+  <div id="lawLegend"><span id="lawBase"></span><span id="lawCurrent"></span><small>点选任一拍</small></div>
+  <div class="plot"><canvas id="lawGraph" tabindex="0" role="slider" aria-label="比较双生宇宙的接收振幅" aria-valuemin="1" aria-valuemax="12"></canvas></div>
+ </section>
+ <section class="panel" id="lawReport">
+  <div class="heading"><h2><i data-i="branch"></i>演化记录</h2><button class="smallbtn" id="lawTeam">研究团队<i data-i="right"></i></button></div>
+  <div aria-live="polite"><strong id="lawFinding"></strong><p id="lawReason"></p></div>
+  <div class="lawRow"><button id="lawSend" class="compareBtn">交给意识验证</button><button id="lawHistory" class="smallbtn">历代推演<i data-i="right"></i></button></div>
+ </section>
+</main>
 <template id="dimensionIndex">
  <p class="dimIntro">按世界运行所需的规则编号。星系、电子和质子是研究对象，四维投影是观察空间的一种方法。</p>
  <table id="dimTable" aria-label="底层维度与实现进度">
@@ -1823,7 +1985,7 @@ body[data-realm=awareness]{--accent:#c6adff;--shade:#2b2243}
    <tr><th scope="row"><span>05</span>可能性</th><td>哪些未来可以发生？<small>候选历史相互干涉，抽中的结局可写入事件簿。</small></td><td>已有模型</td><td><button data-go="possibility">可能性</button></td></tr>
    <tr><th scope="row"><span>06</span>关系</th><td>谁能影响谁？<small>连接决定可达性，路径上的正负号决定信号相加还是相消。</small></td><td>已有模型</td><td><button data-go="relation">关系</button></td></tr>
    <tr><th scope="row"><span>07</span>意识</th><td>世界能否认出自己的行动？<small>反转发射相位，检验自我判断能否区分自身和外界。</small></td><td>已有模型</td><td><button data-go="awareness">意识</button></td></tr>
-   <tr class="dimPartial"><th scope="row"><span>08</span>法则</th><td>世界能否改写自己的规则？<small>目前由用户改写规则，世界尚不能自行改写。</small></td><td>部分实现</td><td><button data-go="paradox">悖论宇宙</button></td></tr>
+   <tr><th scope="row"><span>08</span>法则</th><td>世界能否改写自己的规则？<small>在三条传播法则中逐代试改，按目标和门槛决定是否保留。</small></td><td>已有模型</td><td><button data-go="laws">法则</button></td></tr>
   </tbody>
  </table>
  <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>
@@ -3249,7 +3411,8 @@ const projection=installProjection(options,imaginary.sample);
 const possibility=installPossibility(options,{paradox,imaginary,memory});
 const relation=installRelation(options,{paradox,imaginary,memory});
 const awareness=installAwareness(options,relation);
-const labs={paradox,imaginary,projection,memory,possibility,relation,awareness};
+const laws=installLaws(options,{relation,awareness});
+const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws};
 $('rInspect').onclick=()=>{awareness.importNetwork();location.hash='awareness'};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
@@ -7171,17 +7334,25 @@ globalThis.installAwareness=function(options,relation){
   ['陌生的身体','通路变了。用两次测量更新自我模型，再看看下一轮预测。','invert','none']
  ];
  let prediction=base,priorAmbient=empty,channel='off',external='replay',revealed=false,learned=false;
- let own,background,positive,negative,result,index=0,networkKey,active=false,timer;
+ let own,background,positive,negative,result,index=0,networkKey,active=false,timer,trial;
  const fmt=v=>v==null?'—':v===0?'0.000':(v>0?'+':'')+(Math.abs(v)<.0005?v.toExponential(1):v.toFixed(3));
  const peak=row=>Math.max(...row.map(Math.abs));
  const traces=()=>[prediction,positive,negative];
  const namesOf={direct:'直连',off:'断开',invert:'反相直连',network:'06 关系网',none:'无',replay:'固定回放',inverse:'反相回放',mirror:'同步模仿'};
- function observe(action){return M.observe({own,external:background,action,mirror:external==='mirror'})}
+ function observe(action){
+  // A transferred world may erase phase. Use its actual second reading.
+  if(channel==='laws'&&action===-1){
+   const fixed=external==='mirror'?background.map(x=>-x):background;
+   return M.observe({own:trial.negative,external:fixed,action:1})
+  }
+  return M.observe({own,external:background,action,mirror:external==='mirror'})
+ }
  function begin(){
   pause();
   if(channel==='network'){
    const wiring=relation.network();networkKey=JSON.stringify(wiring);own=M.response(wiring)
-  }else own={direct:base,off:empty,invert:inverse}[channel];
+  }else if(channel==='laws')own=trial.positive;
+  else own={direct:base,off:empty,invert:inverse}[channel];
   background={none:empty,replay:base,inverse,mirror:base}[external];
   positive=observe(1);negative=null;
   index=Math.max(0,positive.findIndex(Boolean));
@@ -7192,6 +7363,14 @@ globalThis.installAwareness=function(options,relation){
  }
  function importNetwork(){
   channel='network';external='none';revealed=true;begin()
+ }
+ function importTrial(world,generation){
+  trial={positive:world.positive.slice(),negative:world.negative.slice(),folded:!!(world.mask&2)};
+  namesOf.laws='08 第 '+generation+' 代';
+  const select=$('aChannel');
+  select.querySelector('[value="laws"]')?.remove();
+  select.add(new Option(namesOf.laws,'laws'));
+  channel='laws';external='none';revealed=false;begin()
  }
  // Only the observer's two measurements and its stored prediction reach this function.
  function conclusion({kind,error}){
@@ -7219,7 +7398,7 @@ globalThis.installAwareness=function(options,relation){
   const [voice,title,reason]=conclusion(result);
   $('aVoice').textContent=voice;$('aFinding').textContent=title;
   $('aReason').textContent=reason;
-  $('aCaption').textContent=(negative?'反相发射 −1':'正相发射 +1')+' · '+(learned?'已更新模型':'初始模型');
+  $('aCaption').textContent=(negative?'反相发射 −1':'正相发射 +1')+' · '+(channel==='laws'?namesOf.laws:learned?'已更新模型':'初始模型');
   $('aProbe').textContent=negative?'再测一轮':'反相试探';
   $('aLearn').disabled=!negative;
   $('aLearn').title=negative?'将随动作改变的十二拍分量用作下轮预测':'完成反相试探后可更新预测';
@@ -7232,6 +7411,10 @@ globalThis.installAwareness=function(options,relation){
   $('aReveal').setAttribute('aria-expanded',revealed);
   $('aWiring').innerHTML=(channel==='network'?'去改连线':'使用关系网')+icon('right');
   $('aWiring').title=channel==='network'?'返回 06 调整连线和保留率':'改用 06 当前关系网，关闭外界信号，保留学到的预测';
+  if(channel==='laws'){
+   $('aWiring').innerHTML='返回法则'+icon('right');
+   $('aWiring').title='返回 08，继续演化或传入新一代读数'
+  }
   if(!revealed){
    $('aSecret').querySelector('p').textContent=negative?'世界已经给出判断。揭开光源，看看有没有另一种解释。':'世界只知道自己的动作和收到的光。先让它做一次判断，再揭开光源核对。'
   }
@@ -7239,8 +7422,9 @@ globalThis.installAwareness=function(options,relation){
  function truth(){
   if(!revealed)return;
   const factor=negative?-1:1;
-  const a=own[index]*factor,b=background[index]*(external==='mirror'?factor:1);
+  const a=channel==='laws'&&negative?trial.negative[index]:own[index]*factor,b=background[index]*(external==='mirror'?factor:1);
   const note=external==='mirror'?'外界也会同步反相，这一部分会被误认成自身。':
+   channel==='laws'?(trial.folded?'通路抹去正负，自己的信号也会被归入固定分量。':'通路保留正负，反相会翻转自身信号。'):
    channel==='network'?'只取 06 的连线和保留率，由 A0 发射，在 B0 测量。':
    external==='none'?'这一轮没有外界光源。':'回放的是初始直连信号，不受这次动作影响。';
   $('aTruth').textContent=`第 ${index+1} 拍，自身 ${fmt(a)}，外界 ${fmt(b)}。${note}`
@@ -7291,7 +7475,7 @@ globalThis.installAwareness=function(options,relation){
  $('aReveal').onclick=()=>{revealed=!revealed;setup();truth()};
  $('aChannel').onchange=e=>{channel=e.target.value;begin()};
  $('aExternal').onchange=e=>{external=e.target.value;begin()};
- $('aWiring').onclick=()=>{if(channel==='network')location.hash='relation';else importNetwork()};
+ $('aWiring').onclick=()=>{if(channel==='laws')location.hash='laws';else if(channel==='network')location.hash='relation';else importNetwork()};
  $('aReset').onclick=()=>preset(0);
  function zoom(){
   const full=document.body.classList.toggle('aFull');
@@ -7339,6 +7523,7 @@ globalThis.installAwareness=function(options,relation){
    <h3>主动试探</h3>
    <p>点「反相试探」让世界在同样条件下改发 −1。比较两次测量，找出随动作改变的分量和保持固定的分量。更新模型后，前者成为新的自身预测，两者相加用来预测下一轮正相读数。</p>
    <h3>检验自我的边界</h3>
+   <p>从「08 法则」点「交给意识验证」，会收到同一代的正相、反相读数。即使没有外部光源，抹去符号的通路也能产生完全相同的两次读数。揭开光源可核对这个判断。</p>
    <p>点「揭开光源」查看真实构成。固定回放始终重放初始直连的十二拍，反相回放将它们变号，同步模仿则跟着动作变号。更改设置会开始新一轮，保留学到的预测。</p>
    <p>「使用关系网」用第 06 项当前的连线与保留率替代自身通路，并关闭外界信号。始终以 A0 为源、B0 为眼，独立发射单位脉冲。换实验再回来仍保留模型，刷新页面或恢复初始会重置。</p>`,565)
  }
@@ -7359,7 +7544,463 @@ globalThis.installAwareness=function(options,relation){
  }
  const resize=new ResizeObserver(()=>{if(active)draw()});
  resize.observe(canvas);resize.observe(graph);
- return {activate,help,save,importNetwork}
+ return {activate,help,save,importNetwork,importTrial}
+};
+
+;
+(() => {
+  'use strict';
+  const COPY=1, MAGNITUDE=2, ONCE=4, bits=[COPY,MAGNITUDE,ONCE];
+  const beats=12, source=0, target=6;
+  const zeros=()=>Array(beats).fill(0);
+
+  function prepare({edges,gain=.9,mask=0,goal='light'}){
+    if(!Number.isInteger(mask)||mask<0||mask>7||!['light','self','quiet'].includes(goal)){
+      throw new RangeError('Expected a law mask 0 through 7 and a known goal');
+    }
+    // Use the same validation, neighbor order and reference physics as dimension 06.
+    const base=RelationModel.simulate({edges,gain,source,target,t:0});
+    const neighbors=base.degree.map(()=>[]);
+    for(const [a,b,s] of edges){
+      neighbors[a].push([b,s]);neighbors[b].push([a,s]);
+    }
+    return {base,neighbors,gain,goal};
+  }
+
+  function propagate({base,neighbors,gain},mask){
+    if(mask===0)return base.frames.slice(0,beats+1);
+    const frames=[base.frames[0].slice()],used=new Set([source]);
+    for(let k=1;k<=beats;k++){
+      const prev=frames[k-1],next=neighbors.map(()=>0),scale=next.slice();
+      for(let a=0;a<neighbors.length;a++){
+        if(!prev[a]||!neighbors[a].length)continue;
+        const share=prev[a]*gain/((mask&COPY)?1:neighbors[a].length);
+        for(const [b,sign] of neighbors[a]){
+          if((mask&ONCE)&&used.has(b))continue;
+          next[b]+=(mask&MAGNITUDE)?Math.abs(share):share*sign;
+          scale[b]+=Math.abs(share);
+        }
+      }
+      // All arrivals on this beat interact before clipping or consuming a node.
+      for(let b=0;b<next.length;b++){
+        if(Math.abs(next[b])<=32*Number.EPSILON*scale[b])next[b]=0;
+        else{
+          next[b]=Math.max(-1,Math.min(1,next[b]));
+          used.add(b);
+        }
+      }
+      frames.push(next);
+    }
+    return frames;
+  }
+
+  function evaluate(world,mask){
+    const plusFrames=propagate(world,mask);
+    // A reversed pulse remains the exact opposite under odd clipping. With
+    // absolute contributions the two runs coincide after the first hop.
+    const minusFrames=plusFrames.map((row,k)=>k&&(mask&MAGNITUDE)?row.slice():row.map(x=>x===0?0:-x));
+    const read=frames=>frames.slice(1).map(row=>row[target]);
+    const positive=read(plusFrames),negative=read(minusFrames);
+    const {self,ambient}=AwarenessModel.infer({prediction:zeros(),positive,negative});
+    const strengths=positive.map(Math.abs),peak=Math.max(...strengths);
+    const beat=peak?strengths.indexOf(peak)+1:null;
+    const signal=world.goal==='light'?positive:self;
+    let score=100*Math.max(...signal.map((v,i)=>Math.abs(v)/(i+1)));
+    if(world.goal==='quiet'){
+      const echoes=strengths.reduce((sum,v,i)=>i+1===beat?sum:sum+v,0);
+      score/=1+echoes;
+    }
+    return {mask,positive,negative,self,ambient,score,plusFrames,minusFrames,peak,beat};
+  }
+
+  function simulate(options={}){
+    return evaluate(prepare(options),options.mask??0);
+  }
+
+  const above=(a,b)=>a-b>32*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b));
+  function step({cost=0,...options}={}){
+    if(!Number.isFinite(cost)||cost<0||cost>100)throw new RangeError('Expected a cost from 0 to 100');
+    const world=prepare(options),mask=options.mask??0;
+    const before=evaluate(world,mask),candidates=bits.map(bit=>evaluate(world,mask^bit));
+    const best=candidates.reduce((leader,val)=>above(val.score,leader.score)?val:leader);
+    const improvement=best.score-before.score,accepted=above(best.score,before.score+cost);
+    const after=accepted?best:before;
+    return {before,after,candidates,accepted,bit:mask^after.mask,improvement};
+  }
+  globalThis.LawsModel={simulate,step};
+})();
+
+;
+(function(){
+ 'use strict';
+ const tau=2*Math.PI,old='#82beff',fresh='#ffb17c',neg='#fa82c0';
+ function fit(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio||1,2);
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+   canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
+  }
+  const c=canvas.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return {w,h,d,c}
+ }
+ const point=(c,x,y,r,fill)=>{c.fillStyle=fill;c.beginPath();c.arc(x,y,r,0,tau);c.fill()};
+ function halo(c,x,y,r,tint){
+  const g=c.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,tint);g.addColorStop(1,tint.slice(0,7)+'00');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)
+ }
+ function stroke(c,a,b,color,weight=1,dash=[]){
+  c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=color;c.lineWidth=weight;c.setLineDash(dash);c.stroke();c.setLineDash([])
+ }
+ function seed(n){return ()=>{n=n*16807%2147483647;return n/2147483647}}
+ function cosmos(w,h,d,r,cy){
+  const image=document.createElement('canvas');image.width=w*d;image.height=h*d;
+  const c=image.getContext('2d'),rand=seed(1705);
+  c.scale(d,d);c.fillStyle='#070a14';c.fillRect(0,0,w,h);
+  for(let j=0;j<Math.min(w*h/420,1750);j++){
+   c.globalAlpha=rand()*.55+.05;point(c,w*rand(),h*rand(),.28+rand()**4,'#e6eeff')
+  }
+  c.globalAlpha=1;
+  for(const [cx,col,secondary] of [[w*.25,old,'#9173fe'],[w*.75,fresh,'#ef6655']]){
+   c.save();c.translate(cx,cy);const rnd=seed(8206);
+   halo(c,0,0,1.72*r,col+'2c');
+   const sphere=c.createRadialGradient(-.26*r,-.4*r,0,0,0,r);
+   sphere.addColorStop(0,col+'13');sphere.addColorStop(.84,'#090d1fbb');sphere.addColorStop(.98,col+'40');sphere.addColorStop(1,col+'10');
+   point(c,0,0,r,sphere);
+   c.lineWidth=.8;
+   for(const angle of [-.55,.55]){
+    c.save();c.rotate(angle);
+    for(let k=0;k<9;k++){
+     const a=k*tau/18;
+     c.strokeStyle=col+'22';c.beginPath();c.ellipse(0,0,r,r*Math.abs(Math.cos(a)),0,0,tau);c.stroke()
+    }
+    c.restore()
+   }
+   c.rotate(-.36);
+   c.globalCompositeOperation='lighter';
+   for(let k=0;k<24;k++){
+    c.beginPath();c.strokeStyle=(k%2?col:secondary)+(k===2?'b2':'26');
+    c.ellipse(0,0,r*(1.25+k*.013),r*(.39+.018*k),.13*Math.sin(k*.3),0,tau);c.stroke()
+   }
+   for(let k=0;k<1700;k++){
+    const a=tau*rnd(),offset=(rnd()+rnd()-1)*.15;
+    const x=1.35*r*Math.cos(a)*(1+offset),y=.49*r*Math.sin(a)*(1+offset)+offset*r*.44;
+    const bright=rnd()**5;
+    c.globalAlpha=.11+bright*.7;
+    point(c,x,y,.22+bright*(.44+r*.003),k%3?col:secondary)
+   }
+   c.globalAlpha=1;
+   for(const a of [0,Math.PI]){
+    const x=r*1.355*Math.cos(a),y=r*.5*Math.sin(a);
+    halo(c,x,y,r*.24,col+'b0');halo(c,x,y,r*.06,col);point(c,x,y,1.65,'#ffffff')
+   }
+   c.restore()
+  }
+  const grad=c.createLinearGradient(0,cy-r,0,cy+r);
+  grad.addColorStop(0,'#798cc300');grad.addColorStop(.5,'#a6b5d27d');grad.addColorStop(1,'#798cc300');
+  stroke(c,[w/2,cy-r],[w/2,cy+r],grad);
+  return image
+ }
+ const layout=[[-.74,0],[0,-.6],[0,-.07],[-.36,.54],[.36,.54],[-.7,-.53],
+               [.74,0],[.65,-.61],[.7,.56],[-.7,.60],[0,.88],[.12,.26]];
+ const widthOf=(n)=>n&&Math.abs(n)<.0005?n.toExponential(1):n.toFixed(3);
+ const signed=n=>(n>0?'+':'')+widthOf(n);
+ const score=n=>n.toFixed(3).replace(/0$/,'');
+ function scene(canvas){
+  let bg,key;
+  return function({initial,current,generation,edges,beat,phase}){
+   const {c,w,h,d}=fit(canvas);if(!w||!h)return;
+   const mobile=w<480,top=mobile?83:Math.max(77,h*.17),bottom=82;
+   const cy=(h+top-bottom)/2,r=Math.max(36,Math.min(w*.158,(h-top-bottom-64)/2.18));
+   const stamp=[w,h,d].join('/');
+   if(stamp!==key){bg=cosmos(w,h,d,r,cy);key=stamp}
+   c.drawImage(bg,0,0,w,h);c.textAlign='center';c.textBaseline='middle';
+   const pts=layout.map(([x,y])=>[x*r,y*r]);
+   const visible=new Set([0,6]);for(const [a,b] of edges){visible.add(a);visible.add(b)}
+   for(const [world,cx,col,tag] of [[initial,w*.25,old,'初始世界'],[current,w*.75,fresh,`第 ${generation} 代`]]){
+    c.save();c.translate(cx,cy);
+    const values=(phase===1?world.plusFrames:world.minusFrames)[beat];
+    const pos=values[6];
+    const cap=mobile?12:Math.min(18,Math.max(14,w*.017));
+    c.fillStyle=col;c.font=`600 ${cap}px "Microsoft YaHei",sans-serif`;
+    c.fillText(`${tag}  ·  ${score(world.score)} 分`,0,-r-22,w*.45);
+    c.fillStyle='#d7dfef';c.font=`${cap}px Consolas,monospace`;
+    c.fillText(`B0  ${signed(pos)}`,0,r+22);
+    for(const [a,b,sign] of edges){
+     const flip=sign<0&&!(world.mask&2);
+     const ink=flip?neg:col;
+     stroke(c,pts[a],pts[b],'#030717ba',4);
+     stroke(c,pts[a],pts[b],ink+'d8',1.4,flip?[4,4]:[]);
+     if(flip){
+      const x=(pts[a][0]+pts[b][0])/2,y=(pts[a][1]+pts[b][1])/2;
+      point(c,x,y,6,'#33182e');stroke(c,[x-3,y],[x+3,y],neg,1.7)
+     }
+    }
+    for(const i of visible){
+     const [x,y]=pts[i],v=values[i],light=Math.sqrt(Math.abs(v)),ink=v<0?neg:col;
+     const star=i===0||i===6,sz=(star?.059:.033)*r+1.35;
+     halo(c,x,y,sz*3+r*.57*light,ink+(light?'bf':'52'));
+     if(star||v){
+      c.strokeStyle=ink;c.lineWidth=1;c.beginPath();c.arc(x,y,sz+3+light*3,0,tau);c.stroke()
+     }
+     point(c,x,y,sz+1.5,'#0b1020');point(c,x,y,sz,ink+(light?'ff':'b0'));
+     if(v){point(c,x,y,sz*.8*light,'#fff');halo(c,x,y,sz*1.9,'#ffffffaf')}
+     if(star){
+      c.font=`600 ${mobile?10:12}px Consolas,monospace`;
+      c.lineWidth=3;c.strokeStyle='#0b1020';c.fillStyle='#fff';
+      c.strokeText(i?'B0':'A0',x,y+sz+15);c.fillText(i?'B0':'A0',x,y+sz+15)
+     }
+    }
+    c.restore()
+   }
+  }
+ }
+ const axes=w=>({left:37,step:(w-52)/11});
+ function timeAt(canvas,e){
+  const {left,step}=axes(canvas.clientWidth);
+  return Math.max(1,Math.min(12,1+Math.round((e.clientX-canvas.getBoundingClientRect().left-left)/step)))
+ }
+ function graph(canvas,a,b,beat){
+  const {c,w,h}=fit(canvas);if(!w||!h)return;
+  const {left,step}=axes(w),x=i=>left+i*step,mid=(h-15)/2;
+  const peak=Math.max(...a.map(Math.abs),...b.map(Math.abs))||1;
+  const y=v=>mid-(mid-12)*v/peak;
+  c.textAlign='right';c.textBaseline='middle';c.font='11px Consolas,monospace';
+  for(const v of [-peak,0,peak]){
+   stroke(c,[left,y(v)],[w-15,y(v)],v?'#263146':'#46546c');
+   c.fillStyle='#a3b1c9';c.fillText(v?v.toFixed(2):'0',left-7,y(v),29)
+  }
+  c.textAlign='center';
+  for(let i=0;i<12;i++){
+   c.fillStyle=i===beat-1?'#fff':'#94a5c0';c.fillText(i+1,x(i),h-7)
+  }
+  stroke(c,[x(beat-1),4],[x(beat-1),h-19],'#cedaff88',1,[3,3]);
+  for(const [series,color,base] of [[a,old,true],[b,fresh,false]]){
+   c.beginPath();c.setLineDash(base?[6,4]:[]);c.strokeStyle=color;c.lineWidth=base?2:1.7;
+   series.forEach((v,i)=>c.lineTo(x(i),y(v)));c.stroke();c.setLineDash([]);
+   series.forEach((v,i)=>{const size=base?4.2:2.5;point(c,x(i),y(v),i===beat-1?size+2:size,color)})
+  }
+ }
+ globalThis.LawsView={scene,graph,timeAt,signed,score}
+})();
+
+;
+globalThis.installLaws=function(options,labs){
+ 'use strict';
+ const {icon,open,close,downloadCSV,names,palette,badge}=options;
+ const {relation,awareness}=labs,M=LawsModel,V=LawsView,$=id=>document.getElementById(id);
+ const scene=V.scene($('lawScene')),graph=$('lawGraph');
+ const rules=[
+  [1,'分流','均分','复制','均分时，振幅除以邻点数。复制时，每条路都获得完整的一份。两种情况都会乘上每跳保留率。'],
+  [2,'相位','保留正负','只取大小','保留正负时，反相连线会翻转符号。只取大小时，先把每条路的贡献取绝对值，再相加。'],
+  [4,'响应','反复','仅一次','每个星点首次得到非零振幅后，仍可把它发出去，但不再接收下一束光。发射端也受此限制。']
+ ];
+ const goals={
+  light:['争取亮度','光越早、越强，分数越高。只看接收振幅的大小。'],
+  self:['辨认自我','只奖励跟随发射相位翻转的信号，越早越好。'],
+  quiet:['抑制回声','保留可辨认的信号，同时减少其余各拍的回声。']
+ };
+ const diamond=[[0,1,1],[0,2,1],[1,6,1],[2,6,-1]];
+ const stories=[
+  ['亮度的代价','两条近路相消，第三条路绕远。让世界追求亮度，再换成「辨认自我」。',[...diamond,[0,3,1],[3,4,1],[4,6,1]],'light',0],
+  ['只响一次','两个世界之间只有一条直连。怎样让第一束光留下，让后面的回声消失？',[[0,6,1]],'quiet',0],
+  ['门槛下的黑暗','两条等长路径互相抵消。降低改写门槛，看看原本无法获准的规则能否让光通过。',diamond,'light',25],
+  ['孤岛','两座孤岛之间没有连线。改变传播法则，能凭空造出一条路吗？',[[0,1,1],[0,3,1],[1,3,1],[6,2,1],[6,4,1],[2,4,1]],'light',0]
+ ];
+ let net,origin,goal,cost,initial,current,trial,log=[],beat=1,phase=1,active=false,auto,play;
+ const score=V.score;
+ const variant=(mask,r)=>r[mask&r[0]?3:2];
+ const trace=world=>phase===1?world.positive:world.negative;
+ const fullName=mask=>rules.map(r=>variant(mask,r)).join(' · ');
+ const historyTitle=e=>e.rule[1]+'改为'+variant(e.to,e.rule);
+ const bestBeat=world=>{
+  const signal=goal==='light'?world.positive:world.self;
+  const points=signal.map((v,i)=>Math.abs(v)/(i+1));
+  return points.indexOf(Math.max(...points))+1
+ };
+ function draw(){
+  if(!active)return;
+  const a=trace(initial),b=trace(current);
+  scene({initial,current,generation:log.length,edges:net.edges,beat,phase});
+  V.graph(graph,a,b,beat);
+  const left=V.signed(a[beat-1]),right=V.signed(b[beat-1]);
+  $('lawTime').textContent='第 '+beat+' 拍';
+  $('lawBase').textContent='初始 '+left;
+  $('lawCurrent').textContent='演化 '+right;
+  graph.setAttribute('aria-valuenow',beat);
+  graph.setAttribute('aria-valuetext',`第 ${beat} 拍，初始 ${left}，演化 ${right}`);
+  $('lawScene').setAttribute('aria-label',`第 ${beat} 拍，初始世界 ${score(initial.score)} 分，接收 ${left}。第 ${log.length} 代 ${score(current.score)} 分，接收 ${right}。`);
+  for(const b of $('lawPhase').children)b.setAttribute('aria-pressed',+b.dataset.phase===phase)
+ }
+ function explain(){
+  const last=log.at(-1),folded=!!(current.mask&2)&&current.peak>0;
+  let title=last?`第 ${log.length} 代 · ${historyTitle(last)}`:'第 0 代 · 原始法则';
+  let text=last?`按「${goals[last.goal][0]}」从 ${score(last.before)} 升至 ${score(last.after)} 分。`:'每次只试改一条规则，比较三种结果。';
+  if(!trial.accepted&&trial.improvement>1e-10){
+   title='未过门槛 · 保留当前法则';
+   text=`最佳改法能提高 ${score(trial.improvement)} 分，必须超过 ${cost} 分才会生效。降低门槛可重新试算。`
+  }else if(!trial.accepted&&!current.peak&&!trial.candidates.some(c=>c.peak)){
+   title='三种改法都没能传来光';
+   text='十二拍内仍收不到光。法则只能改变信号如何传播，无法增加连线。试试从 06 读入另一张关系网。'
+  }else if(folded){
+   const k=current.positive.findIndex(Boolean);
+   text+=`第 ${k+1} 拍正反发射都读到 ${V.signed(current.positive[k])}。`;
+   text+=trial.accepted?'下一代仍有改进空间。':goal==='light'?'光亮了，行动却无法辨认。试试「辨认自我」。':'没有单条规则能改善当前结果。'
+  }else if(!trial.accepted){
+   text+='再改任一条规则都不能提高当前得分，演化停止。'
+  }else{
+   text+=`下次试算最高可再提高 ${score(trial.improvement)} 分。`
+  }
+  $('lawFinding').textContent=title;$('lawReason').textContent=text
+ }
+ function refresh(mask,focus=false){
+  trial=M.step({...net,mask,goal,cost});current=trial.before;
+  initial=mask===0?current:M.simulate({...net,mask:0,goal});
+  if(focus)beat=bestBeat(current);
+  if(!trial.accepted)stopAuto();
+  $('lawCaption').textContent=`${origin} · 每跳保留 ${Math.round(net.gain*100)}%`;
+  for(const b of $('lawGoals').children)b.setAttribute('aria-pressed',b.dataset.goal===goal);
+  $('lawGoalText').textContent=goals[goal][1];
+  $('lawCost').value=cost;$('lawCostVal').textContent=cost+' 分';
+  $('lawChoices').tBodies[0].innerHTML=rules.map((rule,i)=>{
+   const c=trial.candidates[i],chosen=trial.bit===rule[0];
+   return `<tr class="${chosen?'chosen':''}" title="${rule[4]}"><td>${rule[1]}</td><td>${variant(mask,rule)}</td><td>${variant(c.mask,rule)}</td><td>${score(c.score)}</td></tr>`
+  }).join('');
+  $('lawNext').disabled=!trial.accepted||!!auto;
+  $('lawAuto').disabled=!trial.accepted;
+  $('lawUndo').disabled=!log.length;
+  $('lawNext').title=trial.accepted?'采用高亮的一条法则':'没有候选能超过改写门槛';
+  explain();draw()
+ }
+ function advance(){
+  if(!trial.accepted){stopAuto();return}
+  const {before,after,bit,candidates}=trial;
+  log.push({from:before.mask,to:after.mask,rule:rules.find(r=>r[0]===bit),goal,cost,before:before.score,after:after.score,points:candidates.map(c=>c.score)});
+  refresh(after.mask,true)
+ }
+ function start(name,wiring,aim='light',threshold=0,first=false){
+  stop();origin=name;net=wiring;goal=aim;cost=threshold;phase=1;log=[];
+  refresh(0,true);
+  if(first&&trial.accepted)advance()
+ }
+ function preset(i){
+  const [name,,edges,aim,threshold]=stories[i];
+  start(name,{edges,gain:.9},aim,threshold,true)
+ }
+ function stopAuto(){
+  clearInterval(auto);auto=null;
+  $('lawAuto').setAttribute('aria-pressed','false');$('lawAuto').textContent='自动演化';
+  $('lawNext').disabled=!trial?.accepted
+ }
+ function stopPlay(){
+  if(!play)return;
+  clearInterval(play);play=null;
+  $('lawPlay').innerHTML=icon('play');$('lawPlay').setAttribute('aria-label','播放传播')
+ }
+ function stop(){stopAuto();stopPlay()}
+ $('lawNext').onclick=()=>{stop();advance()};
+ $('lawAuto').onclick=()=>{
+  if(auto){stopAuto();return}
+  stopPlay();$('lawAuto').textContent='暂停演化';$('lawAuto').setAttribute('aria-pressed','true');
+  auto=setInterval(()=>{if(!document.hidden&&!$('dialog').open)advance()},1450);
+  advance()
+ };
+ $('lawUndo').onclick=()=>{
+  stop();const previous=log.pop();if(previous)refresh(previous.from,true)
+ };
+ $('lawReset').onclick=()=>start(origin,net,goal,cost);
+ $('lawGoals').onclick=e=>{
+  const aim=e.target.dataset.goal;if(!aim||aim===goal)return;
+  stop();goal=aim;refresh(current.mask,true)
+ };
+ $('lawCost').oninput=e=>{stop();cost=Number(e.target.value);refresh(current.mask)};
+ $('lawNetwork').onclick=()=>start('06 关系网',relation.network(),goal,cost);
+ $('lawSend').onclick=()=>{stop();awareness.importTrial(current,log.length);location.hash='awareness'};
+ $('lawPhase').onclick=e=>{if(e.target.dataset.phase){phase=+e.target.dataset.phase;draw()}};
+ function seek(k){stop();beat=Math.min(12,Math.max(1,k));draw()}
+ $('lawStep').onclick=()=>seek(beat%12+1);
+ $('lawPlay').onclick=()=>{
+  if(play){stopPlay();return}
+  stopAuto();beat=1;draw();
+  $('lawPlay').innerHTML=icon('pause');$('lawPlay').setAttribute('aria-label','暂停传播');
+  play=setInterval(()=>{
+   if(document.hidden||$('dialog').open)return;
+   beat++;draw();if(beat===12)stopPlay()
+  },650)
+ };
+ graph.onclick=e=>seek(V.timeAt(graph,e));
+ graph.onkeydown=e=>{
+  const k={ArrowLeft:beat-1,ArrowRight:beat+1,ArrowUp:beat+1,ArrowDown:beat-1,Home:1,End:12}[e.key];
+  if(k!==undefined){e.preventDefault();seek(k)}
+ };
+ function zoom(){
+  const full=document.body.classList.toggle('lawFull');
+  $('lawZoom').innerHTML=icon(full?'shrink':'expand');
+  $('lawZoom').setAttribute('aria-label',full?'退出放大':'放大双生宇宙')
+ }
+ $('lawZoom').onclick=zoom;
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('dialog').open&&document.body.classList.contains('lawFull'))zoom()
+ });
+ $('lawCases').onclick=()=>{
+  stop();
+  open('法则 · 思想实验','star','<div class="qStories" id="lawStories">'+stories.map(([name,desc],i)=>`<button data-case="${i}"><b>0${i+1}</b><span>${name}<small>${desc}</small></span>${icon('right')}</button>`).join('')+'</div><p class="fine">切换场景会重置本页记录，并自动尝试第一代。点「回到第 0 代」可从头演化。</p>');
+  $('lawStories').onclick=e=>{const b=e.target.closest('button');if(b){close();preset(+b.dataset.case)}}
+ };
+
+ function math(){
+  return `<h3>怎样选出下一代？</h3>
+   <p>两边的连线和保留率相同。第 0 拍从 A0 分别发出 +1 和 −1，在 B0 记录接下来的十二拍。固定这两次试验，每个候选都从头重算。</p>
+   <div class="dMath">亮度得分 = 100 × max（|正相振幅| ÷ 拍数）<br>自我得分 = 100 × max（|随动分量| ÷ 拍数）<br>抑制回声得分 = 自我得分 ÷ (1 + 回声总量)</div>
+   <p>随动分量取正反两次读数之差的一半。回声计入正相测量中除第一次最高峰外的所有拍，按绝对值相加。画面上的正相、反相按钮只切换观察视角。</p>
+   <p>每代都试改分流、相位、响应中的一项。最高分的增量必须严格超过门槛，平分按表格顺序优先。分数用未舍入的数值比较。若没有单项改法能胜出，世界停在当前规则组合。</p>`
+ }
+ $('lawHistory').onclick=()=>{
+  stop();
+  const rows=log.map((e,i)=>`<tr><td>${i+1}</td><td>${historyTitle(e)}</td><td>${goals[e.goal][0]} · ${e.cost} 分</td><td>${score(e.before)} → ${score(e.after)}</td></tr>`);
+  open('历代推演','laws',`<div class="noticebox">${origin} · 第 ${log.length} 代<br>${fullName(current.mask)} · 当前得分 ${score(current.score)}</div>
+   ${rows.length?'<table id="lawLog"><thead><tr><th>代</th><th>改写</th><th>当时目标与门槛</th><th>当时得分</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>':'<p>仍处在第 0 代，还没有采纳新规则。</p>'}
+   <p>保持当前目标「${goals[goal][0]}」，只改变一项的试算结果为${rules.map((r,i)=>variant(trial.candidates[i].mask,r)+' '+score(trial.candidates[i].score)+' 分').join('、')}。${trial.accepted?'下一代将采纳高亮候选。':'当前没有满足门槛的候选。'}</p>
+   ${math()}`,595)
+ };
+ $('lawTeam').onclick=()=>{
+  stop();
+  const rows=[
+   ['传播',`初始世界的正相峰值为 ${V.signed(initial.peak)}，演化后为 ${V.signed(current.peak)}。峰值出现得晚，得分也会打折。`],
+   ['反例',`同一张网换成反相发射，第 ${beat} 拍读数从 ${V.signed(current.positive[beat-1])} 变为 ${V.signed(current.negative[beat-1])}。试着推翻你对光源的解释。`],
+   ['证据',`十二拍里有 ${current.self.filter(Boolean).length} 拍可以区分正反动作。看不到差别时，还需要检查通路是否抹去了符号。`],
+   ['约束',`允许复制时，能量守恒不再是这里的约束。每个星点的合振幅都会限制在 −1 到 +1 之间。`],
+   ['选择',`世界能改动传播规则，却不能决定什么值得追求。「${goals[goal][0]}」这个目标仍由你设定。`]
+  ];
+  open('五位研究者 · 法则','group',rows.map(([title,text],i)=>`<div class="iReview" style="--tone:${palette[i]}">${badge(i)}<div><b>${names[i]} · ${title}</b><p>${text}</p></div></div>`).join(''),535)
+ };
+ function help(){
+  stop();
+  open('法则维度 · 双生宇宙','laws',`<div class="noticebox">左侧保留第 0 代，右侧按你的目标自动选择规则。默认已经尝试了第一代。点「演化一代」，再点「反相」，观察更亮的世界还认不认得自己的动作。</div>
+   <h3>可改写的三条法则</h3>
+   ${rules.map(r=>`<p><b>${r[1]}</b>　${r[4]}</p>`).join('')}
+   <p>每拍先合并各路信号，再将星点振幅限制在 −1 至 +1。亮点代表当前有光的星点，粉色表示负振幅，粉色虚线表示反相连线。左蓝右橙，下面的曲线显示 B0 的实际读数。</p>
+   ${math()}
+   <h3>哪些东西会保留？</h3>
+   <p>切换目标会按新标准给左右两边重新打分。撤销只退回一代法则，保留当前目标和门槛。「读入 06 关系网」复制当下的连线与保留率，从第 0 代开始，改线后需重新读入。「交给意识验证」把右侧世界正反两次的真实读数交给 07。它看不到这些规则。</p>
+   <p class="fine">这是虚构实验。世界能在八种组合间选择，评分规则由你指定。切换实验保留进度，刷新后重置。</p>`,575)
+ }
+ function save(){
+  const rows=[['场景','代','目标','门槛','分流','相位','响应','得分','试改分流','试改相位','试改响应','每跳保留率','连线与符号','拍','初始正相','初始反相','演化正相','演化反相','随动分量','固定分量']];
+  const links=net.edges.map(([i,j,s])=>`${RelationView.label(i)} ${RelationView.label(j)} ${s}`).join(' | ');
+  const records=log.map(e=>({mask:e.from,goal:e.goal,cost:e.cost,score:e.before,points:e.points}));
+  records.push({mask:current.mask,goal,cost,score:current.score,points:trial.candidates.map(c=>c.score)});
+  records.forEach((e,g)=>{
+   const v=M.simulate({...net,mask:e.mask,goal:e.goal});
+   v.positive.forEach((val,i)=>rows.push([origin,g,goals[e.goal][0],e.cost,...rules.map(r=>variant(e.mask,r)),e.score,...e.points,net.gain,links,i+1,initial.positive[i],initial.negative[i],val,v.negative[i],v.self[i],v.ambient[i]]))
+  });
+  downloadCSV('Genesis-Laws.csv',rows)
+ }
+ function activate(on){
+  active=on;$('lawsLab').hidden=!on;
+  if(!on){stop();if(document.body.classList.contains('lawFull'))zoom();return}
+  if(!trial)preset(0);else draw()
+ }
+ const resize=new ResizeObserver(()=>{if(active)draw()});
+ resize.observe(graph);resize.observe($('lawScene'));
+ return {activate,help,save}
 };
 
 ;
@@ -7368,6 +8009,7 @@ globalThis.installAwareness=function(options,relation){
 const $=id=>document.getElementById(id);
 const paths={
  catalog:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11"/>',
+ laws:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v5l-9 5v-5l9-5"/>',
  relation:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7.5-4.5M8 13l7.5 4.5M18 8v8"/>',
  paths:'<path d="M2 12c5 0 5-8 10-8s5 8 10 8M2 12c5 0 5 8 10 8s5-8 10-8M2 12h7m6 0h7"/><circle cx="12" cy="12" r="3"/>',
  memory:'<path d="M3 12a9 9 0 1 1 13 8M6 19a9 9 0 0 1-2-3M7 12a5 5 0 1 1 5 5H9m3 4h-2M12 12a1 1 0 0 1 1-1" stroke-linecap="round"/>',

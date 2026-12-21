@@ -22,6 +22,7 @@
   <button data-realm="possibility"><i data-i="paths"></i>可能性</button>
   <button data-realm="relation"><i data-i="relation"></i>关系</button>
   <button data-realm="awareness"><i data-i="eye"></i>意识</button>
+  <button data-realm="laws"><i data-i="laws"></i>法则</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -367,6 +368,48 @@
   <div class="aRow"><button id="aReveal" class="compareBtn">揭开光源</button><button class="smallbtn" id="aWiring">使用关系网<i data-i="right"></i></button></div>
  </section>
 </main>
+<main id="lawsLab" hidden>
+ <section class="panel" id="lawScope">
+  <canvas id="lawScene" role="img" aria-label="同一张关系网中的初始世界和演化世界"></canvas>
+  <div class="sceneHeading"><h2><i data-i="laws"></i>双生宇宙</h2><div id="lawCaption"></div></div>
+  <div class="sceneTools">
+   <button id="lawCases"><i data-i="star"></i>思想实验</button>
+   <button id="lawZoom" class="sq" aria-label="放大双生宇宙"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="lawBar">
+   <button id="lawPlay" class="sq play" aria-label="播放传播"><i data-i="play"></i></button>
+   <button id="lawStep" class="sq" aria-label="下一拍"><i data-i="step"></i></button>
+   <span id="lawTime"></span><span class="sep"></span>
+   <div id="lawPhase" class="segments" role="group" aria-label="发射相位">
+    <button data-phase="1">正相</button><button data-phase="-1">反相</button>
+   </div>
+  </div>
+ </section>
+ <section class="panel" id="lawRules">
+  <div class="heading"><h2><i data-i="tune"></i>演化条件</h2><button class="smallbtn" id="lawReset">回到第 0 代</button></div>
+  <div>
+   <div id="lawGoals" class="segments" role="group" aria-label="演化目标"><button data-goal="light">争取亮度</button><button data-goal="self">辨认自我</button><button data-goal="quiet">抑制回声</button></div>
+   <p id="lawGoalText"></p>
+  </div>
+  <label class="knob"><span>改写门槛</span><input type="range" id="lawCost" min="0" max="100" step="1" value="0" aria-label="改写门槛"><output id="lawCostVal">0 分</output></label>
+  <table id="lawChoices" aria-label="下一代候选规则与得分"><thead><tr><th>法则</th><th>当前</th><th>尝试改成</th><th>试算得分</th></tr></thead><tbody></tbody></table>
+  <div class="lawRow" id="lawActions">
+   <button id="lawNext" class="compareBtn">演化一代</button>
+   <button id="lawAuto">自动演化</button>
+   <button id="lawUndo" class="smallbtn"><i data-i="reset"></i>撤销</button>
+  </div>
+ </section>
+ <section class="panel" id="lawPlot">
+  <div class="heading"><h2><i data-i="chart"></i>接收振幅</h2><button class="smallbtn" id="lawNetwork">读入 06 关系网<i data-i="right"></i></button></div>
+  <div id="lawLegend"><span id="lawBase"></span><span id="lawCurrent"></span><small>点选任一拍</small></div>
+  <div class="plot"><canvas id="lawGraph" tabindex="0" role="slider" aria-label="比较双生宇宙的接收振幅" aria-valuemin="1" aria-valuemax="12"></canvas></div>
+ </section>
+ <section class="panel" id="lawReport">
+  <div class="heading"><h2><i data-i="branch"></i>演化记录</h2><button class="smallbtn" id="lawTeam">研究团队<i data-i="right"></i></button></div>
+  <div aria-live="polite"><strong id="lawFinding"></strong><p id="lawReason"></p></div>
+  <div class="lawRow"><button id="lawSend" class="compareBtn">交给意识验证</button><button id="lawHistory" class="smallbtn">历代推演<i data-i="right"></i></button></div>
+ </section>
+</main>
 <template id="dimensionIndex">
  <p class="dimIntro">按世界运行所需的规则编号。星系、电子和质子是研究对象，四维投影是观察空间的一种方法。</p>
  <table id="dimTable" aria-label="底层维度与实现进度">
@@ -379,7 +422,7 @@
    <tr><th scope="row"><span>05</span>可能性</th><td>哪些未来可以发生？<small>候选历史相互干涉，抽中的结局可写入事件簿。</small></td><td>已有模型</td><td><button data-go="possibility">可能性</button></td></tr>
    <tr><th scope="row"><span>06</span>关系</th><td>谁能影响谁？<small>连接决定可达性，路径上的正负号决定信号相加还是相消。</small></td><td>已有模型</td><td><button data-go="relation">关系</button></td></tr>
    <tr><th scope="row"><span>07</span>意识</th><td>世界能否认出自己的行动？<small>反转发射相位，检验自我判断能否区分自身和外界。</small></td><td>已有模型</td><td><button data-go="awareness">意识</button></td></tr>
-   <tr class="dimPartial"><th scope="row"><span>08</span>法则</th><td>世界能否改写自己的规则？<small>目前由用户改写规则，世界尚不能自行改写。</small></td><td>部分实现</td><td><button data-go="paradox">悖论宇宙</button></td></tr>
+   <tr><th scope="row"><span>08</span>法则</th><td>世界能否改写自己的规则？<small>在三条传播法则中逐代试改，按目标和门槛决定是否保留。</small></td><td>已有模型</td><td><button data-go="laws">法则</button></td></tr>
   </tbody>
  </table>
  <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>

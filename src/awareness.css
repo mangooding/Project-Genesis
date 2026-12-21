@@ -1,0 +1,93 @@
+body[data-realm=awareness]{--accent:#c6adff;--shade:#2b2243}
+#awarenessLab{--signal:#71ecdf}
+#awarenessLab h2 .ico{color:var(--accent)}
+#aScope{padding:0;background:#060914;isolation:isolate}
+#aGraph,#aScene{position:absolute;width:100%;height:100%;inset:0}
+#aGraph{cursor:crosshair;touch-action:pan-y}
+.aFull{overflow:hidden}
+.aFull #aScope{position:fixed;z-index:100;inset:0;border-radius:0}
+#aCaption{font-size:12px;color:#afbfda;margin-top:6px;letter-spacing:.03em}
+#aCases{font-size:13px;border-radius:9px;height:34px;padding:0 11px;gap:6px;color:#e9ddff}
+#aCases .ico{width:16px;color:var(--accent)}
+#aVoice{position:absolute;text-align:center;bottom:clamp(77px,15.8%,106px);width:100%;font-size:clamp(15px,1.23vw,22px);letter-spacing:.08em;color:#e4e2ff;line-height:1.4;pointer-events:none;text-shadow:0 2px 6px #000}
+#aBar{padding:5px 9px;gap:8px;bottom:clamp(11px,1.7vh,25px)}
+#aBar .play{height:34px;width:34px}
+#aTime{font:14px var(--mono);white-space:nowrap;color:#c6d4ea}
+#aProbe{padding:8px 16px;border-radius:9px;font-size:14px;background:var(--accent);color:#1a112c;font-weight:600}
+#aProbe:hover{filter:brightness(1.12)}
+#aMind,#aLab{justify-content:space-between;gap:8px}
+#aMind .metrics b{font:600 clamp(17px,1.46vw,24px) var(--mono);white-space:nowrap}
+#aPred{color:var(--gold)}
+#aPos{color:var(--signal)}
+#aNeg{color:var(--accent)}
+#aVerdict strong,#aSecret strong{font-size:clamp(16px,1.13vw,21px);letter-spacing:.025em;color:#ded1ff}
+#aReason,#aSecret p,#aTruth{color:#b8c7dc;font-size:13.5px;line-height:1.7;margin-top:7px}
+#aSplit{background:#0a101b;border:1px solid #253049;border-radius:11px;padding:7px 15px}
+#aSplit>div,.aRow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#aSplit>div{font-size:13px;line-height:2;color:#bfcee2}
+#aSplit b{font:600 15px var(--mono);color:#e3edff}
+#aLearn,#aReveal{padding:7px 12px}
+#aLearn:disabled{opacity:.55}
+#aPlot{padding-bottom:12px}
+#aPlot .plot{margin-top:11px}
+#aHint{font-size:12px;color:var(--sub)}
+#aSetup label{display:flex;flex-direction:column;flex:1;font-size:12px;gap:5px;color:#adbbd1}
+#aSetup select{color:#e2eafa;border:1px solid #344359;background:#121e2e;border-radius:8px;padding:6px;font:inherit;font-size:13px;cursor:pointer}
+#aTruth{font-size:13px;line-height:1.55}
+@media(min-width:941px) and (max-height:815px){
+ #aMind,#aLab{padding-top:13px;padding-bottom:13px}
+ #aMind .metrics{padding:8px 0}
+ #aSplit{padding:5px 12px}
+ #aReason,#aSecret p,#aTruth{font-size:12.5px;line-height:1.56}
+ #aLab,#aMind{gap:5px}
+}
+@media(min-width:1701px) and (max-width:1870px){
+ #realms button{padding:0 10px}
+}
+@media(min-width:1430px) and (max-width:1520px){
+ #realms button .ico{width:16px}
+ #realms button{padding:0 5px;gap:4px}
+}
+@media(min-width:1170px) and (max-width:1429px){
+ #realms button .ico{display:none}
+ #realms button{padding:0 clamp(6px,calc(3vw - 29px),11px);font-size:13px}
+}
+@media(min-width:941px) and (max-width:1070px){
+ #realms button{padding:0 3px}
+ #realms{gap:2px}
+}
+@media(max-width:940px){
+ #awarenessLab{grid-template-rows:clamp(380px,58vw,480px) 390px 265px}
+ #aScope,#aPlot{grid-column:1/-1}
+ #aMind{grid-row:2;grid-column:1}
+ #aLab{grid-row:2;grid-column:2;justify-content:space-evenly}
+}
+@media(max-width:765px){
+ #awarenessLab{grid-template-rows:clamp(360px,87vw,460px) 380px 251px 241px}
+ #aLab{grid-row:4;grid-column:1;justify-content:space-between}
+ #aBar{gap:6px}
+ #aVoice{font-size:14px;letter-spacing:.035em;bottom:76px}
+ #aCaption{font-size:11px;letter-spacing:0}
+ #aCases{font-size:12px;padding:0 7px;height:31px}
+ #aReason,#aSecret p,#aTruth{font-size:13px;line-height:1.6}
+ #aSplit{padding:6px 12px}
+}
+@media(max-width:640px){
+ #realms,body[data-realm=gravity] #realms{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #realms #dimensions{grid-row:span 2;white-space:normal;padding:0 6px;height:100%;line-height:1.65;word-break:break-all}
+ #realms #dimensions span{max-width:2.1em}
+ #aMind,#aLab,#aPlot{padding-left:12px;padding-right:12px}
+}
+@media(max-width:470px){
+ #aCases .ico{display:none}
+ #aMind .metrics b{font-size:15px}
+ #aProbe{padding:8px 11px;font-size:13px}
+ #aBar{gap:4px}
+ #aBar .sep{margin:0 4px}
+ #aTime{font-size:13px}
+ #aVoice{font-size:13px}
+ #aTruth{font-size:12px}
+ #rReport .rRow{gap:4px}
+ #rReport .rRow button{font-size:12px}
+ #rSend{padding:6px 7px}
+}

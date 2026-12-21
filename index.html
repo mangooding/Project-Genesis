@@ -1355,13 +1355,107 @@ body[data-realm=relation]{--accent:#7de5dc;--shade:#143438}
  #rRules .compareBtn{padding:6px}
  #rEditor button,#rTime,#rTip{font-size:12px}
 }
+
+body[data-realm=awareness]{--accent:#c6adff;--shade:#2b2243}
+#awarenessLab{--signal:#71ecdf}
+#awarenessLab h2 .ico{color:var(--accent)}
+#aScope{padding:0;background:#060914;isolation:isolate}
+#aGraph,#aScene{position:absolute;width:100%;height:100%;inset:0}
+#aGraph{cursor:crosshair;touch-action:pan-y}
+.aFull{overflow:hidden}
+.aFull #aScope{position:fixed;z-index:100;inset:0;border-radius:0}
+#aCaption{font-size:12px;color:#afbfda;margin-top:6px;letter-spacing:.03em}
+#aCases{font-size:13px;border-radius:9px;height:34px;padding:0 11px;gap:6px;color:#e9ddff}
+#aCases .ico{width:16px;color:var(--accent)}
+#aVoice{position:absolute;text-align:center;bottom:clamp(77px,15.8%,106px);width:100%;font-size:clamp(15px,1.23vw,22px);letter-spacing:.08em;color:#e4e2ff;line-height:1.4;pointer-events:none;text-shadow:0 2px 6px #000}
+#aBar{padding:5px 9px;gap:8px;bottom:clamp(11px,1.7vh,25px)}
+#aBar .play{height:34px;width:34px}
+#aTime{font:14px var(--mono);white-space:nowrap;color:#c6d4ea}
+#aProbe{padding:8px 16px;border-radius:9px;font-size:14px;background:var(--accent);color:#1a112c;font-weight:600}
+#aProbe:hover{filter:brightness(1.12)}
+#aMind,#aLab{justify-content:space-between;gap:8px}
+#aMind .metrics b{font:600 clamp(17px,1.46vw,24px) var(--mono);white-space:nowrap}
+#aPred{color:var(--gold)}
+#aPos{color:var(--signal)}
+#aNeg{color:var(--accent)}
+#aVerdict strong,#aSecret strong{font-size:clamp(16px,1.13vw,21px);letter-spacing:.025em;color:#ded1ff}
+#aReason,#aSecret p,#aTruth{color:#b8c7dc;font-size:13.5px;line-height:1.7;margin-top:7px}
+#aSplit{background:#0a101b;border:1px solid #253049;border-radius:11px;padding:7px 15px}
+#aSplit>div,.aRow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#aSplit>div{font-size:13px;line-height:2;color:#bfcee2}
+#aSplit b{font:600 15px var(--mono);color:#e3edff}
+#aLearn,#aReveal{padding:7px 12px}
+#aLearn:disabled{opacity:.55}
+#aPlot{padding-bottom:12px}
+#aPlot .plot{margin-top:11px}
+#aHint{font-size:12px;color:var(--sub)}
+#aSetup label{display:flex;flex-direction:column;flex:1;font-size:12px;gap:5px;color:#adbbd1}
+#aSetup select{color:#e2eafa;border:1px solid #344359;background:#121e2e;border-radius:8px;padding:6px;font:inherit;font-size:13px;cursor:pointer}
+#aTruth{font-size:13px;line-height:1.55}
+@media(min-width:941px) and (max-height:815px){
+ #aMind,#aLab{padding-top:13px;padding-bottom:13px}
+ #aMind .metrics{padding:8px 0}
+ #aSplit{padding:5px 12px}
+ #aReason,#aSecret p,#aTruth{font-size:12.5px;line-height:1.56}
+ #aLab,#aMind{gap:5px}
+}
+@media(min-width:1701px) and (max-width:1870px){
+ #realms button{padding:0 10px}
+}
+@media(min-width:1430px) and (max-width:1520px){
+ #realms button .ico{width:16px}
+ #realms button{padding:0 5px;gap:4px}
+}
+@media(min-width:1170px) and (max-width:1429px){
+ #realms button .ico{display:none}
+ #realms button{padding:0 clamp(6px,calc(3vw - 29px),11px);font-size:13px}
+}
+@media(min-width:941px) and (max-width:1070px){
+ #realms button{padding:0 3px}
+ #realms{gap:2px}
+}
+@media(max-width:940px){
+ #awarenessLab{grid-template-rows:clamp(380px,58vw,480px) 390px 265px}
+ #aScope,#aPlot{grid-column:1/-1}
+ #aMind{grid-row:2;grid-column:1}
+ #aLab{grid-row:2;grid-column:2;justify-content:space-evenly}
+}
+@media(max-width:765px){
+ #awarenessLab{grid-template-rows:clamp(360px,87vw,460px) 380px 251px 241px}
+ #aLab{grid-row:4;grid-column:1;justify-content:space-between}
+ #aBar{gap:6px}
+ #aVoice{font-size:14px;letter-spacing:.035em;bottom:76px}
+ #aCaption{font-size:11px;letter-spacing:0}
+ #aCases{font-size:12px;padding:0 7px;height:31px}
+ #aReason,#aSecret p,#aTruth{font-size:13px;line-height:1.6}
+ #aSplit{padding:6px 12px}
+}
+@media(max-width:640px){
+ #realms,body[data-realm=gravity] #realms{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #realms #dimensions{grid-row:span 2;white-space:normal;padding:0 6px;height:100%;line-height:1.65;word-break:break-all}
+ #realms #dimensions span{max-width:2.1em}
+ #aMind,#aLab,#aPlot{padding-left:12px;padding-right:12px}
+}
+@media(max-width:470px){
+ #aCases .ico{display:none}
+ #aMind .metrics b{font-size:15px}
+ #aProbe{padding:8px 11px;font-size:13px}
+ #aBar{gap:4px}
+ #aBar .sep{margin:0 4px}
+ #aTime{font-size:13px}
+ #aVoice{font-size:13px}
+ #aTruth{font-size:12px}
+ #rReport .rRow{gap:4px}
+ #rReport .rRow button{font-size:12px}
+ #rSend{padding:6px 7px}
+}
 </style>
 </head>
 <body>
 <header class="mainbar">
  <div class="brand"><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6"><circle cx="25" cy="25" r="17.8" opacity=".88" stroke-dasharray="30 5 36 6 30 4" transform="rotate(-22 25 25)"/><ellipse cx="25" cy="25" rx="26.1" ry="8.1" transform="rotate(-38 25 25)"/></g><g fill="currentColor"><path d="M25 11 Q26 24 37 25 Q26 26 25 39 Q24 26 13 25 Q24 24 25 11Z"/><circle cx="35" cy="10" r="2.5"/></g></svg><div><h1>造物主计划</h1><span>PROJECT GENESIS</span></div></div>
  <nav id="realms" aria-label="维度与实验">
-  <button id="dimensions" aria-haspopup="dialog"><i data-i="catalog"></i>维度总表</button>
+  <button id="dimensions" aria-haspopup="dialog"><i data-i="catalog"></i><span>维度总表</span></button>
   <button data-realm="gravity"><i data-i="orbit"></i>星系引力</button>
   <button data-realm="electron"><i data-i="waves"></i>电子双缝</button>
   <button data-realm="proton"><i data-i="atom"></i>质子内部</button>
@@ -1371,6 +1465,7 @@ body[data-realm=relation]{--accent:#7de5dc;--shade:#143438}
   <button data-realm="memory"><i data-i="memory"></i>记忆维度</button>
   <button data-realm="possibility"><i data-i="paths"></i>可能性</button>
   <button data-realm="relation"><i data-i="relation"></i>关系</button>
+  <button data-realm="awareness"><i data-i="eye"></i>意识</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -1666,7 +1761,54 @@ body[data-realm=relation]{--accent:#7de5dc;--shade:#143438}
  <section class="panel" id="rReport">
   <div class="heading"><h2><i data-i="branch"></i>传递路径</h2><button class="smallbtn" id="rTeam">研究团队<i data-i="right"></i></button></div>
   <div><strong id="rPath"></strong><p id="rText"></p></div>
-  <div class="rRow"><button id="rSend" class="compareBtn">追踪首束光</button><button id="rProof" class="smallbtn">查看推导<i data-i="right"></i></button></div>
+  <div class="rRow"><button id="rSend" class="compareBtn">追踪首束光</button><button id="rInspect" class="smallbtn" title="用当前关系网测试自我识别">自我识别</button><button id="rProof" class="smallbtn">查看推导<i data-i="right"></i></button></div>
+ </section>
+</main>
+<main id="awarenessLab" hidden>
+ <section class="panel" id="aScope">
+  <canvas id="aScene" role="img" aria-label="由十二拍读数构成的虹膜"></canvas>
+  <div class="sceneHeading"><h2><i data-i="eye"></i>镜中实验</h2><div id="aCaption"></div></div>
+  <div class="sceneTools">
+   <button id="aCases"><i data-i="star"></i>思想实验</button>
+   <button id="aZoom" class="sq" aria-label="放大镜中实验"><i data-i="expand"></i></button>
+  </div>
+  <p id="aVoice"></p>
+  <div class="playbar" id="aBar">
+   <button id="aPlay" class="sq play" aria-label="播放十二拍"><i data-i="play"></i></button>
+   <button id="aStep" class="sq" aria-label="下一拍"><i data-i="step"></i></button>
+   <span id="aTime"></span><span class="sep"></span>
+   <button id="aProbe">反相试探</button>
+  </div>
+ </section>
+ <section class="panel" id="aMind">
+  <div class="heading"><h2><i data-i="branch"></i>自我判断</h2><button class="smallbtn" id="aReset">恢复初始</button></div>
+  <div class="metrics">
+   <div><small>自身预测</small><b id="aPred"></b></div>
+   <div><small>正相实测</small><b id="aPos"></b></div>
+   <div><small>反相实测</small><b id="aNeg"></b></div>
+  </div>
+  <div id="aVerdict" aria-live="polite"><strong id="aFinding"></strong><p id="aReason"></p></div>
+  <div id="aSplit">
+   <div><span>随动作改变</span><b id="aSelf"></b></div>
+   <div><span>不随动作改变</span><b id="aOutside"></b></div>
+  </div>
+  <div class="aRow"><button id="aLearn" class="compareBtn">更新自我模型</button><button id="aProof" class="smallbtn">查看推导<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="aPlot">
+  <div class="heading"><h2><i data-i="chart"></i>十二拍对照</h2><small id="aHint">点选任一拍</small></div>
+  <div class="plot"><canvas id="aGraph" role="slider" tabindex="0" aria-label="逐拍比较预测与实测" aria-valuemin="1" aria-valuemax="12"></canvas></div>
+ </section>
+ <section class="panel" id="aLab">
+  <div class="heading"><h2><i data-i="tune"></i>实验幕后</h2><button class="smallbtn" id="aTeam">研究团队<i data-i="right"></i></button></div>
+  <div id="aSecret"><strong>光源已隐藏</strong><p>世界只知道自己的动作和收到的光。先让它做一次判断，再揭开光源核对。</p></div>
+  <div id="aSetup" hidden>
+   <div class="aRow">
+    <label>自身通路<select id="aChannel"><option value="direct">直连</option><option value="off">断开</option><option value="invert">反相直连</option><option value="network">06 关系网</option></select></label>
+    <label>外界信号<select id="aExternal"><option value="none">无</option><option value="replay">固定回放</option><option value="inverse">反相回放</option><option value="mirror">同步模仿</option></select></label>
+   </div>
+   <p id="aTruth"></p>
+  </div>
+  <div class="aRow"><button id="aReveal" class="compareBtn">揭开光源</button><button class="smallbtn" id="aWiring">使用关系网<i data-i="right"></i></button></div>
  </section>
 </main>
 <template id="dimensionIndex">
@@ -1680,7 +1822,7 @@ body[data-realm=relation]{--accent:#7de5dc;--shade:#143438}
    <tr><th scope="row"><span>04</span>记忆</th><td>过去留下什么？<small>写入的痕迹逐拍衰减，改变下一束光的响应。</small></td><td>已有模型</td><td><button data-go="memory">记忆维度</button></td></tr>
    <tr><th scope="row"><span>05</span>可能性</th><td>哪些未来可以发生？<small>候选历史相互干涉，抽中的结局可写入事件簿。</small></td><td>已有模型</td><td><button data-go="possibility">可能性</button></td></tr>
    <tr><th scope="row"><span>06</span>关系</th><td>谁能影响谁？<small>连接决定可达性，路径上的正负号决定信号相加还是相消。</small></td><td>已有模型</td><td><button data-go="relation">关系</button></td></tr>
-   <tr class="dimPlan"><th scope="row"><span>07</span>意识</th><td>世界能否感知自身？<small>尚未建立自我感知模型。</small></td><td>待探索</td><td>—</td></tr>
+   <tr><th scope="row"><span>07</span>意识</th><td>世界能否认出自己的行动？<small>反转发射相位，检验自我判断能否区分自身和外界。</small></td><td>已有模型</td><td><button data-go="awareness">意识</button></td></tr>
    <tr class="dimPartial"><th scope="row"><span>08</span>法则</th><td>世界能否改写自己的规则？<small>目前由用户改写规则，世界尚不能自行改写。</small></td><td>部分实现</td><td><button data-go="paradox">悖论宇宙</button></td></tr>
   </tbody>
  </table>
@@ -3106,7 +3248,9 @@ const imaginary=installImaginary(options,paradox.events,memory);
 const projection=installProjection(options,imaginary.sample);
 const possibility=installPossibility(options,{paradox,imaginary,memory});
 const relation=installRelation(options,{paradox,imaginary,memory});
-const labs={paradox,imaginary,projection,memory,possibility,relation};
+const awareness=installAwareness(options,relation);
+const labs={paradox,imaginary,projection,memory,possibility,relation,awareness};
+$('rInspect').onclick=()=>{awareness.importNetwork();location.hash='awareness'};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
 let current='',view,time=0,prevTS=0,dirty=true,clock=0,hover=null,points=[],takes=[];
@@ -6787,7 +6931,435 @@ globalThis.installRelation=function(options,labs){
  }
  const resize=new ResizeObserver(()=>{if(active)draw()});
  resize.observe(graph);resize.observe(canvas);
- return {activate,help,save}
+ // A separate unit-pulse experiment reads only the current wiring and gain.
+ return {activate,help,save,network:()=>({edges:edges.map(edge=>edge.slice()),gain})}
+};
+
+;
+(() => {
+  'use strict';
+  const beats = 12;
+  function check(trace) {
+    if (!Array.isArray(trace) || trace.length!==beats) throw new RangeError('Expected a 12-beat trace');
+    for (const x of trace) if (!Number.isFinite(x)) throw new RangeError('Expected finite amplitudes');
+  }
+
+  function response({edges,gain,source=0,target=6} = {}) {
+    const {frames} = RelationModel.simulate({edges,gain,source,target,t:0,amplitude:1});
+    return frames.slice(1,beats+1).map(row=>row[target]);
+  }
+
+  // Compare at each beat's own scale so even an isolated faint echo counts.
+  const close = (a,b) => Math.abs(a-b)<=8*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b));
+  function observe({own,external,action,mirror=false} = {}) {
+    check(own); check(external);
+    if ((action!==1 && action!==-1) || typeof mirror!=='boolean') {
+      throw new RangeError('Expected a ±1 action and a boolean mirror flag');
+    }
+    return own.map((x,i)=>{
+      const a = x*action, b = external[i]*(mirror ? action : 1);
+      if (!Number.isFinite(a+b)) throw new RangeError('Observation overflow');
+      return close(a,-b) ? 0 : a+b;
+    });
+  }
+
+  function mean(a,b) {
+    if (close(a,-b)) return 0;
+    return Number.isFinite(a+b) ? (a+b)/2 : a/2+b/2;
+  }
+
+  // The observer sees only its prediction and measurements. A perfect mimic
+  // also follows the action, so "self" measures dependence, not identity.
+  function infer({prediction,positive,negative=null} = {}) {
+    check(prediction); check(positive);
+    const error = Math.max(...positive.map((x,i)=>Math.abs(x-prediction[i])));
+    if (negative===null) {
+      const match = positive.every((x,i)=>close(x,prediction[i]));
+      const kind = !positive.some(Boolean) ? 'silent' : match ? 'match' : 'mismatch';
+      return {kind,self:null,ambient:null,error};
+    }
+    check(negative);
+    const self = positive.map((x,i)=>mean(x,-negative[i]));
+    const ambient = positive.map((x,i)=>mean(x,negative[i]));
+    const kind = self.some(Boolean) ? (ambient.some(Boolean) ? 'mixed' : 'self')
+                                   : (ambient.some(Boolean) ? 'external' : 'silent');
+    return {kind,self,ambient,error};
+  }
+
+  globalThis.AwarenessModel = {response,observe,infer};
+})();
+
+;
+(function(){
+ 'use strict';
+ const tau=Math.PI*2,cyan='#71ecdf',violet='#c3a2ff',gold='#f8c37a';
+ const tone=v=>v>0?cyan:v<0?violet:'#8899c6';
+ function prepare(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio||1,2);
+  const pw=Math.round(w*d),ph=Math.round(h*d);
+  if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
+  const c=canvas.getContext('2d');
+  c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+  return {c,w,h,d}
+ }
+ function rng(start){
+  let seed=start;
+  return ()=>{seed=(seed*16807)%2147483647;return seed/2147483647}
+ }
+ function disc(c,x,y,r,color){
+  c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,tau);c.fill()
+ }
+ function ring(c,r,color,width=1,start=0,end=tau){
+  c.lineWidth=width;c.strokeStyle=color;c.beginPath();c.arc(0,0,r,start,end);c.stroke()
+ }
+ function halo(c,x,y,r,color){
+  const g=c.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');
+  c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
+ }
+ function ray(c,x,y,u,v,color,width){
+  c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()
+ }
+ // Reuse the stationary sky, including both banks of filaments, across beats.
+ function sky(w,h,d,cy,r){
+  const layer=document.createElement('canvas');
+  layer.width=Math.round(w*d);layer.height=Math.round(h*d);
+  const c=layer.getContext('2d'),rnd=rng(7301);
+  c.scale(d,d);c.translate(w/2,cy);
+  c.fillStyle='#060914';c.fillRect(-w/2,-cy,w,h);
+  halo(c,-w*.28,0,r*2.25,'#3b287b4d');halo(c,w*.25,0,r*2.4,'#11607550');
+  for(let i=0;i<Math.min(2500,w*h/400);i++){
+   const x=(rnd()-.5)*w,y=rnd()*h-cy;
+   c.globalAlpha=.12+rnd()*.65;disc(c,x,y,rnd()**3*1.1+.2,'#dce0ff')
+  }
+  c.globalAlpha=1;
+  const span=Math.min(w*.39,r*2.94),sweep=w*.55;
+  const gradient=c.createLinearGradient(-sweep,0,sweep,0);
+  for(const [t,col] of [[0,'#7756ce00'],[.16,'#9a7afb'],[.43,'#ded9ff'],[.63,'#b6f8fc'],[.85,'#4ecad0'],[1,'#389bb100']])gradient.addColorStop(t,col);
+  c.globalCompositeOperation='lighter';
+  for(const sign of [-1,1]){
+   for(let j=0;j<82;j++){
+    const a=(rnd()-.5)*.55,b=(rnd()-.5)*.38,phase=rnd()*tau;
+    const thickness=j<5?.05:1;
+    c.lineWidth=j===0?1.5:.3+rnd()*.55;
+    c.globalAlpha=j<5?.27:.025+rnd()*.09;
+    c.strokeStyle=gradient;c.beginPath();
+    for(let k=0;k<=140;k++){
+     const x=(k/70-1)*sweep,f=x/span;
+     const y=sign*r*(Math.cos(Math.min(1.45,Math.abs(f))*Math.PI/2)*1.04+thickness*(a*Math.sin(f*3+phase)+b*Math.cos(f*6+phase)));
+     c.lineTo(x,y)
+    }
+    c.stroke()
+   }
+   for(let j=0;j<1550;j++){
+    const f=rnd()*2.5-1.25,x=span*f,delta=(rnd()+rnd()+rnd()-1.5)*(.15+rnd()*.52);
+    const y=sign*r*(Math.cos(f*Math.PI/2)*1.04+delta);
+    c.globalAlpha=.12+rnd()*.6;disc(c,x,y,.16+rnd()**4*1.18,x<0?violet:cyan)
+   }
+  }
+  c.globalAlpha=1;
+  for(const s of [-1,1]){
+   const x=s*span,col=s<0?violet:cyan;
+   halo(c,x,0,r*.36,col+'88');halo(c,x,0,r*.12,col+'e0');
+   ray(c,x-r*.28,0,x+r*.28,0,col,.65);ray(c,x,-r*.12,x,r*.12,col,.65);
+   disc(c,x,0,1.9,'#eeffff')
+  }
+  return layer
+ }
+ function eye(canvas){
+  let background,key;
+  return (trace,index,value)=>{
+   const {c,w,h,d}=prepare(canvas);if(!w||!h)return;
+   const top=Math.max(64,h*.13),bottom=Math.max(104,h*.225);
+   const cy=(h+top-bottom)/2,r=Math.max(42,Math.min(w*.232,(h-top-bottom)*.443));
+   const id=[w,h,d].join('-');
+   if(id!==key){key=id;background=sky(w,h,d,cy,r)}
+   c.drawImage(background,0,0,w,h);c.save();c.translate(w/2,cy);
+   const v=trace[index],col=tone(v),rnd=rng(813);
+   const peak=Math.max(1,...trace.map(Math.abs));
+   halo(c,0,0,1.75*r,col+'26');
+   disc(c,0,0,.985*r,'#0b0d20');
+   const iris=c.createRadialGradient(0,0,r*.39,0,0,r);
+   for(const [t,s] of [[0,'#050712'],[.12,'#213455'],[.46,'#172746'],[.81,'#342d58'],[1,'#0c1023']])iris.addColorStop(t,s);
+   disc(c,0,0,r,iris);
+   const step=tau/12;
+   // Each wedge is tied to a single measured beat, with the first at twelve o'clock.
+   for(let j=0;j<12;j++){
+    const angle=step*j-Math.PI/2,sign=tone(trace[j]),energy=Math.sqrt(Math.abs(trace[j])/peak);
+    c.save();c.rotate(angle);
+    c.globalCompositeOperation='lighter';
+    for(let i=0;i<98;i++){
+     const a=(rnd()-.5)*step,s=Math.cos(a),t=Math.sin(a);
+     const inner=r*(.4+rnd()*.19),outer=r*(.62+rnd()*.305);
+     c.globalAlpha=(.1+energy*.56+(index===j?.22:0))*(.18+rnd()*.78);
+     c.lineWidth=.25+rnd()*.84;c.strokeStyle=rnd()>.28?sign:'#998bee';
+     c.beginPath();c.moveTo(s*inner,t*inner);
+     c.quadraticCurveTo(r*.68,r*(t*.7+(rnd()-.5)*.085),s*outer,t*outer);c.stroke();
+     if(i%3===0)disc(c,s*outer,t*outer,rnd()*.94,sign)
+    }
+    c.globalAlpha=1;c.globalCompositeOperation='source-over';
+    ring(c,r*.948,sign+'81',.8,-step/2+.03,step/2-.03);
+    ring(c,r,sign+(energy?'f0':'54'),1+energy*2.7,-step/2+.023,step/2-.023);
+    if(j===index){
+     ring(c,r*1.066,'#ffffff',1.5,-.18,.18);halo(c,r*1.065,0,12,sign+'c7');
+     disc(c,r*1.065,0,2.6,'#fff')
+    }
+    c.restore()
+   }
+   for(let j=0;j<120;j++){
+    c.rotate(tau/120);ray(c,.83*r,0,(j%10===0?.927:.858)*r,0,'#c3e9ff66',.8)
+   }
+   halo(c,0,0,.71*r,col+'9a');
+   disc(c,0,0,r*.458,'#060b18');ring(c,.454*r,col+'dc',1.4);ring(c,r*.4,col+'28',1);
+   c.fillStyle=col;c.textAlign='center';c.textBaseline='middle';
+   const size=Math.min(28,r*(value.length>6?.14:.18));
+   c.font=`600 ${size}px Consolas, monospace`;c.fillText(value,0,0,r*.74);
+   c.restore()
+  }
+ }
+ function axes(w){const left=w<440?52:76;return {left,unit:(w-left-6)/12}}
+ function indexAt(canvas,e){
+  const {left,unit}=axes(canvas.clientWidth);
+  return Math.max(0,Math.min(11,Math.floor((e.clientX-canvas.getBoundingClientRect().left-left)/unit)))
+ }
+ function plot(canvas,traces,index){
+  const {c,w,h}=prepare(canvas);if(!w||!h)return;
+  const {left,unit}=axes(w),row=(h-23)/3;
+  const peak=Math.max(...traces.filter(Boolean).flat().map(Math.abs))||1,width=Math.min(unit*.46,23);
+  c.textBaseline='middle';
+  c.fillStyle='#b0c0ff12';c.fillRect(left+index*unit,1,unit,h-1);
+  const colors=[gold,cyan,violet];
+  traces.forEach((trace,j)=>{
+   const y=(j+.5)*row+1,col=colors[j];
+   c.font=`${w<440?11:12}px "Microsoft YaHei",sans-serif`;c.textAlign='left';c.fillStyle=col;
+   c.fillText(['自身预测','正相','反相'][j],1,y);
+   ray(c,left,y,w-6,y,'#344052',1);
+   c.textAlign='center';
+   if(!trace){
+    const center=left+6*unit;
+    c.fillStyle='#101620';c.fillRect(center-49,y-10,98,20);c.fillStyle='#93a4c0';c.fillText('等待反相试探',center,y);return
+   }
+   trace.forEach((v,i)=>{
+    const x=left+(i+.5)*unit,dy=-(row*.41)*(v/peak);
+    c.globalAlpha=i===index?1:.74;
+    if(v){
+     c.fillStyle=col+'88';c.fillRect(x-width/2,y,width,dy);
+     ray(c,x-width/2,y+dy,x+width/2,y+dy,col,2)
+    }else disc(c,x,y,1.6,col);
+    c.globalAlpha=1
+   })
+  });
+  c.font='12px Consolas,monospace';
+  for(let i=0;i<12;i++){c.fillStyle=i===index?'#fff':'#9baec5';c.fillText(i+1,left+(i+.5)*unit,h-9)}
+ }
+ globalThis.AwarenessView={eye,indexAt,plot}
+})();
+
+;
+globalThis.installAwareness=function(options,relation){
+ 'use strict';
+ const {icon,open,close,downloadCSV,names,palette,badge}=options;
+ const M=AwarenessModel,V=AwarenessView,$=id=>document.getElementById(id);
+ const canvas=$('aScene'),graph=$('aGraph'),paintEye=V.eye(canvas);
+ const base=M.response({edges:[[0,6,1]],gain:.9}),empty=base.map(()=>0);
+ const inverse=base.map(v=>-v);
+ const stories=[
+  ['借来的光','读数与旧预测分毫不差。只看一次，能认出自己吗？','off','replay'],
+  ['真正的回声','换一个看起来完全相同的世界。反相之后，对比上一场实验。','direct','none'],
+  ['黑暗里的两束光','发出脉冲后，一片漆黑。是没有光，还是光把彼此抵消了？','direct','inverse'],
+  ['另一个我','对方能跟着你的动作同步变化。试着找出它和真正回声的差别。','off','mirror'],
+  ['陌生的身体','通路变了。用两次测量更新自我模型，再看看下一轮预测。','invert','none']
+ ];
+ let prediction=base,priorAmbient=empty,channel='off',external='replay',revealed=false,learned=false;
+ let own,background,positive,negative,result,index=0,networkKey,active=false,timer;
+ const fmt=v=>v==null?'—':v===0?'0.000':(v>0?'+':'')+(Math.abs(v)<.0005?v.toExponential(1):v.toFixed(3));
+ const peak=row=>Math.max(...row.map(Math.abs));
+ const traces=()=>[prediction,positive,negative];
+ const namesOf={direct:'直连',off:'断开',invert:'反相直连',network:'06 关系网',none:'无',replay:'固定回放',inverse:'反相回放',mirror:'同步模仿'};
+ function observe(action){return M.observe({own,external:background,action,mirror:external==='mirror'})}
+ function begin(){
+  pause();
+  if(channel==='network'){
+   const wiring=relation.network();networkKey=JSON.stringify(wiring);own=M.response(wiring)
+  }else own={direct:base,off:empty,invert:inverse}[channel];
+  background={none:empty,replay:base,inverse,mirror:base}[external];
+  positive=observe(1);negative=null;
+  index=Math.max(0,positive.findIndex(Boolean));
+  evaluate()
+ }
+ function preset(i){
+  [,,channel,external]=stories[i];prediction=base;priorAmbient=empty;learned=false;revealed=false;begin()
+ }
+ function importNetwork(){
+  channel='network';external='none';revealed=true;begin()
+ }
+ // Only the observer's two measurements and its stored prediction reach this function.
+ function conclusion({kind,error}){
+  if(learned&&!negative&&kind==='silent'&&error===0){
+   return ['我预料到了这片黑暗。','新模型预测正确',peak(prediction)?'学到的自身回应与固定光恰好相消。再反相试探，检验黑暗里是否仍有光。':'上轮没有测到任何分量。这一轮同样没有收到光。试着改变通路，再核对预测。']
+  }
+  if(learned&&!negative&&kind==='match'){
+   if(!peak(prediction))return ['我没能改变它，它却一直在。','新模型预测正确','上轮学到的自身回应为零。只用记下的固定分量，就能解释这十二拍。再反相一次，检验这次判断。'];
+   return ['我记住了上一次的回应。','新模型预测正确','把学到的自身回应和固定分量相加，十二拍都符合预测。改变通路，再试一次，旧判断还会成立吗？']
+  }
+  switch(kind){
+   case 'match':return ['这束光，和我记得的一样。','十二拍都符合预测','一次吻合也可能来自外界回放。点「反相试探」，把发射振幅从 +1 换成 −1，观察光会不会跟着反转。'];
+   case 'mismatch':return ['这和我预想的不一样。','预测偏差最大为 '+fmt(error).replace('+',''),'通路改变和外界干扰都可能造成偏差。反转发射相位，再测一次，看看哪些信号会跟着变。'];
+   case 'external':return ['我反过来发光，它却没有变。','光不随我的动作改变','正反两次读数完全一样。十二拍内，全部信号都来自固定分量。更新模型后，我将不再把这束光算作自己的回应。'];
+   case 'self':return ['我一反转，它也跟着反转。','全部信号都跟随动作','两次读数正负相反。光可能来自自身，也可能来自一个完全同步的模仿者。仅凭这两次试探，无法区分它们。'];
+   case 'mixed':return ['这里有跟着我变的光，也有不变的光。','两种信号同时存在','两次读数之差的一半随动作改变，和的一半保持不变。两种分量可以彼此抵消，使一次观测看起来一片漆黑。'];
+   case 'silent':return negative
+    ?['两次试探，都是一片黑暗。','十二拍内未检出信号','没有测到随动作变化的分量，也没有测到固定分量。断路、路径相消和超出观测窗口都可能造成沉默。']
+    :['我发出了光，为什么什么都看不见？','正相发射后没有读数','自身信号与外界信号可能恰好抵消。反过来发一次光，看看黑暗能否被打破。']
+  }
+ }
+ function evaluate(){
+  const expected=prediction.map((x,i)=>x+priorAmbient[i]);
+  result=M.infer({prediction:expected,positive,negative});
+  const [voice,title,reason]=conclusion(result);
+  $('aVoice').textContent=voice;$('aFinding').textContent=title;
+  $('aReason').textContent=reason;
+  $('aCaption').textContent=(negative?'反相发射 −1':'正相发射 +1')+' · '+(learned?'已更新模型':'初始模型');
+  $('aProbe').textContent=negative?'再测一轮':'反相试探';
+  $('aLearn').disabled=!negative;
+  $('aLearn').title=negative?'将随动作改变的十二拍分量用作下轮预测':'完成反相试探后可更新预测';
+  setup();if(active)draw()
+ }
+ function setup(){
+  $('aChannel').value=channel;$('aExternal').value=external;
+  $('aSetup').hidden=!revealed;$('aSecret').hidden=revealed;
+  $('aReveal').textContent=revealed?'隐藏光源':'揭开光源';
+  $('aReveal').setAttribute('aria-expanded',revealed);
+  $('aWiring').innerHTML=(channel==='network'?'去改连线':'使用关系网')+icon('right');
+  $('aWiring').title=channel==='network'?'返回 06 调整连线和保留率':'改用 06 当前关系网，关闭外界信号，保留学到的预测';
+  if(!revealed){
+   $('aSecret').querySelector('p').textContent=negative?'世界已经给出判断。揭开光源，看看有没有另一种解释。':'世界只知道自己的动作和收到的光。先让它做一次判断，再揭开光源核对。'
+  }
+ }
+ function truth(){
+  if(!revealed)return;
+  const factor=negative?-1:1;
+  const a=own[index]*factor,b=background[index]*(external==='mirror'?factor:1);
+  const note=external==='mirror'?'外界也会同步反相，这一部分会被误认成自身。':
+   channel==='network'?'只取 06 的连线和保留率，由 A0 发射，在 B0 测量。':
+   external==='none'?'这一轮没有外界光源。':'回放的是初始直连信号，不受这次动作影响。';
+  $('aTruth').textContent=`第 ${index+1} 拍，自身 ${fmt(a)}，外界 ${fmt(b)}。${note}`
+ }
+ function draw(){
+  const fr=(negative||positive)[index],value=fmt(fr);
+  paintEye(negative||positive,index,value);
+  V.plot(graph,traces(),index);
+  $('aTime').textContent=`${String(index+1).padStart(2,'0')} / 12`;
+  $('aPred').textContent=fmt(prediction[index]);$('aPos').textContent=fmt(positive[index]);$('aNeg').textContent=fmt(negative?.[index]);
+  $('aSelf').textContent=fmt(result.self?.[index]);$('aOutside').textContent=fmt(result.ambient?.[index]);
+  canvas.setAttribute('aria-label',`第 ${index+1} 拍，${negative?'反相':'正相'}读数 ${value}`);
+  graph.setAttribute('aria-valuenow',index+1);
+  graph.setAttribute('aria-valuetext',`第 ${index+1} 拍，预测 ${fmt(prediction[index])}，正相 ${fmt(positive[index])}，反相 ${fmt(negative?.[index])}`);
+  truth()
+ }
+ function pause(){
+  if(!timer)return;
+  clearInterval(timer);timer=null;
+  $('aPlay').innerHTML=icon('play');$('aPlay').setAttribute('aria-label','播放十二拍')
+ }
+ function seek(k){pause();index=Math.max(0,Math.min(11,k));draw()}
+ $('aPlay').onclick=()=>{
+  if(timer){pause();return}
+  if(index===11)seek(0);
+  $('aPlay').innerHTML=icon('pause');$('aPlay').setAttribute('aria-label','暂停播放');
+  timer=setInterval(()=>{
+   if(document.hidden||$('dialog').open)return;
+   index++;draw();if(index===11)pause()
+  },700)
+ };
+ $('aStep').onclick=()=>seek((index+1)%12);
+ graph.onclick=e=>seek(V.indexAt(graph,e));
+ graph.onkeydown=e=>{
+  const k={ArrowLeft:index-1,ArrowRight:index+1,ArrowUp:index+1,ArrowDown:index-1,Home:0,End:11}[e.key];
+  if(k!==undefined){e.preventDefault();seek(k)}
+ };
+ $('aProbe').onclick=()=>{
+  if(negative){begin();return}
+  pause();negative=observe(-1);
+  if(!positive[index]&&!negative[index])index=Math.max(0,negative.findIndex((v,i)=>v||positive[i]));
+  evaluate()
+ };
+ $('aLearn').onclick=()=>{
+  if(!result.self)return;
+  prediction=result.self.slice();priorAmbient=result.ambient.slice();learned=true;begin()
+ };
+ $('aReveal').onclick=()=>{revealed=!revealed;setup();truth()};
+ $('aChannel').onchange=e=>{channel=e.target.value;begin()};
+ $('aExternal').onchange=e=>{external=e.target.value;begin()};
+ $('aWiring').onclick=()=>{if(channel==='network')location.hash='relation';else importNetwork()};
+ $('aReset').onclick=()=>preset(0);
+ function zoom(){
+  const full=document.body.classList.toggle('aFull');
+  $('aZoom').innerHTML=icon(full?'shrink':'expand');
+  $('aZoom').setAttribute('aria-label',full?'退出放大':'放大镜中实验')
+ }
+ $('aZoom').onclick=zoom;
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('dialog').open&&document.body.classList.contains('aFull'))zoom()
+ });
+ $('aCases').onclick=()=>{
+  pause();
+  open('意识 · 思想实验','star','<div class="qStories" id="aStories">'+stories.map(([name,desc],i)=>`<button data-case="${i}"><b>0${i+1}</b><span>${name}<small>${desc}</small></span>${icon('right')}</button>`).join('')+'</div><p class="fine">每个实验都从同一份直连预测开始，选择后将重置本页判断。</p>');
+  $('aStories').onclick=e=>{const b=e.target.closest('button');if(b){close();preset(+b.dataset.case)}}
+ };
+
+ $('aProof').onclick=()=>{
+  pause();
+  const p=fmt(positive[index]),n=fmt(negative?.[index]);
+  const proof=negative?`<div class="dMath">随动分量 = [ ${p} − (${n}) ] / 2 = ${fmt(result.self[index])}<br>固定分量 = [ ${p} + (${n}) ] / 2 = ${fmt(result.ambient[index])}</div>
+   <p>这里假定两次测试间的通路和固定光源保持不变。若外界也能同步反相，它产生的光就会混入随动分量。</p>`:
+   '<p>目前只有一次观测。无数对随动分量与固定分量都能相加得到这一个值。点「反相试探」再取得一次独立读数。</p>';
+  open(`第 ${index+1} 拍 · 判断依据`,'branch',`<div class="noticebox">正相预测 ${fmt(prediction[index]+priorAmbient[index])}，其中自身 ${fmt(prediction[index])}，记下的固定光 ${fmt(priorAmbient[index])}。正相实测 ${p}。</div>
+   <h3>同一个世界，做两次试探</h3>
+   <p>正相读数等于随动分量加上固定分量。反相时，随动分量变号，固定分量保持不变。</p>
+   ${proof}<p class="fine">结论比较全部十二拍。当前最大预测偏差为 ${fmt(result.error).replace('+','')}。面板数字经过舍入。</p>`,545)
+ };
+ $('aTeam').onclick=()=>{
+  pause();
+  const rows=[
+   ['预测',`自身通路的预期峰值为 ${fmt(peak(prediction))}，正相实测峰值为 ${fmt(peak(positive))}。这里按绝对值取峰。`],
+   ['反例',negative?'把完全同步的模仿者换成真正的回声。如果两组读数仍一样，这个实验就无法区分二者。':'如果整段光只是预先录好的回放，反转发射相位后，它应该原样出现。'],
+   ['证据',`正相预测与实测的最大偏差为 ${fmt(result.error).replace('+','')}。即使偏差很小，也可能有好几种解释。`],
+   ['分离信号',negative?`第 ${index+1} 拍的随动分量为 ${fmt(result.self[index])}，固定分量为 ${fmt(result.ambient[index])}。`:'把两次读数相加，随动作改变的部分会被消去。'],
+   ['自我边界','可以把自己定义为那些能被自己的动作改变的东西。若另一个世界忠实模仿所有动作，它也会落入这个定义。']
+  ];
+  open('五位研究者 · 意识','group',rows.map(([title,text],i)=>`<div class="iReview" style="--tone:${palette[i]}">${badge(i)}<div><b>${names[i]} · ${title}</b><p>${text}</p></div></div>`).join(''),535)
+ };
+ function help(){
+  pause();
+  open('意识维度 · 镜中实验','eye',`<div class="noticebox">这层虚构规则模拟自我归因。世界能尝试判断自己的行动造成了什么。实验无法证明它具有主观体验。</div>
+   <h3>这束光是我发的吗？</h3>
+   <p>把 A0 当作手，B0 当作眼。世界在第 0 拍发出 +1，观察接下来的十二拍。初始预测来自一条保留率 90% 的直连，光沿原路折返。它只看得到动作与合成读数，看不到实验幕后。</p>
+   <p>虹膜从正上方顺时针分成十二段，亮度随振幅大小变化。青色表示正值，紫色表示负值，中央是当前读数。点图表或按方向键切换拍数。</p>
+   <h3>主动试探</h3>
+   <p>点「反相试探」让世界在同样条件下改发 −1。比较两次测量，找出随动作改变的分量和保持固定的分量。更新模型后，前者成为新的自身预测，两者相加用来预测下一轮正相读数。</p>
+   <h3>检验自我的边界</h3>
+   <p>点「揭开光源」查看真实构成。固定回放始终重放初始直连的十二拍，反相回放将它们变号，同步模仿则跟着动作变号。更改设置会开始新一轮，保留学到的预测。</p>
+   <p>「使用关系网」用第 06 项当前的连线与保留率替代自身通路，并关闭外界信号。始终以 A0 为源、B0 为眼，独立发射单位脉冲。换实验再回来仍保留模型，刷新页面或恢复初始会重置。</p>`,565)
+ }
+ function save(){
+  // Hidden source settings are included only after the operator reveals them.
+  const rows=[['拍','自身预测','预期固定光','正相实测','反相实测','随动分量','固定分量','判断','最大预测偏差','自身通路','外界光源','真实自身正相','真实外界正相','外界随动作反转']];
+  positive.forEach((v,i)=>rows.push([i+1,prediction[i],priorAmbient[i],v,negative?.[i],result.self?.[i],result.ambient?.[i],$('aFinding').textContent,result.error,
+   ...(revealed?[namesOf[channel],namesOf[external],own[i],background[i],external==='mirror']:[null,null,null,null,null])]));
+  downloadCSV('Genesis-Awareness.csv',rows)
+ }
+ function activate(on){
+  active=on;$('awarenessLab').hidden=!on;
+  if(!on){
+   pause();if(document.body.classList.contains('aFull'))zoom();return
+  }
+  if(!result||(channel==='network'&&networkKey!==JSON.stringify(relation.network())))begin();
+  else draw()
+ }
+ const resize=new ResizeObserver(()=>{if(active)draw()});
+ resize.observe(canvas);resize.observe(graph);
+ return {activate,help,save,importNetwork}
 };
 
 ;

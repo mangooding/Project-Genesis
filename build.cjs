@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const read = name => fs.readFileSync(path.join(__dirname, 'src', name), 'utf8').replace(/\r\n/g, '\n');
 const html = read('main.html')
-  .replace('/*css*/', () => ['style.css','experiments.css','micro.css','paradox.css','imaginary.css','projection.css','memory.css','possibility.css','relation.css'].map(read).join('\n'))
+  .replace('/*css*/', () => ['style.css','experiments.css','micro.css','paradox.css','imaginary.css','projection.css','memory.css','possibility.css','relation.css','awareness.css'].map(read).join('\n'))
   .replace('/*scripts*/', () => ['engine.js', 'pairs.js', 'cosmos.js', 'parallel-ui.js',
     'micro-engine.js','micro-analysis.js','micro-view.js','micro-ui.js',
     'paradox-model.js','paradox-observers.js','paradox-view.js','paradox-ui.js',
@@ -12,7 +12,8 @@ const html = read('main.html')
     'projection-model.js','projection-analysis.js','projection-view.js','projection-ui.js',
     'memory-model.js','memory-view.js','memory-ui.js',
     'possibility-model.js','possibility-view.js','possibility-ui.js',
-    'relation-model.js','relation-view.js','relation-ui.js','ui.js','preview.js'].map(read).join('\n;\n'));
+    'relation-model.js','relation-view.js','relation-ui.js',
+    'awareness-model.js','awareness-view.js','awareness-ui.js','ui.js','preview.js'].map(read).join('\n;\n'));
 const target = path.join(__dirname, 'index.html');
 
 if (process.argv.includes('--check')) {

@@ -11,7 +11,7 @@
 <header class="mainbar">
  <div class="brand"><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6"><circle cx="25" cy="25" r="17.8" opacity=".88" stroke-dasharray="30 5 36 6 30 4" transform="rotate(-22 25 25)"/><ellipse cx="25" cy="25" rx="26.1" ry="8.1" transform="rotate(-38 25 25)"/></g><g fill="currentColor"><path d="M25 11 Q26 24 37 25 Q26 26 25 39 Q24 26 13 25 Q24 24 25 11Z"/><circle cx="35" cy="10" r="2.5"/></g></svg><div><h1>造物主计划</h1><span>PROJECT GENESIS</span></div></div>
  <nav id="realms" aria-label="维度与实验">
-  <button id="dimensions" aria-haspopup="dialog"><i data-i="catalog"></i>维度总表</button>
+  <button id="dimensions" aria-haspopup="dialog"><i data-i="catalog"></i><span>维度总表</span></button>
   <button data-realm="gravity"><i data-i="orbit"></i>星系引力</button>
   <button data-realm="electron"><i data-i="waves"></i>电子双缝</button>
   <button data-realm="proton"><i data-i="atom"></i>质子内部</button>
@@ -21,6 +21,7 @@
   <button data-realm="memory"><i data-i="memory"></i>记忆维度</button>
   <button data-realm="possibility"><i data-i="paths"></i>可能性</button>
   <button data-realm="relation"><i data-i="relation"></i>关系</button>
+  <button data-realm="awareness"><i data-i="eye"></i>意识</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -316,7 +317,54 @@
  <section class="panel" id="rReport">
   <div class="heading"><h2><i data-i="branch"></i>传递路径</h2><button class="smallbtn" id="rTeam">研究团队<i data-i="right"></i></button></div>
   <div><strong id="rPath"></strong><p id="rText"></p></div>
-  <div class="rRow"><button id="rSend" class="compareBtn">追踪首束光</button><button id="rProof" class="smallbtn">查看推导<i data-i="right"></i></button></div>
+  <div class="rRow"><button id="rSend" class="compareBtn">追踪首束光</button><button id="rInspect" class="smallbtn" title="用当前关系网测试自我识别">自我识别</button><button id="rProof" class="smallbtn">查看推导<i data-i="right"></i></button></div>
+ </section>
+</main>
+<main id="awarenessLab" hidden>
+ <section class="panel" id="aScope">
+  <canvas id="aScene" role="img" aria-label="由十二拍读数构成的虹膜"></canvas>
+  <div class="sceneHeading"><h2><i data-i="eye"></i>镜中实验</h2><div id="aCaption"></div></div>
+  <div class="sceneTools">
+   <button id="aCases"><i data-i="star"></i>思想实验</button>
+   <button id="aZoom" class="sq" aria-label="放大镜中实验"><i data-i="expand"></i></button>
+  </div>
+  <p id="aVoice"></p>
+  <div class="playbar" id="aBar">
+   <button id="aPlay" class="sq play" aria-label="播放十二拍"><i data-i="play"></i></button>
+   <button id="aStep" class="sq" aria-label="下一拍"><i data-i="step"></i></button>
+   <span id="aTime"></span><span class="sep"></span>
+   <button id="aProbe">反相试探</button>
+  </div>
+ </section>
+ <section class="panel" id="aMind">
+  <div class="heading"><h2><i data-i="branch"></i>自我判断</h2><button class="smallbtn" id="aReset">恢复初始</button></div>
+  <div class="metrics">
+   <div><small>自身预测</small><b id="aPred"></b></div>
+   <div><small>正相实测</small><b id="aPos"></b></div>
+   <div><small>反相实测</small><b id="aNeg"></b></div>
+  </div>
+  <div id="aVerdict" aria-live="polite"><strong id="aFinding"></strong><p id="aReason"></p></div>
+  <div id="aSplit">
+   <div><span>随动作改变</span><b id="aSelf"></b></div>
+   <div><span>不随动作改变</span><b id="aOutside"></b></div>
+  </div>
+  <div class="aRow"><button id="aLearn" class="compareBtn">更新自我模型</button><button id="aProof" class="smallbtn">查看推导<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="aPlot">
+  <div class="heading"><h2><i data-i="chart"></i>十二拍对照</h2><small id="aHint">点选任一拍</small></div>
+  <div class="plot"><canvas id="aGraph" role="slider" tabindex="0" aria-label="逐拍比较预测与实测" aria-valuemin="1" aria-valuemax="12"></canvas></div>
+ </section>
+ <section class="panel" id="aLab">
+  <div class="heading"><h2><i data-i="tune"></i>实验幕后</h2><button class="smallbtn" id="aTeam">研究团队<i data-i="right"></i></button></div>
+  <div id="aSecret"><strong>光源已隐藏</strong><p>世界只知道自己的动作和收到的光。先让它做一次判断，再揭开光源核对。</p></div>
+  <div id="aSetup" hidden>
+   <div class="aRow">
+    <label>自身通路<select id="aChannel"><option value="direct">直连</option><option value="off">断开</option><option value="invert">反相直连</option><option value="network">06 关系网</option></select></label>
+    <label>外界信号<select id="aExternal"><option value="none">无</option><option value="replay">固定回放</option><option value="inverse">反相回放</option><option value="mirror">同步模仿</option></select></label>
+   </div>
+   <p id="aTruth"></p>
+  </div>
+  <div class="aRow"><button id="aReveal" class="compareBtn">揭开光源</button><button class="smallbtn" id="aWiring">使用关系网<i data-i="right"></i></button></div>
  </section>
 </main>
 <template id="dimensionIndex">
@@ -330,7 +378,7 @@
    <tr><th scope="row"><span>04</span>记忆</th><td>过去留下什么？<small>写入的痕迹逐拍衰减，改变下一束光的响应。</small></td><td>已有模型</td><td><button data-go="memory">记忆维度</button></td></tr>
    <tr><th scope="row"><span>05</span>可能性</th><td>哪些未来可以发生？<small>候选历史相互干涉，抽中的结局可写入事件簿。</small></td><td>已有模型</td><td><button data-go="possibility">可能性</button></td></tr>
    <tr><th scope="row"><span>06</span>关系</th><td>谁能影响谁？<small>连接决定可达性，路径上的正负号决定信号相加还是相消。</small></td><td>已有模型</td><td><button data-go="relation">关系</button></td></tr>
-   <tr class="dimPlan"><th scope="row"><span>07</span>意识</th><td>世界能否感知自身？<small>尚未建立自我感知模型。</small></td><td>待探索</td><td>—</td></tr>
+   <tr><th scope="row"><span>07</span>意识</th><td>世界能否认出自己的行动？<small>反转发射相位，检验自我判断能否区分自身和外界。</small></td><td>已有模型</td><td><button data-go="awareness">意识</button></td></tr>
    <tr class="dimPartial"><th scope="row"><span>08</span>法则</th><td>世界能否改写自己的规则？<small>目前由用户改写规则，世界尚不能自行改写。</small></td><td>部分实现</td><td><button data-go="paradox">悖论宇宙</button></td></tr>
   </tbody>
  </table>

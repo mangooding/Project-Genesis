@@ -235,5 +235,6 @@ globalThis.installRelation=function(options,labs){
  }
  const resize=new ResizeObserver(()=>{if(active)draw()});
  resize.observe(graph);resize.observe(canvas);
- return {activate,help,save}
+ // A separate unit-pulse experiment reads only the current wiring and gain.
+ return {activate,help,save,network:()=>({edges:edges.map(edge=>edge.slice()),gain})}
 };

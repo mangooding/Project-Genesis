@@ -1629,26 +1629,7 @@ body[data-realm=will]{--accent:#71e4dc;--shade:#143538}
  #willReason{font-size:12.5px;line-height:1.6}
 }
 @media(min-width:941px) and (max-width:1150px){
- #realms button{font-size:12px;padding:0 2px}
- #realms{gap:1px}
  #microActions .textbtn span{display:none}
-}
-@media(min-width:1151px) and (max-width:1500px){
- #realms button .ico{display:none}
- #realms button{padding:0 clamp(4px,calc(2vw - 18px),10px)}
-}
-@media(min-width:1501px) and (max-width:1850px){
- #realms button{padding:0 6px;gap:4px;font-size:13px}
- #realms button .ico{width:16px}
-}
-@media(min-width:1851px) and (max-width:2040px){
- #realms button{padding:0 10px}
-}
-@media(min-width:941px) and (max-width:1530px){
- body[data-realm=gravity] #realms button{padding:0 3px}
-}
-@media(min-width:2011px) and (max-width:2460px){
- body[data-realm=gravity] #realms button{padding:0 6px;gap:4px}
 }
 @media(max-width:940px){
  #willLab{grid-template-rows:clamp(398px,59vw,490px) 385px 266px}
@@ -1669,14 +1650,6 @@ body[data-realm=will]{--accent:#71e4dc;--shade:#143538}
  #willTable th:first-child{width:28%}
  #willTable td span{font-size:14px}
  #willNote,#willReason{font-size:12px}
-}
-@media(max-width:720px){
- :root{--bar:144px}
- .mainbar{padding-bottom:81px}
- #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
- #realms button,body[data-realm=gravity] #realms button{font-size:clamp(9px,2.95vw,12px);padding:0}
- #realms #dimensions{grid-row:auto;white-space:nowrap;height:29px;padding:0}
- #realms #dimensions span{max-width:none}
 }
 @media(max-width:460px){
  #willCases .ico{display:none}
@@ -1789,6 +1762,125 @@ body[data-realm=meaning]{--accent:#cfb3ff;--shade:#302547}
  #meaningReport h2{font-size:15px;gap:4px}
  #meaningRules .meaningRow :is(b,label){font-size:13px}
 }
+
+body[data-realm=existence]{--accent:#80edcf;--shade:#173731}
+#existenceLab h2 .ico{color:var(--accent)}
+#existScope{isolation:isolate;padding:0;background:#060c17}
+#existScene{position:absolute;inset:0;width:100%;height:100%}
+.existFull{overflow:hidden}
+.existFull #existScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#existCases{font-size:13px;padding:0 10px;height:34px;gap:6px;border-radius:9px;color:#e3efff}
+#existCases .ico{width:16px;color:var(--accent)}
+#existCaption{margin-top:6px;color:#b5c8df;font-size:12px}
+#existBar{gap:7px;bottom:clamp(10px,1.6vh,22px);padding:6px 10px}
+#existBeat{width:65px;font:14px var(--mono);color:#e4f7ff;text-align:center;white-space:nowrap}
+#existPlay,#existPlay:not(:disabled):hover{background:var(--accent);color:#0b2823}
+#existReplay{font-size:13px;gap:6px;color:#cae4f7;padding:6px}
+#existReplay .ico{width:16px}
+#existRules,#existMemory,#existReport{justify-content:space-between;gap:8px}
+.existRow{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#bbcade;font-size:13px}
+#existOrigin{border-bottom:1px solid var(--line);padding-bottom:8px}
+#existSource,#existLaw,#existMemory .existRow{font-size:12px;color:#a5b8d2}
+#existSelect{gap:14px}
+#existSelect label{display:flex;flex-direction:column;gap:8px;flex:1}
+#existSelect select{background:#0a111e;padding:7px 10px;color:#ffd196;font:600 15px var(--mono);border:1px solid #354256;border-radius:8px;cursor:pointer}
+#existSelect label:last-child select,#existLoad,#existForget{color:var(--accent)}
+#existRules .knob{font-size:13px}
+#existRules .knob span{width:64px}
+#existMode{padding:3px;background:#0a111e;border:1px solid #263448;border-radius:8px}
+#existMode button{padding:7px 14px}
+#existMode [aria-pressed=true]{color:var(--accent);background:var(--shade);box-shadow:inset 0 0 0 1px #80edcf30}
+#existTimeline{display:grid;grid-template-columns:72px repeat(13,minmax(0,1fr));grid-template-rows:repeat(4,1fr);gap:5px;align-items:stretch;flex:1;max-height:190px}
+#existTimeline span{font-size:12px;align-self:center;color:#afc1d9}
+#existTimeline span:nth-child(29){color:#ffca84}
+#existTimeline button{font:600 13px var(--mono);border-radius:6px;color:#9babc7;min-width:0;background:#192436}
+#existTimeline button:not([data-row]){font-weight:400;background:transparent}
+#existTimeline button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #a7d6cf;color:#f7ffff}
+#existTimeline button:not([data-row])[aria-pressed=true]{background:var(--shade);color:var(--accent)}
+#existTimeline .future{background:#111925;border:1px dashed #283447}
+#existTimeline .lost{color:#60738b;background:#101725}
+#existTimeline .positive{background:#227669;color:white}
+#existTimeline .negative{background:#864568;color:white}
+#existTimeline button:hover{background:#35405a}
+#existLegend b{font-weight:500;color:#80edcf}
+#existLegend b+b{color:#ff94bf}
+#existFinding{font-size:16px;color:#b0f5df}
+#existReason{font-size:13px;line-height:1.68;color:#c0cee4;margin-top:6px}
+#existSeek{color:#102923;background:var(--accent);border-radius:8px;font-size:13px;font-weight:600;padding:8px 14px}
+#existSeek:hover{filter:brightness(1.1)}
+#existTable :is(td,th){padding:7px 4px;font-size:13px}
+@media(min-width:941px) and (max-height:815px){
+ #existRules,#existMemory,#existReport{gap:6px;padding-top:13px;padding-bottom:13px}
+ #existReason{font-size:12.5px;line-height:1.6}
+}
+@media(max-width:940px){
+ #existenceLab{grid-template-rows:clamp(425px,61vw,498px) 360px 266px}
+ #existScope,#existMemory{grid-column:1/-1}
+ #existRules{grid-row:2;grid-column:1}
+ #existReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+}
+@media(max-width:765px){
+ #existenceLab{grid-template-rows:clamp(408px,92vw,472px) 353px 235px 228px}
+ #existReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #existRules,#existReport,#existMemory{padding-left:12px;padding-right:12px}
+ #existCases{font-size:12px;padding:0 7px;height:30px}
+ #existCaption{font-size:11px}
+ #existBar{gap:4px;padding:5px}
+ #existBar .sq{width:28px}
+ #existTimeline{gap:3px}
+ #existTimeline span,#existTimeline button{font-size:11px}
+}
+@media(max-width:540px){
+ #existTimeline{grid-template-columns:48px repeat(13,minmax(0,1fr));gap:4px 2px}
+ #existTimeline button{border-radius:4px}
+ #existMemory .existRow{font-size:11px}
+ #existCases .ico{display:none}
+ #existTable :is(th,td){font-size:11px}
+}
+@media(max-width:365px){
+ #existScope .sceneHeading{left:10px}
+ #existScope .sceneTools{right:10px}
+ #existScope h2{font-size:15px;gap:4px}
+ #existTimeline button{font-size:10px}
+ #existOrigin button,#existRules .smallbtn,#existMemory .smallbtn{font-size:12px}
+ #existMode button{padding:6px 9px}
+ #existReason{font-size:12px}
+}
+
+/* Size the shared navigation by the space left by each lab's controls. */
+.brand{flex:none;white-space:nowrap}
+@media(min-width:721px){
+ #realms{container:realms / inline-size;flex:1;min-width:0;gap:2px}
+ #realms button,body[data-realm=gravity] #realms button{flex:1 0 auto;padding:0;gap:4px;font-size:12px}
+ #realms button .ico,body[data-realm=gravity] #realms button .ico{display:none;width:16px}
+}
+@media(min-width:941px){
+ body:not([data-realm=gravity]) #realms{margin:0 clamp(10px,1.35vw,32px)}
+}
+@media(min-width:1381px){
+ body[data-realm=gravity] #realms{margin:0 12px 0 18px}
+}
+@container realms (max-width:664px){
+ #realms .realmLong{display:none}
+}
+@container realms (min-width:740px){
+ #realms button,body[data-realm=gravity] #realms button{font-size:13px}
+}
+@container realms (min-width:1080px){
+ #realms button .ico,body[data-realm=gravity] #realms button .ico{display:block}
+}
+@container realms (min-width:1230px){
+ #realms button,body[data-realm=gravity] #realms button{font-size:14px;gap:6px}
+}
+@media(max-width:720px){
+ :root{--bar:144px}
+ .mainbar{padding-bottom:81px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
+ #realms button,body[data-realm=gravity] #realms button{font-size:clamp(10px,3.42vw,12px);padding:0}
+ #realms #dimensions{grid-row:span 2;white-space:normal;height:100%;padding:0;line-height:1.65}
+ #realms #dimensions span{max-width:2.1em}
+}
+@media(max-width:460px){#realms .realmLong{display:none}}
 </style>
 </head>
 <body>
@@ -1796,19 +1888,20 @@ body[data-realm=meaning]{--accent:#cfb3ff;--shade:#302547}
  <div class="brand"><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6"><circle cx="25" cy="25" r="17.8" opacity=".88" stroke-dasharray="30 5 36 6 30 4" transform="rotate(-22 25 25)"/><ellipse cx="25" cy="25" rx="26.1" ry="8.1" transform="rotate(-38 25 25)"/></g><g fill="currentColor"><path d="M25 11 Q26 24 37 25 Q26 26 25 39 Q24 26 13 25 Q24 24 25 11Z"/><circle cx="35" cy="10" r="2.5"/></g></svg><div><h1>造物主计划</h1><span>PROJECT GENESIS</span></div></div>
  <nav id="realms" aria-label="维度与实验">
   <button id="dimensions" aria-haspopup="dialog"><i data-i="catalog"></i><span>维度总表</span></button>
-  <button data-realm="gravity"><i data-i="orbit"></i>星系引力</button>
-  <button data-realm="electron"><i data-i="waves"></i>电子双缝</button>
-  <button data-realm="proton"><i data-i="atom"></i>质子内部</button>
-  <button data-realm="projection"><i data-i="cube"></i>四维投影</button>
-  <button data-realm="paradox"><i data-i="paradox"></i>悖论宇宙</button>
-  <button data-realm="imaginary"><i data-i="plane"></i>虚数空间</button>
-  <button data-realm="memory"><i data-i="memory"></i>记忆维度</button>
+  <button data-realm="gravity"><i data-i="orbit"></i><span>星系<span class="realmLong">引力</span></span></button>
+  <button data-realm="electron"><i data-i="waves"></i><span>电子<span class="realmLong">双缝</span></span></button>
+  <button data-realm="proton"><i data-i="atom"></i><span>质子<span class="realmLong">内部</span></span></button>
+  <button data-realm="projection"><i data-i="cube"></i><span>四维<span class="realmLong">投影</span></span></button>
+  <button data-realm="paradox"><i data-i="paradox"></i><span>悖论<span class="realmLong">宇宙</span></span></button>
+  <button data-realm="imaginary"><i data-i="plane"></i><span>虚数<span class="realmLong">空间</span></span></button>
+  <button data-realm="memory"><i data-i="memory"></i><span>记忆<span class="realmLong">维度</span></span></button>
   <button data-realm="possibility"><i data-i="paths"></i>可能性</button>
   <button data-realm="relation"><i data-i="relation"></i>关系</button>
   <button data-realm="awareness"><i data-i="eye"></i>意识</button>
   <button data-realm="laws"><i data-i="laws"></i>法则</button>
   <button data-realm="will"><i data-i="will"></i>意志</button>
   <button data-realm="meaning"><i data-i="meaning"></i>意义</button>
+  <button data-realm="existence"><i data-i="existence"></i>存在</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -2288,6 +2381,46 @@ body[data-realm=meaning]{--accent:#cfb3ff;--shade:#302547}
   <div class="meaningRow"><button class="smallbtn" id="meaningUndo">撤销上次决定</button><button id="meaningCommit"></button></div>
  </section>
 </main>
+<main id="existenceLab" hidden>
+ <section class="panel" id="existScope">
+  <canvas id="existScene" role="img" aria-label="同一张关系网的三段历史"></canvas>
+  <div class="sceneHeading"><h2><i data-i="existence"></i>一颗星消失之后</h2><div id="existCaption"></div></div>
+  <div class="sceneTools">
+   <button id="existCases"><i data-i="star"></i>思想实验</button>
+   <button id="existZoom" class="sq" aria-label="放大三段历史"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="existBar">
+   <button id="existBack" class="sq" aria-label="上一拍"><i data-i="prev"></i></button>
+   <button id="existPlay" class="play" aria-label="播放传播"></button>
+   <button id="existNext" class="sq" aria-label="下一拍"><i data-i="step"></i></button>
+   <span id="existBeat"></span><span class="sep"></span>
+   <button id="existReplay"><i data-i="reset"></i>从头看</button>
+  </div>
+ </section>
+ <section class="panel" id="existRules">
+  <div class="heading"><h2><i data-i="tune"></i>消失的条件</h2><button id="existReset" class="smallbtn">恢复初始</button></div>
+  <div class="existRow" id="existOrigin"><span id="existSource"></span><button id="existLoad" class="smallbtn">读入 10 意义</button></div>
+  <div class="existRow" id="existSelect">
+   <label>消失的星点<select id="existNode"></select></label>
+   <label>观察者<select id="existObserver"></select></label>
+  </div>
+  <label class="knob"><span>移除时刻</span><input type="range" min="0" max="12" id="existCut"><output id="existCutVal" for="existCut"></output></label>
+  <div class="existRow"><span>星点响应</span><div class="segments" role="group" aria-label="星点响应" id="existMode">
+   <button data-once="1">仅一次</button><button data-once="0">可反复</button>
+  </div></div>
+  <div class="existRow"><span id="existLaw"></span><button class="smallbtn" id="existNetwork">查看连线<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="existMemory">
+  <div class="heading"><h2><i data-i="memory"></i><span id="existArchive"></span></h2><button class="smallbtn" id="existForget">清空记忆</button></div>
+  <div id="existTimeline" role="group" aria-label="选择拍号，查看当时留下的记录"></div>
+  <div class="existRow"><span id="existRange"></span><span id="existLegend"><b>+ 正相</b>　<b>− 反相</b>　· 无光</span></div>
+ </section>
+ <section class="panel" id="existReport">
+  <div class="heading"><h2><i data-i="eye"></i>存在的证据</h2><button id="existTeam" class="smallbtn">研究团队<i data-i="right"></i></button></div>
+  <div aria-live="polite"><strong id="existFinding"></strong><p id="existReason"></p></div>
+  <div class="existRow"><button class="smallbtn" id="existProof">核对读数<i data-i="right"></i></button><button id="existSeek"></button></div>
+ </section>
+</main>
 <template id="dimensionIndex">
  <p class="dimIntro">按世界运行所需的规则编号。星系、电子和质子是研究对象，四维投影是观察空间的一种方法。</p>
  <table id="dimTable" aria-label="底层维度与实现进度">
@@ -2303,6 +2436,7 @@ body[data-realm=meaning]{--accent:#cfb3ff;--shade:#302547}
    <tr><th scope="row"><span>08</span>法则</th><td>世界能否改写自己的规则？<small>在三条传播法则中逐代试改，按目标和门槛决定是否保留。</small></td><td>已有模型</td><td><button data-go="laws">法则</button></td></tr>
    <tr><th scope="row"><span>09</span>意志</th><td>世界如何决定要追求什么？<small>两个世界根据经历选择目标，再用选择改变下一轮法则。</small></td><td>已有模型</td><td><button data-go="will">意志</button></td></tr>
    <tr><th scope="row"><span>10</span>意义</th><td>一次选择，究竟对谁值得？<small>对照采纳与跳过的两条未来，衡量双方得失，再作决定。</small></td><td>已有模型</td><td><button data-go="meaning">意义</button></td></tr>
+   <tr><th scope="row"><span>11</span>存在</th><td>无人记得，还算存在过吗？<small>对比始终在、中途消失和从未存在的三段历史，寻找仍在传播的证据。</small></td><td>已有模型</td><td><button data-go="existence">存在</button></td></tr>
   </tbody>
  </table>
  <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>
@@ -3731,7 +3865,8 @@ const awareness=installAwareness(options,relation);
 const laws=installLaws(options,{relation,awareness});
 const will=installWill(options,laws);
 const meaning=installMeaning(options,{laws,will});
-const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning};
+const existence=installExistence(options,{laws,meaning});
+const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence};
 $('rInspect').onclick=()=>{awareness.importNetwork();location.hash='awareness'};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
@@ -7886,10 +8021,16 @@ globalThis.installAwareness=function(options,relation){
     return {base,neighbors,gain,goal};
   }
 
-  function propagate({base,neighbors,gain},mask){
-    if(mask===0)return base.frames.slice(0,beats+1);
+  function propagate({base,neighbors,gain},mask,removal){
+    if(mask===0&&!removal)return base.frames.slice(0,beats+1);
     const frames=[base.frames[0].slice()],used=new Set([source]);
     for(let k=1;k<=beats;k++){
+      // The departing node vanishes after arrivals at cut. Recompute shares
+      // on the next hop without restarting the pulse or its visit history.
+      if(removal?.cut===k-1){
+        const {node}=removal;
+        neighbors=neighbors.map((row,a)=>a===node?[]:row.filter(([b])=>b!==node));
+      }
       const prev=frames[k-1],next=neighbors.map(()=>0),scale=next.slice();
       for(let a=0;a<neighbors.length;a++){
         if(!prev[a]||!neighbors[a].length)continue;
@@ -7904,10 +8045,11 @@ globalThis.installAwareness=function(options,relation){
       for(let b=0;b<next.length;b++){
         if(Math.abs(next[b])<=32*Number.EPSILON*scale[b])next[b]=0;
         else{
-          next[b]=Math.max(-1,Math.min(1,next[b]));
+          if(mask)next[b]=Math.max(-1,Math.min(1,next[b]));
           used.add(b);
         }
       }
+      if(removal?.cut===k)next[removal.node]=0;
       frames.push(next);
     }
     return frames;
@@ -7946,7 +8088,15 @@ globalThis.installAwareness=function(options,relation){
     const after=accepted?best:before;
     return {before,after,candidates,accepted,bit:mask^after.mask,improvement};
   }
-  globalThis.LawsModel={simulate,step};
+  function pulse({edges,gain,mask=0}={},removal){
+    const world=prepare({edges,gain,mask});
+    if(removal&&(!Number.isInteger(removal.node)||removal.node<=0||removal.node>=world.neighbors.length||
+       !Number.isInteger(removal.cut)||removal.cut<0||removal.cut>beats)){
+      throw new RangeError('Expected a non-source node and a removal beat from 0 to 12');
+    }
+    return propagate(world,mask,removal);
+  }
+  globalThis.LawsModel={simulate,step,pulse};
 })();
 
 ;
@@ -9088,6 +9238,437 @@ globalThis.installMeaning=function(options,labs){
   if(!sim)begin(0);else draw()
  }
  new ResizeObserver(draw).observe($('meaningScene'));
+ // Copy the first law recommended by the current forecast, without committing it.
+ function proposal(){
+  if(!sim)begin(0);
+  const take=scores().net>0;
+  return {edges:seed.edges.map(edge=>edge.slice()),gain:seed.gain,
+   mask:sim.rounds[0][take?'taken':'skipped'].mask,take,turn:log.length+1}
+ }
+ return {activate,help,save,proposal}
+};
+
+;
+(() => {
+  'use strict';
+  const validObserver=i=>Number.isInteger(i)&&i>=1&&i<=11;
+
+  function simulate({edges,gain=.9,mask=5,node=1,cut=2,observer=6}={}){
+    if(!validObserver(observer)||node===observer)throw new RangeError('Expected a distinct observer from 1 to 11');
+    const world={edges,gain,mask};
+    return {
+      stay:LawsModel.pulse(world),
+      gone:LawsModel.pulse(world,{node,cut}),
+      never:LawsModel.pulse(world,{node,cut:0})
+    };
+  }
+
+  // Forgetting changes only which readings may serve as evidence.
+  function inspect(sim,{observer=6,from=0,until=12}={}){
+    if(!validObserver(observer)||!Number.isInteger(from)||!Number.isInteger(until)||from<0||from>until||until>12){
+      throw new RangeError('Expected an observer from 1 to 11 and an inclusive window within beats 0 to 12');
+    }
+    function compare(a,b){
+      let first=null,peak=0;
+      for(let k=from;k<=until;k++){
+        const x=a[k][observer],y=b[k][observer],d=Math.abs(x-y);
+        if(d<=32*Number.EPSILON*Math.max(Math.abs(x),Math.abs(y)))continue;
+        if(first===null)first=k;
+        peak=Math.max(peak,d);
+      }
+      return {first,peak};
+    }
+    return {
+      trace:compare(sim.gone,sim.never),
+      presence:compare(sim.stay,sim.gone),
+      total:compare(sim.stay,sim.never)
+    };
+  }
+
+  globalThis.ExistenceModel={simulate,inspect};
+})();
+
+;
+(function(){
+ 'use strict';
+ const labels=['始终在','中途消失','从未存在'],keys=['stay','gone','never'];
+ const light='#70eedf',dark='#ff94bf',gold='#ffca84',skyBlue='#abc9ff';
+ const tau=2*Math.PI;
+ function fmt(v){
+  if(!v)return '0';
+  return (v<0?'−':'+')+(Math.abs(v)<.00005?Math.abs(v).toExponential(1):Math.abs(v).toFixed(4))
+ }
+ function dot(c,x,y,r,color){
+  c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=color;c.fill()
+ }
+ function ring(c,x,y,r,color,width=1){
+  c.beginPath();c.arc(x,y,r,0,tau);c.lineWidth=width;c.strokeStyle=color;c.stroke()
+ }
+ function glow(c,x,y,r,color){
+  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');
+  c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
+ }
+ function background(w,h,d){
+  const sky=document.createElement('canvas');
+  sky.width=Math.round(w*d);sky.height=Math.round(h*d);
+  const c=sky.getContext('2d');c.scale(d,d);
+  c.fillStyle='#060c17';c.fillRect(0,0,w,h);
+  glow(c,.27*w,.65*h,.54*w,'#263f7a62');
+  glow(c,.81*w,.27*h,.44*w,'#11636a44');
+  let n=1111;const rand=()=>{n=n*16807%2147483647;return n/2147483647};
+  for(let i=0;i<Math.min(2800,w*h/273);i++){
+   c.globalAlpha=.12+rand()*.56;
+   dot(c,rand()*w,rand()*h,.2+rand()**5*1.1,'#dbedff')
+  }
+  return sky
+ }
+ // Keep each star in the same place across all three histories.
+ function layout({edges,node,observer}){
+  const ids=new Set([0,node,observer]),route=[0];
+  for(const [a,b] of edges){ids.add(a);ids.add(b)}
+  for(const a of route){
+   for(const [i,j] of edges){
+    const b=i===a?j:j===a?i:null;
+    if(b!==null&&!route.includes(b))route.push(b)
+   }
+  }
+  for(const i of ids)if(!route.includes(i))route.push(i);
+  return [...route.filter(i=>i!==observer),observer]
+ }
+ function scene(canvas,pick){
+  const c=canvas.getContext('2d'),name=RelationView.label;
+  let sky,targets=[];
+  canvas.onclick=e=>{
+   const rect=canvas.getBoundingClientRect();
+   const found=targets.find(p=>Math.hypot(p.x-e.clientX+rect.left,p.y-e.clientY+rect.top)<p.radius);
+   if(found)pick(found.id)
+  };
+  return (input,sim,t,phase=0)=>{
+   const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,devicePixelRatio||1);
+   if(!w||!h)return;
+   if(!sky||canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+    sky=background(w,h,d);canvas.width=sky.width;canvas.height=sky.height
+   }
+   c.setTransform(d,0,0,d,0,0);c.drawImage(sky,0,0,w,h);
+   const {node,observer,cut,edges,mask}=input;
+   const narrow=w<545,tiny=w<370,ids=layout(input);
+   const left=narrow?26:Math.min(124,w*.17),right=w-(narrow?26:Math.min(135,w*.19));
+   const top=narrow?78:86,lane=(h-top-74)/3,space=(right-left)/(ids.length-1);
+   const x=id=>left+space*ids.indexOf(id),radius=Math.min(9,space*.22,lane*.106);
+   const text=(s,x,y,color,size,align='center',mono=false)=>{
+    c.fillStyle=color;c.textAlign=align;c.textBaseline='middle';
+    c.font=`${mono?600:500} ${size}px ${mono?'Consolas,monospace':'"Microsoft YaHei",sans-serif'}`;c.fillText(s,x,y)
+   };
+   targets=[];
+   keys.forEach((key,j)=>{
+    const row=sim[key][t],center=top+lane*(j+.5)+(narrow?2:0);
+    const removed=j===2||j===1&&t>=cut;
+    const y=id=>center-Math.sin(Math.PI*ids.indexOf(id)/(ids.length-1))*Math.min(16,lane*.14);
+    const ink=row[observer]<0?dark:row[observer]?light:'#92a7c1';
+    const labelY=narrow?top+j*lane+1:center;
+    text(labels[j],narrow?14:18,labelY,j===1?gold:'#c6d8ee',narrow?12:14,'left');
+    text((narrow?name(observer)+'  ':'')+fmt(row[observer]),w-(narrow?14:20),labelY,ink,narrow?13:16,'right',true);
+    if(j){c.fillStyle='#adc4ff17';c.fillRect(14,top+j*lane-(narrow?12:0),w-28,1)}
+    for(const [a,b,sign] of edges){
+     if(removed&&(a===node||b===node))continue;
+     const xa=x(a),ya=y(a),xb=x(b),yb=y(b);
+     const bend=Math.abs(xb-xa)>1.1*space?Math.min(40,lane*.37)*((a+b)%2?1:-1):0;
+     const mx=(xa+xb)*.5,my=(ya+yb)*.5+bend;
+     const negative=sign<0&&!(mask&2);
+     c.beginPath();c.moveTo(xa,ya);c.quadraticCurveTo(mx,my,xb,yb);
+     if(negative)c.setLineDash([4,4]);
+     c.strokeStyle=negative?'#ea98bdab':'#7896bb91';c.lineWidth=1.4;c.stroke();c.setLineDash([]);
+     if(!phase||t>=12)continue;
+     for(const source of [a,b]){
+      const dest=source===a?b:a;
+      if(!row[source]||((mask&4)&&sim[key].slice(0,t+1).some(f=>f[dest])))continue;
+      const u=source===a?phase:1-phase,v=1-u;
+      const px=xa*v*v+2*mx*u*v+xb*u*u,py=ya*v*v+2*my*u*v+yb*u*u;
+      const tone=(mask&2)||row[source]*sign>0?light:dark;
+      glow(c,px,py,13,tone+'aa');dot(c,px,py,2.4,tone)
+     }
+    }
+    for(const id of ids){
+     const px=x(id),py=y(id),v=row[id],r=radius;
+     const col=id===node?gold:id===observer?light:skyBlue;
+     if(id&&id!==node)targets.push({x:px,y:py,id,radius:Math.min(19,space*.48)});
+     if(id===node&&removed){
+      c.setLineDash(j===1?[4,3]:[1,4]);ring(c,px,py,r+4,j===1?gold:'#718296',1.5);c.setLineDash([]);
+      if(j===1){
+       c.beginPath();
+       for(let k=0;k<11;k++){
+        const a=k*tau/11,rad=r*(1.6+Math.sin(k*7)*.7);
+        dot(c,px+Math.cos(a)*rad,py+Math.sin(a)*rad,.55+k%3*.32,'#ffcf9099')
+       }
+      }
+     }else{
+      const shade=v?(v>0?light:dark):col,size=v?r:r*.68;
+      glow(c,px,py,v?Math.min(58,lane*.5):2.7*r,shade+(v?'80':'3b'));
+      if(id===observer||id===node)ring(c,px,py,r+4,col+'ab',1.2);
+      if(v){
+       const ray=Math.min(4*r,space*.48);
+       c.save();c.translate(px,py);c.scale(1,.085);glow(c,0,0,ray,shade+'d9');c.restore();
+       ring(c,px,py,r+7+Math.abs(v)*r,shade+'56')
+      }
+      const g=c.createRadialGradient(px-size*.3,py-size*.35,0,px,py,size);
+      g.addColorStop(0,v?'#ffffff':shade);g.addColorStop(.55,v?shade:'#45617d');g.addColorStop(1,v?shade+'95':'#112136');
+      dot(c,px,py,size,g);ring(c,px,py,size,shade+'99')
+     }
+     text(name(id),px,py+Math.min(lane*(narrow?.23:.29),26),id===node&&j===2?'#8193aa':col,tiny?10:narrow?11:12,'center',true)
+    }
+   })
+  }
+ }
+ globalThis.ExistenceView={scene,labels,keys,fmt}
+})();
+
+;
+globalThis.installExistence=function(options,labs){
+ 'use strict';
+ const {icon,open,close,downloadCSV,names,palette,badge}=options;
+ const {laws,meaning}=labs,M=ExistenceModel,{scene,keys,labels,fmt}=ExistenceView;
+ const $=id=>document.getElementById(id),name=RelationView.label;
+ const chain=[[0,1,1],[1,2,1],[2,3,1],[3,6,1]];
+ const stories=[
+  ['迟到的光','A1 消失两拍后，B0 收到了光。把移除时刻从第 2 拍提前到第 1 拍，再看读数。',chain,5,4,0],
+  ['只忘掉那一拍','B0 从第 5 拍重新记忆。先恢复旧记录，再试试允许星点反复响应，看看回声能否带回证据。',chain,5,5,5],
+  ['对谁都不重要的星？','A1 对 B0 的全部读数都没有影响。换到旁支尽头的 A3，看看谁还能为它作证。',[...chain.slice(0,3),[0,6,1]],5,3,0],
+  ['沉默也能作证','两条路上的光恰好相消。如果 A1 从来没有出现，另一条路上的反相信号还会消失吗？',[[0,1,1],[0,2,1],[1,6,1],[2,6,-1]],5,2,0],
+  ['消失改变了光的去向','让光在岔路均分。A1 消失后，A2 少了一条回头路，观察者能区分三段历史吗？',chain,4,4,0]
+ ];
+ const paint=scene($('existScene'),observe);
+ const choices=Array.from({length:11},(_,i)=>i+1);
+ let input,sim,origin,t,from,active=false,running=false,frame,start,seek;
+ function draw(phase=0){if(active&&sim)paint(input,sim,t,phase)}
+ function stop(){
+  running=false;cancelAnimationFrame(frame);
+  $('existPlay').innerHTML=icon('play');$('existPlay').setAttribute('aria-label',t===12?'重新播放':'播放传播')
+ }
+ function tick(now){
+  if(!active||!running)return;
+  if(document.hidden||$('dialog').open){stop();draw();return}
+  const phase=(now-start)/900;
+  if(phase>=1){
+   start=now;t++;if(t===12)stop();render()
+  }else draw(phase);
+  if(running)frame=requestAnimationFrame(tick)
+ }
+ function play(){
+  if(running){stop();draw();return}
+  if(t===12)t=0;
+  running=true;start=performance.now();
+  $('existPlay').innerHTML=icon('pause');$('existPlay').setAttribute('aria-label','暂停传播');
+  render();frame=requestAnimationFrame(tick)
+ }
+ function go(k){
+  t=Math.max(0,Math.min(12,k));stop();render()
+ }
+ function observe(id){
+  if(!id||id===input.node)return;
+  input.observer=id;go(t)
+ }
+ function compute(){
+  sim=M.simulate(input);go(t)
+ }
+ function begin(i){
+  const [title,,edges,mask,beat,first]=stories[i];
+  input={edges,mask,gain:.9,node:1,observer:6,cut:2};
+  origin=title;t=beat;from=first;compute()
+ }
+ function evidence(observer=input.observer,until=t){
+  return from>until?null:M.inspect(sim,{observer,from,until})
+ }
+ function timeline(){
+  const {observer}=input;
+  $('existArchive').textContent=name(observer)+' 的记忆';
+  $('existForget').textContent=from?'恢复记录':'清空记忆';
+  $('existRange').textContent=from>t?'暂无保留的记录':`保留第 ${from} 至 ${t} 拍`;
+  const bar=$('existTimeline');
+  if(!bar.children.length){
+   bar.innerHTML='<span>拍号</span>'+Array.from({length:13},(_,i)=>`<button data-beat="${i}" aria-label="查看第 ${i} 拍">${i}</button>`).join('')+
+    labels.map((s,j)=>`<span>${s}</span>`+Array.from({length:13},(_,i)=>`<button tabindex="-1" data-beat="${i}" data-row="${j}"></button>`).join('')).join('')
+  }
+  for(const b of bar.querySelectorAll('button')){
+   const k=+b.dataset.beat;
+   b.setAttribute('aria-pressed',k===t);
+   if(b.dataset.row===undefined)continue;
+   const j=+b.dataset.row,v=sim[keys[j]][k][observer];
+   const state=k>t?'future':k<from?'lost':v>0?'positive':v<0?'negative':'silent';
+   b.className=state;
+   const read=state==='future'?'尚未接收':state==='lost'?'已遗忘':fmt(v);
+   b.title=`${labels[j]} · 第 ${k} 拍 · ${read}`;b.setAttribute('aria-label',b.title);
+   b.textContent=state==='future'?'':state==='lost'?'╱':v>0?'+':v<0?'−':'·'
+  }
+ }
+ function report(){
+  const {node,observer,cut}=input,who=name(observer),star=name(node),ev=evidence();
+  const a=ev?.trace.first,b=ev?.presence.first,c=ev?.total.first;
+  let title,reason;
+  if(!ev){
+   title='记录已清空，历史仍在';
+   reason=`${who} 忘掉了第 ${from-1} 拍及以前的读数。三段历史里的星点和光都没有被改写。`
+  }else if(t<cut){
+   title='还没到移除时刻';
+   reason=`第 ${cut} 拍才会移除 ${star}。`+(a===null?'当前记录与从未存在的情况相同。':`${who} 在第 ${a} 拍已能分辨它与从未存在的差别。`)
+  }else if(a!==null&&b!==null&&c!==null){
+   title='三段历史都能分辨';
+   reason=`第 ${a} 拍，消失和从未存在的读数不同。第 ${b} 拍，${who} 也能分辨 ${star} 是否留下。`
+  }else if(a!==null){
+   title=b===null?'能证明来过，不能证明还在':'消失本身留下了痕迹';
+   const first=sim.gone[a][observer],other=sim.never[a][observer];
+   reason=`第 ${cut} 拍移除 ${star} 的历史中，${who} 在第 ${a} 拍读到 ${fmt(first)}。`+
+    (b===null?`让 ${star} 留下，读数也一样。若它从未存在，读数为 ${fmt(other)}。`:`始终在与从未存在的读数都是 ${fmt(other)}。`)
+  }else if(b!==null){
+   title='消失与从未来过，无法区分';
+   reason=`第 ${b} 拍，只有让 ${star} 留下才会改变 ${who} 的读数。现有记录不足以判断它是否曾经存在。`
+  }else{
+   title='三段历史留下了相同的记录';
+   reason=`仅凭 ${who} 保留的读数，无法判断 ${star} 是否来过。`+(from?'更早的记录已经被遗忘。':'别的星点可能看见了不同的事。')
+  }
+  $('existFinding').textContent=title;$('existReason').textContent=reason;
+  const later=evidence(observer,12)?.trace.first;
+  const witness=choices.slice().reverse().find(id=>id!==observer&&id!==node&&evidence(id)?.trace.first!=null);
+  let action;
+  if(a==null&&later!=null){
+   action=`看到第 ${later} 拍`;seek=()=>go(later)
+  }else if(a==null&&from){
+   action='找回旧记录';seek=()=>{from=0;go(t)}
+  }else if(a==null&&witness){
+   action=`换 ${name(witness)} 观察`;seek=()=>observe(witness)
+  }else if(a!=null&&a!==t){
+   action=`回看第 ${a} 拍`;seek=()=>go(a)
+  }else if(t!==cut){
+   action='回到移除时刻';seek=()=>go(cut)
+  }else{
+   action='从头重放';seek=replay
+  }
+  $('existSeek').textContent=action
+ }
+ function render(){
+  const {observer,node,cut,mask,gain}=input;
+  $('existBeat').textContent=`第 ${t} 拍`;
+  $('existBack').disabled=t===0;$('existNext').disabled=t===12;
+  $('existSource').textContent=origin;
+  $('existCaption').textContent=`A0 → ${name(observer)}　·　第 ${cut} 拍移除 ${name(node)}`;
+  $('existCut').value=cut;$('existCutVal').textContent=`第 ${cut} 拍`;
+  for(const [key,value,other] of [['existObserver',observer,node],['existNode',node,observer]]){
+   const s=$(key);s.value=value;
+   for(const opt of s.options)opt.disabled=Number(opt.value)===other
+  }
+  for(const b of $('existMode').children)b.setAttribute('aria-pressed',!!(mask&4)===!!Number(b.dataset.once));
+  $('existLaw').textContent=laws.fullName(mask).split(' · ').slice(0,2).join(' · ')+` · ${Math.round(gain*100)}%`;
+  $('existScene').setAttribute('aria-label',`${$('existCaption').textContent}。第 ${t} 拍，${name(observer)} 的实时振幅。`+keys.map((k,j)=>labels[j]+' '+fmt(sim[k][t][observer])).join('，'));
+  timeline();report();draw()
+ }
+ function replay(){t=0;stop();play()}
+ $('existSeek').onclick=()=>seek();
+ $('existPlay').onclick=play;$('existReplay').onclick=replay;
+ $('existNext').onclick=()=>go(t+1);$('existBack').onclick=()=>go(t-1);
+ $('existReset').onclick=()=>begin(0);
+ $('existLoad').onclick=()=>{
+  const {edges,gain,mask,take,turn}=meaning.proposal();
+  origin=`10 · 第 ${turn} 次 · ${take?'采纳':'跳过'}`;
+  input={edges,gain,mask,node:1,observer:6,cut:2};t=4;from=0;compute()
+ };
+ for(const id of ['existObserver','existNode'])$(id).replaceChildren(...choices.map(i=>new Option(name(i),i)));
+ $('existObserver').onchange=e=>observe(+e.target.value);
+ $('existNode').onchange=e=>{input.node=+e.target.value;compute()};
+ $('existCut').oninput=e=>{input.cut=+e.target.value;compute()};
+ $('existMode').onclick=e=>{
+  if(e.target.dataset.once===undefined)return;
+  input.mask=(input.mask&3)|(+e.target.dataset.once*4);compute()
+ };
+ $('existTimeline').onclick=e=>{if(e.target.dataset.beat!==undefined)go(+e.target.dataset.beat)};
+ $('existTimeline').onkeydown=e=>{
+  const n=+e.target.dataset.beat;
+  const dest={ArrowLeft:n-1,ArrowRight:n+1,Home:0,End:12}[e.key];
+  if(dest!==undefined){
+   e.preventDefault();go(dest);$('existTimeline').querySelector(`[data-beat="${t}"]`).focus()
+  }
+ };
+ $('existForget').onclick=()=>{from=from?0:t+1;go(t)};
+ function zoom(){
+  const full=document.body.classList.toggle('existFull');
+  $('existZoom').setAttribute('aria-label',full?'退出放大':'放大三段历史');
+  $('existZoom').innerHTML=icon(full?'shrink':'expand')
+ }
+ $('existZoom').onclick=zoom;
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('dialog').open&&document.body.classList.contains('existFull'))zoom()
+ });
+
+ $('existCases').onclick=()=>{
+  stop();draw();
+  open('存在 · 思想实验','star','<div class="qStories" id="existStories">'+stories.map(([title,desc],i)=>`<button data-case="${i}"><b>0${i+1}</b><span>${title}<small>${desc}</small></span>${icon('right')}</button>`).join('')+'</div><p class="fine">选择实验会重置本页的网络、时间和记忆。</p>');
+  $('existStories').onclick=e=>{const b=e.target.closest('button');if(b){close();begin(+b.dataset.case)}}
+ };
+ $('existNetwork').onclick=()=>{
+  stop();draw();
+  const {edges,node,gain,mask,cut}=input;
+  const links=edges.map(([a,b,s])=>`<div>${name(a)} ─ ${name(b)}　${s<0?'反相':'同相'}${a===node||b===node?'　<span class="reveal">随星点移除</span>':''}</div>`).join('');
+  open('存在 · 传播网络','relation',`<p>${laws.fullName(mask)}，每跳保留 ${Number((gain*100).toFixed(2))}%。A0 在第 0 拍发出振幅 +1 的脉冲。星点之间的连线可以双向传播。</p>
+   <div class="dMath">${links||'没有连线'}</div>
+   <p>在中途消失的历史中，第 ${cut} 拍的光抵达后，${name(node)} 和它的连线一起移除。其他星点保留收到的光。${mask&2?'当前只取振幅大小，反相连线不会翻转符号。':'反相连线使光翻转符号。'}</p>`,480)
+ };
+ function goals(){
+  const {edges,node,mask,gain}=input;
+  return ['light','self','quiet'].map((goal,i)=>{
+   const score=links=>LawsModel.simulate({edges:links,mask,gain,goal}).score;
+   const a=score(edges),b=score(edges.filter(e=>e[0]!==node&&e[1]!==node));
+   return `${['亮度','辨认','安静'][i]}　${a.toFixed(3)}　／　${b.toFixed(3)}`
+  }).join('<br>')
+ }
+ $('existProof').onclick=()=>{
+  stop();draw();
+  const ev=evidence(),{observer}=input;
+  const rows=ev?Array.from({length:t-from+1},(_,i)=>`<tr><th>${from+i}</th>${keys.map(key=>`<td>${fmt(sim[key][from+i][observer])}</td>`).join('')}</tr>`).join(''):'';
+  const details=ev?['trace','presence','total'].map((k,i)=>{
+   const v=ev[k];
+   return ['消失与从未存在','始终在与消失','始终在与从未存在'][i]+'　'+(v.first===null?'未见差异':`第 ${v.first} 拍首次不同，最大差 ${Number(v.peak.toPrecision(5))}`)
+  }).join('<br>'):'没有可用读数。恢复记录后再比较。';
+  open('记录与证据 · '+name(observer),'chart',`<p>按拍对照保留下来的振幅。界面读数经过舍入，判断使用原始值，忽略浮点舍入误差。</p>
+    <div class="dMath">${details}</div>
+    ${rows?`<table id="existTable"><thead><tr><th>拍</th>${labels.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`:''}
+    <h3>如果只问 B0 的三个目标</h3>
+    <p>独立复算 08 的完整十二拍，依次列出「始终在」和「从未存在」的分数。这里使用 B0，和上方观察者的记忆分开计算。</p>
+    <div class="dMath">${goals()}</div>`,570)
+ };
+ $('existTeam').onclick=()=>{
+  stop();draw();
+  const rows=[
+   ['传播时间',`每一拍，光沿一条连线前进。移除 ${name(input.node)} 后，已送往邻点的光仍可能继续前行。`],
+   ['反例','试试「沉默也能作证」。如果一个星点的贡献被另一束光抵消，移除它反而会让观察者看见光。'],
+   ['证据范围',`只用 ${name(input.observer)} 记住的时间段对照这三段历史。即使排除了其中一段，仍可能有其他机制产生相同读数。`],
+   ['换个位置','把观察者移到离消失点更近的地方。有些痕迹只存在于旁支，经过分流或相消，未必能抵达远方。'],
+   ['意义与存在','如果这颗星对你的全部目标都无用，却曾照亮另一个世界，它是否需要你的记忆才能存在？']
+  ];
+  open('五位研究者 · 存在','group',rows.map(([title,text],i)=>`<div class="iReview" style="--tone:${palette[i]}">${badge(i)}<div><b>${names[i]} · ${title}</b><p>${text}</p></div></div>`).join(''),535)
+ };
+ function help(){
+  stop();draw();
+  open('存在维度 · 迟到的光','existence',`<div class="noticebox">点「从头看」。A1 在第 2 拍消失，它发出的光却在第 4 拍抵达。再把移除时刻提前到第 1 拍，看 B0 能否收到它。</div>
+   <h3>三段历史</h3><p>画面上方是全知视角。第一行保留星点。第二行在选定拍的光抵达后移除星点和全部相连的边。第三行从开局就没有这颗星。三行都从 A0 同时发光，沿用 08 的传播规则。橙色标出实验对象，绿色和粉色亮光分别表示正、反相振幅。</p>
+   <h3>观察者能知道什么？</h3><p>点图中的其他星点或用下拉框换观察者。拍号可以点击，也可以用方向键移动。清空记忆会遮去截至当前拍的全部记录，切换观察者时沿用同一段遗忘时间。新读数仍会写入。恢复记录可重新检查过去。全知视角和导出文件保留完整模拟。</p>
+   <p>「中途消失」与「从未存在」不同，说明它的过去留下了痕迹。「始终在」与「中途消失」不同，说明移除产生了影响。只凭一段相同的记录，无法推断它从来就不存在。</p>
+   <h3>把第 10 维带进来</h3><p>「读入 10 意义」复制该页当前建议执行的第一步法则、连线和保留率，重新发射一束光。未打开过 10 时采用默认首轮。操作不会替 10 作决定。点「核对读数」还可独立查看 B0 的三项目标评分。</p>
+   <p class="fine">这里的存在证据只适用于选定的三段模拟历史。刷新会重置各实验的进度。</p>`,565)
+ }
+ function save(){
+  const {observer,node,mask,cut,edges,gain}=input;
+  const rows=[['拍','历史','消失点','移除拍','观察者','当前拍','记忆起拍','当前记录状态','观察者振幅','法则','每跳保留率','连线',...Array.from({length:12},(_,i)=>name(i))]];
+  const links=JSON.stringify(edges);
+  for(let k=0;k<=12;k++)keys.forEach((key,j)=>{
+   const row=sim[key][k];
+   rows.push([k,labels[j],name(node),cut,name(observer),t,from,k>t?'未来':k<from?'已遗忘':'已保留',row[observer],laws.fullName(mask),gain,links,...row])
+  });
+  downloadCSV('Genesis-Existence.csv',rows)
+ }
+ function activate(on){
+  active=on;$('existenceLab').hidden=!on;
+  if(!on){stop();if(document.body.classList.contains('existFull'))zoom();return}
+  if(!sim)begin(0);else draw()
+ }
+ new ResizeObserver(()=>draw()).observe($('existScene'));
  return {activate,help,save}
 };
 
@@ -9100,6 +9681,7 @@ const paths={
  laws:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5v5l-9 5v-5l9-5"/>',
  will:'<circle cx="12" cy="12" r="9.5"/><path d="m16.5 6-2.9 7.6L7 18l3.2-7.8z"/><circle cx="12" cy="12" r=".6"/>',
  meaning:'<path d="M12 3v18m-4 0h8M3 7l18-2M5 7l-4 8h8L5 7Zm14-2-4 8h8l-4-8Z"/><circle cx="12" cy="6" r="1.6"/>',
+ existence:'<path d="M12 2a10 10 0 0 1 0 20"/><path d="M12 22a10 10 0 0 1 0-20" stroke-dasharray="2 4"/><path d="M12 6q.6 5.4 6 6-5.4.6-6 6-.6-5.4-6-6 5.4-.6 6-6Z" fill="currentColor"/>',
  relation:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7.5-4.5M8 13l7.5 4.5M18 8v8"/>',
  paths:'<path d="M2 12c5 0 5-8 10-8s5 8 10 8M2 12c5 0 5 8 10 8s5-8 10-8M2 12h7m6 0h7"/><circle cx="12" cy="12" r="3"/>',
  memory:'<path d="M3 12a9 9 0 1 1 13 8M6 19a9 9 0 0 1-2-3M7 12a5 5 0 1 1 5 5H9m3 4h-2M12 12a1 1 0 0 1 1-1" stroke-linecap="round"/>',

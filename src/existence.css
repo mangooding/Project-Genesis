@@ -1,0 +1,83 @@
+body[data-realm=existence]{--accent:#80edcf;--shade:#173731}
+#existenceLab h2 .ico{color:var(--accent)}
+#existScope{isolation:isolate;padding:0;background:#060c17}
+#existScene{position:absolute;inset:0;width:100%;height:100%}
+.existFull{overflow:hidden}
+.existFull #existScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#existCases{font-size:13px;padding:0 10px;height:34px;gap:6px;border-radius:9px;color:#e3efff}
+#existCases .ico{width:16px;color:var(--accent)}
+#existCaption{margin-top:6px;color:#b5c8df;font-size:12px}
+#existBar{gap:7px;bottom:clamp(10px,1.6vh,22px);padding:6px 10px}
+#existBeat{width:65px;font:14px var(--mono);color:#e4f7ff;text-align:center;white-space:nowrap}
+#existPlay,#existPlay:not(:disabled):hover{background:var(--accent);color:#0b2823}
+#existReplay{font-size:13px;gap:6px;color:#cae4f7;padding:6px}
+#existReplay .ico{width:16px}
+#existRules,#existMemory,#existReport{justify-content:space-between;gap:8px}
+.existRow{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#bbcade;font-size:13px}
+#existOrigin{border-bottom:1px solid var(--line);padding-bottom:8px}
+#existSource,#existLaw,#existMemory .existRow{font-size:12px;color:#a5b8d2}
+#existSelect{gap:14px}
+#existSelect label{display:flex;flex-direction:column;gap:8px;flex:1}
+#existSelect select{background:#0a111e;padding:7px 10px;color:#ffd196;font:600 15px var(--mono);border:1px solid #354256;border-radius:8px;cursor:pointer}
+#existSelect label:last-child select,#existLoad,#existForget{color:var(--accent)}
+#existRules .knob{font-size:13px}
+#existRules .knob span{width:64px}
+#existMode{padding:3px;background:#0a111e;border:1px solid #263448;border-radius:8px}
+#existMode button{padding:7px 14px}
+#existMode [aria-pressed=true]{color:var(--accent);background:var(--shade);box-shadow:inset 0 0 0 1px #80edcf30}
+#existTimeline{display:grid;grid-template-columns:72px repeat(13,minmax(0,1fr));grid-template-rows:repeat(4,1fr);gap:5px;align-items:stretch;flex:1;max-height:190px}
+#existTimeline span{font-size:12px;align-self:center;color:#afc1d9}
+#existTimeline span:nth-child(29){color:#ffca84}
+#existTimeline button{font:600 13px var(--mono);border-radius:6px;color:#9babc7;min-width:0;background:#192436}
+#existTimeline button:not([data-row]){font-weight:400;background:transparent}
+#existTimeline button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #a7d6cf;color:#f7ffff}
+#existTimeline button:not([data-row])[aria-pressed=true]{background:var(--shade);color:var(--accent)}
+#existTimeline .future{background:#111925;border:1px dashed #283447}
+#existTimeline .lost{color:#60738b;background:#101725}
+#existTimeline .positive{background:#227669;color:white}
+#existTimeline .negative{background:#864568;color:white}
+#existTimeline button:hover{background:#35405a}
+#existLegend b{font-weight:500;color:#80edcf}
+#existLegend b+b{color:#ff94bf}
+#existFinding{font-size:16px;color:#b0f5df}
+#existReason{font-size:13px;line-height:1.68;color:#c0cee4;margin-top:6px}
+#existSeek{color:#102923;background:var(--accent);border-radius:8px;font-size:13px;font-weight:600;padding:8px 14px}
+#existSeek:hover{filter:brightness(1.1)}
+#existTable :is(td,th){padding:7px 4px;font-size:13px}
+@media(min-width:941px) and (max-height:815px){
+ #existRules,#existMemory,#existReport{gap:6px;padding-top:13px;padding-bottom:13px}
+ #existReason{font-size:12.5px;line-height:1.6}
+}
+@media(max-width:940px){
+ #existenceLab{grid-template-rows:clamp(425px,61vw,498px) 360px 266px}
+ #existScope,#existMemory{grid-column:1/-1}
+ #existRules{grid-row:2;grid-column:1}
+ #existReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+}
+@media(max-width:765px){
+ #existenceLab{grid-template-rows:clamp(408px,92vw,472px) 353px 235px 228px}
+ #existReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #existRules,#existReport,#existMemory{padding-left:12px;padding-right:12px}
+ #existCases{font-size:12px;padding:0 7px;height:30px}
+ #existCaption{font-size:11px}
+ #existBar{gap:4px;padding:5px}
+ #existBar .sq{width:28px}
+ #existTimeline{gap:3px}
+ #existTimeline span,#existTimeline button{font-size:11px}
+}
+@media(max-width:540px){
+ #existTimeline{grid-template-columns:48px repeat(13,minmax(0,1fr));gap:4px 2px}
+ #existTimeline button{border-radius:4px}
+ #existMemory .existRow{font-size:11px}
+ #existCases .ico{display:none}
+ #existTable :is(th,td){font-size:11px}
+}
+@media(max-width:365px){
+ #existScope .sceneHeading{left:10px}
+ #existScope .sceneTools{right:10px}
+ #existScope h2{font-size:15px;gap:4px}
+ #existTimeline button{font-size:10px}
+ #existOrigin button,#existRules .smallbtn,#existMemory .smallbtn{font-size:12px}
+ #existMode button{padding:6px 9px}
+ #existReason{font-size:12px}
+}

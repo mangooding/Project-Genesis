@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const read = name => fs.readFileSync(path.join(__dirname, 'src', name), 'utf8').replace(/\r\n/g, '\n');
 const html = read('main.html')
-  .replace('/*css*/', () => ['style.css','experiments.css','micro.css','paradox.css','imaginary.css','projection.css','memory.css','possibility.css','relation.css','awareness.css','laws.css','will.css','meaning.css'].map(read).join('\n'))
+  .replace('/*css*/', () => ['style.css','experiments.css','micro.css','paradox.css','imaginary.css','projection.css','memory.css','possibility.css','relation.css','awareness.css','laws.css','will.css','meaning.css','existence.css','realms.css'].map(read).join('\n'))
   .replace('/*scripts*/', () => ['engine.js', 'pairs.js', 'cosmos.js', 'parallel-ui.js',
     'micro-engine.js','micro-analysis.js','micro-view.js','micro-ui.js',
     'paradox-model.js','paradox-observers.js','paradox-view.js','paradox-ui.js',
@@ -16,7 +16,8 @@ const html = read('main.html')
     'awareness-model.js','awareness-view.js','awareness-ui.js',
     'laws-model.js','laws-view.js','laws-ui.js',
     'will-model.js','will-view.js','will-ui.js',
-    'meaning-model.js','meaning-view.js','meaning-ui.js','ui.js','preview.js'].map(read).join('\n;\n'));
+    'meaning-model.js','meaning-view.js','meaning-ui.js',
+    'existence-model.js','existence-view.js','existence-ui.js','ui.js','preview.js'].map(read).join('\n;\n'));
 const target = path.join(__dirname, 'index.html');
 
 if (process.argv.includes('--check')) {

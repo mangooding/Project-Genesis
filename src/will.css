@@ -58,26 +58,7 @@ body[data-realm=will]{--accent:#71e4dc;--shade:#143538}
  #willReason{font-size:12.5px;line-height:1.6}
 }
 @media(min-width:941px) and (max-width:1150px){
- #realms button{font-size:12px;padding:0 2px}
- #realms{gap:1px}
  #microActions .textbtn span{display:none}
-}
-@media(min-width:1151px) and (max-width:1500px){
- #realms button .ico{display:none}
- #realms button{padding:0 clamp(4px,calc(2vw - 18px),10px)}
-}
-@media(min-width:1501px) and (max-width:1850px){
- #realms button{padding:0 6px;gap:4px;font-size:13px}
- #realms button .ico{width:16px}
-}
-@media(min-width:1851px) and (max-width:2040px){
- #realms button{padding:0 10px}
-}
-@media(min-width:941px) and (max-width:1530px){
- body[data-realm=gravity] #realms button{padding:0 3px}
-}
-@media(min-width:2011px) and (max-width:2460px){
- body[data-realm=gravity] #realms button{padding:0 6px;gap:4px}
 }
 @media(max-width:940px){
  #willLab{grid-template-rows:clamp(398px,59vw,490px) 385px 266px}
@@ -98,14 +79,6 @@ body[data-realm=will]{--accent:#71e4dc;--shade:#143538}
  #willTable th:first-child{width:28%}
  #willTable td span{font-size:14px}
  #willNote,#willReason{font-size:12px}
-}
-@media(max-width:720px){
- :root{--bar:144px}
- .mainbar{padding-bottom:81px}
- #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
- #realms button,body[data-realm=gravity] #realms button{font-size:clamp(9px,2.95vw,12px);padding:0}
- #realms #dimensions{grid-row:auto;white-space:nowrap;height:29px;padding:0}
- #realms #dimensions span{max-width:none}
 }
 @media(max-width:460px){
  #willCases .ico{display:none}

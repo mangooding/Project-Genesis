@@ -1,0 +1,34 @@
+/* Size the shared navigation by the space left by each lab's controls. */
+.brand{flex:none;white-space:nowrap}
+@media(min-width:721px){
+ #realms{container:realms / inline-size;flex:1;min-width:0;gap:2px}
+ #realms button,body[data-realm=gravity] #realms button{flex:1 0 auto;padding:0;gap:4px;font-size:12px}
+ #realms button .ico,body[data-realm=gravity] #realms button .ico{display:none;width:16px}
+}
+@media(min-width:941px){
+ body:not([data-realm=gravity]) #realms{margin:0 clamp(10px,1.35vw,32px)}
+}
+@media(min-width:1381px){
+ body[data-realm=gravity] #realms{margin:0 12px 0 18px}
+}
+@container realms (max-width:664px){
+ #realms .realmLong{display:none}
+}
+@container realms (min-width:740px){
+ #realms button,body[data-realm=gravity] #realms button{font-size:13px}
+}
+@container realms (min-width:1080px){
+ #realms button .ico,body[data-realm=gravity] #realms button .ico{display:block}
+}
+@container realms (min-width:1230px){
+ #realms button,body[data-realm=gravity] #realms button{font-size:14px;gap:6px}
+}
+@media(max-width:720px){
+ :root{--bar:144px}
+ .mainbar{padding-bottom:81px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
+ #realms button,body[data-realm=gravity] #realms button{font-size:clamp(10px,3.42vw,12px);padding:0}
+ #realms #dimensions{grid-row:span 2;white-space:normal;height:100%;padding:0;line-height:1.65}
+ #realms #dimensions span{max-width:2.1em}
+}
+@media(max-width:460px){#realms .realmLong{display:none}}

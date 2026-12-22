@@ -188,5 +188,12 @@ globalThis.installMeaning=function(options,labs){
   if(!sim)begin(0);else draw()
  }
  new ResizeObserver(draw).observe($('meaningScene'));
- return {activate,help,save}
+ // Copy the first law recommended by the current forecast, without committing it.
+ function proposal(){
+  if(!sim)begin(0);
+  const take=scores().net>0;
+  return {edges:seed.edges.map(edge=>edge.slice()),gain:seed.gain,
+   mask:sim.rounds[0][take?'taken':'skipped'].mask,take,turn:log.length+1}
+ }
+ return {activate,help,save,proposal}
 };

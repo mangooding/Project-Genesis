@@ -17,10 +17,16 @@
     return {base,neighbors,gain,goal};
   }
 
-  function propagate({base,neighbors,gain},mask){
-    if(mask===0)return base.frames.slice(0,beats+1);
+  function propagate({base,neighbors,gain},mask,removal){
+    if(mask===0&&!removal)return base.frames.slice(0,beats+1);
     const frames=[base.frames[0].slice()],used=new Set([source]);
     for(let k=1;k<=beats;k++){
+      // The departing node vanishes after arrivals at cut. Recompute shares
+      // on the next hop without restarting the pulse or its visit history.
+      if(removal?.cut===k-1){
+        const {node}=removal;
+        neighbors=neighbors.map((row,a)=>a===node?[]:row.filter(([b])=>b!==node));
+      }
       const prev=frames[k-1],next=neighbors.map(()=>0),scale=next.slice();
       for(let a=0;a<neighbors.length;a++){
         if(!prev[a]||!neighbors[a].length)continue;
@@ -35,10 +41,11 @@
       for(let b=0;b<next.length;b++){
         if(Math.abs(next[b])<=32*Number.EPSILON*scale[b])next[b]=0;
         else{
-          next[b]=Math.max(-1,Math.min(1,next[b]));
+          if(mask)next[b]=Math.max(-1,Math.min(1,next[b]));
           used.add(b);
         }
       }
+      if(removal?.cut===k)next[removal.node]=0;
       frames.push(next);
     }
     return frames;
@@ -77,5 +84,13 @@
     const after=accepted?best:before;
     return {before,after,candidates,accepted,bit:mask^after.mask,improvement};
   }
-  globalThis.LawsModel={simulate,step};
+  function pulse({edges,gain,mask=0}={},removal){
+    const world=prepare({edges,gain,mask});
+    if(removal&&(!Number.isInteger(removal.node)||removal.node<=0||removal.node>=world.neighbors.length||
+       !Number.isInteger(removal.cut)||removal.cut<0||removal.cut>beats)){
+      throw new RangeError('Expected a non-source node and a removal beat from 0 to 12');
+    }
+    return propagate(world,mask,removal);
+  }
+  globalThis.LawsModel={simulate,step,pulse};
 })();

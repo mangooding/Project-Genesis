@@ -33,6 +33,7 @@
   <button data-realm="evolution"><i data-i="evolution"></i>进化</button>
   <button data-realm="symbiosis"><i data-i="symbiosis"></i>共生</button>
   <button data-realm="conflict"><i data-i="conflict"></i>冲突</button>
+  <button data-realm="trust"><i data-i="trust"></i>信任</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -850,6 +851,50 @@
   <div class="cfRow"><button class="smallbtn" id="cfMath">查看规则<i data-i="right"></i></button><button id="cfTest">寻找停战时机</button></div>
  </section>
 </main>
+<main id="trustLab" hidden>
+ <section class="panel sky" id="trScope">
+  <canvas id="trScene" tabindex="0" aria-label="甲和乙对彼此的信任"></canvas>
+  <div class="sceneHeading"><h2><i data-i="trust"></i>失约之后</h2><div id="trCaption"></div></div>
+  <div class="sceneTools">
+   <button id="trCases"><i data-i="star"></i>思想实验</button>
+   <button id="trZoom" class="sq" aria-label="放大星群"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="trBar">
+   <button id="trPlay" class="play" aria-label="播放实验"><i data-i="play"></i></button>
+   <button id="trRestart" class="sq" aria-label="从头播放" title="从头播放"><i data-i="reset"></i></button>
+   <button id="trBack" class="sq" aria-label="上一拍"><i data-i="prev"></i></button>
+   <span id="trBeat"></span>
+   <button id="trNext" class="sq" aria-label="下一拍"><i data-i="step"></i></button>
+   <span class="sep"></span><button id="trPact">从此刻修复</button>
+  </div>
+ </section>
+ <section class="panel" id="trRules">
+  <div class="heading"><h2><i data-i="tune"></i>信任规则</h2><button class="smallbtn" id="trReset">恢复初始</button></div>
+  <div class="trRow" id="trOrigin"><span id="trSource"></span><button id="trLoad" class="smallbtn">读入 18 冲突</button></div>
+  <label class="knob"><span>初始信任</span><input id="trStart" type="range" min="0" max="100" step="5"><output id="trStartVal" for="trStart"></output></label>
+  <label class="knob"><span>对方守约</span><input id="trGain" type="range" min="1" max="30"><output id="trGainVal" for="trGain"></output></label>
+  <label class="knob"><span>对方抢占</span><input id="trPenalty" type="range" min="1" max="100"><output id="trPenaltyVal" for="trPenalty"></output></label>
+  <div class="trRow"><span>指定抢占</span><div class="segments" id="trBreaker" role="group" aria-label="让谁抢占一次"><button data-v="none">无</button><button data-v="a">甲</button><button data-v="b">乙</button></div></div>
+  <label class="knob"><span>抢占时刻</span><input id="trBreach" type="range" min="1" max="12"><output id="trBreachVal" for="trBreach"></output></label>
+  <div class="trRow"><span>谁来修复</span><div class="segments" id="trPledge" role="group" aria-label="谁作出守约承诺"><button data-v="a">仅甲</button><button data-v="both">双方</button><button data-v="b">仅乙</button></div></div>
+  <div class="trRow" id="trPair">
+   <button id="trA"><span>甲对乙的信任</span><b id="trScoreA"></b></button>
+   <button id="trB"><span>乙对甲的信任</span><b id="trScoreB"></b></button>
+  </div>
+ </section>
+ <section class="panel" id="trPlot">
+  <div class="heading"><h2><i data-i="chart"></i><span id="trTitle">双向信任</span></h2>
+   <div class="segments" id="trModes" role="group" aria-label="观察方式"><button data-mode="time">逐拍变化</button><button data-mode="pact">修复时长</button></div>
+  </div>
+  <canvas id="trChart" tabindex="0" role="slider" aria-label="选择观察拍号" aria-valuemin="0"></canvas>
+  <div class="trRow" id="trKey"><span id="trNote"></span><button class="smallbtn" id="trLog">行动记录<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="trReport">
+  <div class="heading"><h2><i data-i="eye"></i>约定到期后</h2><button class="smallbtn" id="trTeam">研究团队<i data-i="right"></i></button></div>
+  <div><strong id="trFinding"></strong><p id="trReason"></p></div>
+  <div class="trRow"><button class="smallbtn" id="trMath">查看规则<i data-i="right"></i></button><button id="trTest">再走两拍</button></div>
+ </section>
+</main>
 <template id="dimensionIndex">
  <p class="dimIntro">按世界运行所需的规则编号。星系、电子和质子是研究对象，四维投影是观察空间的一种方法。</p>
  <table id="dimTable" aria-label="底层维度与实现进度">
@@ -873,6 +918,7 @@
    <tr><th scope="row"><span>16</span>进化</th><td>星光变了，谁的后代能适应？<small>给亲代不同的繁衍机会，追溯色阶的遗传与变异，和关闭变异的世界对照。</small></td><td>已有模型</td><td><button data-go="evolution">进化</button></td></tr>
    <tr><th scope="row"><span>17</span>共生</th><td>独自活不下去的两颗星，能一起活多久？<small>交换互补的星光，把余光存进共生环。用一次日蚀检验它们的共同储备。</small></td><td>已有模型</td><td><button data-go="symbiosis">共生</button></td></tr>
    <tr><th scope="row"><span>18</span>冲突</th><td>两颗星都想先拿光，谁能活到天亮？<small>改变抢占和反制的规则，逐拍寻找还能救下双方的停战时机。</small></td><td>已有模型</td><td><button data-go="conflict">冲突</button></td></tr>
+   <tr><th scope="row"><span>19</span>信任</th><td>一次失约之后，谁愿意先放下戒心？<small>让两颗星记住彼此的选择，试验约定到期后能否自愿合作。</small></td><td>已有模型</td><td><button data-go="trust">信任</button></td></tr>
   </tbody>
  </table>
  <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>

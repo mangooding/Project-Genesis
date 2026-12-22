@@ -6,7 +6,7 @@
   const whole=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
   // Imported light is measured in hundredths. An equal split can halve that unit.
   const round=x=>Math.round(x*1000)/1000;
-  const available=(v,max)=>Number.isFinite(v)&&v>=0&&v<=max&&Math.round(100*v)/100===v;
+  const available=(v,max,scale=100)=>Number.isFinite(v)&&v>=0&&v<=max&&Math.round(scale*v)/scale===v;
 
   function seed(snapshot=SymbiosisModel.simulate()[12]){
     const units=snapshot.units.map(({id,root,trait,alive,gold,blue})=>({
@@ -23,27 +23,23 @@
       income:0,loss:0,spent:0,waste:0,total:round(units.reduce((v,u)=>v+u.stock,ring))};
   }
 
-  function simulate(initial=seed(),options={}){
-    const {a,b,priority,supply,truce}={...defaults,...options};
-    if(!strategies.includes(a)||!strategies.includes(b)||!['a','b','alternate'].includes(priority)||
-       !whole(supply,12)||!whole(truce,limit))throw new RangeError('Invalid conflict settings');
+  function validate(initial,{supply,priority},stockScale=100){
+    if(!['a','b','alternate'].includes(priority)||!whole(supply,12))throw new RangeError('Invalid light supply or priority');
     if(!Array.isArray(initial?.units)||![0,2].includes(initial.units.length)||
-       !available(initial.ring,ringCapacity)||new Set(initial.units.map(u=>u.id)).size!==initial.units.length||
-       initial.units.some(u=>!Number.isSafeInteger(u.id)||u.id<1||typeof u.alive!=='boolean'||
-         !available(u.stock,capacity)||(!u.alive&&u.stock!==0))||
+       !available(initial.ring,ringCapacity)||new Set(initial.units.map(u=>u?.id)).size!==initial.units.length||
+       initial.units.some(u=>!Number.isSafeInteger(u?.id)||u.id<1||typeof u.alive!=='boolean'||
+         !available(u.stock,capacity,stockScale)||(!u.alive&&u.stock!==0))||
        (initial.ring&&initial.units.filter(u=>u.alive).length!==2))throw new RangeError('Invalid star reserves');
+  }
+
+  // Both dimensions use the same light budget. Only the decisions differ.
+  function evolve(initial,{supply,priority,truce=limit},decide){
     const history=[frame(0,initial,false)];
     for(let t=1;t<=limit;t++){
       const previous=history[t-1],f=frame(t,previous,t>truce),units=f.units;
       f.income=(t<=scarcity?supply:12)*f.alive/2;
       let pool=round(f.income+f.ring);
-      // Decide simultaneously. A response uses only the last observed move.
-      units.forEach((u,i)=>{
-        if(!u.alive)return;
-        const policy=i?b:a;
-        const grab=policy==='grab'||(policy==='reply'&&previous.units[1-i].action==='grab');
-        u.action=f.alive===2&&!f.peace&&grab?'grab':'share';
-      });
+      decide(f,previous);
       const first=units.findIndex(u=>u.action==='grab');
       if(first<0){
         if(f.alive){
@@ -83,5 +79,20 @@
     }
     return history;
   }
-  globalThis.ConflictModel={limit,scarcity,capacity,ringCapacity,need,defaults,seed,simulate};
+  function simulate(initial=seed(),options={}){
+    const rule={...defaults,...options};
+    const {a,b,truce}=rule;
+    if(!strategies.includes(a)||!strategies.includes(b)||!whole(truce,limit))throw new RangeError('Invalid conflict settings');
+    validate(initial,rule);
+    return evolve(initial,rule,(f,previous)=>{
+      // Decide simultaneously. A response uses only the last observed move.
+      f.units.forEach((u,i)=>{
+        if(!u.alive)return;
+        const policy=i?b:a;
+        const grab=policy==='grab'||(policy==='reply'&&previous.units[1-i].action==='grab');
+        u.action=f.alive===2&&!f.peace&&grab?'grab':'share';
+      });
+    });
+  }
+  globalThis.ConflictModel={limit,scarcity,capacity,ringCapacity,need,defaults,seed,simulate,validate,evolve};
 })();

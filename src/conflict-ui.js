@@ -258,5 +258,10 @@ globalThis.installConflict=function(options,symbiosis){
  const resize=new ResizeObserver(redraw);
  resize.observe(canvas);resize.observe($('cfChart'));
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();redraw()}});
- return {activate,help,save}
+ function snapshot(){
+  if(!history)preset(0);
+  const {supply,priority}=rule;
+  return {supply,priority,history:history.slice(0,t+1).map(f=>({...f,units:f.units.map(u=>({...u}))}))}
+ }
+ return {activate,help,save,snapshot}
 };

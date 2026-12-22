@@ -247,5 +247,5 @@
    for(let i=0;i<=end;i+=panel?1:small?4:2)text(c,i,x(i),h-9,size,i===current?'#fff':'#9eb0c9',i===current)
   }
  }
- globalThis.ConflictView={scene,chart,fmt}
+ globalThis.ConflictView={scene,chart,fmt,stars:{fit,ink,text,glow,random,sky,vortex}}
 })();

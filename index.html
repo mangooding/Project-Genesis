@@ -2536,6 +2536,90 @@ body[data-realm=conflict]{--accent:#ff9d85;--shade:#482b31}
  #cfKey{gap:5px}
 }
 
+body[data-realm=trust]{--accent:#a6edd7;--shade:#1a403e}
+#trustLab h2 .ico,#trLoad,#trCases .ico,#trFinding{color:var(--accent)}
+#trScene{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+#trScene:focus-visible,#trChart:focus-visible{outline:1px solid var(--accent);outline-offset:-2px}
+.trFull{overflow:hidden}
+.trFull #trScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#trCaption{color:#c9d5e8;font-size:12px;margin-top:6px;font-variant-numeric:tabular-nums}
+#trCases{font-size:13px;padding:0 10px;height:34px;gap:6px;border-radius:9px}
+#trCases .ico{width:16px}
+#trBar{padding:6px 9px;gap:7px;bottom:clamp(10px,1.7vh,22px)}
+#trBeat{width:68px;text-align:center;white-space:nowrap}
+#trPlay,#trPlay:not(:disabled):hover,#trTest{background:var(--accent);color:#062822}
+#trTest,#trPact{padding:8px 14px;border-radius:8px;font-weight:600;font-size:13px}
+#trPact{background:var(--shade);color:var(--accent)}
+#trPact.on{background:#432d33;color:#ffb69e}
+#trPact:not(:disabled):hover,#trTest:not(:disabled):hover{filter:brightness(1.14)}
+#trRules,#trPlot,#trReport{gap:6px;justify-content:space-between}
+.trRow{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#c1ccde;font-size:13px}
+#trOrigin{padding-bottom:5px;border-bottom:1px solid var(--line)}
+#trRules .knob span{width:68px}
+#trRules .knob input{flex:1}
+#trRules .knob output{font-size:13px;width:40px}
+#trPenalty{accent-color:#ff9f83}
+#trustLab .segments{padding:3px;border:1px solid #2a3449;border-radius:9px;background:#090f1a}
+#trRules .segments{flex:1;max-width:74%}
+#trRules .segments button{flex:1;padding:5px 4px}
+#trustLab .segments [aria-pressed=true]{background:var(--shade);color:var(--accent)}
+#trustLab [data-v=a][aria-pressed=true]{background:#442d27;color:#ffc187}
+#trustLab [data-v=b][aria-pressed=true]{background:#18394e;color:#88daff}
+#trPair{padding:9px 0;background:#090f1a;border-radius:10px;border:1px solid #263145}
+#trPair button{flex:1;color:#a9bcd2;font-size:12px}
+#trPair button:hover{color:#fff}
+#trPair button+button{border-left:1px solid var(--line)}
+#trPair b{font:600 18px var(--mono);color:#ffc187}
+#trPair #trScoreB{color:#85daff}
+#trChart{flex:1;width:100%;min-height:0;cursor:ew-resize;touch-action:pan-y}
+#trNote{color:#b1cad7;font-size:12px}
+#trFinding{font-size:16px}
+#trReason{font-size:13px;color:#c1cde0;margin-top:6px;line-height:1.65}
+.trRecords{margin:10px 0;overflow:auto}
+.trRecords :is(th,td){font-size:13px;padding:8px 5px;white-space:nowrap}
+.trRecords .on{color:var(--accent);background:#1a363a}
+@media(min-width:941px) and (max-height:860px){
+ #trRules,#trPlot,#trReport{padding-block:12px;gap:4px}
+ #trReason{font-size:12.5px}
+ #trRules .knob{min-height:21px}
+}
+@media(max-width:940px){
+ #trustLab{grid-template-rows:clamp(414px,58vw,516px) 396px 265px}
+ #trScope,#trPlot{grid-column:1/-1}
+ #trRules{grid-row:2;grid-column:1}
+ #trReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+}
+@media(max-width:765px){
+ #trustLab{grid-template-rows:clamp(338px,87vw,455px) 384px 250px 220px}
+ #trReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #trRules,#trPlot,#trReport{padding-inline:12px;gap:4px}
+ #trBar{gap:4px;padding:5px 7px}
+ #trBar .sq{width:28px}
+ #trBeat{font-size:13px;width:60px}
+ #trCases{font-size:12px;height:30px;padding:0 7px}
+ #trCaption{font-size:11px}
+ #trModes button{padding:6px 8px;font-size:12px}
+ #trPact{font-size:12px;padding:7px 9px}
+}
+@media(max-width:460px){
+ #trCases .ico,#trLog .ico{display:none}
+ #trOrigin,#trTeam,#trLoad,#trNote,#trLog,#trPair button{font-size:11px}
+ #trPair button{gap:5px}
+ #trPlot h2{font-size:15px;gap:5px}
+ .trRecords :is(th,td){font-size:11px;padding:7px 3px}
+}
+@media(max-width:365px){
+ #trScope .sceneHeading{left:10px}
+ #trScope .sceneTools{right:10px}
+ #trScope h2,#trPlot h2{font-size:14px;gap:4px}
+ #trBar .sep,#trTeam .ico,#trPlot h2 .ico{display:none}
+ #trBar .sq{width:25px}
+ #trBeat{width:54px}
+ #trReason{font-size:12px}
+ #trModes button{font-size:11px;padding:5px}
+ #trNote,#trLog{font-size:10px}
+}
+
 /* Size the shared navigation by the space left by each lab's controls. */
 .brand{flex:none;white-space:nowrap}
 @media(min-width:721px){
@@ -2546,22 +2630,27 @@ body[data-realm=conflict]{--accent:#ff9d85;--shade:#482b31}
 @media(min-width:941px){
  body:not([data-realm=gravity]) #realms{margin:0 clamp(10px,1.35vw,32px)}
 }
+@media(min-width:941px) and (max-width:1140px){
+ body:not([data-realm=gravity]){--bar:112px}
+ body:not([data-realm=gravity]) .mainbar{position:relative;padding-bottom:49px}
+ body:not([data-realm=gravity]) #realms{position:absolute;inset:auto var(--mx) 9px;margin:0}
+}
 @media(min-width:1381px){
  body[data-realm=gravity] #realms{margin:0 12px 0 18px}
 }
-@container realms (max-width:925px){
+@container realms (max-width:965px){
  #realms .realmLong{display:none}
 }
-@container realms (max-width:735px){
+@container realms (max-width:765px){
  #realms button,body[data-realm=gravity] #realms button{font-size:11px}
 }
-@container realms (max-width:600px){
+@container realms (max-width:640px){
  #realms button,body[data-realm=gravity] #realms button{font-size:10px;letter-spacing:0}
 }
 @container realms (min-width:1000px){
  #realms button,body[data-realm=gravity] #realms button{font-size:13px}
 }
-@container realms (min-width:1540px){
+@container realms (min-width:1600px){
  #realms button .ico,body[data-realm=gravity] #realms button .ico{display:block}
 }
 @container realms (min-width:1720px){
@@ -2570,9 +2659,9 @@ body[data-realm=conflict]{--accent:#ff9d85;--shade:#482b31}
 @media(max-width:720px){
  :root{--bar:144px}
  .mainbar{padding-bottom:81px}
- #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px}
- #realms button,body[data-realm=gravity] #realms button{font-size:clamp(9.5px,3vw,12px);padding:0}
- #realms #dimensions{grid-row:auto;height:29px;white-space:normal;padding:0;line-height:1.1}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
+ #realms button,body[data-realm=gravity] #realms button{font-size:clamp(10px,2.2vw,12px);padding:0}
+ #realms #dimensions{grid-row:span 2;height:100%;white-space:normal;padding:0;line-height:1.6}
  #realms #dimensions span{max-width:2.1em}
 }
 @media(max-width:610px){
@@ -2583,7 +2672,6 @@ body[data-realm=conflict]{--accent:#ff9d85;--shade:#482b31}
  .mainbar{padding-bottom:112px}
  #realms,body[data-realm=gravity] #realms{grid-template-columns:repeat(8,minmax(0,1fr))}
  #realms button,body[data-realm=gravity] #realms button{font-size:clamp(11px,3vw,12px)}
- #realms #dimensions{grid-row:span 3;height:100%;line-height:1.6}
 }
 </style>
 </head>
@@ -2613,6 +2701,7 @@ body[data-realm=conflict]{--accent:#ff9d85;--shade:#482b31}
   <button data-realm="evolution"><i data-i="evolution"></i>进化</button>
   <button data-realm="symbiosis"><i data-i="symbiosis"></i>共生</button>
   <button data-realm="conflict"><i data-i="conflict"></i>冲突</button>
+  <button data-realm="trust"><i data-i="trust"></i>信任</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -3430,6 +3519,50 @@ body[data-realm=conflict]{--accent:#ff9d85;--shade:#482b31}
   <div class="cfRow"><button class="smallbtn" id="cfMath">查看规则<i data-i="right"></i></button><button id="cfTest">寻找停战时机</button></div>
  </section>
 </main>
+<main id="trustLab" hidden>
+ <section class="panel sky" id="trScope">
+  <canvas id="trScene" tabindex="0" aria-label="甲和乙对彼此的信任"></canvas>
+  <div class="sceneHeading"><h2><i data-i="trust"></i>失约之后</h2><div id="trCaption"></div></div>
+  <div class="sceneTools">
+   <button id="trCases"><i data-i="star"></i>思想实验</button>
+   <button id="trZoom" class="sq" aria-label="放大星群"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="trBar">
+   <button id="trPlay" class="play" aria-label="播放实验"><i data-i="play"></i></button>
+   <button id="trRestart" class="sq" aria-label="从头播放" title="从头播放"><i data-i="reset"></i></button>
+   <button id="trBack" class="sq" aria-label="上一拍"><i data-i="prev"></i></button>
+   <span id="trBeat"></span>
+   <button id="trNext" class="sq" aria-label="下一拍"><i data-i="step"></i></button>
+   <span class="sep"></span><button id="trPact">从此刻修复</button>
+  </div>
+ </section>
+ <section class="panel" id="trRules">
+  <div class="heading"><h2><i data-i="tune"></i>信任规则</h2><button class="smallbtn" id="trReset">恢复初始</button></div>
+  <div class="trRow" id="trOrigin"><span id="trSource"></span><button id="trLoad" class="smallbtn">读入 18 冲突</button></div>
+  <label class="knob"><span>初始信任</span><input id="trStart" type="range" min="0" max="100" step="5"><output id="trStartVal" for="trStart"></output></label>
+  <label class="knob"><span>对方守约</span><input id="trGain" type="range" min="1" max="30"><output id="trGainVal" for="trGain"></output></label>
+  <label class="knob"><span>对方抢占</span><input id="trPenalty" type="range" min="1" max="100"><output id="trPenaltyVal" for="trPenalty"></output></label>
+  <div class="trRow"><span>指定抢占</span><div class="segments" id="trBreaker" role="group" aria-label="让谁抢占一次"><button data-v="none">无</button><button data-v="a">甲</button><button data-v="b">乙</button></div></div>
+  <label class="knob"><span>抢占时刻</span><input id="trBreach" type="range" min="1" max="12"><output id="trBreachVal" for="trBreach"></output></label>
+  <div class="trRow"><span>谁来修复</span><div class="segments" id="trPledge" role="group" aria-label="谁作出守约承诺"><button data-v="a">仅甲</button><button data-v="both">双方</button><button data-v="b">仅乙</button></div></div>
+  <div class="trRow" id="trPair">
+   <button id="trA"><span>甲对乙的信任</span><b id="trScoreA"></b></button>
+   <button id="trB"><span>乙对甲的信任</span><b id="trScoreB"></b></button>
+  </div>
+ </section>
+ <section class="panel" id="trPlot">
+  <div class="heading"><h2><i data-i="chart"></i><span id="trTitle">双向信任</span></h2>
+   <div class="segments" id="trModes" role="group" aria-label="观察方式"><button data-mode="time">逐拍变化</button><button data-mode="pact">修复时长</button></div>
+  </div>
+  <canvas id="trChart" tabindex="0" role="slider" aria-label="选择观察拍号" aria-valuemin="0"></canvas>
+  <div class="trRow" id="trKey"><span id="trNote"></span><button class="smallbtn" id="trLog">行动记录<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="trReport">
+  <div class="heading"><h2><i data-i="eye"></i>约定到期后</h2><button class="smallbtn" id="trTeam">研究团队<i data-i="right"></i></button></div>
+  <div><strong id="trFinding"></strong><p id="trReason"></p></div>
+  <div class="trRow"><button class="smallbtn" id="trMath">查看规则<i data-i="right"></i></button><button id="trTest">再走两拍</button></div>
+ </section>
+</main>
 <template id="dimensionIndex">
  <p class="dimIntro">按世界运行所需的规则编号。星系、电子和质子是研究对象，四维投影是观察空间的一种方法。</p>
  <table id="dimTable" aria-label="底层维度与实现进度">
@@ -3453,6 +3586,7 @@ body[data-realm=conflict]{--accent:#ff9d85;--shade:#482b31}
    <tr><th scope="row"><span>16</span>进化</th><td>星光变了，谁的后代能适应？<small>给亲代不同的繁衍机会，追溯色阶的遗传与变异，和关闭变异的世界对照。</small></td><td>已有模型</td><td><button data-go="evolution">进化</button></td></tr>
    <tr><th scope="row"><span>17</span>共生</th><td>独自活不下去的两颗星，能一起活多久？<small>交换互补的星光，把余光存进共生环。用一次日蚀检验它们的共同储备。</small></td><td>已有模型</td><td><button data-go="symbiosis">共生</button></td></tr>
    <tr><th scope="row"><span>18</span>冲突</th><td>两颗星都想先拿光，谁能活到天亮？<small>改变抢占和反制的规则，逐拍寻找还能救下双方的停战时机。</small></td><td>已有模型</td><td><button data-go="conflict">冲突</button></td></tr>
+   <tr><th scope="row"><span>19</span>信任</th><td>一次失约之后，谁愿意先放下戒心？<small>让两颗星记住彼此的选择，试验约定到期后能否自愿合作。</small></td><td>已有模型</td><td><button data-go="trust">信任</button></td></tr>
   </tbody>
  </table>
  <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>
@@ -4889,7 +5023,8 @@ const life=installLife(options,emergence);
 const evolution=installEvolution(options,life);
 const symbiosis=installSymbiosis(options,evolution);
 const conflict=installConflict(options,symbiosis);
-const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity,boundary,emergence,life,evolution,symbiosis,conflict};
+const trust=installTrust(options,conflict);
+const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity,boundary,emergence,life,evolution,symbiosis,conflict,trust};
 $('rInspect').onclick=()=>{awareness.importNetwork();location.hash='awareness'};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
@@ -14005,7 +14140,7 @@ globalThis.installSymbiosis=function(options,evolution){
   const whole=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
   // Imported light is measured in hundredths. An equal split can halve that unit.
   const round=x=>Math.round(x*1000)/1000;
-  const available=(v,max)=>Number.isFinite(v)&&v>=0&&v<=max&&Math.round(100*v)/100===v;
+  const available=(v,max,scale=100)=>Number.isFinite(v)&&v>=0&&v<=max&&Math.round(scale*v)/scale===v;
 
   function seed(snapshot=SymbiosisModel.simulate()[12]){
     const units=snapshot.units.map(({id,root,trait,alive,gold,blue})=>({
@@ -14022,27 +14157,23 @@ globalThis.installSymbiosis=function(options,evolution){
       income:0,loss:0,spent:0,waste:0,total:round(units.reduce((v,u)=>v+u.stock,ring))};
   }
 
-  function simulate(initial=seed(),options={}){
-    const {a,b,priority,supply,truce}={...defaults,...options};
-    if(!strategies.includes(a)||!strategies.includes(b)||!['a','b','alternate'].includes(priority)||
-       !whole(supply,12)||!whole(truce,limit))throw new RangeError('Invalid conflict settings');
+  function validate(initial,{supply,priority},stockScale=100){
+    if(!['a','b','alternate'].includes(priority)||!whole(supply,12))throw new RangeError('Invalid light supply or priority');
     if(!Array.isArray(initial?.units)||![0,2].includes(initial.units.length)||
-       !available(initial.ring,ringCapacity)||new Set(initial.units.map(u=>u.id)).size!==initial.units.length||
-       initial.units.some(u=>!Number.isSafeInteger(u.id)||u.id<1||typeof u.alive!=='boolean'||
-         !available(u.stock,capacity)||(!u.alive&&u.stock!==0))||
+       !available(initial.ring,ringCapacity)||new Set(initial.units.map(u=>u?.id)).size!==initial.units.length||
+       initial.units.some(u=>!Number.isSafeInteger(u?.id)||u.id<1||typeof u.alive!=='boolean'||
+         !available(u.stock,capacity,stockScale)||(!u.alive&&u.stock!==0))||
        (initial.ring&&initial.units.filter(u=>u.alive).length!==2))throw new RangeError('Invalid star reserves');
+  }
+
+  // Both dimensions use the same light budget. Only the decisions differ.
+  function evolve(initial,{supply,priority,truce=limit},decide){
     const history=[frame(0,initial,false)];
     for(let t=1;t<=limit;t++){
       const previous=history[t-1],f=frame(t,previous,t>truce),units=f.units;
       f.income=(t<=scarcity?supply:12)*f.alive/2;
       let pool=round(f.income+f.ring);
-      // Decide simultaneously. A response uses only the last observed move.
-      units.forEach((u,i)=>{
-        if(!u.alive)return;
-        const policy=i?b:a;
-        const grab=policy==='grab'||(policy==='reply'&&previous.units[1-i].action==='grab');
-        u.action=f.alive===2&&!f.peace&&grab?'grab':'share';
-      });
+      decide(f,previous);
       const first=units.findIndex(u=>u.action==='grab');
       if(first<0){
         if(f.alive){
@@ -14082,7 +14213,22 @@ globalThis.installSymbiosis=function(options,evolution){
     }
     return history;
   }
-  globalThis.ConflictModel={limit,scarcity,capacity,ringCapacity,need,defaults,seed,simulate};
+  function simulate(initial=seed(),options={}){
+    const rule={...defaults,...options};
+    const {a,b,truce}=rule;
+    if(!strategies.includes(a)||!strategies.includes(b)||!whole(truce,limit))throw new RangeError('Invalid conflict settings');
+    validate(initial,rule);
+    return evolve(initial,rule,(f,previous)=>{
+      // Decide simultaneously. A response uses only the last observed move.
+      f.units.forEach((u,i)=>{
+        if(!u.alive)return;
+        const policy=i?b:a;
+        const grab=policy==='grab'||(policy==='reply'&&previous.units[1-i].action==='grab');
+        u.action=f.alive===2&&!f.peace&&grab?'grab':'share';
+      });
+    });
+  }
+  globalThis.ConflictModel={limit,scarcity,capacity,ringCapacity,need,defaults,seed,simulate,validate,evolve};
 })();
 
 ;
@@ -14335,7 +14481,7 @@ globalThis.installSymbiosis=function(options,evolution){
    for(let i=0;i<=end;i+=panel?1:small?4:2)text(c,i,x(i),h-9,size,i===current?'#fff':'#9eb0c9',i===current)
   }
  }
- globalThis.ConflictView={scene,chart,fmt}
+ globalThis.ConflictView={scene,chart,fmt,stars:{fit,ink,text,glow,random,sky,vortex}}
 })();
 
 ;
@@ -14599,6 +14745,539 @@ globalThis.installConflict=function(options,symbiosis){
  const resize=new ResizeObserver(redraw);
  resize.observe(canvas);resize.observe($('cfChart'));
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();redraw()}});
+ function snapshot(){
+  if(!history)preset(0);
+  const {supply,priority}=rule;
+  return {supply,priority,history:history.slice(0,t+1).map(f=>({...f,units:f.units.map(u=>({...u}))}))}
+ }
+ return {activate,help,save,snapshot}
+};
+
+;
+(function(){
+  'use strict';
+  const C=ConflictModel,{limit,scarcity}=C,threshold=50;
+  const defaults=Object.freeze({start:60,gain:10,penalty:50,breaker:'a',breach:3,pledge:'both',after:5,duration:0});
+  const integer=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
+  const validPair=pair=>Array.isArray(pair)&&pair.length===2&&
+    [0,1].every(i=>pair[i]==='share'||pair[i]==='grab');
+
+  function seed(snapshot){
+    if(snapshot===undefined)return {...C.seed(),supply:C.defaults.supply,priority:C.defaults.priority,past:[]};
+    const {history,supply,priority}=snapshot||{};
+    if(!Array.isArray(history)||!integer(history.length,1,limit+1))throw new RangeError('Invalid conflict history');
+    const last=history.at(-1);
+    C.validate(last,{supply,priority},1000);
+    const units=last.units.map(({id,root,trait,stock,alive})=>({id,root,trait,stock,alive}));
+    const past=[];
+    for(const row of history){
+      if(!Array.isArray(row?.units)||row.units.length!==units.length||
+         row.units.some((u,i)=>u?.id!==units[i].id||!['none','grab','share'].includes(u.action))){
+        throw new RangeError('Invalid conflict observations');
+      }
+      const pair=row.units.map(u=>u.action);
+      if(validPair(pair))past.push(pair);
+    }
+    return {units,ring:last.ring,supply,priority,past};
+  }
+
+  function simulate(initial=seed(),options={}){
+    const {start,gain,penalty,breaker,breach,pledge,after,duration}={...defaults,...options};
+    if(!integer(start,0,100)||!integer(gain,1,30)||!integer(penalty,1,100)||
+       !['a','b','none'].includes(breaker)||!integer(breach,1,scarcity)||
+       !['a','b','both'].includes(pledge)||!integer(after,0,scarcity)||!integer(duration,0,5)){
+      throw new RangeError('Invalid trust settings');
+    }
+    C.validate(initial,initial||{},1000);
+    const {supply,priority,ring,past}=initial;
+    if(!Array.isArray(past)||past.length>limit||!past.every(validPair))throw new RangeError('Invalid trust observations');
+    const observe=(trust,action)=>action==='share'?Math.min(100,trust+gain):Math.max(0,trust-penalty);
+    const units=initial.units.map((u,i)=>({...u,reason:'initial',
+      trust:past.reduce((score,pair)=>observe(score,pair[1-i]),start)}));
+    return C.evolve({ring,units},{supply,priority},f=>{
+      const promised=f.t>after&&f.t<=after+duration;
+      f.units.forEach((u,i)=>{
+        const side=i?'b':'a';
+        if(!u.alive){u.reason='none';return}
+        if(f.alive<2){u.reason='alone';u.action='share'}
+        else if(f.t===breach&&breaker===side){u.reason='breach';u.action='grab'}
+        else if(promised&&(pledge==='both'||pledge===side)){u.reason='pledge';u.action='share'}
+        else{u.reason='auto';u.action=u.trust>=threshold?'share':'grab'}
+      });
+      // Only after both choices are fixed does either star learn the other's move.
+      if(f.alive===2)f.units.forEach((u,i)=>{u.trust=observe(u.trust,f.units[1-i].action)});
+    });
+  }
+  globalThis.TrustModel={limit,threshold,defaults,seed,simulate};
+})();
+
+;
+(function(){
+ 'use strict';
+ const {fmt,stars:{fit,ink,text,glow,random,sky,vortex}}=ConflictView;
+ const {limit,threshold}=TrustModel;
+ const colors=['#ffb477','#79d9ff'],lit=['#fff1cf','#e2ffff'],mint='#9cebd5',muted='#99abc6';
+ const tau=Math.PI*2;
+
+ // The two paths run in opposite directions. The head stops at the observer's
+ // score, even when the other star has already reached the opposite shore.
+ function path(c,side,dx,rise,score,time){
+  const tone=colors[side],hot=lit[side],rnd=random(832+side);
+  c.save();
+  if(side)c.rotate(Math.PI);
+  const point=(s,offset=0)=>{
+   const angle=s*Math.PI;
+   return [-dx*Math.cos(angle),-(rise+offset)*Math.sin(angle)]
+  };
+  const span=score/100;
+  c.beginPath();c.ellipse(0,0,dx,rise,0,Math.PI,tau);
+  c.setLineDash([2,5]);c.strokeStyle=tone+'64';c.lineWidth=1.2;c.stroke();c.setLineDash([]);
+  c.globalCompositeOperation='lighter';
+  const len=Math.max(.065,span);
+  for(let j=0;j<34;j++){
+   const twist=rnd()*tau,swing=(.065+.15*rnd())*rise,offset=(rnd()-.5)*rise*.22;
+   c.beginPath();
+   for(let k=0;k<=68;k++){
+    const s=k/68*len;
+    const wave=Math.sin(13*s+twist+.66*time)*swing*Math.sin(8*s+time*.27);
+    c.lineTo(...point(s,offset+wave))
+   }
+   c.lineWidth=j%8===0?4:.72;c.strokeStyle=tone+(j%8===0?'0c':'42');c.stroke()
+  }
+  for(let k=0;k<310;k++){
+   const s=((rnd()+.13*time)%1)*len,u=(rnd()-.5)*rise;
+   const [x,y]=point(s,u*(.23+.38*Math.cos(7*s+time*.7)));
+   ink(c,x,y,.22+rnd()**4*1.28,k%4?tone+'a2':hot);
+   if(k%23===0)glow(c,x,y,rise*.15,tone+'68')
+  }
+  const [x,y]=point(span);
+  if(span>0&&span<1){
+   glow(c,x,y,rise*.44,tone+'ae');glow(c,x,y,rise*.22,hot);
+   ink(c,x,y,3,hot);
+   c.save();c.translate(x,y);c.rotate(Math.atan2(-rise*Math.cos(span*Math.PI),dx*Math.sin(span*Math.PI)));
+   c.beginPath();c.moveTo(12,0);c.lineTo(-4,-5);c.lineTo(-1,0);c.lineTo(-4,5);c.closePath();c.fillStyle=hot;c.fill();
+   c.restore()
+  }
+  c.restore()
+ }
+
+ function seal(c,r,together){
+  for(let i=0;i<2;i++){
+   const d=i?1:-1;
+   c.save();c.translate(d*r*(together ? .49 : 1.26),0);c.rotate(-.68);
+   const tone=colors[i];
+   glow(c,0,0,2*r,tone+'40');
+   c.beginPath();
+   if(together)c.ellipse(0,0,r*1.16,r*.75,0,0,tau);
+   else c.arc(0,0,r*.79,(i?Math.PI:0)+1.15,(i?Math.PI:0)+tau-.56);
+   c.lineWidth=Math.max(1.6,r*.14);c.strokeStyle=tone;c.stroke();
+   c.restore()
+  }
+  if(together)glow(c,0,0,r*.7,'#fff5d8');
+  else{
+   c.beginPath();c.moveTo(.26*r,-r);c.lineTo(-.15*r,0);c.lineTo(.17*r,0);c.lineTo(-.26*r,r);
+   c.strokeStyle='#ff948a';c.lineWidth=1.6;c.stroke()
+  }
+ }
+
+ function scene(canvas,inspect){
+  let stamp,bg,stars,targets=[];
+  canvas.onclick=e=>{
+   const rect=canvas.getBoundingClientRect();
+   const hit=targets.find(([x,y,r])=>Math.hypot(e.clientX-rect.left-x,e.clientY-rect.top-y)<r);
+   if(hit)inspect(hit[3])
+  };
+  canvas.onkeydown=e=>{
+   const i={ArrowLeft:0,ArrowRight:1,Enter:2}[e.key];
+   if(i!==undefined&&targets.length){e.preventDefault();inspect(i)}
+  };
+  return (f,time=f.t)=>{
+   const dim=fit(canvas);if(!dim)return;
+   const {w,h,c,d}=dim,cx=w*.5,cy=h*.465,dx=Math.min(.289*w,.575*h);
+   const r=Math.min(.39*dx,.158*h),rise=Math.min(.54*dx,.18*h),small=w<470;
+   const key=[w,h,d].join('/');
+   if(key!==stamp){stamp=key;bg=sky(w,h,d);stars=[vortex(r,d,0),vortex(r,d,1)]}
+   c.drawImage(bg,0,0,w,h);targets=[];
+   if(!f.units.length){text(c,'没有星灵可以建立信任',cx,cy,15,muted);return}
+   c.save();c.translate(cx,cy);
+   const pair=f.alive===2,linked=pair&&f.units.every(u=>u.trust>=threshold);
+   if(pair){
+    glow(c,0,0,dx,linked?'#157a794f':'#4532724c');
+    for(const [i,u] of f.units.entries())path(c,i,dx,rise,u.trust,time);
+    const mark=Math.min(r*.24,19);
+    c.save();c.translate(0,-mark*.66);seal(c,mark,linked);c.restore();
+    text(c,linked?'互信':f.units.some(u=>u.trust>=threshold)?'单向信任':'互疑',0,mark+8,small?11:14,linked?mint:'#ffd2c5',true)
+   }else text(c,'联系中断',0,0,small?11:14,muted);
+   for(const [i,u] of f.units.entries()){
+    const sign=i?1:-1,x=sign*dx,tone=colors[i],name=i?'乙':'甲';
+    const yScore=sign*(rise+Math.min(small?26:44,16+rise*.28));
+    targets.push([cx+x,cy,r*1.45,i],[cx,cy+yScore,small?23:35,i]);
+    c.save();c.translate(x,0);
+    if(u.alive){
+     const size=r*(.81+.19*u.stock/8);
+     c.save();c.rotate(sign*time*.17);c.drawImage(stars[i],-2*size,-2*size,4*size,4*size);c.restore()
+    }else{glow(c,0,0,r,'#7384b349');ink(c,0,0,r*.83,'#090d15eb')}
+    for(let j=0;j<8;j++){
+     const a=j*tau/8+.036,b=a+tau/8-.072;
+     c.beginPath();c.arc(0,0,r*1.04,a,b);c.strokeStyle='#9cbdd140';c.lineWidth=small?1.5:2;c.stroke();
+     if(j<u.stock){
+      c.beginPath();c.arc(0,0,r*1.04,a,a+(b-a)*Math.min(1,u.stock-j));c.strokeStyle=tone;c.stroke()
+     }
+    }
+    c.restore();
+    const action=!u.alive?'熄灭':u.reason==='alone'?'独活':u.action==='none'?'待行动':u.action==='share'?'守约':'抢占';
+    const y=r+Math.max(18,r*.31);
+    text(c,name+' · '+action,x,y,small?12:15,u.alive?tone:muted,true);
+    text(c,'余光 '+fmt(u.stock),x,y+18,small?10:12,'#b5c8dd');
+    if(pair)text(c,(i?'乙 → 甲    ':'甲 → 乙    ')+u.trust,0,yScore,small?13:17,tone,true)
+   }
+   c.restore();targets.push([cx,cy,r,2])
+  }
+ }
+
+ function chart(canvas,pick){
+  let from,dx,current,max;
+  function pointer(e){pick(Math.min(max,Math.max(0,Math.round((e.clientX-canvas.getBoundingClientRect().left-from)/dx))))}
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointer(e)};
+  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))pointer(e)};
+  canvas.onkeydown=e=>{
+   const n={ArrowRight:current+1,ArrowUp:current+1,ArrowLeft:current-1,ArrowDown:current-1,Home:0,End:max}[e.key];
+   if(n!==undefined){e.preventDefault();pick(Math.min(max,Math.max(0,n)))}
+  };
+  return (mode,history,ends,t,rule)=>{
+   const dim=fit(canvas);if(!dim)return;
+   const {c,w,h}=dim,small=w<430,size=small?10:12,foot=h-22;
+   const grid=mode==='pact';
+   max=grid?ends.length-1:limit;current=grid?rule.duration:t;
+   dx=grid?(w-2)/(max+1):(w-43)/limit;from=grid?dx*.5+1:31;
+   const x=k=>from+dx*k,y=n=>foot-(foot-10)*n/100;
+   if(grid){
+    ends.forEach(({f,stable},k)=>{
+     const col=stable?mint:f.alive===2?'#ffc383':'#ff9d95',pos=x(k),width=dx-4;
+     c.beginPath();c.roundRect(pos-width/2,2,width,foot-2,6);
+     c.fillStyle=col+(current===k?'26':'0a');c.fill();
+     if(current===k){c.strokeStyle=col;c.lineWidth=1.4;c.stroke()}
+     for(let i=0;i<2;i++){
+      const unit=f.units[i],alive=unit?.alive;
+      text(c,(i?'乙 ':'甲 ')+(alive?unit.trust:unit?'灭':'—'),pos,foot*(.22+i*.27),size,alive?colors[i]:muted,true)
+     }
+     text(c,!f.units.length?'空':stable?'互信':f.alive===2?'未恢复':f.alive?'独活':'全灭',pos,foot*.79,size,col,true);
+     text(c,k+' 拍',pos,h-9,size,current===k?'#fff':muted,current===k)
+    });
+    return
+   }
+   if(rule.duration){
+    c.fillStyle='#6fefd51a';c.fillRect(x(rule.after),6,dx*rule.duration,foot-6)
+   }
+   for(const k of [0,threshold,100]){
+    c.beginPath();c.moveTo(from,y(k));c.lineTo(x(limit),y(k));c.lineWidth=1;
+    c.strokeStyle=k===threshold?'#a5f3d591':'#b4cceb35';c.setLineDash(k===threshold?[4,4]:[]);c.stroke();c.setLineDash([]);
+    text(c,k,12,y(k),size,k===threshold?mint:muted)
+   }
+   const breach=history.find(f=>f.units.some(u=>u.reason==='breach'));
+   if(breach){c.fillStyle='#fa84694c';c.fillRect(x(breach.t)-2,5,4,foot-5)}
+   c.fillStyle='#d4e8ff7d';c.fillRect(x(t),4,1,foot-2);
+   for(const [i,u] of history[t].units.entries()){
+    c.beginPath();
+    for(const f of history){
+     if(f.units[i].reason==='none'||f.units[i].reason==='alone')break;
+     c.lineTo(x(f.t),y(f.units[i].trust))
+    }
+    c.setLineDash(i?[5,4]:[]);c.strokeStyle=colors[i];c.lineWidth=i?2:3.8;c.stroke();c.setLineDash([]);
+    if(history[t].alive===2)ink(c,x(t),y(u.trust),i?3.3:5.2,colors[i])
+   }
+   for(let k=0;k<=limit;k+=small?4:2)text(c,k,x(k),h-9,size,k===t?'#fff':muted,k===t)
+  }
+ }
+ globalThis.TrustView={scene,chart}
+})();
+
+;
+globalThis.installTrust=function(options,conflict){
+ 'use strict';
+ const {icon,open,close,downloadCSV,names,palette,badge}=options;
+ const $=id=>document.getElementById(id),M=TrustModel,V=TrustView,{fmt}=ConflictView;
+ const {limit,threshold}=M,{scarcity}=ConflictModel;
+ const canvas=$('trScene'),draw=V.scene(canvas,inspect),plot=V.chart($('trChart'),pick);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const who=['甲','乙'],party={a:'甲',b:'乙',both:'双方',none:'无'};
+ const action={share:'守约',grab:'抢占',none:'—'},cause={initial:'起点',auto:'自主',breach:'指定抢占',pledge:'履约',alone:'独活',none:'已熄灭'};
+ const knobs={trStart:['start',''],trGain:['gain','+'],trPenalty:['penalty','−'],trBreach:['breach','',' 拍']};
+ const buttons={trBreaker:'breaker',trPledge:'pledge'};
+ const cases=[
+  ['一次失约','两颗星原本都相信对方。甲只抢一次，乙能在同一拍察觉吗？',3,{}],
+  ['从未失约','取消指定抢占。保持相同的供光和记忆规则，对照第 5 拍。',5,{breaker:'none'}],
+  ['没有人先动手','初始信任只有 45 分，取消指定抢占。从第 0 拍出发，观察它们第一次分光。',0,{start:45,breaker:'none'}],
+  ['只差一分','把抢占扣分设为 31。第 3 拍后乙只剩 49 分。把扣分调到 30，再看下一拍。',3,{penalty:31}],
+  ['一个人的承诺','第 5 拍后，只有甲承诺守约 5 拍。点乙，看它在甲熄灭前累计了多少信任。',9,{pledge:'a',duration:5}],
+  ['共同活着，仍然互疑','第 5 拍后一起守约 3 拍。点「修复时长」，比较多守约一拍和两拍的结果。',24,{duration:3}]
+ ];
+ let active=false,running=false,frame,last,until,initial,source,t,rule,mode,runs,ends,history;
+ const here=()=>history[t],grid=()=>mode==='pact',both=f=>f.alive===2;
+ const scores=f=>f.units.map(u=>u.trust).join(' / ');
+ const outcome=f=>!f.units.length?'没有星灵':both(f)?'双方存活':!f.alive?'双方熄灭':(f.units[0].alive?'仅甲':'仅乙')+'存活';
+ const voluntary=f=>both(f)&&f.units.every(u=>u.reason==='auto'&&u.action==='share');
+ const plan=()=>rule.duration?party[rule.pledge]+'承诺 '+rule.duration+' 拍':'不作承诺';
+ function playLabel(){
+  $('trPlay').innerHTML=icon(running?'pause':'play');
+  $('trPlay').setAttribute('aria-label',running?'暂停推演':grid()?'从承诺前一拍播放':t===limit?'从头播放':'播放推演')
+ }
+ function stop(){running=false;cancelAnimationFrame(frame);playLabel()}
+ function redraw(){
+  if(!active||!history)return;
+  draw(here());plot(mode,history,ends,t,rule)
+ }
+ function tick(now){
+  if(!active||!running)return;
+  if(document.hidden||$('dialog').open){stop();redraw();return}
+  const ms=reduced.matches?950:680,elapsed=now-last;
+  if(elapsed>=ms){
+   last=now;t++;if(t>=until)stop();render()
+  }else if(!reduced.matches)draw(here(),t+elapsed/ms);
+  if(running)frame=requestAnimationFrame(tick)
+ }
+ function play(end=limit){
+  stop();
+  if(grid())t=rule.after;
+  if(t>=end)t=0;
+  mode='time';until=end;last=performance.now();running=true;render();frame=requestAnimationFrame(tick)
+ }
+ function seek(n){stop();mode='time';t=Math.min(limit,Math.max(0,n));render()}
+ function compute(){
+  stop();
+  runs=Array.from({length:6},(_,duration)=>M.simulate(initial,{...rule,duration}));
+  ends=runs.map((run,n)=>{
+   // Only count unforced cooperation sustained through the last beat.
+   let first=limit+1;
+   while(first>rule.after+n+1&&voluntary(run[first-1]))first--;
+   return {f:run[limit],stable:first<=limit,first}
+  });
+  history=runs[rule.duration];render()
+ }
+ function begin(seed,name,beat,settings={}){
+  initial=seed;source=name;t=beat;rule={...M.defaults,...settings};mode='time';compute()
+ }
+ function preset(i){const [name,,beat,settings]=cases[i];begin(M.seed(),name,beat,settings)}
+ function compare(after,duration){
+  if(document.body.classList.contains('trFull'))zoom();
+  rule.after=after;rule.duration=duration;mode='pact';t=limit;compute();
+  $('trPlot').scrollIntoView({block:'nearest'})
+ }
+ function pick(n){
+  if(!grid()){seek(n);return}
+  rule.duration=n;history=runs[n];render()
+ }
+ function repair(){compare(t,5)}
+ function replay(){
+  t=rule.after;mode='time';
+  if(reduced.matches)seek(t);else play(t+rule.duration+1);
+  canvas.scrollIntoView({block:'nearest'})
+ }
+ function report(){
+  const f=here(),[a,b]=f.units,prev=history[Math.max(0,t-1)];
+  const {after,duration}=rule,end=after+duration,entry=ends[duration];
+  const breach=f.units.findIndex(u=>u.reason==='breach');
+  let title,reason,label,run;
+  if(!both(history[0])){
+   title=a?'缺少一位伙伴':'没有星灵参与实验';
+   reason='熄灭的星灵无法重新行动。请读入两颗星都活着的冲突时刻，或载入默认星群。';
+   label='载入默认星群';run=()=>preset(0)
+  }else if(grid()){
+   title=plan()+'，'+outcome(f);
+   const next=history[end+1],actions=next.units.map(u=>action[u.action]).join('、');
+   const decision=both(history[end])?'第 '+(end+1)+' 拍，甲乙分别选择'+actions+'。':'第 '+end+' 拍末已经无法共同分光。';
+   const effect=entry.stable?'从第 '+entry.first+' 拍起，双方一直自愿守约到终局。':
+    both(f)?'虽然都活到了第 24 拍，双方仍未恢复自主合作。':
+    who.map((name,i)=>{
+     const death=history.find(row=>!row.units[i].alive);if(!death)return '';
+     const light=history[death.t-1].units[i].stock+death.units[i].taken;
+     return '第 '+death.t+' 拍'+name+'只有 '+fmt(light)+' 份光，不足 4 份，熄灭。'
+    }).join('');
+   reason=decision+effect+(duration?'未作承诺时，'+outcome(ends[0].f)+'。':'');
+   label='回看过程';run=replay
+  }else{
+   const next=Math.min(t+2,limit),canRepair=both(f)&&t<=scarcity;
+   if(breach>=0&&t<limit&&!duration){
+    label='再走两拍';run=()=>reduced.matches?seek(next):play(next)
+   }else if(canRepair&&!duration){
+    label='比较修复时长';run=repair
+   }else{
+    label='比较修复时长';run=()=>compare(after,duration)
+   }
+   if(!both(f)){
+    title='第 '+t+' 拍，'+outcome(f);
+    const death=history.find(row=>!both(row));
+    reason='第 '+death.t+' 拍，'+who.filter((_,i)=>!death.units[i].alive).join('、')+'的光不够维持生命。此后信任停留在最后一次共同分光的分数。'
+   }else if(!t){
+    title=initial.past.length?'带着上一轮的记忆出发':'还没有人抢过光';
+    reason=(initial.past.length?'依次读入 '+initial.past.length+' 次共同分光，甲乙信任变为 '+scores(f)+'。':'起点是 '+rule.start+' 分。')+'达到 50 分就守约，低于 50 分就抢占。点下一拍，看看谁先出手。'
+   }else if(breach>=0){
+    title=who[breach]+'抢占，'+who[1-breach]+action[f.units[1-breach].action];
+    reason='两颗星同时行动。'+who[1-breach]+'对'+who[breach]+'的信任从 '+prev.units[1-breach].trust+' 变成 '+f.units[1-breach].trust+'。'+who[breach]+'看到对方'+action[f.units[1-breach].action]+'，信任变成 '+f.units[breach].trust+'。下一拍才会按新分数行动。'
+   }else if(t>after&&t<=end){
+    title=party[rule.pledge]+'履约中 · 第 '+(t-after)+' / '+duration+' 拍';
+    reason='甲乙的信任为 '+scores(f)+'。第 '+(end+1)+' 拍起承诺解除，观察双方能否自愿守约。点星体可以核对它的判断。'
+   }else if(f.clash){
+    title='两颗星都在抢光';
+    reason='上一拍末的信任为 '+scores(prev)+'，都低于 50。本拍争抢损耗 '+fmt(f.loss)+' 份光。'+(canRepair?'可以从此刻起，让一方或双方试着守约。':'即使两颗星都还活着，它们也可能一直争抢。')
+   }else if(f.priority!==null){
+    title=who[f.priority]+'开始抢占';
+    reason='上一拍末，'+who[f.priority]+'的信任只有 '+prev.units[f.priority].trust+'，低于 50。对方仍选择守约。这一拍结束后，甲乙的信任为 '+scores(f)+'。'
+   }else{
+    title=duration&&t>end?'承诺已到期，双方仍在守约':'双方自愿守约';
+    reason='行动前的信任为 '+scores(prev)+'，都达到 50。双方各领 '+fmt(a.taken)+' 份光，环中还剩 '+fmt(f.ring)+' 份。'+(t===limit?'试试改变抢占扣分，再回看分岔。':'点星体查看选择的依据。')
+   }
+  }
+  $('trFinding').textContent=title;$('trReason').textContent=reason;
+  $('trTest').textContent=label;$('trTest').onclick=run
+ }
+ function render(){
+  const f=here(),none=!f.units.length,comparing=grid(),{duration,after}=rule;
+  const activePact=duration&&t>after&&t<=after+duration;
+  $('trSource').textContent=source;$('trBeat').textContent='第 '+t+' 拍';
+  $('trCaption').textContent=(activePact?'承诺期':!t?'初始记忆':t<=scarcity?'短缺期':'回暖期')+' · 存活 '+f.alive+' / '+f.units.length;
+  $('trBack').disabled=!t;$('trNext').disabled=t===limit;
+  $('trPlay').disabled=$('trRestart').disabled=none;
+  $('trPact').disabled=!duration&&(!both(f)||t>scarcity);
+  $('trPact').textContent=duration?'撤销承诺':'从此刻修复';$('trPact').classList.toggle('on',duration>0);
+  for(const [id,[key,prefix,suffix='']] of Object.entries(knobs)){
+   $(id).value=rule[key];$(id+'Val').textContent=prefix+rule[key]+suffix
+  }
+  $('trBreach').disabled=rule.breaker==='none';
+  for(const [id,key] of Object.entries(buttons)){
+   for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.v===rule[key])
+  }
+  for(const [i,id] of ['trA','trB'].entries()){
+   $(id).disabled=none;$(i?'trScoreB':'trScoreA').textContent=none?'—':f.units[i].trust
+  }
+  for(const b of $('trModes').children)b.setAttribute('aria-pressed',b.dataset.mode===mode);
+  $('trTitle').textContent=comparing?'第 '+after+' 拍后':'双向信任';
+  $('trNote').textContent=comparing?party[rule.pledge]+'承诺时长 · 第 24 拍结果':
+   duration?'第 '+after+' 拍后'+plan()+' · 门槛 50':'橙线 甲对乙 · 蓝线 乙对甲 · 门槛 50';
+  const chart=$('trChart');
+  chart.setAttribute('aria-label',comparing?'选择承诺时长':'选择观察拍号');
+  chart.setAttribute('aria-valuemax',comparing?5:limit);
+  chart.setAttribute('aria-valuenow',comparing?duration:t);
+  chart.setAttribute('aria-valuetext',(comparing?plan()+'，'+outcome(f):'第 '+t+' 拍')+(none?'':'，甲乙信任 '+scores(f)));
+  canvas.setAttribute('aria-label','第 '+t+' 拍，'+outcome(f)+(none?'':'，甲乙信任 '+scores(f)+'。左右方向键查看星体，回车查看记录。'));
+  report();playLabel();redraw()
+ }
+ $('trPlay').onclick=()=>{if(running){stop();redraw()}else play()};
+ $('trRestart').onclick=()=>{mode='time';t=0;play()};
+ $('trBack').onclick=()=>seek(t-1);$('trNext').onclick=()=>seek(t+1);
+ $('trReset').onclick=()=>preset(0);
+ $('trLoad').onclick=()=>{
+  const snap=conflict.snapshot();
+  begin(M.seed(snap),'18 冲突 · 第 '+snap.history.at(-1).t+' 拍',0,{breaker:'none'});
+  canvas.scrollIntoView({block:'nearest'})
+ };
+ for(const [id,[key]] of Object.entries(knobs))$(id).oninput=e=>{rule[key]=+e.target.value;compute()};
+ for(const [id,key] of Object.entries(buttons))$(id).onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  rule[key]=b.dataset.v;compute()
+ };
+ $('trPact').onclick=()=>{
+  if(!rule.duration){repair();return}
+  if(grid())t=rule.after;
+  mode='time';rule.duration=0;compute()
+ };
+ $('trModes').onclick=e=>{
+  const target=e.target.dataset.mode;
+  if(target==='time'&&grid())seek(rule.after);
+  if(target==='pact'&&!grid())compare(!rule.duration&&t<=scarcity?t:rule.after,rule.duration)
+ };
+ function zoom(){
+  const full=document.body.classList.toggle('trFull');
+  $('trZoom').setAttribute('aria-label',full?'退出放大':'放大星群');
+  $('trZoom').innerHTML=icon(full?'shrink':'expand')
+ }
+ $('trZoom').onclick=zoom;
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('dialog').open&&document.body.classList.contains('trFull'))zoom()
+ });
+ $('trCases').onclick=()=>{
+  stop();redraw();
+  open('信任 · 思想实验','star','<div class="qStories" id="trStories">'+cases.map(([name,desc],i)=>'<button data-case="'+i+'"><b>0'+(i+1)+'</b><span>'+name+'<small>'+desc+'</small></span>'+icon('right')+'</button>').join('')+'</div><p class="fine">每次从共生环的同一批星灵出发，其他维度的进度保持不变。</p>');
+  $('trStories').onclick=e=>{const b=e.target.closest('button');if(b){close();preset(+b.dataset.case)}}
+ };
+ function inspect(i){
+  if(i===2){log();return}
+  stop();redraw();
+  const f=here(),u=f.units[i];if(!u)return;
+  const p=history[Math.max(0,t-1)].units[i],other=f.units[1-i],name=who[i],peer=who[1-i];
+  const reason={
+   auto:'行动前，'+name+'对'+peer+'有 '+p.trust+' 分信任，'+(p.trust>=threshold?'达到 50，所以自愿守约。':'低于 50，所以选择抢占。'),
+   pledge:'第 '+rule.after+' 拍后，'+party[rule.pledge]+'承诺守约 '+rule.duration+' 拍。本拍仍在约定内。',
+   breach:'本拍指定'+name+'抢占一次，优先于修复承诺与信任判断。',
+   alone:'伙伴已经熄灭，供光减半。独处时不再更新信任。',
+   initial:'双方从 '+rule.start+' 分起步，按顺序读入 '+initial.past.length+' 次共同分光的记录。',
+   none:'此前已经熄灭。保留最后一次观察到对方行动时的信任。'
+  }[u.reason];
+  const change=!t||u.action==='none'||other.action==='none'?'当前信任 '+u.trust:
+   peer+action[other.action]+'，'+name+'对'+peer+'的信任从 '+p.trust+' 变为 '+u.trust;
+  const spent=t&&u.alive?ConflictModel.need:0;
+  open(name+' · '+u.id+' 号星灵','life',`<p>${source}。始祖 ${u.root} 号，色阶 ${u.trait}。</p>
+   <h3>第 ${t} 拍 · ${t&&p.alive?action[u.action]:cause[u.reason]}</h3><p>${reason}</p>
+   <div class="dMath">${change}</div><p>双方同时决定，分光之后才能观察到对方的行动。信任范围为 0 到 100。</p>
+   <h3>个人储备 · ${u.alive?'存活':'已熄灭'}</h3>
+   <p>原有 ${fmt(p.stock)} ＋ 领取 ${fmt(u.taken)} − 维持 ${spent} − 散失 ${fmt(p.stock+u.taken-spent-u.stock)} ＝ 剩余 ${fmt(u.stock)}</p>`,510)
+ }
+ function log(){
+  stop();redraw();
+  const rows=history.map(f=>'<tr class="'+(f.t===t?'on':'')+'"><th>'+f.t+'</th>'+f.units.map(u=>'<td>'+action[u.action]+' · '+cause[u.reason]+'</td><td>'+u.trust+'</td>').join('')+'<td>'+fmt(f.total)+'</td></tr>').join('');
+  const past=initial.past.length?'<p>上轮甲 / 乙的行动依次为 '+initial.past.map(pair=>pair.map(a=>action[a]).join(' / ')).join('，')+'。</p>':'';
+  open('行动记录 · '+source,'chart',`<p>信任列记录各自在该拍结束后对伙伴的判断。总光包含个人储备和共生环。当前为第 ${t} 拍，环内余光 ${fmt(here().ring)} 份。</p>${past}`+
+   (here().units.length?'<div class="trRecords"><table><thead><tr><th>拍</th><th>甲行动</th><th>甲→乙</th><th>乙行动</th><th>乙→甲</th><th>总光</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p>没有星灵参与实验。</p>'),640)
+ }
+ $('trA').onclick=()=>inspect(0);$('trB').onclick=()=>inspect(1);$('trLog').onclick=log;
+ $('trTeam').onclick=()=>{
+  stop();redraw();
+  const first=history.find(f=>f.clash),other=M.simulate(initial,{...rule,breaker:'none'});
+  const rows=[
+   ['先行动，后观察','两颗星都看不到对方本拍的决定。'+(first?'第一次双抢在第 '+first.t+' 拍，前一拍双方的信任为 '+scores(history[first.t-1])+'。':'这次推演没有出现双抢。')],
+   ['如果没有那一次抢占','只取消指定抢占，保留其他设置。到第 24 拍，'+outcome(other[limit])+'，共剩 '+fmt(other[limit].total)+' 份光。'],
+   ['信任的代价','当前推演中，双抢累计损耗 '+fmt(history.reduce((n,f)=>n+f.loss,0))+' 份光。失去伙伴后，共生环消散，光源产量也减半。'],
+   ['谁先守约','在相同起点下比较仅甲、双方和仅乙作出承诺。如果一方还在抢光，另一方能坚持几拍？'],
+   ['活着与合作','从第 '+rule.after+' 拍末比较 0 到 5 拍的承诺。'+ends.filter(e=>both(e.f)).length+' 种让双方活到终局，其中 '+ends.filter(e=>e.stable).length+' 种在终局实现自愿合作。']
+  ];
+  open('五位研究者 · 信任','group',rows.map(([title,value],i)=>`<div class="iReview" style="--tone:${palette[i]}">${badge(i)}<div><b>${names[i]} · ${title}</b><p>${value}</p></div></div>`).join(''),545)
+ };
+ function method(){
+  return `<h3>一颗星怎样做决定</h3>
+   <p>双方同时根据各自对伙伴的信任行动。达到 50 分就守约，低于 50 分就抢占。指定的一次抢占优先，其次是修复期的守约承诺。承诺结束后，各自重新判断。</p>
+   <div class="dMath">看到对方守约 ＋${rule.gain} 分，看到对方抢占 −${rule.penalty} 分<br>当拍结束后更新，最低 0 分，最高 100 分</div>
+   <p>分光沿用第 18 维的规则。前 12 拍每拍共供光 ${initial.supply} 份，其后 12 份。每颗星要消耗 4 份光，个人最多存 8 份，共生环最多存 16 份。守约时平分，每颗星最多领 4 份。抢占先领，最多 6 份。双抢先损耗至多 2 份，再按${{alternate:'奇数拍甲先、偶数拍乙先',a:'甲先',b:'乙先'}[initial.priority]}的顺序分配。</p>
+   <p>储备不足以补齐维持费就会熄灭。只剩一颗星时不再争抢，信任停止更新，光源减半，共生环消散。</p>
+   <p class="fine">这是一个虚构的决策模型。分值、门槛和加减规则都属于这个实验。</p>`
+ }
+ $('trMath').onclick=()=>{stop();redraw();open('信任 · 行动规则','trust',method(),565)};
+ function help(){
+  stop();redraw();
+  open('信任维度 · 失约之后','trust',`<div class="noticebox">第 3 拍，甲抢了一次。点「再走两拍」，再点「从此刻修复」。试着比较 3、4、5 拍的承诺，看看约定到期后各自会怎么选。</div>
+   <p>上方橙弧表示甲对乙的信任，下方蓝弧表示乙对甲的信任。弧越长，分数越高。点星体查看决定与收支，点中央图标查看行动记录。</p>
+   <p>「逐拍变化」可以点按、拖动或用方向键选拍。横虚线是 50 分门槛，红色竖线标记指定抢占，绿色区域是承诺期。</p>
+   <p>在第 0 至 12 拍末可选择「从此刻修复」。默认先看承诺 5 拍的结果，再点选 0 至 5 拍中的任一列。每列上、下两行分别显示终局甲乙的信任或熄灭状态。互信表示双方在第 24 拍自愿守约。切回「逐拍变化」或点「回看过程」，可以从承诺前一拍重新观察。</p>
+   <p>「读入 18 冲突」复制当前星灵、库存、供光、争抢顺序与双方共同分光的行动记录。从初始信任开始依次重算旧记录，随后重新开始 24 拍，取消指定抢占。原先的停战约束不再生效。</p>${method()}`,600)
+ }
+ function save(){
+  stop();redraw();
+  const rows=[['来源','旧记录甲乙','短缺期供光','优先顺序','初始信任','守约加分','抢占扣分','指定抢占者','指定抢占拍','承诺方','起于拍末','承诺时长','当前方案','拍','存活数','总光','共生环','新增','双抢损耗','维持','其他散失',...who.flatMap(name=>['编号','始祖','色阶','行动','原因','对伙伴的信任','领取','储备','存活'].map(k=>name+k))]];
+  const past=initial.past.map(pair=>pair.map(a=>action[a]).join('/')).join(' ');
+  const order={alternate:'轮流',a:'甲先',b:'乙先'};
+  for(const [n,run] of runs.entries())for(const f of run){
+   const individuals=f.units.flatMap(u=>[u.id,u.root,u.trait,action[u.action],cause[u.reason],u.trust,u.taken,u.stock,+u.alive]);
+   rows.push([source,past,initial.supply,order[initial.priority],rule.start,rule.gain,rule.penalty,party[rule.breaker],rule.breaker==='none'?'':rule.breach,party[rule.pledge],rule.after,n,+(rule.duration===n),f.t,f.alive,f.total,f.ring,f.income,f.loss,f.spent,f.waste,...(individuals.length?individuals:Array(18).fill(''))])
+  }
+  downloadCSV('Genesis-Trust.csv',rows)
+ }
+ function activate(on){
+  active=on;$('trustLab').hidden=!on;
+  if(!active){stop();if(document.body.classList.contains('trFull'))zoom();return}
+  if(!history)preset(0);else redraw()
+ }
+ const resize=new ResizeObserver(redraw);
+ resize.observe(canvas);resize.observe($('trChart'));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();redraw()}});
  return {activate,help,save}
 };
 
@@ -14619,6 +15298,7 @@ const paths={
  evolution:'<path d="M12 22v-8L5 7V5m7 9 7-7V5m-7 9V8"/><circle cx="5" cy="3.5" r="1.6"/><circle cx="19" cy="3.5" r="1.6"/><circle cx="12" cy="6" r="1.6"/>',
  symbiosis:'<path d="M12 12C7 3 2 6 2 12s5 9 10 0S22 6 22 12s-5 9-10 0Z"/><circle cx="6" cy="12" r="1"/><circle cx="18" cy="12" r="1"/>',
  conflict:'<path d="M12.5 2 6 13h5l-1 9 8-13h-5zM2 6l3 2m17 10-3-2M2 19l3-2M22 4l-3 2"/>',
+ trust:'<path d="M9 15l6-6m-4-2 2-2a4.25 4.25 0 0 1 6 6l-3 3m-3 3-2 2a4.25 4.25 0 0 1-6-6l3-3"/>',
  relation:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7.5-4.5M8 13l7.5 4.5M18 8v8"/>',
  paths:'<path d="M2 12c5 0 5-8 10-8s5 8 10 8M2 12c5 0 5 8 10 8s5-8 10-8M2 12h7m6 0h7"/><circle cx="12" cy="12" r="3"/>',
  memory:'<path d="M3 12a9 9 0 1 1 13 8M6 19a9 9 0 0 1-2-3M7 12a5 5 0 1 1 5 5H9m3 4h-2M12 12a1 1 0 0 1 1-1" stroke-linecap="round"/>',

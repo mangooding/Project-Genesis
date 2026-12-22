@@ -1,0 +1,83 @@
+body[data-realm=trust]{--accent:#a6edd7;--shade:#1a403e}
+#trustLab h2 .ico,#trLoad,#trCases .ico,#trFinding{color:var(--accent)}
+#trScene{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+#trScene:focus-visible,#trChart:focus-visible{outline:1px solid var(--accent);outline-offset:-2px}
+.trFull{overflow:hidden}
+.trFull #trScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#trCaption{color:#c9d5e8;font-size:12px;margin-top:6px;font-variant-numeric:tabular-nums}
+#trCases{font-size:13px;padding:0 10px;height:34px;gap:6px;border-radius:9px}
+#trCases .ico{width:16px}
+#trBar{padding:6px 9px;gap:7px;bottom:clamp(10px,1.7vh,22px)}
+#trBeat{width:68px;text-align:center;white-space:nowrap}
+#trPlay,#trPlay:not(:disabled):hover,#trTest{background:var(--accent);color:#062822}
+#trTest,#trPact{padding:8px 14px;border-radius:8px;font-weight:600;font-size:13px}
+#trPact{background:var(--shade);color:var(--accent)}
+#trPact.on{background:#432d33;color:#ffb69e}
+#trPact:not(:disabled):hover,#trTest:not(:disabled):hover{filter:brightness(1.14)}
+#trRules,#trPlot,#trReport{gap:6px;justify-content:space-between}
+.trRow{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#c1ccde;font-size:13px}
+#trOrigin{padding-bottom:5px;border-bottom:1px solid var(--line)}
+#trRules .knob span{width:68px}
+#trRules .knob input{flex:1}
+#trRules .knob output{font-size:13px;width:40px}
+#trPenalty{accent-color:#ff9f83}
+#trustLab .segments{padding:3px;border:1px solid #2a3449;border-radius:9px;background:#090f1a}
+#trRules .segments{flex:1;max-width:74%}
+#trRules .segments button{flex:1;padding:5px 4px}
+#trustLab .segments [aria-pressed=true]{background:var(--shade);color:var(--accent)}
+#trustLab [data-v=a][aria-pressed=true]{background:#442d27;color:#ffc187}
+#trustLab [data-v=b][aria-pressed=true]{background:#18394e;color:#88daff}
+#trPair{padding:9px 0;background:#090f1a;border-radius:10px;border:1px solid #263145}
+#trPair button{flex:1;color:#a9bcd2;font-size:12px}
+#trPair button:hover{color:#fff}
+#trPair button+button{border-left:1px solid var(--line)}
+#trPair b{font:600 18px var(--mono);color:#ffc187}
+#trPair #trScoreB{color:#85daff}
+#trChart{flex:1;width:100%;min-height:0;cursor:ew-resize;touch-action:pan-y}
+#trNote{color:#b1cad7;font-size:12px}
+#trFinding{font-size:16px}
+#trReason{font-size:13px;color:#c1cde0;margin-top:6px;line-height:1.65}
+.trRecords{margin:10px 0;overflow:auto}
+.trRecords :is(th,td){font-size:13px;padding:8px 5px;white-space:nowrap}
+.trRecords .on{color:var(--accent);background:#1a363a}
+@media(min-width:941px) and (max-height:860px){
+ #trRules,#trPlot,#trReport{padding-block:12px;gap:4px}
+ #trReason{font-size:12.5px}
+ #trRules .knob{min-height:21px}
+}
+@media(max-width:940px){
+ #trustLab{grid-template-rows:clamp(414px,58vw,516px) 396px 265px}
+ #trScope,#trPlot{grid-column:1/-1}
+ #trRules{grid-row:2;grid-column:1}
+ #trReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+}
+@media(max-width:765px){
+ #trustLab{grid-template-rows:clamp(338px,87vw,455px) 384px 250px 220px}
+ #trReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #trRules,#trPlot,#trReport{padding-inline:12px;gap:4px}
+ #trBar{gap:4px;padding:5px 7px}
+ #trBar .sq{width:28px}
+ #trBeat{font-size:13px;width:60px}
+ #trCases{font-size:12px;height:30px;padding:0 7px}
+ #trCaption{font-size:11px}
+ #trModes button{padding:6px 8px;font-size:12px}
+ #trPact{font-size:12px;padding:7px 9px}
+}
+@media(max-width:460px){
+ #trCases .ico,#trLog .ico{display:none}
+ #trOrigin,#trTeam,#trLoad,#trNote,#trLog,#trPair button{font-size:11px}
+ #trPair button{gap:5px}
+ #trPlot h2{font-size:15px;gap:5px}
+ .trRecords :is(th,td){font-size:11px;padding:7px 3px}
+}
+@media(max-width:365px){
+ #trScope .sceneHeading{left:10px}
+ #trScope .sceneTools{right:10px}
+ #trScope h2,#trPlot h2{font-size:14px;gap:4px}
+ #trBar .sep,#trTeam .ico,#trPlot h2 .ico{display:none}
+ #trBar .sq{width:25px}
+ #trBeat{width:54px}
+ #trReason{font-size:12px}
+ #trModes button{font-size:11px;padding:5px}
+ #trNote,#trLog{font-size:10px}
+}

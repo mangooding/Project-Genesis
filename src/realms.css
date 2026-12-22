@@ -11,29 +11,39 @@
 @media(min-width:1381px){
  body[data-realm=gravity] #realms{margin:0 12px 0 18px}
 }
-@container realms (max-width:850px){
+@container realms (max-width:890px){
  #realms .realmLong{display:none}
 }
-@container realms (max-width:680px){
+@container realms (max-width:700px){
  #realms button,body[data-realm=gravity] #realms button{font-size:11px}
 }
-@container realms (min-width:920px){
+@container realms (max-width:560px){
+ #realms button,body[data-realm=gravity] #realms button{font-size:10px;letter-spacing:0}
+}
+@container realms (min-width:960px){
  #realms button,body[data-realm=gravity] #realms button{font-size:13px}
 }
-@container realms (min-width:1400px){
+@container realms (min-width:1470px){
  #realms button .ico,body[data-realm=gravity] #realms button .ico{display:block}
 }
-@container realms (min-width:1560px){
+@container realms (min-width:1640px){
  #realms button,body[data-realm=gravity] #realms button{font-size:14px;gap:6px}
 }
 @media(max-width:720px){
  :root{--bar:144px}
  .mainbar{padding-bottom:81px}
- #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px}
  #realms button,body[data-realm=gravity] #realms button{font-size:clamp(9.5px,3vw,12px);padding:0}
- #realms #dimensions{white-space:normal;padding:0;line-height:1.1}
+ #realms #dimensions{grid-row:span 2;height:100%;white-space:normal;padding:0;line-height:1.55}
  #realms #dimensions span{max-width:2.1em}
 }
-@media(max-width:525px){
+@media(max-width:610px){
  #realms .realmLong{display:none}
+}
+@media(max-width:480px){
+ :root{--bar:175px}
+ .mainbar{padding-bottom:112px}
+ #realms,body[data-realm=gravity] #realms{grid-template-columns:repeat(7,minmax(0,1fr))}
+ #realms button,body[data-realm=gravity] #realms button{font-size:clamp(11px,3vw,12px)}
+ #realms #dimensions{grid-row:auto;height:29px;line-height:1.12}
 }

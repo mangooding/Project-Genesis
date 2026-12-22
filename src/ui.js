@@ -12,6 +12,7 @@ const paths={
  emergence:'<path d="M21 11a9 9 0 1 0-9 10 7 7 0 1 0-7-7 5 5 0 1 0 5-5 3 3 0 1 0 3 3"/>',
  life:'<path d="M12 21C6 21 3 17 3 12S6 4 12 3s9 3 9 9-4 9-9 9ZM6 17l5-5"/><circle cx="13" cy="11" r="3"/><path d="M7 9h.1m9 7h.1"/>',
  evolution:'<path d="M12 22v-8L5 7V5m7 9 7-7V5m-7 9V8"/><circle cx="5" cy="3.5" r="1.6"/><circle cx="19" cy="3.5" r="1.6"/><circle cx="12" cy="6" r="1.6"/>',
+ symbiosis:'<path d="M12 12C7 3 2 6 2 12s5 9 10 0S22 6 22 12s-5 9-10 0Z"/><circle cx="6" cy="12" r="1"/><circle cx="18" cy="12" r="1"/>',
  relation:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7.5-4.5M8 13l7.5 4.5M18 8v8"/>',
  paths:'<path d="M2 12c5 0 5-8 10-8s5 8 10 8M2 12c5 0 5 8 10 8s5-8 10-8M2 12h7m6 0h7"/><circle cx="12" cy="12" r="3"/>',
  memory:'<path d="M3 12a9 9 0 1 1 13 8M6 19a9 9 0 0 1-2-3M7 12a5 5 0 1 1 5 5H9m3 4h-2M12 12a1 1 0 0 1 1-1" stroke-linecap="round"/>',

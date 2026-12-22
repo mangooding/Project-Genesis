@@ -240,5 +240,9 @@ globalThis.installEvolution=function(options,life){
  const resize=new ResizeObserver(redraw);
  resize.observe(canvas);resize.observe($('evChart'));
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()});
- return {activate,help,save}
+ function snapshot(){
+  if(!series)preset(0);
+  return {t,group:group(),units:here().units.map(({id,root,trait})=>({id,root,trait}))}
+ }
+ return {activate,help,save,snapshot}
 };

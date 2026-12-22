@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const read = name => fs.readFileSync(path.join(__dirname, 'src', name), 'utf8').replace(/\r\n/g, '\n');
 const html = read('main.html')
-  .replace('/*css*/', () => ['style.css','experiments.css','micro.css','paradox.css','imaginary.css','projection.css','memory.css','possibility.css','relation.css','awareness.css','laws.css','will.css','meaning.css','existence.css','identity.css','boundary.css','emergence.css','life.css','evolution.css','realms.css'].map(read).join('\n'))
+  .replace('/*css*/', () => ['style.css','experiments.css','micro.css','paradox.css','imaginary.css','projection.css','memory.css','possibility.css','relation.css','awareness.css','laws.css','will.css','meaning.css','existence.css','identity.css','boundary.css','emergence.css','life.css','evolution.css','symbiosis.css','realms.css'].map(read).join('\n'))
   .replace('/*scripts*/', () => ['engine.js', 'pairs.js', 'cosmos.js', 'parallel-ui.js',
     'micro-engine.js','micro-analysis.js','micro-view.js','micro-ui.js',
     'paradox-model.js','paradox-observers.js','paradox-view.js','paradox-ui.js',
@@ -22,7 +22,8 @@ const html = read('main.html')
     'boundary-model.js','boundary-view.js','boundary-ui.js',
     'emergence-model.js','emergence-view.js','emergence-ui.js',
     'life-model.js','life-view.js','life-ui.js',
-    'evolution-model.js','evolution-view.js','evolution-ui.js','ui.js','preview.js'].map(read).join('\n;\n'));
+    'evolution-model.js','evolution-view.js','evolution-ui.js',
+    'symbiosis-model.js','symbiosis-view.js','symbiosis-ui.js','ui.js','preview.js'].map(read).join('\n;\n'));
 const target = path.join(__dirname, 'index.html');
 
 if (process.argv.includes('--check')) {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b11">
-<title>造物主计划 · 电子双缝</title>
+<title>造物主计划 · 大道十问</title>
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#080b11;--panel:#0f141e;--line:#242c39;--sub:#97a3b6;--lo:#8490a4;--muted:#657187;--fg:#ebf0fa;--gold:#f7c475;--amber:#e7b465;--mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;--pad:clamp(16px,1.5vw,30px);--gap:clamp(14px,1.2vw,22px);--mx:clamp(18px,2.05vw,40px);--bar:clamp(70px,8.5vh,86px);--r:16px}
 html{background:var(--bg);font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;color:var(--fg);font-size:14px;-webkit-font-smoothing:antialiased}
@@ -2700,89 +2700,202 @@ body[data-realm=deception]{--accent:#d0b5ff;--shade:#342750}
  #dcNote,#dcLog{font-size:10px}
 }
 
-/* Size the shared navigation by the space left by each lab's controls. */
+/* One row for the five layers, the curated path and the instruments. */
 .brand{flex:none;white-space:nowrap}
-@media(min-width:721px){
- #realms{container:realms / inline-size;flex:1;min-width:0;gap:2px}
- #realms button,body[data-realm=gravity] #realms button{flex:1 0 auto;padding:0;gap:4px;font-size:12px}
- #realms button .ico,body[data-realm=gravity] #realms button .ico{display:none;width:16px}
+#realms,body[data-realm=gravity] #realms{display:flex;gap:3px;min-width:0;flex:1;max-width:940px;margin:0 clamp(12px,2.2vw,44px)}
+#realms button,body[data-realm=gravity] #realms button{flex:1 0 auto;font-size:14px;padding:0 6px;gap:6px}
+#realms button .ico,body[data-realm=gravity] #realms button .ico{width:16px;height:16px;display:block}
+#realms button.here{color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+#realms [data-group]::after{content:"";width:4px;height:4px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-1px) rotate(45deg);opacity:.7;margin-left:1px}
+#realms #dimensions span{max-width:none}
+#realms #dimensions{line-height:1.1}
+#atlasFilter{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#atlasFilter button{padding:6px 14px;font-size:13px;color:#a9bad4;background:#101725;border-radius:7px;border:1px solid #303a4f}
+#atlasFilter button[aria-pressed=true]{background:#483726;color:#ffda98;border-color:#b68b4d80}
+#atlasSummary{margin-top:15px}
+#atlasIntro{color:#edf3ff;font-size:15px}
+#atlasWhy{margin-top:4px}
+#dimTable button .ico{width:13px;height:13px}
+#dimTable button{gap:4px}
+#dimTable td{font-family:inherit}
+#dimTable [aria-current] button{color:var(--gold);border-color:#a48653;background:#332718}
+#dimTable [data-layer=dao] td:nth-child(3){color:#ffcf8a}
+#dimTable [data-layer=law] td:nth-child(3){color:#93dfff}
+#dimTable [data-layer=structure] td:nth-child(3){color:#bcb0ff}
+#dimTable [data-layer=phenomenon] td:nth-child(3){color:#ffa89a}
+@media(max-width:1560px){
+ body[data-realm=gravity] #realms button{font-size:13px;padding:0 3px;gap:4px}
+ body[data-realm=gravity] #realms button .ico{display:none}
 }
-@media(min-width:941px){
- body:not([data-realm=gravity]) #realms{margin:0 clamp(10px,1.35vw,32px)}
+@media(max-width:1300px){
+ #realms button{font-size:13px;padding:0 4px;gap:5px}
+}
+@media(max-width:1380px){
+ body[data-realm=gravity] #realms{margin:0;max-width:none}
 }
 @media(min-width:941px) and (max-width:1140px){
  body:not([data-realm=gravity]){--bar:112px}
  body:not([data-realm=gravity]) .mainbar{position:relative;padding-bottom:49px}
- body:not([data-realm=gravity]) #realms{position:absolute;inset:auto var(--mx) 9px;margin:0}
+ body:not([data-realm=gravity]) #realms{position:absolute;inset:auto var(--mx) 9px;margin:0;max-width:none}
 }
-@media(min-width:1381px){
- body[data-realm=gravity] #realms{margin:0 12px 0 18px}
+@media(max-width:940px){
+ #realms{margin:0;max-width:none}
+ #realms button{height:29px}
 }
-@container realms (max-width:965px){
- #realms .realmLong{display:none}
+@media(max-width:680px){
+ #realms button .ico,body[data-realm=gravity] #realms button .ico,#realms [data-group]::after{display:none}
+ #realms button,body[data-realm=gravity] #realms button{font-size:12px;padding:0 3px}
+ #dimTable button .ico{display:none}
+ #atlasFilter{gap:4px}
+ #atlasFilter button{font-size:12px;padding:5px 8px}
 }
-@container realms (max-width:790px){
- #realms button,body[data-realm=gravity] #realms button{font-size:11px}
-}
-@container realms (max-width:665px){
- #realms button,body[data-realm=gravity] #realms button{font-size:10px;letter-spacing:0}
-}
-@container realms (min-width:1000px){
- #realms button,body[data-realm=gravity] #realms button{font-size:13px}
-}
-@container realms (min-width:1600px){
- #realms button .ico,body[data-realm=gravity] #realms button .ico{display:block}
-}
-@container realms (min-width:1720px){
- #realms button,body[data-realm=gravity] #realms button{font-size:14px;gap:6px}
-}
-@media(max-width:720px){
- :root{--bar:144px}
- .mainbar{padding-bottom:81px}
- #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
- #realms button,body[data-realm=gravity] #realms button{font-size:clamp(10px,2.2vw,12px);padding:0}
- #realms #dimensions{grid-row:auto;height:29px;white-space:normal;padding:0;line-height:1.1}
- #realms #dimensions span{max-width:2.1em}
-}
-@media(max-width:610px){
- #realms .realmLong{display:none}
+@media(min-width:481px) and (max-width:720px){
+ :root,body[data-realm=gravity]{--bar:112px}
+ .mainbar,body[data-realm=gravity] .mainbar{padding-bottom:49px}
 }
 @media(max-width:480px){
- :root{--bar:175px}
- .mainbar{padding-bottom:112px}
- #realms,body[data-realm=gravity] #realms{grid-template-columns:repeat(8,minmax(0,1fr))}
- #realms button,body[data-realm=gravity] #realms button{font-size:clamp(11px,3vw,12px)}
+ :root,body[data-realm=gravity]{--bar:144px}
+ .mainbar,body[data-realm=gravity] .mainbar{padding-bottom:81px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+ #realms button,body[data-realm=gravity] #realms button{height:29px;font-size:12px}
+ #atlasFilter button{padding:4px 6px}
+ #dimTable button{white-space:normal;line-height:1.4}
+ #dimTable tbody th{white-space:normal;min-width:4.5em}
+ #dimTable td:nth-child(2){line-height:1.55}
+ #dimTable thead th{font-size:11px}
+}
+
+body:has(#daoLab:not([hidden])){--accent:#f7c475;--shade:#342817}
+#daoLab{--ice:#8bddff;--sun:#ffc286;grid-template-columns:minmax(0,1fr) clamp(322px,27.4vw,455px);grid-template-rows:auto minmax(0,1fr);min-height:calc(632px + var(--gap)*3)}
+#daoLab button,#daoLab input{touch-action:manipulation}
+#daoLaws{grid-column:1/-1;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;padding:5px;border:1px solid #283344;background:#0b101b;border-radius:14px}
+#daoLaws button{height:46px;font-size:clamp(13px,1.06vw,16px);gap:8px;border-radius:10px;color:#a4b5ce}
+#daoLaws button:hover{color:white;background:#172131}
+#daoLaws .ico{width:20px;height:20px;color:#7c91b2;stroke-width:1.55}
+#daoLaws [aria-pressed=true]{color:#ffda99;background:linear-gradient(135deg,#49331f,#292020);box-shadow:inset 0 0 0 1px #dfae6259}
+#daoLaws [aria-pressed=true] .ico{color:#ffd388}
+#daoStage{padding:0;background:#050813;display:flex;flex-flow:column;isolation:isolate}
+.daoHead{display:flex;align-items:flex-start;justify-content:space-between;padding:clamp(16px,2.2vw,38px);gap:10px;position:relative;z-index:1;background:linear-gradient(175deg,#151c2d,#050813 80%);flex:none}
+#daoIndex{font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--gold);margin-bottom:10px}
+#daoTitle{display:block;color:#f3f6fe;font-weight:550;letter-spacing:.03em;line-height:1.55;font-size:clamp(19px,1.64vw,31px);text-wrap:balance}
+#daoZoom{background:#101726;color:#bdcce3;border:1px solid #303b50;border-radius:9px}
+#daoSpace{position:relative;flex:1;min-height:0;isolation:isolate}
+#daoField,#daoSides{position:absolute;inset:0;width:100%;height:100%}
+#daoSides{display:flex;pointer-events:none;z-index:1;background:linear-gradient(180deg,#050813,transparent 12%,transparent 85%,#050813)}
+#daoSides section{width:50%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:14px 6px 12px;color:var(--ice);text-align:center}
+#daoSides section+section{color:var(--sun)}
+#daoSides h3{font-size:clamp(15px,1.15vw,20px);font-weight:550;letter-spacing:.08em}
+#daoSides strong{display:block;font-weight:600;font-size:clamp(18px,1.48vw,27px);font-variant-numeric:tabular-nums;letter-spacing:.025em}
+.daoMetric{display:block;color:#a2afcb;font-size:13px;margin-bottom:4px}
+#daoTime{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;margin:14px clamp(16px,2vw,40px) 0;padding:18px 0 20px;border-top:1px solid #273041}
+#daoTime .sq{color:#b7c9e1}
+#daoPlay,#daoPlay:not(:disabled):hover{width:39px;height:39px;background:var(--gold);border-radius:50%;color:#271c0b}
+#daoRestart{margin-right:5px}
+#daoBeat{font-size:14px;font-variant-numeric:tabular-nums;width:62px;white-space:nowrap;text-align:center}
+#daoLab input[type=range]{padding:0;margin:0;accent-color:var(--gold);cursor:ew-resize;width:100%;min-width:0}
+#daoSlider{flex:1}
+#daoEnd{margin-left:10px;color:#ffd498}
+#daoAside{display:flex;flex-direction:column;gap:var(--gap);min-width:0;min-height:0}
+#daoAside .panel{padding:clamp(14px,1.4vw,25px);gap:10px;justify-content:space-between;overflow:visible}
+#daoRules{flex:1.35 1 auto}
+#daoReport{flex:1 1 auto}
+#daoLink{flex:0 0 auto}
+#daoAside .heading{gap:8px}
+#daoAside h2{font-size:16px}
+#daoAside h2 .ico{width:18px;height:18px}
+#daoAside p{font-size:13px;color:#b6c4dc;line-height:1.72}
+#daoParams{display:grid;gap:12px}
+#daoParams label{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:14px;color:#d5dfef;align-items:center}
+#daoParams input{grid-column:1/-1;height:16px}
+#daoParams output{font-size:14px;font-weight:600;color:#ffe1ac;font-variant-numeric:tabular-nums}
+#daoTrial{border:1px solid #b488515e;border-radius:9px;background:#32281e;color:#ffda97;font-size:13px;padding:9px}
+#daoTrial:hover{background:#403023}
+#daoTrial[aria-pressed=true]{color:#b4e2ff;background:#142336;border-color:#6093c35e}
+#daoFinding{color:var(--ice);font-size:17px;font-weight:600;line-height:1.55}
+#daoAnswer p{margin-top:5px}
+#daoLink .heading{color:#92a8c5;font-size:12px}
+#daoRelated{color:var(--gold);font-weight:550}
+#daoRows button{border:1px solid #404459;border-radius:6px;padding:3px 7px;min-width:36px;color:#c5deff}
+#daoRows button:hover{color:var(--gold)}
+#daoRows table th,#daoRows table td{text-align:left}
+.daoFull{overflow:hidden}
+.daoFull #daoStage{position:fixed;inset:0;z-index:100;border:0;border-radius:0}
+@media(min-width:941px) and (max-height:850px){
+ #daoLab{gap:12px;min-height:649px;padding-block:12px}
+ #daoLaws button{height:36px}
+ .daoHead{padding:18px 24px}
+ #daoIndex{margin-bottom:6px}
+ #daoTitle{font-size:20px}
+ #daoTime{padding:12px 0;margin-top:6px}
+ #daoAside{gap:12px}
+ #daoAside .panel{padding:12px 16px;gap:6px}
+ #daoAside p{font-size:12.5px;line-height:1.55}
+ #daoParams{gap:6px}
+ #daoParams label{gap:3px;font-size:13px}
+ #daoTrial{padding:7px}
+ #daoFinding{font-size:16px}
+}
+@media(max-width:1130px){
+ #daoLaws button{font-size:13px;gap:5px}
+ #daoLaws .ico{width:16px}
+ #daoLaws{gap:2px}
+ #daoTime{gap:4px}
+}
+@media(max-width:940px){
+ #daoLab{grid-template-columns:minmax(0,1fr);grid-template-rows:auto clamp(438px,65vw,575px) auto;min-height:0}
+ #daoLaws{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #daoLaws button{height:35px}
+ #daoAside{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto}
+ #daoRules{grid-row:span 2}
+ #daoAside .panel{gap:8px}
+ #daoTime{margin-top:4px;padding:12px 0}
+ .daoHead{padding:16px 20px 8px}
+}
+@media(max-width:665px){
+ #daoLab{grid-template-rows:auto clamp(398px,82vw,485px) auto}
+ #daoLaws .ico{display:none}
+ #daoLaws button{height:32px;font-size:clamp(11px,2.5vw,14px)}
+ #daoLaws{padding:4px}
+ #daoAside{display:flex}
+ #daoAside .panel{flex:none;padding:16px;gap:12px}
+ #daoSides section{padding:10px 3px}
+ #daoSides h3{font-size:14px;letter-spacing:.02em}
+ #daoSides strong{font-size:clamp(14px,3.4vw,17px);letter-spacing:0}
+ .daoMetric{font-size:11px}
+ #daoIndex{font-size:12px;margin-bottom:5px}
+ #daoTitle{font-size:17px}
+ #daoTime{margin-inline:12px}
+ #daoRestart{margin-right:0}
+ #daoTime .sq{width:28px;height:30px}
+ #daoPlay,#daoPlay:not(:disabled):hover{width:34px;height:34px}
+ #daoBeat{font-size:13px;width:51px}
+ #daoEnd{margin-left:4px;font-size:12px}
+ #daoEnd .ico{display:none}
+ #daoRows td:last-child,#daoRows th:last-child{white-space:normal}
+}
+@media(max-width:420px){
+ #daoLaws button{letter-spacing:0;font-size:clamp(10px,2.6vw,11px)}
+ .daoHead{padding-inline:14px}
+ #daoTime{gap:3px}
+ #daoTime .sq{width:24px}
+ #daoTime .ico{width:16px}
+ #daoEnd{display:none}
+ #daoRows th,#daoRows td{font-size:10px}
 }
 </style>
 </head>
 <body>
 <header class="mainbar">
  <div class="brand"><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6"><circle cx="25" cy="25" r="17.8" opacity=".88" stroke-dasharray="30 5 36 6 30 4" transform="rotate(-22 25 25)"/><ellipse cx="25" cy="25" rx="26.1" ry="8.1" transform="rotate(-38 25 25)"/></g><g fill="currentColor"><path d="M25 11 Q26 24 37 25 Q26 26 25 39 Q24 26 13 25 Q24 24 25 11Z"/><circle cx="35" cy="10" r="2.5"/></g></svg><div><h1>造物主计划</h1><span>PROJECT GENESIS</span></div></div>
- <nav id="realms" aria-label="维度与实验">
-  <button id="dimensions" aria-haspopup="dialog"><i data-i="catalog"></i><span>维度总表</span></button>
-  <button data-realm="gravity"><i data-i="orbit"></i><span>星系<span class="realmLong">引力</span></span></button>
-  <button data-realm="electron"><i data-i="waves"></i><span>电子<span class="realmLong">双缝</span></span></button>
-  <button data-realm="proton"><i data-i="atom"></i><span>质子<span class="realmLong">内部</span></span></button>
-  <button data-realm="projection"><i data-i="cube"></i><span>四维<span class="realmLong">投影</span></span></button>
-  <button data-realm="paradox"><i data-i="paradox"></i><span>悖论<span class="realmLong">宇宙</span></span></button>
-  <button data-realm="imaginary"><i data-i="plane"></i><span>虚数<span class="realmLong">空间</span></span></button>
-  <button data-realm="memory"><i data-i="memory"></i><span>记忆<span class="realmLong">维度</span></span></button>
-  <button data-realm="possibility"><i data-i="paths"></i>可能性</button>
-  <button data-realm="relation"><i data-i="relation"></i>关系</button>
-  <button data-realm="awareness"><i data-i="eye"></i>意识</button>
-  <button data-realm="laws"><i data-i="laws"></i>法则</button>
-  <button data-realm="will"><i data-i="will"></i>意志</button>
-  <button data-realm="meaning"><i data-i="meaning"></i>意义</button>
-  <button data-realm="existence"><i data-i="existence"></i>存在</button>
-  <button data-realm="identity"><i data-i="identity"></i>同一性</button>
-  <button data-realm="boundary"><i data-i="boundary"></i>边界</button>
-  <button data-realm="emergence"><i data-i="emergence"></i>涌现</button>
-  <button data-realm="life"><i data-i="life"></i>生命</button>
-  <button data-realm="evolution"><i data-i="evolution"></i>进化</button>
-  <button data-realm="symbiosis"><i data-i="symbiosis"></i>共生</button>
-  <button data-realm="conflict"><i data-i="conflict"></i>冲突</button>
-  <button data-realm="trust"><i data-i="trust"></i>信任</button>
-  <button data-realm="deception"><i data-i="deception"></i>欺骗</button>
+ <nav id="realms" aria-label="世界层级与实验">
+  <button id="dimensions" aria-haspopup="dialog"><i data-i="catalog"></i><span>世界总表</span></button>
+  <button id="tenLaws" data-realm="void"><i data-i="star"></i><span>大道十问</span></button>
+  <button data-group="dao" aria-haspopup="dialog">道</button>
+  <button data-group="law" aria-haspopup="dialog">法则</button>
+  <button data-group="structure" aria-haspopup="dialog">结构</button>
+  <button data-group="emergent" aria-haspopup="dialog">涌现</button>
+  <button data-group="phenomenon" aria-haspopup="dialog">现象</button>
+  <button data-group="scope" aria-haspopup="dialog"><i data-i="atom"></i>观测台</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -3690,35 +3803,48 @@ body[data-realm=deception]{--accent:#d0b5ff;--shade:#342750}
   <div class="dcRow"><button class="smallbtn" id="dcMath">查看规则<i data-i="right"></i></button><button id="dcTest">再骗两拍</button></div>
  </section>
 </main>
-<template id="dimensionIndex">
- <p class="dimIntro">按世界运行所需的规则编号。星系、电子和质子是研究对象，四维投影是观察空间的一种方法。</p>
- <table id="dimTable" aria-label="底层维度与实现进度">
-  <thead><tr><th>底层维度</th><th>核心问题</th><th>当前进度</th><th>实验入口</th></tr></thead>
-  <tbody>
-   <tr><th scope="row"><span>01</span>空间</th><td>事物在哪里？<small>用坐标描述位置，观察不同维度的投影与切片。</small></td><td>已有模型</td><td><button data-go="projection">四维投影</button></td></tr>
-   <tr><th scope="row"><span>02</span>时间与因果</th><td>事件按什么顺序相互影响？<small>改变传播方向，检验时间闭环能否自洽。</small></td><td>已有模型</td><td><button data-go="paradox">悖论宇宙</button></td></tr>
-   <tr><th scope="row"><span>03</span>虚数</th><td>看不见的相位如何影响读数？<small>追踪复振幅、相消和不同探测轴上的投影。</small></td><td>已有模型</td><td><button data-go="imaginary">虚数空间</button></td></tr>
-   <tr><th scope="row"><span>04</span>记忆</th><td>过去留下什么？<small>写入的痕迹逐拍衰减，改变下一束光的响应。</small></td><td>已有模型</td><td><button data-go="memory">记忆维度</button></td></tr>
-   <tr><th scope="row"><span>05</span>可能性</th><td>哪些未来可以发生？<small>候选历史相互干涉，抽中的结局可写入事件簿。</small></td><td>已有模型</td><td><button data-go="possibility">可能性</button></td></tr>
-   <tr><th scope="row"><span>06</span>关系</th><td>谁能影响谁？<small>连接决定可达性，路径上的正负号决定信号相加还是相消。</small></td><td>已有模型</td><td><button data-go="relation">关系</button></td></tr>
-   <tr><th scope="row"><span>07</span>意识</th><td>世界能否认出自己的行动？<small>反转发射相位，检验自我判断能否区分自身和外界。</small></td><td>已有模型</td><td><button data-go="awareness">意识</button></td></tr>
-   <tr><th scope="row"><span>08</span>法则</th><td>世界能否改写自己的规则？<small>在三条传播法则中逐代试改，按目标和门槛决定是否保留。</small></td><td>已有模型</td><td><button data-go="laws">法则</button></td></tr>
-   <tr><th scope="row"><span>09</span>意志</th><td>世界如何决定要追求什么？<small>两个世界根据经历选择目标，再用选择改变下一轮法则。</small></td><td>已有模型</td><td><button data-go="will">意志</button></td></tr>
-   <tr><th scope="row"><span>10</span>意义</th><td>一次选择，究竟对谁值得？<small>对照采纳与跳过的两条未来，衡量双方得失，再作决定。</small></td><td>已有模型</td><td><button data-go="meaning">意义</button></td></tr>
-   <tr><th scope="row"><span>11</span>存在</th><td>无人记得，还算存在过吗？<small>对比始终在、中途消失和从未存在的三段历史，寻找仍在传播的证据。</small></td><td>已有模型</td><td><button data-go="existence">存在</button></td></tr>
-   <tr><th scope="row"><span>12</span>同一性</th><td>一切都换过，还是原来的自己吗？<small>逐颗替换甲，用原粒子重建乙，比较材料、记忆、关系、意志与连续性。</small></td><td>已有模型</td><td><button data-go="identity">同一性</button></td></tr>
-   <tr><th scope="row"><span>13</span>边界</th><td>我的经历，能在你心里留下什么？<small>分开控制感知、记忆和意志的共享，用两次试探分辨新影响与旧回声。</small></td><td>已有模型</td><td><button data-go="boundary">边界</button></td></tr>
-   <tr><th scope="row"><span>14</span>涌现</th><td>没有一颗星在转，旋涡从何而来？<small>让星群只回应身边的信号。在同一拍切断联系，看看旋涡还能维持多久。</small></td><td>已有模型</td><td><button data-go="emergence">涌现</button></td></tr>
-   <tr><th scope="row"><span>15</span>生命</th><td>一个旋涡能养活自己，还能留下后代吗？<small>用有限的星光维持、修复和繁衍，追踪断供后每个家族的命运。</small></td><td>已有模型</td><td><button data-go="life">生命</button></td></tr>
-   <tr><th scope="row"><span>16</span>进化</th><td>星光变了，谁的后代能适应？<small>给亲代不同的繁衍机会，追溯色阶的遗传与变异，和关闭变异的世界对照。</small></td><td>已有模型</td><td><button data-go="evolution">进化</button></td></tr>
-   <tr><th scope="row"><span>17</span>共生</th><td>独自活不下去的两颗星，能一起活多久？<small>交换互补的星光，把余光存进共生环。用一次日蚀检验它们的共同储备。</small></td><td>已有模型</td><td><button data-go="symbiosis">共生</button></td></tr>
-   <tr><th scope="row"><span>18</span>冲突</th><td>两颗星都想先拿光，谁能活到天亮？<small>改变抢占和反制的规则，逐拍寻找还能救下双方的停战时机。</small></td><td>已有模型</td><td><button data-go="conflict">冲突</button></td></tr>
-   <tr><th scope="row"><span>19</span>信任</th><td>一次失约之后，谁愿意先放下戒心？<small>让两颗星记住彼此的选择，试验约定到期后能否自愿合作。</small></td><td>已有模型</td><td><button data-go="trust">信任</button></td></tr>
-   <tr><th scope="row"><span>20</span>欺骗</th><td>当抢占看起来像守约，信任还可靠吗？<small>对照实际行动与收到的信号，选择核查时机，观察真相能改变什么。</small></td><td>已有模型</td><td><button data-go="deception">欺骗</button></td></tr>
-  </tbody>
- </table>
- <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>
-</template>
+<main id="daoLab" hidden>
+ <nav id="daoLaws" aria-label="大道十问"></nav>
+ <section class="panel" id="daoStage" aria-labelledby="daoTitle">
+  <header class="daoHead">
+   <div><div id="daoIndex"></div><h2 id="daoTitle"></h2></div>
+   <button id="daoZoom" class="sq" aria-label="放大对照实验"><i data-i="expand"></i></button>
+  </header>
+  <div id="daoSpace">
+   <canvas id="daoField" role="img" aria-label="两种规则的对照实验"></canvas>
+   <div id="daoSides">
+    <section><h3 id="daoSideA"></h3><div><span class="daoMetric"></span><strong id="daoReadA"></strong></div></section>
+    <section><h3 id="daoSideB"></h3><div><span class="daoMetric"></span><strong id="daoReadB"></strong></div></section>
+   </div>
+  </div>
+  <div id="daoTime">
+   <button class="play" id="daoPlay" aria-label="播放推演"><i data-i="play"></i></button>
+   <button class="sq" id="daoRestart" aria-label="从头播放" title="从头播放"><i data-i="reset"></i></button>
+   <button class="sq" id="daoBack" aria-label="上一拍"><i data-i="prev"></i></button>
+   <output id="daoBeat" for="daoSlider"></output>
+   <button class="sq" id="daoNext" aria-label="下一拍"><i data-i="step"></i></button>
+   <input type="range" id="daoSlider" min="0" max="16" value="0" aria-label="推演拍号">
+   <button class="smallbtn" id="daoEnd">看终局<i data-i="right"></i></button>
+  </div>
+ </section>
+ <aside id="daoAside">
+  <section class="panel" id="daoRules">
+   <div class="heading"><h2><i data-i="tune"></i>改变条件</h2><button class="smallbtn" id="daoReset">恢复初始</button></div>
+   <div id="daoParams"></div>
+   <p id="daoGuide"></p>
+   <button id="daoTrial"></button>
+  </section>
+  <section class="panel" id="daoReport">
+   <div class="heading"><h2><i data-i="eye"></i>本拍观察</h2><button class="smallbtn" id="daoTeam">研究团队<i data-i="right"></i></button></div>
+   <div id="daoAnswer"><h3 id="daoFinding"></h3><p id="daoDetail"></p></div>
+   <div class="heading"><button class="smallbtn" id="daoMethod">推演规则<i data-i="right"></i></button><button id="daoRecord" class="smallbtn">逐拍记录<i data-i="chart"></i></button></div>
+  </section>
+  <section class="panel" id="daoLink">
+   <div class="heading"><span id="daoLayer"></span><button class="smallbtn" id="daoRelated"></button></div>
+   <p id="daoBridge"></p>
+  </section>
+ </aside>
+</main>
 <dialog id="dialog" aria-labelledby="dialogTitle">
  <div class="modalHead"><h2 id="dialogTitle"></h2><button class="sq" id="close" title="关闭" aria-label="关闭"><i data-i="x"></i></button></div>
  <div id="body"></div>
@@ -5153,6 +5279,7 @@ const symbiosis=installSymbiosis(options,evolution);
 const conflict=installConflict(options,symbiosis);
 const trust=installTrust(options,conflict);
 const deception=installDeception(options,trust);
+const atlas=installAtlas(options),dao=installDao(options,atlas);
 const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity,boundary,emergence,life,evolution,symbiosis,conflict,trust,deception};
 $('rInspect').onclick=()=>{awareness.importNetwork();location.hash='awareness'};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
@@ -5423,6 +5550,7 @@ function table(){
  $('body').querySelectorAll('[data-event]').forEach(row=>row.onclick=()=>{close();selectEvent(+row.dataset.event)})
 }
 $('microSave').onclick=()=>{
+ if(Dao.order.includes(current))return dao.save();
  if(labs[current])return labs[current].save();
  if(isWave()){
   const rows=[['组别','序号','横坐标_mm','屏幕纵向示意_比例','箱序号','箱概率','能量_eV','缝间距_nm','缝宽_nm','相位差_rad','狭缝','路径可辨度','种子']];
@@ -5437,6 +5565,7 @@ $('microSave').onclick=()=>{
  }
 };
 $('microHelp').onclick=()=>{
+ if(Dao.order.includes(current))return dao.help();
  if(labs[current])return labs[current].help();
  const wave=isWave();
  open(wave?'单电子双缝实验':'电子探测质子','guide',wave?`
@@ -5482,36 +5611,23 @@ function switchLab(name){
  $('microLab').hidden=!micro;$('microActions').hidden=gravity;
  $('microSave').disabled=false;
  for(const [key,lab] of Object.entries(labs))lab.activate(name===key);
+ dao.activate(Dao.order.includes(name)?name:null);
  $('gravityLab').hidden=!gravity;$('mode').hidden=!gravity;document.querySelector('.barRight').hidden=!gravity;
- for(const b of $('realms').querySelectorAll('button[data-realm]')){
-  b.setAttribute('aria-pressed',b.dataset.realm===name);
-  if(b.dataset.realm===name)document.title='造物主计划 · '+(gravity?'引力实验室':b.textContent.trim())
- }
+ atlas.mark(name);
  hover=null;
  if(micro){
   view=w?new WaveView($('apparatus')):new ProtonView($('apparatus'));
   if(w)experiment();else protonUI()
  }
 }
-$('realms').onclick=e=>{
- const b=e.target.closest('button[data-realm]');if(b&&current!==b.dataset.realm)location.hash=b.dataset.realm;
-};
-function showDimensions(){
- open('底层维度总表','catalog',$('dimensionIndex').innerHTML,780);
- $('dimTable').onclick=e=>{
-  const b=e.target.closest('button[data-go]');if(!b)return;
-  close();location.hash=b.dataset.go
- }
-}
-$('dimensions').onclick=showDimensions;
 dialog.addEventListener('close',()=>{
  if(location.hash==='#dimensions')history.replaceState(null,'','#'+current)
 });
 function fromHash(){
  const x=location.hash.slice(1);
- if(x==='dimensions'){if(!current)switchLab('relation');showDimensions();return}
+ if(x==='dimensions'){if(!current)switchLab('void');atlas.show();return}
  if(dialog.open&&$('dimTable'))close();
- switchLab([...$('realms').children].some(b=>b.dataset.realm===x)?x:'electron')
+ switchLab(WorldAtlas.byKey.has(x)?x:'void')
 }
 window.addEventListener('hashchange',fromHash);
 document.addEventListener('keydown',e=>{
@@ -15979,6 +16095,1243 @@ globalThis.installDeception=function(options,trust){
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();redraw()}});
  return {activate,help,save}
 };
+
+;
+(function(){
+ 'use strict';
+ const dao=globalThis.Dao??={models:{}};
+ dao.order=["void","infinity","symmetry","conservation","recursion","nonlocality","chance","irreversibility","selfReference","transcendence"];
+ dao.limit=16;
+ const tau=2*Math.PI;
+ // Both worlds start with no particles. Geometry is a measuring frame, not
+ // part of either population. Values are signed units, not physical energy.
+ function run(t,[rate,life]){
+  const active=Math.min(t,life)*rate,ended=(t-Math.min(t,life))*rate;
+  const state=n=>({t,rate,life,positive:n,negative:n,net:n-n,count:2*n});
+  const states=[state(0),state(active)];
+  let finding='净值相同，粒子数量不同';
+  let detail='乙累计生成 '+(rate*t)+' 对，已消去 '+ended+' 对。余下正负各 '+active+' 个，合计为零。甲从未出现粒子。';
+  if(!t){
+   finding='两个世界都从空态出发';
+   detail='此刻没有粒子。甲只允许空态延续，乙允许同时出现等量的正负粒子。两边的净值始终为零。'
+  }else if(!rate){
+   finding='允许生成，也可以一无所有';
+   detail='生成率为零。即使乙允许成对出现，也没有触发任何生成事件。把每拍生成调到 1 对，比较数量与净值。'
+  }else if(ended){
+   finding='不断生灭，净值依然为零';
+   detail='乙每拍生成和消去各 '+rate+' 对，已累积消去 '+ended+' 对。眼下正负各 '+active+' 个，净值与空无一物的甲相同。'
+  }
+  return {states,readings:states.map(s=>s.count+' 个 · 净值 '+s.net),finding,detail}
+ }
+
+ function draw({c,ink,glow,rnd,line,tone,pale},s,b,phase){
+  const rim=b?'#ff9659':'#4c9eff',minus='#a59bff',r=78;
+  const point=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r];
+  c.save();
+  glow(0,0,112,rim+'54');
+  c.globalCompositeOperation='lighter';
+  for(let i=0;i<47;i++){
+   const start=rnd()*tau,len=.11+rnd()*2.4,offset=(rnd()-.47)*13;
+   const trail=[];
+   for(let j=0;j<=52;j++){
+    const f=j/52,a=start+len*f;
+    trail.push(point(a,r+offset*(1-f)+Math.sin(4*a+phase*.18)*1.5))
+   }
+   line(trail,tone+(i%3?'26':'47'),.31+rnd()*.63)
+  }
+  for(let k=0;k<580;k++){
+   const a=rnd()*tau,dist=r+2+Math.pow(rnd(),2.6)*18;
+   const p=point(a,dist);
+   ink(...p,.1+rnd()**3*.63,tone+'89')
+  }
+  c.globalCompositeOperation='source-over';
+  ink(0,0,r-1,'#030611');
+  const gradient=c.createRadialGradient(0,0,0,0,0,r);
+  gradient.addColorStop(0,'#02030b');gradient.addColorStop(.84,'#040713');gradient.addColorStop(1,rim+'2c');
+  ink(0,0,r,gradient);
+  for(let i=0;i<60;i++){
+   const a=i*tau/60;
+   line([point(a,95),point(a,i%5===0?100:96.5)],tone+(i%5?'44':'a8'),i%5 ? .5 : 1)
+  }
+  c.globalCompositeOperation='lighter';
+  for(let i=0;i<2;i++){
+   const a=i*Math.PI-.53+phase*.04,p=point(a,r);
+   glow(...p,19,rim+'88');glow(...p,8,tone+'c8');ink(...p,1.27,pale)
+  }
+  if(s.count){
+   const age=phase-s.t;
+   glow(0,0,50,'#7c4bbb60');glow(0,0,16,'#ff994184');
+   for(let j=0;j<s.positive;j++){
+    const birth=s.t-Math.floor(j/s.rate);
+    const q=(s.t-birth+age+.45)/(s.life+.5);
+    const angle=(j%s.rate)*Math.PI/s.rate+birth*2.39996;
+    for(let sign=0;sign<2;sign++){
+     const base=angle+sign*Math.PI,col=sign?minus:tone;
+     const spiral=v=>point(base+v*3.65,7+64*Math.pow(v,.72));
+     const p=spiral(q),trail=[];
+     for(let k=0;k<=28;k++)trail.push(spiral(Math.max(0,q-(28-k)*.0075)));
+     line(trail,col+'37',.8);line(trail.slice(20),col+'91',1.1);
+     glow(...p,9.4,col+'9e');glow(...p,4.8,col+'ff');ink(...p,1.03,pale)
+    }
+   }
+  }
+  c.restore()
+ }
+
+ dao.models.void={
+  title:'虚无',question:'如果净值永远是零，世界里能有东西吗？',
+  worlds:['空态延续','成对生成'],metric:'粒子数',start:8,
+  controls:[{label:'每拍生成',min:0,max:6,value:4,unit:'对'},{label:'每对寿命',min:1,max:12,value:8,unit:'拍'}],
+  run,draw,
+  guide:'把每拍生成拉到零，再慢慢调大。盯住净值，看看它能否告诉你世界里有多少粒子。',
+  method:'两个世界都从没有粒子的空态出发。甲不允许生成。乙每拍生成指定对数，每对含一个 +1 和一个 −1，寿命到期同时消去。外圈只是刻度，圈内的金色和紫色点才计数。这里的零指带符号的量相加为零。模型已经假定了时间、计数和生成规则，无法证明绝对虚无会自行诞生万物。',
+  link:'existence',bridge:'若一对粒子消失后净值仍是零，世界还能留下什么证据？'
+ };
+})();
+
+;
+(function(){
+ 'use strict';
+ const tau=2*Math.PI;
+ function oval(c,x,y,rx,ry,color,width=1,angle=0){
+  c.beginPath();c.ellipse(x,y,rx,ry,angle,0,tau);
+  c.strokeStyle=color;c.lineWidth=width;c.stroke()
+ }
+ function star(g,x,y,r){
+  const {glow,ink,tone,pale}=g;
+  glow(x,y,r,tone+'60');glow(x,y,.45*r,tone+'bd');glow(x,y,.24*r,pale+'dc');
+  ink(x,y,r*.1,pale)
+ }
+ const pretty=x=>String(Number(x.toFixed(6)));
+
+ // Compare the integer target with the limit before rounding any finite sum.
+ // In particular, a limit equal to the target can never count as an arrival.
+ function journey(t,percent,target){
+  const q=percent/100,limit=q===1?null:100/(100-percent);
+  const relation=target*(100-percent)-100;
+  const first=relation>=0?null:q===1?target:Math.ceil(Math.log1p(-target*(100-percent)/100)/Math.log(q));
+  const steps=[0];
+  for(let i=0;i<t;i++)steps.push(steps[i]+q**i);
+  return {t,percent,target,limit,first,steps,distance:steps[t],arrived:first!==null&&t>=first}
+ }
+ function drawWave(g,s,b,phase){
+  const {c,ink,glow,line,tone,pale,rnd}=g;
+  // Both panels use exactly the same distance scale, including during zoom.
+  const scale=84/Math.max(7,s.t,s.target),r=s.distance*scale,goal=s.target*scale;
+  c.save();
+  glow(0,0,96,tone+'18');
+  for(let j=0;j<120;j++){
+   const a=j*tau/120,outer=j%5?90:94;
+   line([[87*Math.cos(a),87*Math.sin(a)],[outer*Math.cos(a),outer*Math.sin(a)]],tone+(j%5?'33':'85'),.7)
+  }
+  c.setLineDash([3,3]);
+  oval(c,0,0,goal,goal,'#dfcfff',1.1);c.setLineDash([]);
+  for(let i=0;i<4;i++){
+   const a=i*tau/4,x=goal*Math.cos(a),y=goal*Math.sin(a);
+   ink(x,y,1.5,'#e6d4ff');glow(x,y,5,'#e6d4ff73')
+  }
+  c.globalCompositeOperation='lighter';
+  for(let i=1;i<s.t;i++){
+   const ri=s.steps[i]*scale;
+   oval(c,0,0,ri,ri,tone+'50',.8);
+   const a=i*2.4+.13*phase;
+   ink(ri*Math.cos(a),ri*Math.sin(a),1.2,tone)
+  }
+  if(r>0){
+   const shell=c.createRadialGradient(0,0,0,0,0,r);
+   shell.addColorStop(0,tone+'04');shell.addColorStop(.8,tone+'0d');
+   shell.addColorStop(.97,tone+'49');shell.addColorStop(1,tone+'8f');
+   c.fillStyle=shell;c.beginPath();c.arc(0,0,r,0,tau);c.fill();
+   for(let i=0;i<10;i++){
+    const a=phase*.12+i*.32;
+    oval(c,0,0,r*.997,r*(.72+.22*Math.sin(i*.7)),tone+'39',.67,a)
+   }
+   for(let j=0;j<300;j++){
+    const a=tau*rnd()+phase*.1,rr=r*Math.sqrt(1-rnd()**4);
+    ink(rr*Math.cos(a),rr*Math.sin(a),.18+.64*rnd(),j%6?tone+'b0':pale)
+   }
+   oval(c,0,0,r,r,tone,1.2);
+   const a=phase*.52;
+   star(g,r*Math.cos(a),r*Math.sin(a),13)
+  }
+  star(g,0,0,15);
+  c.restore()
+ }
+ const infinity={
+  title:'无限',question:'能永远走下去，就一定能抵达任意远处吗？',
+  worlds:['等步前进','等比前进'],start:8,metric:'累计路程',
+  controls:[{label:'步长保留',min:50,max:100,value:80,unit:'%'},{label:'目标半径',min:2,max:16,value:5,unit:' 格'}],
+  run(t,[percent,target]){
+   const a=journey(t,100,target),b=journey(t,percent,target);
+   const lead=a.arrived?'甲已到达目标。':'甲第 '+target+' 拍到达。';
+   const tail=b.first!==null?'乙'+(b.arrived?'已于':'将在')+'第 '+b.first+' 拍到达。':
+     b.limit===target?'乙还差 '+pretty(target-b.distance)+' 格。每拍缩短差距，却永远有余量。':
+     '乙的极限约为 '+pretty(b.limit)+' 格，小于目标 '+target+' 格。';
+   const finding=b.first===null?(b.limit===target?'无限接近，永不到达':'目标在极限之外'):
+     percent===100?'两道波前始终重合':b.arrived?'两道波前都已抵达':'两条路径都可到达';
+   return {states:[a,b],readings:[a,b].map(x=>pretty(x.distance)+' 格'),finding,detail:lead+tail}
+  },
+  draw:drawWave,
+  method:'从第 0 拍的原点出发，第一步都走 1 格。甲每步不变。乙每步保留上一步的比例 q。若 q 小于 1，前 n 步共走 (1−qⁿ)/(1−q) 格，极限是 1/(1−q)。q 等于 1 时路程无界。实线是波前，虚线是目标。两图同步缩放，抵达拍号由公式计算。',
+  guide:'目标设为 5 格，把步长保留从 80% 调到 81%。逐拍走到第 15 拍，观察这 1% 如何改变可达性。',
+  link:'relation',bridge:'这里的路程有上界。进入「关系」，再看一条路能否抵达还取决于哪些连接。'
+ };
+ // A rotationally equivariant map, with an unstable point at r=0
+ // and an entire circle of fixed points at r=1.
+ function valley(t,offset,degrees){
+  const angle=degrees*Math.PI/180,trail=[offset/1000];
+  for(let i=0;i<t;i++){
+   const r=trail[i];
+   trail.push(2*r/Math.sqrt(1+3*r*r))
+  }
+  const radius=trail[t],x=radius*Math.cos(angle),y=radius*Math.sin(angle);
+  return {t,angle,radius,x,y,height:(1-radius**2)**2,trail}
+ }
+ function drawValley(g,s,b,phase){
+  const {c,ink,line,glow,tone,pale,rnd}=g;
+  // Oblique view of the surface. A marker on the floor shows the axial
+  // displacement separately from the height of the point on the surface.
+  const surface=(r,a)=>[64*r*Math.cos(a),22+32*r*Math.sin(a)-55*(1-r*r)**2];
+  c.save();glow(0,3,96,tone+'20');
+  for(let i=0;i<3;i++)oval(c,0,41,89-i*4,44-i*2,tone+'36',.7);
+  const [x,y]=surface(s.radius,s.angle),px=64*s.x,py=41+32*s.y;
+  c.setLineDash([2,3]);line([[0,41],[px,py],[x,y]],tone+'aa',1);c.setLineDash([]);
+  ink(px,py,2,tone);
+  c.globalCompositeOperation='lighter';
+  const levels=Array.from({length:38},(_,i)=>1.4*i/37);
+  for(const r of levels){
+   const [cx,cy]=surface(r,0);
+   oval(c,0,cy,cx,cx/2,tone+(r<.6?'58':'36'),.72)
+  }
+  for(let j=0;j<44;j++){
+   const a=tau*j/44;
+   line(levels.map(r=>surface(r,a)),tone+'44',.62)
+  }
+  for(let k=0;k<3;k++)oval(c,0,22,64,32,tone+(k===0?'ff':'2a'),1+k*3);
+  for(let i=0;i<290;i++){
+   const a=rnd()*tau+phase*.05,r=i%3 ? .94+.12*rnd():rnd()*1.4;
+   const [u,v]=surface(r,a);
+   ink(u,v,rnd()**3*.85+.22,i%8?tone+'c4':pale)
+  }
+  oval(c,0,-33,9,4.5,pale+'88',.9);
+  if(s.radius){
+   const path=Array.from({length:38},(_,i)=>surface(s.radius*i/37,s.angle));
+   line(path,pale+'ae',1.35);
+   for(const r of s.trail){
+    const [u,v]=surface(r,s.angle);
+    ink(u,v,1.36,pale)
+   }
+  }
+  c.restore();
+  c.save();
+  glow(x,y,23,'#0c071ffe');
+  oval(c,x,y,10+1.8*Math.sin(phase*2),10+1.8*Math.sin(phase*2),pale+'89',.92);
+  star(g,x,y,35);
+  c.restore()
+ }
+ const symmetry={
+  title:'对称',question:'法则不偏向任何方向，世界为什么会选中一个方向？',
+  worlds:['精确居中','初始扰动'],start:10,metric:'距中心',
+  controls:[{label:'初始偏移',min:0,max:20,value:2,unit:'‰'},{label:'偏移方位',min:0,max:359,value:32,unit:'°'}],
+  run(t,[offset,degrees]){
+   const a=valley(t,0,0),b=valley(t,offset,degrees);
+   const show=r=>r>.99995?'＞0.9999':String(Number(r.toFixed(4)));
+   const finding=!offset?'中心没有自行选择方向':b.radius<.1?'细小的偏移决定方向':
+    b.radius<.95?'位置偏离，法则仍然对称':'无数个方向共享一个谷底';
+   const detail=offset?'甲仍在中心。乙与中心的距离约为最初 '+offset+'‰ 偏移的 '+Number((b.radius*1000/offset).toFixed(2))+' 倍。旋转 '+degrees+'° 只选定方位，不改变距离。':
+    '甲乙都精确停在中心。改变方位也无效，给一点偏移才能离开这个不稳定的平衡点。';
+   return {states:[a,b],readings:[a,b].map(v=>show(v.radius)),finding,detail}
+  },
+  draw:drawValley,
+  method:'环形势谷的高度 V=(r²−1)²。中心是局部高点，半径 1 的圆周都是谷底。每拍将位置向量乘以 2/√(1+3r²)。该系数只看半径，先旋转再演化与先演化再旋转等价。初始偏移以谷底半径的千分比表示。模型按斜视图绘制，0° 朝右，顺时针为正。',
+  guide:'将初始偏移从 0 调到 1‰，走到第 12 拍。把方位转过半圈，看看哪个读数依然不变。',
+  link:'emergence',bridge:'对称法则容许有方向的结果。进入「涌现」，观察局部运动何时形成整体旋转。'
+ };
+ // Compute every generation exactly. Only the render tree is pruned at
+ // sub-pixel radii, so the counts do not depend on display resolution.
+ function nest(t,branches,cap){
+  const depth=Math.min(t,cap),frontier=branches**depth;
+  const total=branches===1?depth+1:(branches*frontier-1)/(branches-1);
+  return {branches,depth,total,frontier}
+ }
+ function drawNest(g,s,b,phase){
+  const {c,ink,line,glow,tone,pale,rnd}=g;
+  const k=s.branches;
+  const ratio=[0,.81,.46,.427,.38][k],orbit=[0,.161,.488,.52,.58][k];
+  function ring(x,y,r,a,depth){
+   if(r<2.4){
+    ink(x,y,r*.66,depth<s.depth?tone:pale);return
+   }
+   const leaf=depth===s.depth;
+   if(r>7){
+    glow(x,y,r,tone+(leaf?'75':'22'));
+    const band=c.createRadialGradient(x,y,r*.72,x,y,r);
+    band.addColorStop(0,tone+'00');band.addColorStop(1,tone+'26');
+    c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=band;c.fill();
+    oval(c,x,y,r*.94,r*.94,tone+'40',.72);
+    for(let j=0;j<r*.7;j++){
+     const theta=tau*rnd()+a,rr=r*(.74+.26*rnd());
+     ink(x+rr*Math.cos(theta),y+rr*Math.sin(theta),rnd()*.54+.19,tone+'b5')
+    }
+   }
+   oval(c,x,y,r,r,tone+(leaf?'de':'ad'),r>45?1.08:.7);
+   if(leaf){
+    if(r<6){ink(x,y,r*.25,pale);return}
+    star(g,x,y,Math.min(r*.86,27));
+    return
+   }
+   for(let j=0;j<k;j++){
+    const theta=a+tau*j/k,dx=r*Math.cos(theta),dy=r*Math.sin(theta);
+    const u=x+orbit*dx,v=y+orbit*dy;
+    if(r>9){
+     line([[x+.96*dx,y+.96*dy],[x+dx,y+dy]],pale,1);
+     glow(x+.98*dx,y+.98*dy,Math.min(9,r*.26),tone+'d1');
+     ink(x+.98*dx,y+.98*dy,r>27?1.1:.65,pale)
+    }
+    ring(u,v,r*ratio,theta+(k===1 ? .93:Math.PI/k),depth+1)
+   }
+  }
+  c.save();c.globalCompositeOperation='lighter';
+  ring(0,0,88,-Math.PI/2+.075*phase,0);
+  c.restore()
+ }
+ const recursion={
+  title:'递归',question:'每个世界都包含更小的世界，在哪里停下？',
+  worlds:['单支嵌套','多支嵌套'],start:7,metric:'世界总数',
+  controls:[{label:'每层分支',min:2,max:4,value:3,unit:'个'},{label:'终止深度',min:0,max:16,value:12,unit:'层'}],
+  run(t,[branches,cap]){
+   const a=nest(t,1,cap),b=nest(t,branches,cap);
+   const finding=!cap?'只有最外层的世界':t>=cap?'触及边界，递归终止':!t?'同一个起点':'相同深度，不同规模';
+   const detail='最外层算第 0 层。第 '+b.depth+' 层，甲有 1 个世界，乙有 '+b.frontier+' 个。'+
+    (t>=cap?'到达终止深度后，时间继续，层数不再增加。':'下一层，乙会再生成 '+b.frontier*branches+' 个。');
+   return {states:[a,b],readings:[a,b].map(x=>String(x.total)),finding,detail}
+  },
+  draw:drawNest,
+  method:'每拍只展开最新一层。甲的每个世界内含 1 个子世界，乙的每个世界内含 k 个。到深度 d 时，甲共有 d+1 个，乙共有 1+k+…+kᵈ 个。在终止层不再复制。圆代表嵌套范围，太小的子树合画成光点。计数包含所有层，有限展开不等于完成无限递归。',
+  guide:'把每层分支调到 4，终止深度调到 3。第 3 拍乙共有 85 个世界。继续播放，再放开深度限制。',
+  link:'identity',bridge:'每个子世界继承同一条生成规则。进入「同一性」，追问共享规则是否就算同一个存在。'
+ };
+ Object.assign(globalThis.Dao.models,{infinity,symmetry,recursion})
+})();
+
+;
+(function(){
+ 'use strict';
+ const tau=Math.PI*2;
+ const orbit=(a,r)=>[Math.cos(a)*r,Math.sin(a)*r];
+ const pct=x=>Number((100*x).toFixed(2))+'%';
+
+ // Every quantum has one permanent identity. Core transfers are independent
+ // of the observer's boundary. A leaked quantum remains in the outer halo.
+ const total=96;
+ function inventory(t,flux,radius){
+  const cut=48+Math.round(24*Math.sin(t*tau/8));
+  const core=[0,0],escaped=[],inside=[];
+  for(let id=0;id<total;id++){
+   const order=(id*37+53)%total;
+   if(order<t*flux){
+    const age=t-1-Math.floor(order/flux);
+    escaped.push({id,r:Math.min(92,46+age*5),age})
+   }else{
+    const group=+(id>=cut);
+    core[group]++;inside.push({id,group})
+   }
+  }
+  const outside=escaped.filter(p=>p.r>radius).length;
+  return {core,inside,escaped,flux,radius,outside,count:total-outside}
+ }
+ function ring(c,r,color,width=1){
+  c.beginPath();c.arc(0,0,r,0,tau);c.strokeStyle=color;c.lineWidth=width;c.stroke()
+ }
+ function drawReservoir(g,state,b,phase){
+  const {c,ink,glow,line,tone,pale}=g;
+  const {inside,escaped,core,radius}=state;
+  const rim='#9be9de',lost='#ff9679';
+  c.save();
+  glow(0,0,93,tone+'23');
+  ring(c,43,tone+'66',1);
+  c.setLineDash([2,3]);ring(c,radius,rim+'cf',.9);c.setLineDash([]);
+  for(let k=0;k<32;k++){
+   const a=k*tau/32;
+   line([orbit(a,radius-1.6),orbit(a,radius+(k%4===0?3.4:1.8))],rim+(k%4?'60':'bd'),.8)
+  }
+  c.globalCompositeOperation='lighter';
+  // Detached quanta curve into the observation halo. Only the heads count.
+  for(const {id,r,age} of escaped){
+   const a=id*2.39996+phase*.065+age*.2;
+   const col=r>radius?lost:rim;
+   const trail=[];
+   for(let k=0;k<=10;k++)trail.push(orbit(a-.025*k,Math.max(43,r-.73*k)));
+   line(trail,col+'57',1);
+   const [x,y]=orbit(a,r);
+   glow(x,y,6,col+'62');ink(x,y,1.6,col);ink(x,y,.72,pale)
+  }
+  c.rotate(phase*.14-.43);
+  // Two vortices share a thin stream of light. Its direction follows the tide.
+  for(let i=0;i<12;i++){
+   const points=[];
+   for(let j=0;j<=48;j++){
+    const u=j/48;
+    points.push([-22+44*u,Math.sin(tau*u)*(.25*i+4)+Math.sin(Math.PI*u)*(i-6)*.53])
+   }
+   line(points,tone+'3b',.75)
+  }
+  for(let k=0;k<2;k++){
+   const sign=k?1:-1,x0=sign*21;
+   const col=k?'#ae96ff':tone,weight=core[k]/72;
+   glow(x0,0,21,col+'54');
+   for(let arm=0;arm<6;arm++){
+    const points=[];
+    for(let j=0;j<38;j++){
+     const a=arm*tau/6+(phase*.48+j*.089)*sign,r=2+j*.44;
+     points.push([x0+r*Math.cos(a),r*Math.sin(a)])
+    }
+    line(points,col+'75',.8)
+   }
+   glow(x0,0,6+10*weight,col+'ba');
+   if(core[k])ink(x0,0,1+weight*2,pale)
+  }
+  for(const {id,group} of inside){
+   const sign=group?1:-1,r=3+((id*7)%32)*.46;
+   const a=sign*(phase*.48+r*.21)+(id%6)*tau/6;
+   const col=group?'#ceb8ff':tone;
+   const x=sign*21+r*Math.cos(a),y=r*Math.sin(a);
+   glow(x,y,3.6,col+'7d');ink(x,y,1.07,pale)
+  }
+  c.restore()
+ }
+ const conservation={
+  title:'守恒',question:'当光越过边界，究竟是光消失了，还是我们少算了一部分？',
+  worlds:['封闭双核','开放双核'],start:9,metric:'界内光量',
+  controls:[{label:'每拍逸出',min:0,max:5,value:4,unit:'份'},{label:'观测半径',min:45,max:96,value:60,unit:'格'}],
+  run(t,[flux,radius]){
+   const left=inventory(t,0,radius),right=inventory(t,flux,radius);
+   const n=right.escaped.length;
+   const finding=right.outside?'越过边界的光仍然存在':n?'逸出的光还在观测范围内':'两核交换，总量未变';
+   const detail='甲的两核各有 '+left.core.join('、')+' 份。乙逸出 '+n+' 份，其中 '+(n-right.outside)+' 份仍在虚线内。界内 '+right.count+' ＋ 界外 '+right.outside+' ＝ 96。';
+   return {states:[left,right],readings:[left.count+' 份',right.count+' 份'],finding,detail}
+  },
+  draw:drawReservoir,
+  method:'每个世界有 96 份光，两个光核按八拍周期交换。开放双核每拍还把指定份数送到半径 46 格处。逸出的光每拍向外移动 5 格，到 92 格停留。虚线圈内和线上都计入读数。无论如何移动观测边界，每份光都只归入一侧。',
+  guide:'把每拍逸出调到 4，停在第 9 拍。把观测半径从 45 拉到 92，看看消失的 36 份光去了哪里。',
+  link:'boundary',bridge:'在边界实验中，改动边界还能改变系统真正接收的信号。这里的虚线只控制统计范围。'
+ };
+
+ // Split light deterministically in one world, then sample the same binary
+ // paths in the other. Reserve 16 draws per ray so changing t keeps prefixes.
+ function rays(t,size,seed){
+  const levels=Array.from({length:t+1},(_,k)=>Array(k+1).fill(0));
+  const right=levels.map(row=>row.slice()),first=[];
+  levels[0][0]=1;
+  if(!size){
+   for(let k=0;k<t;k++)for(let j=0;j<=k;j++){
+    const half=levels[k][j]/2;
+    right[k][j]=half;
+    levels[k+1][j]+=half;levels[k+1][j+1]+=half
+   }
+  }else{
+   let x=seed;
+   for(let n=0;n<size;n++){
+    let pos=0;
+    if(!n)first.push(pos);
+    for(let k=0;k<16;k++){
+     x=(Math.imul(1664525,x)+1013904223)>>>0;
+     if(k>=t)continue;
+     const step=x>>>31;
+     right[k][pos]+=step/size;pos+=step;
+     levels[k+1][pos]+=1/size;
+     if(!n)first.push(pos)
+    }
+   }
+  }
+  const fraction=levels[t].slice(Math.floor(t/2)+1).reduce((a,b)=>a+b,0);
+  return {levels,right,first,fraction,size}
+ }
+ function drawBranches(g,state,b,phase){
+  const {c,glow,ink,line,tone,pale}=g;
+  const {levels,right,first}=state;
+  const t=levels.length-1,point=(k,j)=>[(j*2-k)*5.45,-81+k*7.7];
+  const peak=Math.max(...levels[t]);
+  c.save();
+  glow(0,-37,61,tone+'14');
+  for(let k=0;k<=16;k++)for(let j=0;j<=k;j++){
+   const [x,y]=point(k,j);
+   if(k>t||!levels[k][j])ink(x,y,.72,'#a5c0e64a')
+  }
+  c.globalCompositeOperation='lighter';
+  for(let k=0;k<t;k++)for(let j=0;j<=k;j++){
+   const from=point(k,j);
+   for(let dir=0;dir<2;dir++){
+    const p=dir?right[k][j]:levels[k][j]-right[k][j];
+    if(p<1e-10)continue;
+    const to=point(k+1,j+dir);
+    line([from,to],tone+'47',1.1+Math.sqrt(p)*4.5);
+    line([from,to],tone+'d6',.22+Math.sqrt(p)*1.85)
+   }
+  }
+  if(first.length>1){
+   const path=first.map((j,k)=>point(k,j));
+   line(path,'#ff90ad74',2.7);line(path,pale,1.15);
+   const u=phase%1,from=path[t-1],to=path[t];
+   glow(to[0]*u+from[0]*(1-u),to[1]*u+from[1]*(1-u),6,'#ffbad8b0')
+  }
+  for(let k=0;k<=t;k++)for(let j=0;j<=k;j++){
+   if(!levels[k][j])continue;
+   const [x,y]=point(k,j),scale=Math.sqrt(levels[k][j]);
+   glow(x,y,1.6+scale*6,tone+'86');
+   ink(x,y,.35+scale*1.75,first[k]===j?pale:tone)
+  }
+  // The highlighted zone is strictly to the right of the origin.
+  line([[-92,87],[92,87]],'#a7bdd464',.7);
+  c.setLineDash([1.5,2.8]);line([[0,46],[0,91]],'#d1eeff86',.8);c.setLineDash([]);
+  for(let j=0;j<=t;j++){
+   const [x,y]=point(t,j),p=levels[t][j];
+   const color=x>0?'#74eace':tone;
+   c.fillStyle=color+'20';c.fillRect(x-3.25,55,6.5,31);
+   if(!p)continue;
+   const h=1+29*p/peak;
+   line([[x,y+2],[x,86-h]],color+'40',.82);
+   c.fillStyle=color+'a4';c.fillRect(x-3.25,86-h,6.5,h);
+   line([[x-3.25,86-h],[x+3.25,86-h]],pale,1);
+   if(first[t]===j)ink(x,91,2,pale)
+  }
+  c.restore()
+ }
+ const chance={
+  title:'必然与偶然',question:'没有哪束光注定向右，整群光的去向却能算出来吗？',
+  worlds:['等分光路','逐束抽样'],start:14,metric:'右侧占比',
+  controls:[{label:'抽样数量',min:1,max:1024,value:128,unit:'束'},{label:'随机种子',min:1,max:999,value:37,unit:''}],
+  run(t,[size,seed]){
+   const exact=rays(t,0,seed),sample=rays(t,size,seed);
+   const x=sample.first[t]*2-t,right=Math.round(sample.fraction*size);
+   const pos=x?(x>0?'右侧':'左侧')+Math.abs(x)+' 格':'中央';
+   const diff=Math.abs(sample.fraction-exact.fraction)*100;
+   const gap=diff<1e-8?'':diff<.01?'不到 0.01':Number(diff.toFixed(2));
+   const finding=!t?'所有光束从同一点出发':size===1?'一束光只走出一条路':gap?'抽样留下了偏差':'两种读数此刻相同';
+   const detail='第一束光在'+pos+'。'+size+' 束里有 '+right+' 束落在右侧，'+(gap?'与等分结果相差 '+gap+' 个百分点。':'占比与等分结果一致。');
+   return {states:[exact,sample],readings:[pct(exact.fraction),pct(sample.fraction)],finding,detail}
+  },
+  draw:drawBranches,
+  method:'每拍光向左或右走一格。甲把每个位置的光量严格平分，得到全部路径的精确分布。乙用可复现的伪随机数逐束选择左右，亮线追踪第一束。柱高按各自最高柱归一，右侧占比只统计中心线以右的光。这个过程可以比较抽样偏差，无法裁定世界是否存在真正的随机。',
+  guide:'固定第 14 拍，先只抽一束并更换种子，再把数量拉到 1024。观察第一束光和整群的偏差是否一起变化。',
+  link:'possibility',bridge:'这里相遇的路径只累加光量。在可能性实验里，不同的候选路径还可以彼此抵消。'
+ };
+
+ // Each beat acts on two adjacent rings. Interleaving two 50-slot rows is
+ // invertible even after erasure, but an unknown bit stays unknown.
+ const sectors=50,marks=800;
+ const origin=Array.from({length:marks},(_,i)=>{
+  const row=Math.floor(i/sectors),theta=(i%sectors)*tau/sectors;
+  return +(Math.cos(5*theta-.72*row+.68*Math.sin(.56*row))>.13)
+ });
+ function weave(cells,pair,shift,undo){
+  const offset=pair*2*sectors;
+  const input=cells.slice(offset,offset+2*sectors);
+  for(let i=0;i<2*sectors;i++){
+   const lane=+(i>=sectors),direction=lane?-1:1;
+   const out=((i+sectors+direction*shift)%sectors)*2+lane;
+   if(undo)cells[offset+i]=input[out];else cells[offset+out]=input[i]
+  }
+ }
+ function rewind(t,shift,percent){
+  const cells=origin.slice();
+  for(let k=0;k<Math.min(t,8);k++)weave(cells,k,shift,false);
+  const missing=t>=8?percent*8:0;
+  if(missing)for(let k=0;k<missing;k++)cells[(k*317+239)%marks]=-1;
+  for(let k=8;k<t;k++)weave(cells,15-k,shift,true);
+  const displaced=cells.reduce((n,v,i)=>n+Number(v>=0&&v!==origin[i]),0);
+  return {cells,missing,displaced,t}
+ }
+ function drawDial(g,state,b,phase){
+  const {c,ink,glow,line,tone,pale}=g;
+  const {cells,t}=state;
+  c.save();
+  glow(0,0,97,tone+'22');
+  ring(c,90,tone+'84',.7);
+  for(let k=0;k<sectors;k++){
+   const a=k*tau/sectors;
+   line([orbit(a,92),orbit(a,k%5===0?97:94)],k%5===0?pale:tone+'95',k%5===0?1.4:.8)
+  }
+  if(t<16){
+   const next=t<8?t:15-t;
+   ring(c,17+next*8.9,tone+'1d',8.7)
+  }
+  c.lineCap='round';
+  for(let i=0;i<marks;i++){
+   const row=Math.floor(i/sectors),r=15+4.45*row;
+   const a=(i%sectors)*tau/sectors;
+   if(cells[i]<0){
+    ink(...orbit(a,r),.7,'#a5b4ca69');
+    continue
+   }
+   const span=.043;
+   c.beginPath();c.arc(0,0,r,a-span,a+span);
+   c.strokeStyle=cells[i]?tone:tone+'43';
+   c.lineWidth=cells[i]?2.75:1.3;c.stroke();
+   if(cells[i]){
+    const [x,y]=orbit(a,r);
+    ink(x,y,.83,pale);
+    if(i%3===0)glow(x,y,6,tone+'81')
+   }
+  }
+  c.rotate(-tau*.25+phase*tau/16);
+  ring(c,10,tone+'94',.8);line([[0,0],[9,0]],pale,1.35);
+  ink(0,0,1.7,pale);glow(0,0,12,tone+'92');
+  c.restore()
+ }
+ const irreversibility={
+  title:'不可逆性',question:'把每一步都精确倒放，就能找回已经抹去的信息吗？',
+  worlds:['保留刻度','抹去刻度'],start:14,metric:'可读刻度',
+  controls:[{label:'错位步长',min:1,max:24,value:7,unit:'格'},{label:'抹除比例',min:0,max:100,value:55,unit:'%'}],
+  run(t,[shift,percent]){
+   const a=rewind(t,shift,0),b=rewind(t,shift,percent);
+   const finding=t<8?'混合仍然保留全部刻度':t===8?(b.missing?'乙丢失了原始标记':'两份记录都完整'):
+     t<16?'逆转相同的交换步骤':b.missing?'位置归位，标记仍有缺口':'两个世界都恢复了原图';
+   const detail=t<8?'两边已错开 '+t+' 对环带。各有 '+a.displaced+' 格明暗不同于起点，信息仍然完整。':
+     t<16?'已逆转 '+(t-8)+' 对环带。甲有 '+a.displaced+' 格仍与起点不同。乙还有 '+b.missing+' 格失去了明暗记录。':
+     b.missing?'甲完整复原。乙的 '+b.missing+' 格只剩空位。若不知道原图，每个空位都可能曾经亮或暗。':'每次交换都有唯一的逆操作。没有抹除时，两边都能准确复原 800 格。';
+   return {states:[a,b],readings:[marks+' 格',marks-b.missing+' 格'],finding,detail}
+  },
+  draw:drawDial,
+  method:'16 圈环带各有 50 格亮暗标记。前八拍逐对反向错开环带，将两圈交织排列。第 8 拍末乙把指定比例的标记替换成未知，画成灰点。接着按逆序逐对解开排列。逆操作只读取当前刻度，原图仅用于比对。没有备份或其他先验时，抹除会让不同输入得到同一结果。',
+  guide:'到第 16 拍比较两张图。把抹除比例调为 0，再改变错位步长。无论混合得多复杂，完整记录都能复原。',
+  link:'memory',bridge:'这里在一个时刻抹掉标记。去记忆实验，观察旧信息逐渐衰减会怎样改变未来。'
+ };
+ Object.assign(globalThis.Dao.models,{conservation,chance,irreversibility});
+})();
+
+;
+(function(){
+ 'use strict';
+ const tau=2*Math.PI,rose='#ff89ae',jade='#8bf1d5';
+ const polar=(a,r)=>[r*Math.sin(a),-r*Math.cos(a)];
+
+ // Compare two separate bodies and one body with two visible images.
+ const nonlocality={
+  title:'非局域性',question:'相距遥远的两点，能不能是同一个存在？',
+  worlds:['逐格传光','同体两影'],start:6,metric:'右端点亮',
+  controls:[{label:'两端距离',min:3,max:12,value:9,unit:' 格'},{label:'点亮时刻',min:1,max:4,value:2,unit:' 拍'}],
+  run(t,[distance,onset]){
+   const steps=Math.min(distance,t-onset),lit=steps>=0,arrived=steps===distance;
+   const local={distance,left:lit,right:arrived,front:Math.max(0,steps),arrival:onset+distance};
+   const shared={distance,left:lit,right:lit,arrival:onset};
+   const states=[local,shared];
+   const readings=states.map(s=>(s.right?'第 ':'预计第 ')+s.arrival+' 拍');
+   const finding=!lit?'光源还没有点亮':!arrived?'一端等待，另一端已亮':'此刻相同，来路不同';
+   const detail=!lit?'第 '+onset+' 拍点亮左端。甲的两端相隔 '+distance+' 格，乙的两端共用同一个开关。':
+    !arrived?'甲的光每拍前进一格，还差 '+(distance-steps)+' 格。乙在第 '+onset+' 拍就同时亮起，因为两端显示的是同一份状态。':
+    '甲的光走了 '+distance+' 拍才到右端。乙的两幅影像一直同步。拉大距离，只有甲的等待时间会变长。';
+   return {states,readings,finding,detail}
+  },
+  draw(g,s,b,phase){
+   const {c,ink,glow,line,tone,pale,rnd}=g;
+   const dx=31+2.9*s.distance,r=14+s.distance*.31;
+   const point=u=>[dx*(2*u-1),-25*Math.sin(Math.PI*u)];
+   c.save();c.rotate(-.32);
+   if(b){
+    // Both bright cores are projections of the same extended pattern.
+    const color=s.left?tone:'#7988a7';
+    glow(0,0,88,color+(s.left?'30':'12'));
+    for(let j=0;j<32;j++){
+     const angle=tau*j/32+.1*phase,loft=Math.sin(angle)*57;
+     const arc=[];
+     for(let i=0;i<=50;i++){
+      const u=i/50,q=Math.sin(Math.PI*u);
+      arc.push([(2*u-1)*dx+q*Math.cos(angle)*11,loft*q*(.65+.35*Math.cos(tau*u))])
+     }
+     line(arc,color+(j%5?'36':'88'),j%5 ? .6 : 1.1);
+     for(let k=0;k<7;k++){
+      const [x,y]=arc[1+Math.floor(rnd()*49)];
+      ink(x,y,.32+rnd()*.56,color+'b0')
+     }
+    }
+    // A shared envelope surrounds both images, with no relay in between.
+    for(let j=0;j<8;j++){
+     const shell=[];
+     for(let k=0;k<=100;k++){
+      const a=tau*k/100;
+      shell.push([(dx+26-j*.73)*Math.cos(a),(49-j*.8+2*Math.sin(5*a+phase))*Math.sin(a)])
+     }
+     line(shell,color+(j===0?'96':'25'),j===0?1:.7)
+    }
+   }else{
+    const fraction=s.left?Math.min(1,(s.front+phase-Math.floor(phase))/s.distance):0;
+    const path=Array.from({length:81},(_,j)=>point(j/80));
+    line(path,'#65789764',1.4);
+    for(let k=0;k<2;k++){
+     const trace=path.map(([x,y],j)=>[x,y+(k?1:-1)*5*Math.sin(Math.PI*j/80)*Math.cos(tau*j/18-phase)]);
+     line(trace,tone+'57',.7)
+    }
+    if(s.left){
+     const lit=path.slice(0,1+Math.floor(80*fraction));lit.push(point(fraction));
+     line(lit,tone+'40',5);line(lit,tone,1.4);
+     const [x,y]=point(fraction);glow(x,y,17,tone+'c0');ink(x,y,3,pale)
+    }
+    for(let j=1;j<s.distance;j++){
+     const [x,y]=point(j/s.distance),hot=j<=s.front;
+     ink(x,y,3.5,hot?tone:'#647996');ink(x,y,2.1,hot?pale:'#162338');
+     if(hot)glow(x,y,9,tone+'ba')
+    }
+    // Short tick marks measure separation in the local world.
+    for(let j=0;j<=s.distance;j++){
+     const x=dx*(2*j/s.distance-1),edge=!j||j===s.distance;
+     line([[x,32],[x,edge?40:36]],tone+'88',.8)
+    }
+    line([[-dx,35],[dx,35]],tone+'70',.8)
+   }
+   for(const sign of [-1,1]){
+    const lit=sign===1?s.right:s.left,base=lit?tone:'#7786a2';
+    const x=sign*dx;
+    glow(x,0,r*1.92,base+(lit?'d1':'4c'));
+    ink(x,0,r,'#071322');
+    for(let j=0;j<8;j++){
+     const loop=[];
+     for(let i=0;i<=60;i++){
+      const a=i*tau/60,d=r*(.97+.07*Math.sin(a*6+j*.67+phase));
+      loop.push([x+Math.cos(a)*d,Math.sin(a)*d])
+     }
+     line(loop,base+(j%2?'70':'40'),.7)
+    }
+    for(let j=0;j<145;j++){
+     const a=tau*rnd()+phase*.35,rad=r*(.12+1.2*rnd()**.6);
+     ink(x+Math.cos(a)*rad,Math.sin(a)*rad,.27+.55*rnd(),base+'b4')
+    }
+    if(lit){
+     glow(x,0,r*1.26,tone+'ff');glow(x,0,r*.69,pale+'ff');ink(x,0,r*.21,pale);
+     line([[x-r*1.35,0],[x+r*1.35,0]],pale+'9c',.73)
+    }else ink(x,0,2,base)
+   }
+   c.restore()
+  },
+  method:'甲有两盏独立的灯，左端点亮后，信号每拍走一格，右端到达时刻等于点亮时刻加距离。乙只有一个开关，两端是它的两幅影像，亮度同时改变。甲下方的刻线表示两端距离。乙是虚构的世界设定，不能由此推断现实中的量子通信能力。',
+  guide:'停在第 6 拍，把点亮时刻设为第 2 拍，再把距离从 9 格缩到 4 格。看哪一个右端刚好亮起。',
+  link:'relation',bridge:'进入关系网，给远处两点加一条直连边，比较只隔一跳与共用同一状态的区别。'
+ };
+
+ // A closed chain makes the first lamp feed back into itself. We update
+ // one lamp at a time and independently check every static constraint.
+ function circuit(t,n,gates){
+  const flip=Array(n).fill(false),lamps=Array(n).fill(false);
+  for(let j=0;j<gates;j++)flip[Math.floor(j*n/gates)]=true;
+  lamps[0]=true;
+  const expected=i=>lamps[(i+n-1)%n]!==flip[i];
+  for(let k=1;k<=t;k++)lamps[k%n]=expected(k%n);
+  const misses=lamps.filter((lamp,i)=>lamp!==expected(i)).length;
+  return {flip,lamps,misses,solutions:gates%2?0:2,last:t%n,lit:lamps.filter(Boolean).length}
+ }
+ const selfReference={
+  title:'自指',question:'一条规则绕回自己，能不能满足自己的要求？',
+  worlds:['依次照抄','途中取反'],start:7,metric:'亮灯数',
+  controls:[{label:'环上灯数',min:3,max:8,value:6,unit:' 盏'},{label:'取反开关',min:0,max:3,value:1,unit:' 个'}],
+  run(t,[n,gates]){
+   const states=[circuit(t,n,0),circuit(t,n,gates)],b=states[1];
+   const readings=states.map(s=>s.lit+' / '+n+' · '+(!s.solutions?'无解':s.misses?'传递中':'自洽'));
+   const finding=!b.solutions?'绕一圈，自己否定了自己':b.misses?'有解，还在传递':'所有灯都满足了规则';
+   const detail=!b.solutions?
+    '乙每绕一圈要取反 '+gates+' 次。首灯必须与自身相反，因此没有静止的解。第 '+t+' 拍仍有 '+b.misses+' 盏灯不满足规则。':
+    (gates?'乙的两次取反相互抵消。':'乙没有开启取反。')+(b.misses?'首灯的状态尚未传遍全环。再走 '+(n-1-t)+' 拍，就能看到一组自洽的排列。':
+     '乙有两种自洽排列。首灯从亮开始，得到其中一种，现在有 '+b.lit+' 盏灯亮。');
+   return {states,readings,finding,detail}
+  },
+  draw(g,s,b,phase){
+   const {c,ink,glow,line,tone,pale,rnd}=g,n=s.lamps.length;
+   const base=s.misses?(s.solutions?tone:rose):jade;
+   const aperture=(!s.solutions?20:16)+1.3*Math.sin(phase*1.3);
+   c.save();
+   glow(0,0,88,tone+'1f');
+   // Each arc is an instruction from a lamp to its clockwise neighbour.
+   for(let i=0;i<n;i++){
+    const angle=tau*i/n,from=angle-tau/n,reverse=s.flip[i],color=reverse?rose:tone;
+    for(let k=0;k<9;k++){
+     const arc=[];
+     for(let j=0;j<=32;j++){
+      const q=j/32;
+      arc.push(polar(from+q*tau/n,68+Math.sin(q*Math.PI)*(k-4)*1.15))
+     }
+     line(arc,color+(k===4?'ae':'38'),k===4?1.3:.66)
+    }
+    c.save();c.rotate(angle-Math.PI/n);
+    glow(0,-68,reverse?14:9,color+'80');
+    if(reverse){
+     ink(0,-68,6,'#341529');
+     for(const d of [-1,1])line([[-3.9,-68-3.9*d],[3.9,-68+3.9*d]],color,1.85)
+    }else line([[-3,-72],[2,-68],[-3,-64]],pale,1.3);
+    c.restore();
+   }
+   // A knot that closes when all the simultaneous requirements agree.
+   for(let k=0;k<14;k++){
+    const path=[];
+    for(let j=0;j<=108;j++){
+     const a=j*tau/108+phase*.075;
+     const radius=aperture+9+7*Math.cos(a*n+k*.19)+.6*k;
+     const [x,y]=polar(a,radius);
+     path.push([x,y])
+    }
+    line(path,base+(k%4?'3d':'99'),.68)
+   }
+   for(let i=0;i<210;i++){
+    const a=rnd()*tau+phase*.075;
+    const [x,y]=polar(a,aperture+9+7*Math.cos(a*n)+10*rnd());
+    ink(x,y,.18+.7*rnd(),base+'bb')
+   }
+   glow(0,0,aperture*1.55,base+'94');
+   if(s.misses){
+    for(const sign of [-1,1]){
+     const arc=[];
+     for(let j=0;j<=18;j++)arc.push(polar((sign<0?Math.PI:0)+.25+j*.145,12));
+     line(arc,base,1.5)
+    }
+    const d=(s.lamps[0]?1:-1)*4;
+    glow(d,0,6,base+'cb');ink(d,0,2,pale)
+   }else{
+    const ring=Array.from({length:61},(_,j)=>polar(j*tau/60,12));
+    line(ring,base,1.5);glow(0,0,10,base+'ff');ink(0,0,3,pale)
+   }
+   for(const [i,on] of s.lamps.entries()){
+    const a=tau*i/n,[x,y]=polar(a,68);
+    const loop=Array.from({length:41},(_,j)=>[x+10*Math.cos(j*tau/40),y+10*Math.sin(j*tau/40)]);
+    glow(x,y,23,tone+(on?'ed':'30'));ink(x,y,10,'#0a1521');
+    line(loop,on?pale:'#92a2bf',1.1);
+    if(on){
+     glow(x,y,10,tone+'ff');ink(x,y,5,pale);glow(x,y,6,pale+'ee')
+    }
+    if(i===s.last){
+     const [u,v]=polar(a,87);
+     ink(u,v,2.2,pale);glow(u,v,9,tone+'dd')
+    }
+   }
+   c.restore()
+  },
+  method:'最上方是首灯，初始只有它亮。从下一盏开始，每拍顺时针更新一盏，外侧光点标出刚更新的位置。普通箭头复制上一盏，红叉将明暗取反。首灯也必须服从末灯。静止的解要求所有灯同时满足规则。奇数次取反要求首灯与自身相反，无解。偶数次取反允许两组互补的解。中央圆环闭合时，全部规则同时成立。',
+  guide:'设 6 盏灯，从第 6 拍走到第 12 拍，看乙的首灯翻转。再把取反开关从 1 个调到 2 个，观察自洽如何恢复。',
+  link:'awareness',bridge:'在意识实验里，世界通过回声辨认自己的行动。回到灯环，可以分清收到自己的信号和满足自己的规则。'
+ };
+
+ // After k-1 unit steps every integer in [-q,q] is reachable. Since d<=3
+ // and q>=1, intervals translated by d touch or overlap on the lattice.
+ // Each vertical stride consumes one new step and narrows the row by d.
+ function reach(t,k,d,expand){
+  const q=Math.min(t,k-1),h=t-q,top=expand?h:0;
+  const rows=[];
+  for(let j=-top;j<=top;j++)rows.push({y:j*d,r:q+(h-Math.abs(j))*d});
+  const count=rows.reduce((sum,row)=>sum+2*row.r+1,0);
+  return {rows,count,width:q+h*d,height:top*d}
+ }
+ const transcendence={
+  title:'超越',question:'只会沿线移动的世界，怎样抵达线外？',
+  worlds:['改写步长','增设方向'],start:10,metric:'可达位置',
+  controls:[{label:'改写时刻',min:2,max:12,value:6,unit:' 拍'},{label:'新步长',min:1,max:3,value:2,unit:' 格'}],
+  run(t,[k,d]){
+   const states=[reach(t,k,d,false),reach(t,k,d,true)];
+   const [a,b]=states,off=b.count-a.count,readings=states.map(s=>s.count+' 个');
+   const finding=off?'新方向打开了线外空间':'两个世界都在同一条线上';
+   const detail=off?'甲只能左右走。乙还能上下走，已经有 '+off+' 个位置落在旧直线之外。甲无论把步长调到多大也到不了那里。':
+    '两边都从原点出发，可以停留或左右走一格。到第 '+k+' 拍，乙会多出一对原先不存在的方向。';
+   return {states,readings,finding,detail}
+  },
+  draw(g,s,b,phase){
+   const {c,ink,glow,line,tone,pale,rnd}=g;
+   const scale=84/Math.max(6,s.width);
+   const project=(x,y)=>[(x+y*.28)*scale,y*scale*.8];
+   c.save();c.rotate(-.22);
+   if(!s.height){
+    // The luminous axis is thin in the transverse direction. Its endpoint
+    // rings and dust are decorations; only the regular beads are positions.
+    const extent=s.width*scale;
+    for(let j=0;j<15;j++){
+     const points=[];
+     for(let i=-40;i<=40;i++){
+      const u=i/40;
+      const y=9*(1-u*u)*Math.sin(u*tau*1.7+phase*.6+j*.24);
+      points.push([extent*u,y])
+     }
+     line(points,tone+'4e',.72)
+    }
+    for(const sign of [-1,1]){
+     for(let k=0;k<5;k++){
+      const curve=[];
+      for(let j=0;j<=60;j++){
+       const a=tau*j/60,w=1-.15*k;
+       curve.push([sign*extent+7*w*Math.cos(a),w*18*Math.sin(a)])
+      }
+      line(curve,tone+'77',.75)
+     }
+    }
+    for(let j=0;j<180;j++){
+     const u=rnd()*2-1;
+     ink(u*extent,16*(rnd()-.5),.3+.4*rnd(),tone+'9e')
+    }
+   }else{
+    const left=[],right=[];
+    for(const {r,y} of s.rows){
+     left.push(project(-r,y));right.push(project(r,y));
+     const weight=1-Math.abs(y)/s.height;
+     const [x0,y0]=project(0,y);
+     glow(x0,y0,15+weight*30,tone+'24')
+    }
+    const boundary=left.concat(right.reverse(),[left[0]]);
+    line(boundary,tone+'47',4.3);
+    line(boundary,tone+'ea',1.15);
+    for(let x=-s.width;x<=s.width;x++){
+     const column=s.rows.filter(row=>row.r>=Math.abs(x));
+     const y=column.at(-1).y;
+     if(y)line([project(x,-y),project(x,y)],tone+'45',.6)
+    }
+   }
+   for(const {y,r} of s.rows){
+    const col=y?tone:pale;
+    line([project(-r,y),project(r,y)],col+(y?'59':'e5'),y ? .69 : 1.35);
+    for(let x=-r;x<=r;x++){
+     const [px,py]=project(x,y),edge=Math.abs(x)===r||Math.abs(y)===s.height;
+     const size=Math.min(scale*.28,2.3);
+     if(edge)glow(px,py,Math.min(12,scale*1.3),tone+'c0');
+     ink(px,py,size*(y&&!edge ? .72 : 1),col)
+    }
+   }
+   glow(0,0,13,pale+'d0');ink(0,0,3.5,pale);
+   c.restore()
+  },
+  method:'每拍可停留或沿一个方向走一步，初始只能向左或向右走一格。从改写那一拍起，两边都使用新步长，乙还可以选择上或下。亮点表示可达位置，抵达同一点的路径只计一次，白线标出旧世界。画面随范围缩放。乙能增加方向，仍依赖一条更高层的规则允许它扩展。',
+  guide:'把新步长设成 1，从改写前一拍走到改写那一拍。步长完全没有变化，乙却已经能走出直线。',
+  link:'laws',bridge:'法则实验在预设的传播规则之间选择。这里还可以检验新规则有没有为世界增加独立的方向。'
+ };
+
+ Object.assign(globalThis.Dao.models,{nonlocality,selfReference,transcendence});
+})();
+
+;
+(function(){
+ 'use strict';
+ // Numbers follow the order of creation. A layer is independent of the number.
+ const legacy=[
+  ["projection","空间","事物在哪里？","用坐标描述位置，观察不同维度的投影与切片。","四维投影"],
+  ["paradox","时间与因果","事件按什么顺序相互影响？","改变传播方向，检验时间闭环能否自洽。","悖论宇宙"],
+  ["imaginary","虚数","看不见的相位如何影响读数？","追踪复振幅、相消和不同探测轴上的投影。","虚数空间"],
+  ["memory","记忆","过去留下什么？","写入的痕迹逐拍衰减，改变下一束光的响应。","记忆维度"],
+  ["possibility","可能性","哪些未来可以发生？","候选历史相互干涉，抽中的结局可写入事件簿。","可能性"],
+  ["relation","关系","谁能影响谁？","连接决定可达性，路径上的正负号决定信号相加还是相消。","关系"],
+  ["awareness","意识","世界能否认出自己的行动？","反转发射相位，检验自我判断能否区分自身和外界。","意识"],
+  ["laws","法则","世界能否改写自己的规则？","在三条传播法则中逐代试改，按目标和门槛决定是否保留。","法则改写"],
+  ["will","意志","世界如何决定要追求什么？","两个世界根据经历选择目标，再用选择改变下一轮法则。","意志"],
+  ["meaning","意义","一次选择，究竟对谁值得？","对照采纳与跳过的两条未来，衡量双方得失，再作决定。","意义"],
+  ["existence","存在","无人记得，还算存在过吗？","对比始终在、中途消失和从未存在的三段历史，寻找仍在传播的证据。","存在"],
+  ["identity","同一性","一切都换过，还是原来的自己吗？","逐颗替换甲，用原粒子重建乙，比较材料、记忆、关系、意志与连续性。","同一性"],
+  ["boundary","边界","我的经历，能在你心里留下什么？","分开控制感知、记忆和意志的共享，用两次试探分辨新影响与旧回声。","边界"],
+  ["emergence","涌现","没有一颗星在转，旋涡从何而来？","让星群只回应身边的信号。在同一拍切断联系，看看旋涡还能维持多久。","涌现"],
+  ["life","生命","一个旋涡能养活自己，还能留下后代吗？","用有限的星光维持、修复和繁衍，追踪断供后每个家族的命运。","生命"],
+  ["evolution","进化","星光变了，谁的后代能适应？","给亲代不同的繁衍机会，追溯色阶的遗传与变异，和关闭变异的世界对照。","进化"],
+  ["symbiosis","共生","独自活不下去的两颗星，能一起活多久？","交换互补的星光，把余光存进共生环。用一次日蚀检验它们的共同储备。","共生"],
+  ["conflict","冲突","两颗星都想先拿光，谁能活到天亮？","改变抢占和反制的规则，逐拍寻找还能救下双方的停战时机。","冲突"],
+  ["trust","信任","一次失约之后，谁愿意先放下戒心？","让两颗星记住彼此的选择，试验约定到期后能否自愿合作。","信任"],
+  ["deception","欺骗","当抢占看起来像守约，信任还可靠吗？","对照实际行动与收到的信号，选择核查时机，观察真相能改变什么。","欺骗"]
+ ];
+ const layers=[
+  ["dao","道","世界何以可能","考察存在之前需要哪些条件，以及什么让一件事物仍是它自己。",[21,11,5,22,12]],
+  ["law","法则","世界如何运行","规定事件如何发生、传播、变换，以及规则本身能否改变。",[2,23,24,26,27,28,8,30]],
+  ["structure","结构","万物如何组织","描述状态如何表示、彼此相连、保留痕迹或包含自身。",[1,3,6,13,4,25,29]],
+  ["emergent","涌现","整体怎样获得新能力","研究局部互动如何产生生命、意识、目标和价值判断。",[14,15,16,7,9,10]],
+  ["phenomenon","现象","个体相遇后会发生什么","这些行为依赖已有的个体、边界与资源条件，可以追问它们背后的法则。",[17,18,19,20]]
+ ].map(([key,name,question,description,ids])=>({key,name,question,description,ids}));
+ const dao=globalThis.Dao;
+ const added=dao.order.map(key=>{
+  const m=dao.models[key];
+  return [key,m.title,m.question,m.worlds.join(' 与 '),m.title]
+ });
+ const entries=[...legacy,...added].map(([key,title,question,summary,label],i)=>{
+  const id=i+1,group=layers.find(l=>l.ids.includes(id));
+  return {id,key,title,question,summary,label,group:group.key,layer:group.name}
+ });
+ const instruments=[
+  ['gravity','星系引力','改变引力规则，观察星系轨道。'],
+  ['electron','电子双缝','逐个发射电子，观察干涉条纹。'],
+  ['proton','质子内部','从散射事件推断质子的内部结构。']
+ ].map(([key,title,question])=>({key,title,label:title,question,layer:'观测台',group:'scope',summary:''}));
+ const byKey=new Map([...entries,...instruments].map(e=>[e.key,e]));
+ const number=id=>String(id).padStart(2,'0');
+ globalThis.WorldAtlas={entries,layers,byKey,instruments,number};
+
+ globalThis.installAtlas=function({open,close,icon}){
+  const $=id=>document.getElementById(id);
+  const bar=$('realms');
+  let current;
+  function route(key){
+   if(!byKey.has(key))return;
+   if($('dialog').open)close();
+   location.hash=key
+  }
+  function mark(key){
+   current=key;
+   const item=byKey.get(key);
+   document.title='造物主计划 · '+(key==='gravity'?'引力实验室':item.label);
+   for(const b of bar.querySelectorAll('[data-group]')){
+    const active=b.dataset.group===item.group;
+    b.classList.toggle('here',active);
+    b.setAttribute('aria-label',b.textContent+(active?'，当前为'+item.label:'')+'，打开分类')
+   }
+   $('tenLaws').setAttribute('aria-pressed',dao.order.includes(key));
+   if(dao.order.includes(key))$('tenLaws').dataset.realm=key
+  }
+
+  const groups=[
+   {key:'all',name:'全部',question:'五个层级',description:'按世界从成立到演化的层次归类。编号保留每个实验的创建顺序。'},
+   ...layers,
+   {key:'scope',name:'观测台',question:'研究对象',description:'星系、电子与质子是观察规则的三个入口，单独列出。'}
+  ];
+  function display(group){
+   const info=groups.find(g=>g.key===group);
+   const rows=group==='scope'?instruments:layers.filter(l=>group==='all'||l.key===group).flatMap(l=>l.ids.map(id=>entries[id-1]));
+   for(const b of $('atlasFilter').children)b.setAttribute('aria-pressed',b.dataset.layer===group);
+   $('atlasIntro').textContent=info.question+' · '+rows.length+' 项';
+   $('atlasWhy').textContent=info.description;
+   $('atlasRows').innerHTML=rows.map(e=>`<tr data-layer="${e.group}" ${e.key===current?'aria-current="page"':''}>
+    <th scope="row"><span>${e.id?number(e.id):'—'}</span>${e.title}</th>
+    <td>${e.question}${e.summary?'<small>'+e.summary+'</small>':''}</td>
+    <td>${e.layer}</td>
+    <td><button data-go="${e.key}" aria-label="进入${e.label}">${e.label}${icon('right')}</button></td>
+   </tr>`).join('');
+   $('body').scrollTop=0
+  }
+  function show(group='all'){
+   open('世界总表','catalog',`<div id="atlasFilter" role="group" aria-label="按层级筛选">${groups.map(g=>'<button data-layer="'+g.key+'">'+g.name+'</button>').join('')}</div>
+    <div id="atlasSummary"><b id="atlasIntro"></b><p class="dimIntro" id="atlasWhy"></p></div>
+    <table id="dimTable" aria-label="世界分层与实验入口">
+      <thead><tr><th>编号与主题</th><th>核心问题</th><th>层级</th><th>实验入口</th></tr></thead>
+      <tbody id="atlasRows"></tbody>
+    </table><p class="dimFoot">「大道十问」串起十个基础问题，可以在不同层级之间来回探索。</p>`,845);
+   display(group);
+   $('atlasFilter').onclick=e=>{const b=e.target.closest('button');if(b)display(b.dataset.layer)};
+   $('dimTable').onclick=e=>{const b=e.target.closest('button[data-go]');if(b)route(b.dataset.go)}
+  }
+  bar.onclick=e=>{
+   const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.realm)route(b.dataset.realm);else show(b.dataset.group||'all')
+  };
+  return {show,mark,route}
+ }
+})();
+
+;
+(function(){
+ 'use strict';
+ const {limit,order,models}=Dao,{byKey,number}=WorldAtlas;
+ const $=id=>document.getElementById(id);
+ const art={
+  void:'<circle cx="12" cy="12" r="8.5"/><path d="M2 12h4m12 0h4"/>',
+  infinity:'<path d="M12 12C9 5 2 5 2 12s7 7 10 0 10-7 10 0-7 7-10 0Z"/>',
+  symmetry:'<path d="M12 2v20M9 5 2 12l7 7ZM15 5l7 7-7 7Z"/>',
+  conservation:'<path d="M3 6h18M12 3v18m-4 0h8M5 6l-4 9q4 4 8 0ZM19 6l-4 9q4 4 8 0Z"/>',
+  recursion:'<path d="M3 3h18v18H3zM7 7h10v10H7zM11 11h2v2h-2z"/>',
+  nonlocality:'<circle cx="6" cy="12" r="4"/><circle cx="18" cy="12" r="4"/><path d="M6 12h12M5 5Q12 0 19 5M5 19q7 5 14 0"/>',
+  chance:'<path d="M3 12h4c6 0 5-7 10-7h4m-5 7h5M7 12c6 0 5 7 10 7h4M18 2l3 3-3 3M18 16l3 3-3 3"/>',
+  irreversibility:'<path d="M5 3h14M5 21h14M6 3c0 7 5 7 5 9s-5 2-5 9M18 3c0 7-5 7-5 9s5 2 5 9M9 6h6M10 18h4"/>',
+  selfReference:'<path d="M20 11a8 8 0 1 0-2 6l-5-5m1 5-1-5 5 1"/>',
+  transcendence:'<path d="M3 21 4 6l14 14ZM10 3h11v11M21 3 10 14"/>'
+ };
+ const experiments={
+  void:['停止生成',8,0,8],
+  infinity:['把保留率调至 81%',15,81,5],
+  symmetry:['从偏移 1‰ 开始',12,1,32],
+  conservation:['扩大观测半径',9,4,92],
+  recursion:['只允许分三层',3,4,3],
+  nonlocality:['将距离缩至 4 格',6,4,2],
+  chance:['抽样 1024 束',14,1024,37],
+  irreversibility:['完整保留刻度',16,7,0],
+  selfReference:['增加第二个取反开关',12,6,2],
+  transcendence:['只增加方向',6,6,1]
+ };
+ function renderer(canvas){
+  const {fit,sky,glow,ink,random}=ConflictView.stars;
+  let stamp,bg;
+  return (model,result,phase)=>{
+   const dim=fit(canvas);if(!dim)return;
+   const {c,w,h,d}=dim,key=[w,h,d].join('/');
+   if(stamp!==key){stamp=key;bg=sky(w,h,d)}
+   c.drawImage(bg,0,0,w,h);
+   const compact=w<665;
+   const upper=compact?42:56,lower=compact?69:75;
+   const y=(h+upper-lower)/2;
+   const scale=Math.max(.1,Math.min(w*.235,(h-upper-lower)*.48)/100);
+   const divider=c.createLinearGradient(0,0,0,h);
+   divider.addColorStop(0,'#95b5eb00');divider.addColorStop(.5,'#95b5eb44');divider.addColorStop(1,'#95b5eb00');
+   c.fillStyle=divider;c.fillRect(w/2-.5,0,1,h);
+   for(let b=0;b<2;b++){
+    const tone=b?'#ffb979':'#68d9ff',pale=b?'#fff3d9':'#ddfbff';
+    c.save();
+    c.beginPath();c.rect(b*w/2+1,0,w/2-2,h);c.clip();
+    c.translate(w*(b ? .75 : .25),y);c.scale(scale,scale);
+    glow(c,0,0,154,tone+'12');
+    const line=(points,color,width=1)=>{
+     c.beginPath();for(const p of points)c.lineTo(p[0],p[1]);c.lineWidth=width;c.strokeStyle=color;c.stroke()
+    };
+    model.draw({c,tone,pale,rnd:random(305),line,ink:(...args)=>ink(c,...args),glow:(...args)=>glow(c,...args)},result.states[b],b,phase);
+    c.restore()
+   }
+  }
+ }
+ globalThis.installDao=function(options,atlas){
+  const {icon,open,close,downloadCSV,names,palette,badge}=options;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas=$('daoField'),draw=renderer(canvas),cache=new Map();
+  let key,model,view,running=false,frame,previous,painted;
+  const result=()=>view.output;
+  const describe=r=>'甲 '+r.readings[0]+'，乙 '+r.readings[1];
+  const params=values=>model.controls.map((c,i)=>c.label+' '+values[i]+c.unit).join(' · ');
+  $('daoLaws').innerHTML=order.map(k=>`<button data-realm="${k}"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true">${art[k]}</svg>${models[k].title}</button>`).join('');
+  $('daoLaws').onclick=e=>{
+   const b=e.target.closest('button');if(b)atlas.route(b.dataset.realm)
+  };
+  function playLabel(){
+   $('daoPlay').setAttribute('aria-label',running?'暂停推演':view?.t===limit?'从头播放':'播放推演');
+   $('daoPlay').innerHTML=icon(running?'pause':'play')
+  }
+  function stop(){
+   running=false;cancelAnimationFrame(frame);playLabel()
+  }
+  function redraw(){
+   if(key)draw(model,result(),view.t)
+  }
+  function render(){
+   const {t,values,backup}=view;
+   const r=view.output=model.run(t,values);
+   $('daoReadA').textContent=r.readings[0];$('daoReadB').textContent=r.readings[1];
+   $('daoFinding').textContent=r.finding;$('daoDetail').textContent=r.detail;
+   canvas.setAttribute('aria-label','第 '+t+' 拍，'+model.metric+'，'+describe(r)+'。'+r.detail);
+   $('daoBeat').textContent='第 '+t+' 拍';$('daoSlider').value=t;
+   $('daoBack').disabled=!t;$('daoNext').disabled=t===limit;
+   $('daoEnd').innerHTML=t===limit?icon('prev')+'回起点':'看终局'+icon('right');
+   for(const [i,control] of model.controls.entries()){
+    $('daoParam'+i).value=values[i];$('daoValue'+i).textContent=values[i]+control.unit
+   }
+   $('daoTrial').textContent=backup?'还原试验前的设置':experiments[key][0];
+   $('daoTrial').setAttribute('aria-pressed',!!backup);
+   playLabel();redraw()
+  }
+  function tick(now){
+   if(!key||!running)return;
+   if(document.hidden||$('dialog').open){stop();redraw();return}
+   const ms=reduced.matches?1100:850,dt=now-previous;
+   if(dt>=ms){
+    previous=now;view.t++;if(view.t===limit)stop();render()
+   }else if(!reduced.matches&&now-painted>=40){
+    painted=now;draw(model,result(),view.t+dt/ms)
+   }
+   if(running)frame=requestAnimationFrame(tick)
+  }
+  function start(){
+   stop();if(view.t===limit)view.t=0;
+   running=true;previous=painted=performance.now();render();frame=requestAnimationFrame(tick)
+  }
+  function seek(n){stop();view.t=Math.max(0,Math.min(n,limit));render()}
+  function fresh(){return {t:model.start,values:model.controls.map(c=>c.value),backup:null}}
+  function zoom(){
+   const full=document.body.classList.toggle('daoFull');
+   $('daoZoom').setAttribute('aria-label',full?'退出放大':'放大对照实验');
+   $('daoZoom').innerHTML=icon(full?'shrink':'expand')
+  }
+  $('daoZoom').onclick=zoom;
+  $('daoPlay').onclick=()=>{if(running){stop();redraw()}else start()};
+  $('daoRestart').onclick=()=>{view.t=0;start()};
+  $('daoBack').onclick=()=>seek(view.t-1);
+  $('daoNext').onclick=()=>seek(view.t+1);
+  $('daoEnd').onclick=()=>seek(view.t===limit?0:limit);
+  $('daoSlider').oninput=e=>seek(+e.target.value);
+  $('daoReset').onclick=()=>{stop();view=fresh();cache.set(key,view);render()};
+  $('daoTrial').onclick=()=>{
+   stop();
+   if(view.backup){
+    Object.assign(view,view.backup);view.backup=null
+   }else{
+    const [,t,...values]=experiments[key];
+    view.backup={t:view.t,values:view.values};view.values=values;view.t=t
+   }
+   render();
+   if($('daoStage').getBoundingClientRect().bottom<120)$('daoStage').scrollIntoView({block:'start'})
+  };
+  $('daoParams').oninput=e=>{
+   const i=e.target.dataset.index;if(i===undefined)return;
+   stop();view.values[i]=+e.target.value;render()
+  };
+  document.addEventListener('keydown',e=>{
+   if(!key||$('dialog').open||e.metaKey||e.ctrlKey||e.altKey)return;
+   if(e.key==='Escape'&&document.body.classList.contains('daoFull'))zoom();
+   if(e.target.closest('input,select,button'))return;
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(view.t+(e.key==='ArrowRight'?1:-1))}
+   if(e.code==='Space'){e.preventDefault();$('daoPlay').click()}
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();redraw()}});
+  new ResizeObserver(redraw).observe(canvas);
+  function series(){return Array.from({length:limit+1},(_,i)=>model.run(i,view.values))}
+  function pause(){stop();redraw()}
+  function help(){
+   pause();
+   open('大道十问 · '+model.title,'guide',`<div class="noticebox">${model.question}</div>
+    <h3>甲 · ${model.worlds[0]}　乙 · ${model.worlds[1]}</h3><p>${model.method}</p>
+    <h3>亲手试一次</h3><p>${model.guide}</p>
+    <p>点「${experiments[key][0]}」会载入一组对照条件，再按同一按钮就能还原。拖动拍号或用左右方向键观察变化，按空格播放。逐拍记录可以回到任一拍。</p>
+    <p>从上方切换十个实验。离开时暂停，回来后保留进度。打开关联实验后，点「大道十问」即可回到刚才的问题。世界总表将所有实验归入五层，编号只表示创建顺序。</p>
+    <p class="fine">这些实验是在给定公理下进行的有限推演。画面与读数用于比较假设，不能证明真实宇宙遵循这些规则。</p>`,575)
+  }
+  $('daoMethod').onclick=()=>{
+   pause();
+   open(model.title+' · 推演规则','laws',`<h3>${model.question}</h3><p>${model.method}</p>
+    <div class="dMath">${params(view.values)}<br>第 ${view.t} 拍 · ${model.metric}　${describe(result())}</div>
+    <p class="fine">只比较给定规则下的结果。画面是模型示意，拍号是推演步数。</p>`,545)
+  };
+  $('daoRecord').onclick=()=>{
+   pause();
+   const rows=series().map((r,t)=>`<tr class="${view.t===t?'on':''}"><th><button data-beat="${t}" aria-label="跳到第 ${t} 拍">${t}</button></th><td>${r.readings[0]}</td><td>${r.readings[1]}</td><td>${r.finding}</td></tr>`).join('');
+   open(model.title+' · 逐拍记录','chart',`<p>${params(view.values)}。点拍号回看当时的对照。</p><div class="trRecords" id="daoRows"><table><thead><tr><th>拍</th><th>甲 · ${model.metric}</th><th>乙 · ${model.metric}</th><th>观察</th></tr></thead><tbody>${rows}</tbody></table></div>`,680);
+   $('daoRows').onclick=e=>{const b=e.target.closest('button');if(b){close();seek(+b.dataset.beat)}}
+  };
+  $('daoTeam').onclick=()=>{
+   pause();
+   const rows=series(),first=rows.findIndex(r=>r.readings[0]!==r.readings[1]),now=view.t;
+   const altered=model.controls.map((c,i)=>{
+    const values=view.values.slice();
+    values[i]=values[i]===c.min?c.max:c.min;
+    return '只把'+c.label+'调至 '+values[i]+c.unit+'，同一拍的读数为'+describe(model.run(now,values))+'。'
+   });
+   const comments=[
+    ['两种规则','以'+model.metric+'为指标。第 0 拍，'+describe(rows[0])+'。第 '+now+' 拍，'+describe(rows[now])+'。'],
+    ['寻找分歧',first<0?'两侧的读数在这 17 个时刻始终相同。换一组条件，再检验这个结论。':'第 '+first+' 拍是两侧显示的读数首次不同的时刻。'+rows[first].detail],
+    ['改变初始条件',altered[0]],
+    ['单独调整参数',altered[1]],
+    ['推演边界','第 16 拍，'+describe(rows[limit])+'。这项比较仅覆盖当前的两组规则与选定参数。']
+   ];
+   open('五位研究者 · '+model.title,'group',comments.map(([k,v],i)=>`<div class="iReview" style="--tone:${palette[i]}">${badge(i)}<div><b>${names[i]} · ${k}</b><p>${v}</p></div></div>`).join(''),560)
+  };
+  function save(){
+   pause();
+   const rows=[['编号','层级','实验','拍',...model.controls.map(c=>c.label+c.unit),'甲规则','乙规则','指标','甲读数','乙读数','观察','说明']];
+   series().forEach((r,t)=>rows.push([byKey.get(key).id,byKey.get(key).layer,model.title,t,...view.values,...model.worlds,model.metric,...r.readings,r.finding,r.detail]));
+   downloadCSV('Genesis-'+key+'.csv',rows)
+  }
+  function activate(next){
+   if(!next&&!key)return;
+   stop();if(document.body.classList.contains('daoFull'))zoom();
+   key=next;$('daoLab').hidden=!key;
+   if(!key)return;
+   model=models[key];
+   if(!cache.has(key))cache.set(key,fresh());
+   view=cache.get(key);
+   const item=byKey.get(key),related=byKey.get(model.link);
+   for(const b of $('daoLaws').children)b.setAttribute('aria-pressed',b.dataset.realm===key);
+   $('daoIndex').textContent=number(item.id)+'　'+item.layer+'  /  '+item.title;
+   $('daoTitle').textContent=model.question;
+   $('daoSideA').textContent='甲 · '+model.worlds[0];
+   $('daoSideB').textContent='乙 · '+model.worlds[1];
+   for(const span of $('daoSides').querySelectorAll('.daoMetric'))span.textContent=model.metric;
+   $('daoParams').innerHTML=model.controls.map((p,i)=>`<label for="daoParam${i}"><span>${p.label}</span><output for="daoParam${i}" id="daoValue${i}"></output><input id="daoParam${i}" data-index="${i}" type="range" min="${p.min}" max="${p.max}" value="${view.values[i]}"></label>`).join('');
+   $('daoGuide').textContent=model.guide;
+   $('daoLayer').textContent='关联实验 · '+related.layer;
+   $('daoRelated').innerHTML=number(related.id)+' '+related.title+icon('right');
+   $('daoBridge').textContent=model.bridge;
+   $('daoRelated').onclick=()=>{atlas.route(model.link);window.scrollTo(0,0)};
+   render()
+  }
+  return {activate,help,save}
+ }
+})();
 
 ;
 (function(){

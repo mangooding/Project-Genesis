@@ -1,53 +1,64 @@
-/* Size the shared navigation by the space left by each lab's controls. */
+/* One row for the five layers, the curated path and the instruments. */
 .brand{flex:none;white-space:nowrap}
-@media(min-width:721px){
- #realms{container:realms / inline-size;flex:1;min-width:0;gap:2px}
- #realms button,body[data-realm=gravity] #realms button{flex:1 0 auto;padding:0;gap:4px;font-size:12px}
- #realms button .ico,body[data-realm=gravity] #realms button .ico{display:none;width:16px}
+#realms,body[data-realm=gravity] #realms{display:flex;gap:3px;min-width:0;flex:1;max-width:940px;margin:0 clamp(12px,2.2vw,44px)}
+#realms button,body[data-realm=gravity] #realms button{flex:1 0 auto;font-size:14px;padding:0 6px;gap:6px}
+#realms button .ico,body[data-realm=gravity] #realms button .ico{width:16px;height:16px;display:block}
+#realms button.here{color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+#realms [data-group]::after{content:"";width:4px;height:4px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-1px) rotate(45deg);opacity:.7;margin-left:1px}
+#realms #dimensions span{max-width:none}
+#realms #dimensions{line-height:1.1}
+#atlasFilter{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#atlasFilter button{padding:6px 14px;font-size:13px;color:#a9bad4;background:#101725;border-radius:7px;border:1px solid #303a4f}
+#atlasFilter button[aria-pressed=true]{background:#483726;color:#ffda98;border-color:#b68b4d80}
+#atlasSummary{margin-top:15px}
+#atlasIntro{color:#edf3ff;font-size:15px}
+#atlasWhy{margin-top:4px}
+#dimTable button .ico{width:13px;height:13px}
+#dimTable button{gap:4px}
+#dimTable td{font-family:inherit}
+#dimTable [aria-current] button{color:var(--gold);border-color:#a48653;background:#332718}
+#dimTable [data-layer=dao] td:nth-child(3){color:#ffcf8a}
+#dimTable [data-layer=law] td:nth-child(3){color:#93dfff}
+#dimTable [data-layer=structure] td:nth-child(3){color:#bcb0ff}
+#dimTable [data-layer=phenomenon] td:nth-child(3){color:#ffa89a}
+@media(max-width:1560px){
+ body[data-realm=gravity] #realms button{font-size:13px;padding:0 3px;gap:4px}
+ body[data-realm=gravity] #realms button .ico{display:none}
 }
-@media(min-width:941px){
- body:not([data-realm=gravity]) #realms{margin:0 clamp(10px,1.35vw,32px)}
+@media(max-width:1300px){
+ #realms button{font-size:13px;padding:0 4px;gap:5px}
+}
+@media(max-width:1380px){
+ body[data-realm=gravity] #realms{margin:0;max-width:none}
 }
 @media(min-width:941px) and (max-width:1140px){
  body:not([data-realm=gravity]){--bar:112px}
  body:not([data-realm=gravity]) .mainbar{position:relative;padding-bottom:49px}
- body:not([data-realm=gravity]) #realms{position:absolute;inset:auto var(--mx) 9px;margin:0}
+ body:not([data-realm=gravity]) #realms{position:absolute;inset:auto var(--mx) 9px;margin:0;max-width:none}
 }
-@media(min-width:1381px){
- body[data-realm=gravity] #realms{margin:0 12px 0 18px}
+@media(max-width:940px){
+ #realms{margin:0;max-width:none}
+ #realms button{height:29px}
 }
-@container realms (max-width:965px){
- #realms .realmLong{display:none}
+@media(max-width:680px){
+ #realms button .ico,body[data-realm=gravity] #realms button .ico,#realms [data-group]::after{display:none}
+ #realms button,body[data-realm=gravity] #realms button{font-size:12px;padding:0 3px}
+ #dimTable button .ico{display:none}
+ #atlasFilter{gap:4px}
+ #atlasFilter button{font-size:12px;padding:5px 8px}
 }
-@container realms (max-width:790px){
- #realms button,body[data-realm=gravity] #realms button{font-size:11px}
-}
-@container realms (max-width:665px){
- #realms button,body[data-realm=gravity] #realms button{font-size:10px;letter-spacing:0}
-}
-@container realms (min-width:1000px){
- #realms button,body[data-realm=gravity] #realms button{font-size:13px}
-}
-@container realms (min-width:1600px){
- #realms button .ico,body[data-realm=gravity] #realms button .ico{display:block}
-}
-@container realms (min-width:1720px){
- #realms button,body[data-realm=gravity] #realms button{font-size:14px;gap:6px}
-}
-@media(max-width:720px){
- :root{--bar:144px}
- .mainbar{padding-bottom:81px}
- #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
- #realms button,body[data-realm=gravity] #realms button{font-size:clamp(10px,2.2vw,12px);padding:0}
- #realms #dimensions{grid-row:auto;height:29px;white-space:normal;padding:0;line-height:1.1}
- #realms #dimensions span{max-width:2.1em}
-}
-@media(max-width:610px){
- #realms .realmLong{display:none}
+@media(min-width:481px) and (max-width:720px){
+ :root,body[data-realm=gravity]{--bar:112px}
+ .mainbar,body[data-realm=gravity] .mainbar{padding-bottom:49px}
 }
 @media(max-width:480px){
- :root{--bar:175px}
- .mainbar{padding-bottom:112px}
- #realms,body[data-realm=gravity] #realms{grid-template-columns:repeat(8,minmax(0,1fr))}
- #realms button,body[data-realm=gravity] #realms button{font-size:clamp(11px,3vw,12px)}
+ :root,body[data-realm=gravity]{--bar:144px}
+ .mainbar,body[data-realm=gravity] .mainbar{padding-bottom:81px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+ #realms button,body[data-realm=gravity] #realms button{height:29px;font-size:12px}
+ #atlasFilter button{padding:4px 6px}
+ #dimTable button{white-space:normal;line-height:1.4}
+ #dimTable tbody th{white-space:normal;min-width:4.5em}
+ #dimTable td:nth-child(2){line-height:1.55}
+ #dimTable thead th{font-size:11px}
 }

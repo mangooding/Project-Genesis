@@ -25,6 +25,7 @@ const symbiosis=installSymbiosis(options,evolution);
 const conflict=installConflict(options,symbiosis);
 const trust=installTrust(options,conflict);
 const deception=installDeception(options,trust);
+const atlas=installAtlas(options),dao=installDao(options,atlas);
 const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity,boundary,emergence,life,evolution,symbiosis,conflict,trust,deception};
 $('rInspect').onclick=()=>{awareness.importNetwork();location.hash='awareness'};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
@@ -295,6 +296,7 @@ function table(){
  $('body').querySelectorAll('[data-event]').forEach(row=>row.onclick=()=>{close();selectEvent(+row.dataset.event)})
 }
 $('microSave').onclick=()=>{
+ if(Dao.order.includes(current))return dao.save();
  if(labs[current])return labs[current].save();
  if(isWave()){
   const rows=[['组别','序号','横坐标_mm','屏幕纵向示意_比例','箱序号','箱概率','能量_eV','缝间距_nm','缝宽_nm','相位差_rad','狭缝','路径可辨度','种子']];
@@ -309,6 +311,7 @@ $('microSave').onclick=()=>{
  }
 };
 $('microHelp').onclick=()=>{
+ if(Dao.order.includes(current))return dao.help();
  if(labs[current])return labs[current].help();
  const wave=isWave();
  open(wave?'单电子双缝实验':'电子探测质子','guide',wave?`
@@ -354,36 +357,23 @@ function switchLab(name){
  $('microLab').hidden=!micro;$('microActions').hidden=gravity;
  $('microSave').disabled=false;
  for(const [key,lab] of Object.entries(labs))lab.activate(name===key);
+ dao.activate(Dao.order.includes(name)?name:null);
  $('gravityLab').hidden=!gravity;$('mode').hidden=!gravity;document.querySelector('.barRight').hidden=!gravity;
- for(const b of $('realms').querySelectorAll('button[data-realm]')){
-  b.setAttribute('aria-pressed',b.dataset.realm===name);
-  if(b.dataset.realm===name)document.title='造物主计划 · '+(gravity?'引力实验室':b.textContent.trim())
- }
+ atlas.mark(name);
  hover=null;
  if(micro){
   view=w?new WaveView($('apparatus')):new ProtonView($('apparatus'));
   if(w)experiment();else protonUI()
  }
 }
-$('realms').onclick=e=>{
- const b=e.target.closest('button[data-realm]');if(b&&current!==b.dataset.realm)location.hash=b.dataset.realm;
-};
-function showDimensions(){
- open('底层维度总表','catalog',$('dimensionIndex').innerHTML,780);
- $('dimTable').onclick=e=>{
-  const b=e.target.closest('button[data-go]');if(!b)return;
-  close();location.hash=b.dataset.go
- }
-}
-$('dimensions').onclick=showDimensions;
 dialog.addEventListener('close',()=>{
  if(location.hash==='#dimensions')history.replaceState(null,'','#'+current)
 });
 function fromHash(){
  const x=location.hash.slice(1);
- if(x==='dimensions'){if(!current)switchLab('relation');showDimensions();return}
+ if(x==='dimensions'){if(!current)switchLab('void');atlas.show();return}
  if(dialog.open&&$('dimTable'))close();
- switchLab([...$('realms').children].some(b=>b.dataset.realm===x)?x:'electron')
+ switchLab(WorldAtlas.byKey.has(x)?x:'void')
 }
 window.addEventListener('hashchange',fromHash);
 document.addEventListener('keydown',e=>{

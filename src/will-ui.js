@@ -194,5 +194,9 @@ globalThis.installWill=function(options,laws){
   if(!rounds.length)preset(0);else draw()
  }
  new ResizeObserver(draw).observe($('willScene'));
- return {activate,help,save,snapshot,change,namesOf}
+ function intent(){
+  if(!rounds.length)preset(0);
+  return {goal:current().results[0].state.goal,round:rounds.length}
+ }
+ return {activate,help,save,snapshot,change,namesOf,intent}
 };

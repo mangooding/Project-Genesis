@@ -1847,6 +1847,100 @@ body[data-realm=existence]{--accent:#80edcf;--shade:#173731}
  #existReason{font-size:12px}
 }
 
+body[data-realm=identity]{--accent:#97dffc;--shade:#1a3548}
+#identityLab h2 .ico{color:var(--accent)}
+#idScope{isolation:isolate;padding:0;background:#060a15}
+#idScene{position:absolute;inset:0;width:100%;height:100%}
+.idFull{overflow:hidden}
+.idFull #idScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#idCases{font-size:13px;padding:0 10px;height:34px;gap:6px;border-radius:9px;color:#e5eefa}
+#idCases .ico{color:var(--accent);width:16px}
+#idLegend{font-size:12px;display:flex;gap:15px;margin-top:9px;color:#becadf}
+#idLegend span{display:flex;align-items:center;gap:6px}
+#idLegend span::before{content:"";width:8px;height:8px;border-radius:50%;background:#ffc078;box-shadow:0 0 8px #ffc07870}
+#idLegend span:nth-child(2)::before{background:#67dfef;box-shadow:0 0 8px #67dfef70}
+#idLegend span:last-child::before{background:none;border:1px solid #8298b9;box-shadow:none}
+#idBar{gap:8px;bottom:clamp(10px,1.6vh,22px);padding:6px 12px;width:min(76%,520px)}
+#idPlay,#idPlay:not(:disabled):hover{background:var(--accent);color:#07253a;flex:none}
+#idCount{accent-color:var(--accent);margin:0;min-width:0}
+#idProgress{font-size:13px;color:#e2edf9;white-space:nowrap;min-width:80px;text-align:center;font-variant-numeric:tabular-nums}
+#idRules,#idReport,#idCriteria{justify-content:space-between;gap:8px}
+.idRow{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#b6c9e1;font-size:13px}
+#idOrigin{border-bottom:1px solid var(--line);padding-bottom:8px}
+#idSource,#idAim,#idPaceNote,#idCriteria .heading span{font-size:12px;color:#abbdd2}
+#idLoad{color:var(--accent)}
+#idRules .segments{padding:3px;background:#090f1a;border:1px solid #263448;border-radius:9px}
+#idRules .segments button{flex:1;padding:7px 4px}
+#idRules [aria-pressed=true]{background:var(--shade);color:var(--accent);box-shadow:inset 0 0 0 1px #9ad9f52e}
+#idPaceNote{line-height:1.6}
+#idPolicies{display:grid;gap:9px}
+#idPolicies b{min-width:40px;font-weight:500}
+#idPolicies .segments{flex:1}
+#idTable{table-layout:fixed;height:100%;max-height:248px;text-align:center}
+#idTable :is(td,th){padding:2px 6px}
+#idTable label{display:flex;align-items:center;gap:9px;cursor:pointer;min-height:23px;font-size:13px;color:#c2cfe0}
+#idTable input{accent-color:var(--accent)}
+#idTable th:first-child{width:29%;text-align:left}
+#idTable td{font:13px "Segoe UI","Microsoft YaHei",sans-serif;color:#acbdd2;font-variant-numeric:tabular-nums}
+#idTable .idOn{background:#88cbff0a}
+#idTable .idOn label{color:var(--accent)}
+#idTable .idMatch{color:#8ae7ca}
+#idTable .idOn td{background:linear-gradient(90deg,#81dbff35 var(--fraction),transparent var(--fraction)) bottom left/100% 2px no-repeat}
+#idTable .idOn td.idMatch{font-weight:600;color:#a0f9df}
+#idFinding{font-size:17px;color:#addffc}
+#idReason{font-size:13px;line-height:1.65;color:#c0cee4;margin-top:6px}
+#idSwitch{color:#08253a;background:var(--accent);border-radius:8px;font-size:13px;font-weight:600;padding:8px 14px}
+#idSwitch:hover{filter:brightness(1.1)}
+#idProofTable{margin:8px 0 12px}
+#idProofTable td{font-family:inherit}
+@media(min-width:941px) and (max-height:845px){
+ #idRules,#idReport,#idCriteria{gap:5px;padding-top:12px;padding-bottom:12px}
+ #idRules .segments button{padding:5px 4px}
+ #idPolicies{gap:6px}
+ #idOrigin{padding-bottom:4px}
+ #idTable label{font-size:12px;min-height:22px}
+ #idTable td{font-size:12px}
+ #idReason{font-size:12.5px}
+}
+@media(max-width:940px){
+ #identityLab{grid-template-rows:clamp(408px,61vw,500px) 378px 273px}
+ #idScope,#idCriteria{grid-column:1/-1}
+ #idRules{grid-row:2;grid-column:1}
+ #idReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+ #idPolicies{gap:6px}
+ #idRules .segments button{padding:6px 3px}
+}
+@media(max-width:765px){
+ #identityLab{grid-template-rows:clamp(370px,89vw,472px) 369px 260px 228px}
+ #idReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #idRules,#idReport,#idCriteria{padding-left:12px;padding-right:12px;gap:5px}
+ #idCases{font-size:12px;padding:0 7px;height:30px}
+ #idLegend{font-size:11px;gap:12px}
+ #idBar{padding:5px 8px;gap:4px;width:min(94%,450px)}
+ #idBar .sq{width:27px}
+ #idProgress{font-size:12px;min-width:72px}
+ #idTable :is(td,th){font-size:12px;padding:2px 3px}
+ #idTable label{font-size:12px;gap:5px}
+}
+@media(max-width:460px){
+ #idCases .ico{display:none}
+ #idRules .segments button{font-size:12px}
+ #idPolicies b{min-width:30px}
+ #idTable th:first-child{width:31%}
+ #idSource,#idCriteria .heading span{font-size:11px}
+ #idPaceNote,#idLoad{font-size:12px}
+ #idOrigin{padding-bottom:4px}
+}
+@media(max-width:365px){
+ #idScope .sceneHeading{left:10px}
+ #idScope .sceneTools{right:10px}
+ #idScope h2{font-size:14px;gap:4px}
+ #idTable :is(td,th),#idTable label{font-size:11px}
+ #idTable label{gap:4px}
+ #idReason{font-size:12px}
+ #idSource{font-size:10px}
+}
+
 /* Size the shared navigation by the space left by each lab's controls. */
 .brand{flex:none;white-space:nowrap}
 @media(min-width:721px){
@@ -1860,16 +1954,16 @@ body[data-realm=existence]{--accent:#80edcf;--shade:#173731}
 @media(min-width:1381px){
  body[data-realm=gravity] #realms{margin:0 12px 0 18px}
 }
-@container realms (max-width:664px){
+@container realms (max-width:717px){
  #realms .realmLong{display:none}
 }
-@container realms (min-width:740px){
+@container realms (min-width:800px){
  #realms button,body[data-realm=gravity] #realms button{font-size:13px}
 }
-@container realms (min-width:1080px){
+@container realms (min-width:1150px){
  #realms button .ico,body[data-realm=gravity] #realms button .ico{display:block}
 }
-@container realms (min-width:1230px){
+@container realms (min-width:1300px){
  #realms button,body[data-realm=gravity] #realms button{font-size:14px;gap:6px}
 }
 @media(max-width:720px){
@@ -1877,10 +1971,14 @@ body[data-realm=existence]{--accent:#80edcf;--shade:#173731}
  .mainbar{padding-bottom:81px}
  #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
  #realms button,body[data-realm=gravity] #realms button{font-size:clamp(10px,3.42vw,12px);padding:0}
- #realms #dimensions{grid-row:span 2;white-space:normal;height:100%;padding:0;line-height:1.65}
+ #realms #dimensions{grid-row:auto;white-space:nowrap;height:29px;padding:0}
+ #realms #dimensions span{max-width:none}
+}
+@media(max-width:460px){
+ #realms .realmLong{display:none}
+ #realms #dimensions{white-space:normal;line-height:1.14}
  #realms #dimensions span{max-width:2.1em}
 }
-@media(max-width:460px){#realms .realmLong{display:none}}
 </style>
 </head>
 <body>
@@ -1902,6 +2000,7 @@ body[data-realm=existence]{--accent:#80edcf;--shade:#173731}
   <button data-realm="will"><i data-i="will"></i>意志</button>
   <button data-realm="meaning"><i data-i="meaning"></i>意义</button>
   <button data-realm="existence"><i data-i="existence"></i>存在</button>
+  <button data-realm="identity"><i data-i="identity"></i>同一性</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -2421,6 +2520,47 @@ body[data-realm=existence]{--accent:#80edcf;--shade:#173731}
   <div class="existRow"><button class="smallbtn" id="existProof">核对读数<i data-i="right"></i></button><button id="existSeek"></button></div>
  </section>
 </main>
+<main id="identityLab" hidden>
+ <section class="panel" id="idScope">
+  <canvas id="idScene" role="img" aria-label="两个世界的粒子、记忆与关系"></canvas>
+  <div class="sceneHeading"><h2><i data-i="identity"></i>谁还是原来的我？</h2>
+   <div id="idLegend"><span>原粒子</span><span>新粒子</span><span>空位</span></div>
+  </div>
+  <div class="sceneTools">
+   <button id="idCases"><i data-i="star"></i>思想实验</button>
+   <button id="idZoom" class="sq" aria-label="放大两个世界"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="idBar">
+   <button id="idPlay" class="play" aria-label="重放替换过程"><i data-i="play"></i></button>
+   <button id="idPrev" class="sq" aria-label="少替换一颗"><i data-i="prev"></i></button>
+   <input id="idCount" type="range" min="0" max="12" value="12" aria-label="替换粒子数">
+   <button id="idNext" class="sq" aria-label="多替换一颗"><i data-i="step"></i></button>
+   <output for="idCount" id="idProgress"></output>
+  </div>
+ </section>
+ <section class="panel" id="idRules">
+  <div class="heading"><h2><i data-i="tune"></i>替换规则</h2><button id="idReset" class="smallbtn">恢复初始</button></div>
+  <div class="idRow" id="idOrigin"><span id="idSource"></span><button id="idLoad" class="smallbtn">读入 09 和 11</button></div>
+  <div id="idPace" class="segments" role="group" aria-label="替换方式">
+   <button data-pace="step">逐颗替换</button><button data-pace="batch">同时替换</button>
+  </div>
+  <p id="idPaceNote"></p>
+  <div id="idPolicies"></div>
+  <div class="idRow"><span id="idAim"></span><button id="idInventory" class="smallbtn">核对来源<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="idCriteria">
+  <div class="heading"><h2><i data-i="catalog"></i>身份判据</h2><span>勾选的条件须全部满足</span></div>
+  <table id="idTable" aria-label="甲乙分别保留了哪些原有特征">
+   <thead><tr><th>要求完整保留</th><th>甲 · 延续</th><th>乙 · 重建</th></tr></thead>
+   <tbody></tbody>
+  </table>
+ </section>
+ <section class="panel" id="idReport">
+  <div class="heading"><h2><i data-i="identity"></i>谁继承了身份？</h2><button id="idTeam" class="smallbtn">研究团队<i data-i="right"></i></button></div>
+  <div aria-live="polite"><strong id="idFinding"></strong><p id="idReason"></p></div>
+  <div class="idRow"><button class="smallbtn" id="idProof">查看判定<i data-i="right"></i></button><button id="idSwitch"></button></div>
+ </section>
+</main>
 <template id="dimensionIndex">
  <p class="dimIntro">按世界运行所需的规则编号。星系、电子和质子是研究对象，四维投影是观察空间的一种方法。</p>
  <table id="dimTable" aria-label="底层维度与实现进度">
@@ -2437,6 +2577,7 @@ body[data-realm=existence]{--accent:#80edcf;--shade:#173731}
    <tr><th scope="row"><span>09</span>意志</th><td>世界如何决定要追求什么？<small>两个世界根据经历选择目标，再用选择改变下一轮法则。</small></td><td>已有模型</td><td><button data-go="will">意志</button></td></tr>
    <tr><th scope="row"><span>10</span>意义</th><td>一次选择，究竟对谁值得？<small>对照采纳与跳过的两条未来，衡量双方得失，再作决定。</small></td><td>已有模型</td><td><button data-go="meaning">意义</button></td></tr>
    <tr><th scope="row"><span>11</span>存在</th><td>无人记得，还算存在过吗？<small>对比始终在、中途消失和从未存在的三段历史，寻找仍在传播的证据。</small></td><td>已有模型</td><td><button data-go="existence">存在</button></td></tr>
+   <tr><th scope="row"><span>12</span>同一性</th><td>一切都换过，还是原来的自己吗？<small>逐颗替换甲，用原粒子重建乙，比较材料、记忆、关系、意志与连续性。</small></td><td>已有模型</td><td><button data-go="identity">同一性</button></td></tr>
   </tbody>
  </table>
  <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>
@@ -3866,7 +4007,8 @@ const laws=installLaws(options,{relation,awareness});
 const will=installWill(options,laws);
 const meaning=installMeaning(options,{laws,will});
 const existence=installExistence(options,{laws,meaning});
-const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence};
+const identity=installIdentity(options,{existence,will});
+const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity};
 $('rInspect').onclick=()=>{awareness.importNetwork();location.hash='awareness'};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
@@ -8873,7 +9015,11 @@ globalThis.installWill=function(options,laws){
   if(!rounds.length)preset(0);else draw()
  }
  new ResizeObserver(draw).observe($('willScene'));
- return {activate,help,save,snapshot,change,namesOf}
+ function intent(){
+  if(!rounds.length)preset(0);
+  return {goal:current().results[0].state.goal,round:rounds.length}
+ }
+ return {activate,help,save,snapshot,change,namesOf,intent}
 };
 
 ;
@@ -9669,6 +9815,447 @@ globalThis.installExistence=function(options,labs){
   if(!sim)begin(0);else draw()
  }
  new ResizeObserver(()=>draw()).observe($('existScene'));
+ // Give 12 only the memories still available in the history with removal.
+ function snapshot(){
+  if(!sim)begin(0);
+  const {observer,node,cut,edges}=input;
+  const records=[];
+  for(let k=from;k<=t;k++)records.push([k,sim.gone[k][observer]]);
+  const live=edges.filter(([a,b])=>t<cut||(a!==node&&b!==node));
+  return {records,edges:live.map(e=>e.slice()),observer,t}
+ }
+ return {activate,help,save,snapshot}
+};
+
+;
+(() => {
+  'use strict';
+  const count=12,ids=Array.from({length:count},(_,i)=>i);
+  const aspects=['memory','ties','will'],criteriaKeys=['particles',...aspects,'continuous'];
+  const goals=['light','self','quiet'],modes=['stay','move','copy','erase'];
+  const stepValid=k=>Number.isInteger(k)&&k>=0&&k<=count;
+
+  function validate(source){
+    if(!Array.isArray(source?.records)||!Array.isArray(source.edges)||!goals.includes(source.goal)){
+      throw new RangeError('Expected records, edges and a known goal');
+    }
+    const beats=new Set(),pairs=new Set();
+    for(const item of source.records){
+      if(!Array.isArray(item)||item.length!==2||!stepValid(item[0])||beats.has(item[0])||!Number.isFinite(item[1])){
+        throw new RangeError('Expected unique beats 0 through 12 with finite readings');
+      }
+      beats.add(item[0]);
+    }
+    for(const edge of source.edges){
+      if(!Array.isArray(edge)||edge.length!==3)throw new RangeError('Expected [node,node,sign]');
+      const [a,b,sign]=edge;
+      if(!ids.includes(a)||!ids.includes(b)||a===b||![-1,1].includes(sign)){
+        throw new RangeError('Expected distinct nodes 0 through 11 and sign ±1');
+      }
+      const pair=Math.min(a,b)*count+Math.max(a,b);
+      if(pairs.has(pair))throw new RangeError('Duplicate undirected edge');
+      pairs.add(pair);
+    }
+  }
+
+  function simulate({source,k=count,instant=false,policies={}}={}){
+    validate(source);
+    if(!stepValid(k)||typeof instant!=='boolean')throw new RangeError('Invalid replacement schedule');
+    if(!policies||typeof policies!=='object'||Array.isArray(policies)||
+       Object.entries(policies).some(([key,mode])=>!aspects.includes(key)||!modes.includes(mode))){
+      throw new RangeError('Invalid transfer policy');
+    }
+    // Only original particles are listed. Fresh replacements keep A's slots occupied.
+    const a={particles:ids.slice(k),memory:[],ties:[],will:null,continuous:!instant||k<count};
+    const b={particles:ids.slice(0,k),memory:[],ties:[],will:null,continuous:false};
+    function distribute(key,due,item){
+      const mode=k<due?'stay':(policies[key]??'stay');
+      function give(world){
+        if(key==='will')world.will=item;
+        else world[key].push(item.slice());
+      }
+      if(mode==='stay'||mode==='copy')give(a);
+      if(mode==='move'||mode==='copy')give(b);
+    }
+    // A remembered zero is still a record. A link waits for both endpoints.
+    source.records.forEach((record,i)=>distribute('memory',Math.ceil((i+1)*count/source.records.length),record));
+    for(const edge of source.edges)distribute('ties',1+Math.max(edge[0],edge[1]),edge);
+    distribute('will',count,source.goal);
+    return {a,b};
+  }
+
+  function judge(sim,source,criteria){
+    validate(source);
+    if(!Array.isArray(criteria)||!criteria.length||new Set(criteria).size!==criteria.length||
+       criteria.some(key=>!criteriaKeys.includes(key)))throw new RangeError('Expected distinct identity criteria');
+    const missing=criteria.filter(key=>key==='memory'&&!source.records.length||key==='ties'&&!source.edges.length);
+    function qualifies(world){
+      if(!Array.isArray(world?.particles)||!Array.isArray(world.memory)||!Array.isArray(world.ties)||
+         typeof world.continuous!=='boolean'||world.will!==null&&!goals.includes(world.will)){
+        throw new RangeError('Expected an identity simulation');
+      }
+      if(missing.length)return false;
+      return criteria.every(key=>{
+        if(key==='particles')return world.particles.length===count&&ids.every(i=>world.particles.includes(i));
+        if(key==='will')return world.will===source.goal;
+        if(key==='continuous')return world.continuous;
+        const original=key==='memory'?source.records:source.edges;
+        // Transfers preserve the input order and the values of every retained item.
+        return world[key].length===original.length&&original.every((row,i)=>row.every((x,j)=>world[key][i][j]===x));
+      });
+    }
+    return {a:qualifies(sim?.a),b:qualifies(sim?.b),missing};
+  }
+
+  globalThis.IdentityModel={simulate,judge};
+})();
+
+;
+(function(){
+ 'use strict';
+ const tau=Math.PI*2,old='#ffc078',fresh='#67dfef',memory='#c8abff';
+ function dot(c,x,y,r,color){
+  c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=color;c.fill()
+ }
+ function arc(c,x,y,r,color,width=1,a=0,b=tau){
+  c.beginPath();c.arc(x,y,r,a,b);c.lineWidth=width;c.strokeStyle=color;c.stroke()
+ }
+ function halo(c,x,y,r,color){
+  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');
+  c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)
+ }
+ function star(c,x,y,r,color){
+  const g=c.createRadialGradient(x-r*.32,y-r*.38,0,x,y,r);
+  g.addColorStop(0,'#ffffff');g.addColorStop(.48,color);g.addColorStop(.85,color+'a8');g.addColorStop(1,'#162437');
+  halo(c,x,y,3.1*r,color+'80');dot(c,x,y,r,g);arc(c,x,y,r,color+'bb',.95)
+ }
+ function background(w,h,d,cx,cy,r){
+  const sky=document.createElement('canvas');sky.width=Math.round(w*d);sky.height=Math.round(h*d);
+  const c=sky.getContext('2d');c.scale(d,d);c.fillStyle='#060a15';c.fillRect(0,0,w,h);
+  halo(c,w*.5,cy,w*.56,'#2a285458');
+  let n=1392;const rand=()=>{n=n*16807%2147483647;return n/2147483647};
+  for(let i=0;i<Math.min(2300,w*h/314);i++){
+   c.globalAlpha=.11+rand()*.64;
+   dot(c,rand()*w,rand()*h,.22+1.12*rand()**6,'#ddeaff')
+  }
+  for(const x of cx){
+   c.save();c.translate(x,cy);c.rotate(x<w*.5?-.36:.36);
+   c.scale(1,.42);
+   for(let j=0;j<14;j++)arc(c,0,0,r*(1.14+j*.029),'#8eaaff13',.6);
+   for(let j=0;j<480;j++){
+    const a=rand()*tau,m=r*(1.14+rand()*.37);
+    c.globalAlpha=.1+rand()*.47;dot(c,m*Math.cos(a),m*Math.sin(a),.4+rand(),skyBlue)
+   }
+   c.restore()
+  }
+  return sky
+ }
+ const skyBlue='#9fc6ff';
+ const angle=i=>i*tau/12-Math.PI/2;
+ function scene(canvas){
+  let sky;
+  const c=canvas.getContext('2d');
+  return (sim,source,judgment,flight)=>{
+   const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio||1,2);
+   if(!w||!h)return;
+   const small=w<515,cx=[w*.254,w*.746],cy=(h-56)/2;
+   const r=Math.max(12,Math.min(w*.169,(h-210)*.39)),size=Math.min(12,r*.098);
+   if(!sky||canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+    sky=background(w,h,d,cx,cy,r);canvas.width=sky.width;canvas.height=sky.height
+   }
+   c.setTransform(d,0,0,d,0,0);c.drawImage(sky,0,0,w,h);
+   const xy=(j,i,rho=1)=>[cx[j]+r*rho*Math.cos(angle(i)),cy+r*rho*Math.sin(angle(i))];
+   const inFlight=i=>flight&&i>=flight.from&&i<flight.to;
+   const text=(str,x,y,color,font)=>{
+    c.font=font;c.fillStyle=color;c.textAlign='center';c.textBaseline='middle';c.fillText(str,x,y)
+   };
+   for(const [j,key] of ['a','b'].entries()){
+    const x=cx[j],world=sim[key],original=world.particles.length,lit=judgment?.[key];
+    const tone=j||original>=6?old:fresh,occupied=j?original:12;
+    halo(c,x,cy,r*1.65,tone+(lit?'35':'16'));
+    arc(c,x,cy,r*1.18,lit?'#d5e7ff65':'#89a4cc27');
+    arc(c,x,cy,r,'#a5c2f057');
+    for(let i=0;i<72;i++){
+     const a=i*tau/72;
+     arc(c,x,cy,r*1.15,i%6===0?'#bbd7ff96':'#b4cdf339',i%6===0?3:1,a-.01,a+.01)
+    }
+    // Each link joins its named slots, independent of their current material.
+    for(const [a,b,sign] of world.ties){
+     c.beginPath();c.moveTo(...xy(j,a));c.lineTo(...xy(j,b));
+     if(sign<0)c.setLineDash([4,4]);
+     c.lineWidth=Math.max(.8,r*.009);c.strokeStyle=sign<0?'#ff9bba9c':tone+'80';c.stroke();c.setLineDash([])
+    }
+    if(occupied){
+     c.save();c.translate(x,cy);c.globalCompositeOperation='lighter';
+     for(let i=0;i<42;i++){
+      const turn=i*Math.PI/42;
+      const width=r*(.18+.48*occupied/12);
+      c.beginPath();c.ellipse(0,0,width,width*(.32+Math.sin(turn*3)*.12),turn,0,tau);
+      c.strokeStyle=tone+(i%5===0?'34':'15');c.lineWidth=.85;c.stroke()
+     }
+     c.restore()
+    }
+    const records=source.records;
+    records.forEach(([beat],i)=>{
+     const a=i*tau/records.length-Math.PI/2,b=a+tau/records.length;
+     const found=world.memory.some(record=>record[0]===beat);
+     arc(c,x,cy,r*.78,found?memory:'#7689a340',Math.max(1.5,r*.026),a+.044,b-.044)
+    });
+    if(world.will){
+     halo(c,x,cy,r*.44,'#ebeaffb0');dot(c,x,cy,r*.088,'#fcfaff');
+     c.save();c.translate(x,cy);c.scale(1,.13);halo(c,0,0,r*.45,'#fffaff');c.restore()
+    }else{
+     dot(c,x,cy,r*.12,'#0a1121');arc(c,x,cy,r*.12,'#b3bfd44a')
+    }
+    for(let i=0;i<12;i++){
+     const [px,py]=xy(j,i);
+     if(inFlight(i)){
+      if(!j)star(c,px,py,size*(.06+.94*flight.p),fresh);
+      else arc(c,px,py,size,'#b4d2f173')
+     }else if(world.particles.includes(i))star(c,px,py,size,old);
+     else if(!j)star(c,px,py,size,fresh);
+     else{dot(c,px,py,size,'#091124');arc(c,px,py,size,'#8194af80')}
+    }
+    const labelY=cy+r*1.22+(small?20:22);
+    text(j?'乙 · 重建体':'甲 · 延续体',x,labelY,lit?'#f6faff':'#b3c2d8',`600 ${small?13:15}px "Microsoft YaHei",sans-serif`);
+    text(`原粒子 ${original} / 12`,x,labelY+(small?19:21),original?old:'#aab9d1',`${small?11:12}px "Microsoft YaHei",sans-serif`)
+   }
+   if(flight){
+    const u=flight.p*flight.p*(3-2*flight.p);
+    for(let i=flight.from;i<flight.to;i++){
+     const [a,y]=xy(0,i),[b]=xy(1,i),bend=-Math.cos(angle(i)*2)*r*.25;
+     const at=v=>[a+(b-a)*v,y+4*bend*v*(1-v)];
+     for(let n=1;n<=12;n++)dot(c,...at(Math.max(0,u-n*.009)),size*(1-n/13),old+'47');
+     star(c,...at(u),size,old)
+    }
+   }
+  }
+ }
+ globalThis.IdentityView={scene}
+})();
+
+;
+globalThis.installIdentity=function(options,labs){
+ 'use strict';
+ const {icon,open,close,downloadCSV,names,palette,badge}=options;
+ const {existence,will}=labs,$=id=>document.getElementById(id);
+ const M=IdentityModel,paint=IdentityView.scene($('idScene')),label=RelationView.label;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const titles={particles:'原始粒子',memory:'记忆',ties:'关系',will:'意志',continuous:'过程连续'};
+ const fields=Object.keys(titles),content=['memory','ties','will'];
+ const modes={stay:'留在甲',move:'移给乙',copy:'复制',erase:'抹去'};
+ const cases=[
+  ['换尽全身，还是我吗？','甲逐颗换掉全部粒子，乙用旧粒子重建。先看过程连续，再改看原始粒子。','stay',['continuous']],
+  ['两个我醒来','双方拥有相同的记忆、关系和意志。再加一项判据，谁会胜出？','copy',content],
+  ['无人继承的过去','一口气替换全部粒子。甲的延续在何处中断？把方式切回逐颗替换。','stay',['continuous'],true],
+  ['我去了另一边','粒子、记忆、关系、意志都交给乙，甲仍在运行。再勾上过程连续会怎样？','move',['particles',...content]],
+  ['忘记一生之后','随着粒子替换抹去全部记忆，但保留关系和意志。只凭记忆还能找到原来的我吗？','stay',['memory'],false]
+ ];
+ const criterionText=keys=>keys.map(k=>titles[k]).join('、');
+ const particleNames=world=>world.particles.map(label).join('、')||'无';
+ const records=world=>world.memory.map(([beat,v])=>`${beat} 拍 ${ExistenceView.fmt(v)}`).join('，')||'无';
+ const links=world=>world.ties.map(([a,b,s])=>`${label(a)}${s>0?'—':'↔⁻'}${label(b)}`).join('，')||'无';
+ let source,origin,k,instant,policies,criteria,sim,judgment,active=false,running=false,frame,started;
+ const action=()=>criteria.length===1&&criteria[0]==='particles'?'continuous':'particles';
+ function sample(){
+  const edges=Array.from({length:12},(_,i)=>[i,(i+5)%12,1]);
+  const signal=LawsModel.simulate({edges,mask:1,gain:.9}).positive;
+  return {edges,records:signal.map((v,i)=>[i+1,v]),goal:'light'}
+ }
+ function evaluate(count){
+  const result=M.simulate({source,k:count,instant,policies});
+  const verdict=criteria.length?M.judge(result,source,criteria):null;
+  return {result,verdict}
+ }
+ function verdictName(v){
+  if(!v)return '请先选择判据';
+  if(v.missing.length)return '缺少原始证据';
+  if(v.a&&v.b)return '两个世界都符合';
+  if(!v.a&&!v.b)return '没有世界符合';
+  return v.a?'甲继承了身份':'乙继承了身份'
+ }
+ function explain(){
+  if(!judgment)return '勾选至少一项。可以用不同的判据审视同一次替换。';
+  if(judgment.missing.length)return `读入的样本缺少${criterionText(judgment.missing)}，无法核对。可以改选其他判据。`;
+  if(judgment.a&&judgment.b)return `双方都完整保留了${criterionText(criteria)}。这些条件无法选出唯一的继承者。`;
+  if(criteria.length===1&&criteria[0]==='continuous'){
+   if(instant&&k===12)return '甲在一次替换中失去了全部旧粒子。乙从空位开始重建，两边都没有延续原来的过程。';
+   if(!k)return '甲仍是起初的世界，乙还没有粒子。点播放键，看看换完最后一颗时发生了什么。';
+   return instant?`甲仍保留 ${12-k} 颗原粒子。一次换完 12 颗，连续性才会中断。`:
+    `甲每次只换一颗，相邻两步总有 11 颗粒子相同。${k===12?'乙拿到了全部原粒子，却是从空位开始重建的。':'乙正用拆下的原粒子重新组装。'}`
+  }
+  if(criteria.length===1&&criteria[0]==='particles'){
+   return k===12?'12 颗原粒子全部到了乙。切回过程连续，看看同一次替换会得到什么答案。':
+    k?`甲还有 ${12-k} 颗，乙拿到了 ${k} 颗。没有一方集齐全部原粒子。`:'12 颗原粒子都还在甲。'
+  }
+  if(!judgment.a&&!judgment.b){
+   const fail=side=>criteria.find(key=>!M.judge(sim,source,[key])[side]);
+   return `甲未满足「${titles[fail('a')]}」，乙未满足「${titles[fail('b')]}」。试试少选一项。`
+  }
+  return `${judgment.a?'甲':'乙'}完整保留了${criterionText(criteria)}。只有勾选的特征参与这次判断。`
+ }
+ function draw(flight){if(active&&sim)paint(sim,source,judgment,flight)}
+ function switchPlay(){
+  $('idPlay').innerHTML=icon(running?'pause':'play');
+  $('idPlay').setAttribute('aria-label',running?'暂停替换':instant?'同时替换全部粒子':k===12?'重放替换过程':'继续替换')
+ }
+ function stop(){
+  running=false;cancelAnimationFrame(frame);switchPlay();draw()
+ }
+ function render(){
+  ({result:sim,verdict:judgment}=evaluate(k));
+  $('idSource').textContent=origin;$('idCount').value=k;
+  $('idProgress').textContent=`已换 ${k} / 12`;
+  $('idCount').setAttribute('aria-valuetext',`替换 ${k} 颗，共 12 颗`);
+  $('idPrev').disabled=!k;$('idNext').disabled=k===12;
+  $('idPaceNote').textContent=instant?'滑块设定一次换掉的数量，播放时一次换完。':'甲每次换一颗新粒子，乙用拆下的原粒子重建。';
+  $('idAim').textContent=`初始意志 · ${will.namesOf[source.goal]}`;
+  for(const b of $('idPace').children)b.setAttribute('aria-pressed',(b.dataset.pace==='batch')===instant);
+  for(const b of $('idPolicies').querySelectorAll('button'))b.setAttribute('aria-pressed',policies[b.dataset.key]===b.dataset.mode);
+  for(const key of fields){
+   const check=$('idCheck-'+key),on=criteria.includes(key);
+   check.checked=on;
+   const row=check.closest('tr'),match=M.judge(sim,source,[key]);
+   row.classList.toggle('idOn',on);
+   for(const [i,side] of ['a','b'].entries()){
+    const cell=row.cells[i+1],world=sim[side],v=match[side];
+    const total=key==='particles'?12:key==='memory'?source.records.length:key==='ties'?source.edges.length:1;
+    const n=key==='will'||key==='continuous'?Number(v):world[key].length;
+    cell.textContent=!total?'无样本':key==='will'?(v?will.namesOf[world.will]:'无'):key==='continuous'?
+      (v?'连续':side==='b'?'另起':'中断'):`${n} / ${total}`;
+    cell.classList.toggle('idMatch',v);
+    cell.style.setProperty('--fraction',(total?n*100/total:0)+'%')
+   }
+  }
+  $('idFinding').textContent=verdictName(judgment);
+  $('idReason').textContent=explain();
+  $('idSwitch').textContent='只看'+titles[action()];
+  $('idScene').setAttribute('aria-label',`甲有 ${12-k} 颗原粒子和 ${k} 颗新粒子。乙收回 ${k} 颗原粒子。${verdictName(judgment)}。`);
+  switchPlay();draw()
+ }
+ function tick(now){
+  if(!running||!active)return;
+  if(document.hidden||$('dialog').open){stop();return}
+  const elapsed=(now-started)/(instant?1250:720);
+  if(elapsed>=1){
+   k=instant?12:k+1;started=now;
+   if(k===12)running=false;
+   render()
+  }else if(!reduced.matches)draw({from:k,to:instant?12:k+1,p:elapsed});
+  if(running)frame=requestAnimationFrame(tick)
+ }
+ $('idPlay').onclick=()=>{
+  if(running){stop();return}
+  if(instant||k===12)k=0;
+  running=true;started=performance.now();render();frame=requestAnimationFrame(tick)
+ };
+ function seek(n){stop();k=Math.max(0,Math.min(12,n));render()}
+ function begin(i){
+  const [title,,mode,keys,batch]=cases[i];
+  source=sample();origin=title;instant=!!batch;criteria=keys.slice();
+  policies={memory:i===4?'erase':mode,ties:mode,will:mode};seek(12)
+ }
+ $('idPrev').onclick=()=>seek(k-1);$('idNext').onclick=()=>seek(k+1);
+ $('idCount').oninput=e=>seek(+e.target.value);
+ $('idReset').onclick=()=>begin(0);
+ $('idLoad').onclick=()=>{
+  const s=existence.snapshot(),aim=will.intent();
+  source={records:s.records,edges:s.edges,goal:aim.goal};
+  origin=`09 甲 · 第 ${aim.round} 轮　11 ${label(s.observer)} · ${s.t} 拍`;seek(k)
+ };
+ $('idPace').onclick=e=>{
+  if(!e.target.dataset.pace)return;
+  instant=e.target.dataset.pace==='batch';seek(k)
+ };
+ $('idPolicies').innerHTML=content.map(key=>`<div class="idRow"><b>${titles[key]}</b>
+  <div class="segments" role="group" aria-label="${titles[key]}的去向">${Object.entries(modes).map(([mode,text])=>`<button data-mode="${mode}" data-key="${key}">${text}</button>`).join('')}</div></div>`).join('');
+ $('idPolicies').onclick=e=>{
+  const {key,mode}=e.target.dataset;
+  if(key){policies[key]=mode;seek(k)}
+ };
+ $('idTable').tBodies[0].innerHTML=fields.map(key=>`<tr><th scope="row"><label><input type="checkbox" id="idCheck-${key}">${titles[key]}</label></th><td></td><td></td></tr>`).join('');
+ $('idTable').onchange=()=>{
+  criteria=fields.filter(key=>$('idCheck-'+key).checked);render()
+ };
+ $('idSwitch').onclick=()=>{criteria=[action()];render()};
+ function zoom(){
+  const full=document.body.classList.toggle('idFull');
+  $('idZoom').setAttribute('aria-label',full?'退出放大':'放大两个世界');
+  $('idZoom').innerHTML=icon(full?'shrink':'expand')
+ }
+ $('idZoom').onclick=zoom;
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('dialog').open&&document.body.classList.contains('idFull'))zoom()
+ });
+ $('idCases').onclick=()=>{
+  stop();
+  open('同一性 · 思想实验','star','<div class="qStories" id="idStories">'+cases.map(([title,desc],i)=>`<button data-case="${i}"><b>0${i+1}</b><span>${title}<small>${desc}</small></span>${icon('right')}</button>`).join('')+'</div><p class="fine">选择实验会恢复默认样本，停在全部替换完成时。点击播放可从头观看。</p>');
+  $('idStories').onclick=e=>{const b=e.target.closest('button');if(b){close();begin(+b.dataset.case)}}
+ };
+
+ $('idInventory').onclick=()=>{
+  stop();
+  const entries=[{particles:Array.from({length:12},(_,i)=>i),memory:source.records,ties:source.edges,will:source.goal},sim.a,sim.b];
+  const lists=entries.map((world,j)=>`<h3>${['起点','甲 · 延续体','乙 · 重建体'][j]}</h3>
+   <p>原粒子　${particleNames(world)}<br>意志　${will.namesOf[world.will]||'无'}<br>记忆　${records(world)}<br>关系　${links(world)}</p>`).join('');
+  open('核对来源 · 已换 '+k+' 颗','catalog',`<p class="fine">${origin}。原粒子按 A0 至 A5、B0 至 B5 的次序替换。「↔⁻」表示反相连线，零读数也算一条记忆。</p>${lists}`,590)
+ };
+ function method(){
+  return `<h3>完整保留与过程连续</h3>
+   <p>原始粒子要逐颗相同，记忆要保留每条记录的拍号与读数，关系要保留所有连线和正负号，意志只比较起初选定的目标。没有可用的记忆或关系样本时，勾选该项会报告缺少证据。</p>
+   <p>这里规定，延续原来的运行过程需要相邻两步至少共用一颗粒子。甲逐颗更换时，每一步都留下 11 颗。若一次换完，甲的过程就此中断。乙从空位新建，没有继承甲的运行过程。</p>`
+ }
+ $('idProof').onclick=()=>{
+  stop();
+  const table=fields.map(key=>{
+   const single=M.judge(sim,source,[key]);
+   return `<tr><th>${criteria.includes(key)?'✓ ':''}${titles[key]}</th><td>${verdictName(single)}</td></tr>`
+  }).join('');
+  open('同一性 · 查看判定','identity',`<div class="noticebox">${verdictName(judgment)}。${explain()}</div>
+   <h3>只按一项来判断</h3>
+   <table id="idProofTable"><thead><tr><th>当前勾选 ✓</th><th>单项结果</th></tr></thead><tbody>${table}</tbody></table>
+   <p class="fine">主实验要求同时满足所有勾选的判据。改变判据不会移动粒子或改写任何记录。</p>${method()}`,550)
+ };
+ $('idTeam').onclick=()=>{
+  stop();
+  const rows=[
+   ['逐颗清点',`甲还保留 ${12-k} 颗原粒子，乙拿到 ${k} 颗。无论怎样复制记忆，原粒子的总数始终是 12。`],
+   ['同样的终点','把进度拉到最右，单选「过程连续」，切换逐颗和同时替换。如果只检查最终的材料，能发现差别吗？'],
+   ['缺少记录',source.records.length?`原样本有 ${source.records.length} 条记忆，其中 ${source.records.filter(r=>r[1]===0).length} 条记录了零振幅。记得没有光，仍然是一段记忆。`:'第 11 维没有留下可用的读数。无法验证的相同，不能当作已验证的相同。'],
+   ['复制与移交','复制能让甲和乙同时拥有相同的记录。移交会让甲失去已给乙的那一份。试着只改记忆的去向。'],
+   ['唯一的我','如果两个世界都记得同一生，也想要同一个未来，哪一条判据有资格让其中一个失去「我」的名字？']
+  ];
+  open('五位研究者 · 同一性','group',rows.map(([title,text],i)=>`<div class="iReview" style="--tone:${palette[i]}">${badge(i)}<div><b>${names[i]} · ${title}</b><p>${text}</p></div></div>`).join(''),540)
+ };
+ function help(){
+  stop();
+  open('同一性维度 · 谁还是原来的我？','identity',`<div class="noticebox">先点播放。看着甲换掉 12 颗粒子，乙用原粒子重建。终点处点「只看原始粒子」，再切回「只看过程连续」。两次判定之间，两个世界都没有改变。</div>
+   <h3>读图</h3><p>金色是原粒子，青色是新粒子，空心圆是乙尚未填满的位置。紫色短弧代表记忆，内部连线代表保留的关系，中心亮点表示原来的意志。滑块选择替换总数。逐颗替换时沿途每一步都发生，同时替换时从初始状态一次换到选定数量。</p>
+   <h3>记忆、关系和意志去哪里？</h3>
+   <p>每项都可以留在甲、移给乙、复制给双方或抹去。记忆按先后顺序分配到十二次替换中。关系连接的是位置，两个端点都换过时才处理这条关系。意志在第 12 颗换完时处理。改变去向会从起点重算到当前进度。</p>
+   ${method()}
+   <h3>读取其他维度</h3><p>默认样本由十二颗粒子组成，沿用 08 的传播规则，记录 B0 的十二拍。读入后，意志取自 09 甲当前的目标，记忆与关系取自 11「中途消失」这一行在当前拍保留的观察记录和连线。保留本页的进度和判断设置，原实验不受影响。</p>
+   <p class="fine">判据是这个虚构世界的约定。它们可以选出一个、两个或零个继承者。导出包含当前设置下所有替换数量的分项记录。</p>`,595)
+ }
+ function save(){
+  const rows=[['样本','替换方式','替换数','当前进度','世界','原粒子','原粒子数','记忆拍号与读数','关系连线','意志目标','过程连续','记忆去向','关系去向','意志去向','勾选判据','判定','初始记忆','初始关系','初始意志']];
+  for(let n=0;n<=12;n++){
+   const {result,verdict}=evaluate(n);
+   for(const key of ['a','b']){
+    const world=result[key];
+    rows.push([origin,instant?'同时':'逐颗',n,n===k?'是':'',key==='a'?'甲':'乙',particleNames(world),world.particles.length,
+     JSON.stringify(world.memory),JSON.stringify(world.ties),will.namesOf[world.will]||'无',world.continuous?'是':'否',
+     ...content.map(f=>modes[policies[f]]),criterionText(criteria),verdictName(verdict),JSON.stringify(source.records),JSON.stringify(source.edges),will.namesOf[source.goal]])
+   }
+  }
+  downloadCSV('Genesis-Identity.csv',rows)
+ }
+ function activate(on){
+  active=on;$('identityLab').hidden=!on;
+  if(!on){stop();if(document.body.classList.contains('idFull'))zoom();return}
+  if(!source)begin(0);else draw()
+ }
+ new ResizeObserver(()=>draw()).observe($('idScene'));
  return {activate,help,save}
 };
 
@@ -9682,6 +10269,7 @@ const paths={
  will:'<circle cx="12" cy="12" r="9.5"/><path d="m16.5 6-2.9 7.6L7 18l3.2-7.8z"/><circle cx="12" cy="12" r=".6"/>',
  meaning:'<path d="M12 3v18m-4 0h8M3 7l18-2M5 7l-4 8h8L5 7Zm14-2-4 8h8l-4-8Z"/><circle cx="12" cy="6" r="1.6"/>',
  existence:'<path d="M12 2a10 10 0 0 1 0 20"/><path d="M12 22a10 10 0 0 1 0-20" stroke-dasharray="2 4"/><path d="M12 6q.6 5.4 6 6-5.4.6-6 6-.6-5.4-6-6 5.4-.6 6-6Z" fill="currentColor"/>',
+ identity:'<circle cx="8.5" cy="12" r="7"/><circle cx="15.5" cy="12" r="7"/><path d="M12 8v8M10.5 12h3"/>',
  relation:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7.5-4.5M8 13l7.5 4.5M18 8v8"/>',
  paths:'<path d="M2 12c5 0 5-8 10-8s5 8 10 8M2 12c5 0 5 8 10 8s5-8 10-8M2 12h7m6 0h7"/><circle cx="12" cy="12" r="3"/>',
  memory:'<path d="M3 12a9 9 0 1 1 13 8M6 19a9 9 0 0 1-2-3M7 12a5 5 0 1 1 5 5H9m3 4h-2M12 12a1 1 0 0 1 1-1" stroke-linecap="round"/>',

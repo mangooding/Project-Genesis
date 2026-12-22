@@ -244,5 +244,14 @@ globalThis.installExistence=function(options,labs){
   if(!sim)begin(0);else draw()
  }
  new ResizeObserver(()=>draw()).observe($('existScene'));
- return {activate,help,save}
+ // Give 12 only the memories still available in the history with removal.
+ function snapshot(){
+  if(!sim)begin(0);
+  const {observer,node,cut,edges}=input;
+  const records=[];
+  for(let k=from;k<=t;k++)records.push([k,sim.gone[k][observer]]);
+  const live=edges.filter(([a,b])=>t<cut||(a!==node&&b!==node));
+  return {records,edges:live.map(e=>e.slice()),observer,t}
+ }
+ return {activate,help,save,snapshot}
 };

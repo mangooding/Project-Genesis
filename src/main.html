@@ -26,6 +26,7 @@
   <button data-realm="will"><i data-i="will"></i>意志</button>
   <button data-realm="meaning"><i data-i="meaning"></i>意义</button>
   <button data-realm="existence"><i data-i="existence"></i>存在</button>
+  <button data-realm="identity"><i data-i="identity"></i>同一性</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -545,6 +546,47 @@
   <div class="existRow"><button class="smallbtn" id="existProof">核对读数<i data-i="right"></i></button><button id="existSeek"></button></div>
  </section>
 </main>
+<main id="identityLab" hidden>
+ <section class="panel" id="idScope">
+  <canvas id="idScene" role="img" aria-label="两个世界的粒子、记忆与关系"></canvas>
+  <div class="sceneHeading"><h2><i data-i="identity"></i>谁还是原来的我？</h2>
+   <div id="idLegend"><span>原粒子</span><span>新粒子</span><span>空位</span></div>
+  </div>
+  <div class="sceneTools">
+   <button id="idCases"><i data-i="star"></i>思想实验</button>
+   <button id="idZoom" class="sq" aria-label="放大两个世界"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="idBar">
+   <button id="idPlay" class="play" aria-label="重放替换过程"><i data-i="play"></i></button>
+   <button id="idPrev" class="sq" aria-label="少替换一颗"><i data-i="prev"></i></button>
+   <input id="idCount" type="range" min="0" max="12" value="12" aria-label="替换粒子数">
+   <button id="idNext" class="sq" aria-label="多替换一颗"><i data-i="step"></i></button>
+   <output for="idCount" id="idProgress"></output>
+  </div>
+ </section>
+ <section class="panel" id="idRules">
+  <div class="heading"><h2><i data-i="tune"></i>替换规则</h2><button id="idReset" class="smallbtn">恢复初始</button></div>
+  <div class="idRow" id="idOrigin"><span id="idSource"></span><button id="idLoad" class="smallbtn">读入 09 和 11</button></div>
+  <div id="idPace" class="segments" role="group" aria-label="替换方式">
+   <button data-pace="step">逐颗替换</button><button data-pace="batch">同时替换</button>
+  </div>
+  <p id="idPaceNote"></p>
+  <div id="idPolicies"></div>
+  <div class="idRow"><span id="idAim"></span><button id="idInventory" class="smallbtn">核对来源<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="idCriteria">
+  <div class="heading"><h2><i data-i="catalog"></i>身份判据</h2><span>勾选的条件须全部满足</span></div>
+  <table id="idTable" aria-label="甲乙分别保留了哪些原有特征">
+   <thead><tr><th>要求完整保留</th><th>甲 · 延续</th><th>乙 · 重建</th></tr></thead>
+   <tbody></tbody>
+  </table>
+ </section>
+ <section class="panel" id="idReport">
+  <div class="heading"><h2><i data-i="identity"></i>谁继承了身份？</h2><button id="idTeam" class="smallbtn">研究团队<i data-i="right"></i></button></div>
+  <div aria-live="polite"><strong id="idFinding"></strong><p id="idReason"></p></div>
+  <div class="idRow"><button class="smallbtn" id="idProof">查看判定<i data-i="right"></i></button><button id="idSwitch"></button></div>
+ </section>
+</main>
 <template id="dimensionIndex">
  <p class="dimIntro">按世界运行所需的规则编号。星系、电子和质子是研究对象，四维投影是观察空间的一种方法。</p>
  <table id="dimTable" aria-label="底层维度与实现进度">
@@ -561,6 +603,7 @@
    <tr><th scope="row"><span>09</span>意志</th><td>世界如何决定要追求什么？<small>两个世界根据经历选择目标，再用选择改变下一轮法则。</small></td><td>已有模型</td><td><button data-go="will">意志</button></td></tr>
    <tr><th scope="row"><span>10</span>意义</th><td>一次选择，究竟对谁值得？<small>对照采纳与跳过的两条未来，衡量双方得失，再作决定。</small></td><td>已有模型</td><td><button data-go="meaning">意义</button></td></tr>
    <tr><th scope="row"><span>11</span>存在</th><td>无人记得，还算存在过吗？<small>对比始终在、中途消失和从未存在的三段历史，寻找仍在传播的证据。</small></td><td>已有模型</td><td><button data-go="existence">存在</button></td></tr>
+   <tr><th scope="row"><span>12</span>同一性</th><td>一切都换过，还是原来的自己吗？<small>逐颗替换甲，用原粒子重建乙，比较材料、记忆、关系、意志与连续性。</small></td><td>已有模型</td><td><button data-go="identity">同一性</button></td></tr>
   </tbody>
  </table>
  <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>

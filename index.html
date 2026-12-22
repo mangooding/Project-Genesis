@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b11">
-<title>造物主计划 · 大道十问</title>
+<title>造物主计划 · 创世</title>
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#080b11;--panel:#0f141e;--line:#242c39;--sub:#97a3b6;--lo:#8490a4;--muted:#657187;--fg:#ebf0fa;--gold:#f7c475;--amber:#e7b465;--mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;--pad:clamp(16px,1.5vw,30px);--gap:clamp(14px,1.2vw,22px);--mx:clamp(18px,2.05vw,40px);--bar:clamp(70px,8.5vh,86px);--r:16px}
 html{background:var(--bg);font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;color:var(--fg);font-size:14px;-webkit-font-smoothing:antialiased}
@@ -2756,8 +2756,10 @@ body[data-realm=deception]{--accent:#d0b5ff;--shade:#342750}
 @media(max-width:480px){
  :root,body[data-realm=gravity]{--bar:144px}
  .mainbar,body[data-realm=gravity] .mainbar{padding-bottom:81px}
- #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
  #realms button,body[data-realm=gravity] #realms button{height:29px;font-size:12px}
+ #realms #dimensions,body[data-realm=gravity] #realms #dimensions{grid-row:span 2;height:100%}
+ #realms #dimensions span,#realms #tenLaws span{white-space:normal;line-height:1.2}
  #atlasFilter button{padding:4px 6px}
  #dimTable button{white-space:normal;line-height:1.4}
  #dimTable tbody th{white-space:normal;min-width:4.5em}
@@ -2882,6 +2884,112 @@ body:has(#daoLab:not([hidden])){--accent:#f7c475;--shade:#342817}
  #daoEnd{display:none}
  #daoRows th,#daoRows td{font-size:10px}
 }
+
+body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
+#atlasGenesis{float:right;margin:0 0 6px 8px;color:#8aefd4;font-size:13px}
+#atlasGenesis svg,#gxChoices svg,#gxMethods svg{width:14px;height:14px}
+#genesisLab{grid-template-columns:minmax(0,1.84fr) clamp(370px,30vw,550px);grid-template-rows:minmax(458px,1fr) clamp(192px,23vh,300px);min-height:calc(650px + var(--gap)*3 + 3px)}
+#genesisLab .panel{padding:clamp(14px,1.2vw,22px)}
+#genesisLab h2 .ico{color:var(--accent)}
+#genesisLab input[type=range]{accent-color:var(--accent);width:100%;min-width:0;padding:0;margin:0;cursor:ew-resize}
+.gxRow,#gxTransport,#gxScale,#gxCounter,#gxSeedRow label{display:flex;align-items:center;gap:8px}
+.gxRow{justify-content:space-between;color:var(--sub);font-size:13px}
+#gxStage{background:linear-gradient(165deg,#111d28,#0d131e 65%)}
+#gxModes{margin-left:auto;padding:2px;border-radius:9px;background:#080f19;border:1px solid #283442}
+#gxModes button{padding:5px 15px}
+#gxModes button.on,#gxTry{background:var(--shade);color:var(--accent)}
+#gxMap{position:relative;border-radius:10px;flex:1;min-height:0;margin-top:11px;overflow:hidden;box-shadow:0 0 0 1px #283547}
+#gxField{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+#gxBusy{position:absolute;inset:0;display:grid;place-items:center;color:#b4fce6;background:#050c17ab;letter-spacing:.1em}
+#gxCaption{height:39px;font-size:12px;letter-spacing:.02em}
+#gxScale i{width:75px;height:6px;border-radius:4px;background:linear-gradient(90deg,#0d2640,#137479,#80eec8,#315673,#ff9e4e,#fff8d9)}
+#gxSeed,#gxCompare{height:27px;background:#0b111b;border:1px solid #334052;border-radius:6px;color:#e7f2fc;padding:0 6px}
+#gxCompare{color:#ffcb8a;cursor:pointer}
+#gxTransport{gap:10px}
+#gxPlay{width:35px;height:35px;border-radius:50%;color:#0c1d23;background:var(--accent);flex:none}
+#gxBeat{font:600 14px var(--mono);min-width:58px;text-align:center;color:var(--accent);white-space:nowrap}
+#gxRestart{margin-left:5px}
+#gxRules,#gxReport{justify-content:space-between;gap:8px}
+#gxSeed{width:68px;font:14px var(--mono)}
+#gxRoll{color:var(--accent);margin-right:auto}
+#gxLaws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;flex:1;max-height:55%}
+#gxLaws button{border:1px solid #293141;border-radius:8px;padding:0 clamp(6px,.75vw,12px);gap:7px;background:#0c121b;color:#95a3b8}
+#gxLaws button[aria-pressed=true]{background:linear-gradient(115deg,#162a30,#121d29);border-color:#28434a;color:#e1f4f3}
+#gxLaws button:hover,#gxChoices button:hover{border-color:var(--accent)}
+#gxLaws i{width:7px;height:7px;border-radius:50%;border:1px solid #627385;flex:none}
+#gxLaws [aria-pressed=true] i{border:0;background:var(--accent);box-shadow:0 0 9px #63e2c26b}
+#gxLaws b{font-size:14px;font-weight:500}
+#gxLaws small{font-size:12px;color:#94a6bb;margin-left:auto}
+#gxRules .knob{flex:none;white-space:nowrap}
+#gxRules output{color:var(--accent);font:14px var(--mono);min-width:32px;text-align:right}
+#gxStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0 6px}
+#gxStats div{display:flex;align-items:baseline;gap:8px;padding-left:10%;border-left:1px solid var(--line)}
+#gxStats div:first-child{padding:0;border:none}
+#gxStats span{color:var(--sub);font-size:12px}
+#gxStats b{font:600 clamp(15px,1.25vw,21px) var(--mono);color:#e6edf9}
+#gxStats div:first-child b{color:var(--accent)}
+#gxChart{flex:1;min-height:0;height:0;width:100%;cursor:ew-resize;touch-action:pan-y}
+#gxReport{background:radial-gradient(ellipse at right top,#13282d,transparent 75%),#101620}
+#gxFinding{font-size:16px;line-height:1.4;color:#daf9f0}
+#gxDetail{color:#aab8cb;font-size:13px;line-height:1.65;margin-top:5px}
+#gxTry,#gxChoices button{font-size:13px;padding:6px 12px;border-radius:7px;border:1px solid #25534e}
+#gxMethods>div{display:grid;grid-template-columns:110px 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+#gxMethods p{margin:0}
+#gxMethods button,#gxChoices b{color:var(--accent);justify-content:start}
+#gxChoices button{width:100%;justify-content:space-between;background:#112329;margin-top:9px;padding:13px}
+#gxRows button{padding:3px 9px;color:var(--accent);text-decoration:underline}
+.gxFull{overflow:hidden}
+.gxFull #gxStage{position:fixed;inset:0;z-index:100;border:0;border-radius:0}
+@media(max-width:1200px){
+ #gxStats div{flex-direction:column;gap:3px}
+ #gxLaws button{padding:0 7px;gap:5px}
+}
+@media(max-width:940px){
+ #genesisLab{height:auto;min-height:0;max-height:none;grid-template-columns:1fr 1fr;grid-template-rows:clamp(435px,68vw,592px) auto auto}
+ #gxStage,#gxHistory{grid-column:1/-1}
+ #gxRules{grid-row:span 2;min-height:448px}
+ #gxHistory{grid-column:2;min-height:218px}
+ #gxReport{min-height:218px}
+ #gxStats div{padding-left:7%}
+}
+@media(max-width:765px){
+ #genesisLab{grid-template-columns:1fr;grid-template-rows:clamp(354px,calc(65vw + 115px),560px) auto auto auto}
+ #genesisLab.gxTwin{grid-template-rows:clamp(512px,calc(128vw + 120px),740px) auto auto auto}
+ #gxHistory,#gxRules{grid-column:1;grid-row:auto}
+ #gxReport{min-height:185px}
+ #gxHistory{height:207px;min-height:0}
+ #gxLaws button{min-height:38px}
+ #gxLaws{max-height:none}
+ #gxModes button{padding:5px 10px}
+ #gxTransport{gap:5px}
+}
+@media(max-width:500px){
+ #genesisLab .panel{padding:12px}
+ #gxModes button{padding:5px 7px;font-size:12px}
+ #gxStage .heading{gap:4px}
+ #gxScale i{width:34px}
+ #gxStage .sq{width:25px}
+ #gxPlay{width:31px;height:31px}
+ #gxBeat{font-size:12px;min-width:46px}
+ #gxRestart{font-size:12px;margin:0}
+ #gxRestart .ico{display:none}
+ #gxLaws b,#gxSeedRow button{font-size:13px}
+ #gxLaws small{font-size:11px}
+ #gxStats b{font-size:14px}
+ #gxStats span{font-size:11px}
+ #gxMethods>div{grid-template-columns:1fr}
+ #gxCounter{gap:4px}
+}
+@media(max-width:380px){
+ #gxLaws button{padding-inline:5px;gap:4px}
+ #gxLaws b{font-size:12px}
+ #gxScale,#gxSeedRow .ico{display:none}
+ #gxStats b{font-size:12px}
+ #gxSeedRow{gap:5px}
+ #gxSeed{width:52px}
+ #gxCounter{font-size:11px}
+ #gxCompare{width:82px}
+}
 </style>
 </head>
 <body>
@@ -2889,6 +2997,7 @@ body:has(#daoLab:not([hidden])){--accent:#f7c475;--shade:#342817}
  <div class="brand"><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6"><circle cx="25" cy="25" r="17.8" opacity=".88" stroke-dasharray="30 5 36 6 30 4" transform="rotate(-22 25 25)"/><ellipse cx="25" cy="25" rx="26.1" ry="8.1" transform="rotate(-38 25 25)"/></g><g fill="currentColor"><path d="M25 11 Q26 24 37 25 Q26 26 25 39 Q24 26 13 25 Q24 24 25 11Z"/><circle cx="35" cy="10" r="2.5"/></g></svg><div><h1>造物主计划</h1><span>PROJECT GENESIS</span></div></div>
  <nav id="realms" aria-label="世界层级与实验">
   <button id="dimensions" aria-haspopup="dialog"><i data-i="catalog"></i><span>世界总表</span></button>
+  <button id="worldLaunch" data-realm="genesis"><i data-i="emergence"></i>创世</button>
   <button id="tenLaws" data-realm="void"><i data-i="star"></i><span>大道十问</span></button>
   <button data-group="dao" aria-haspopup="dialog">道</button>
   <button data-group="law" aria-haspopup="dialog">法则</button>
@@ -3801,6 +3910,54 @@ body:has(#daoLab:not([hidden])){--accent:#f7c475;--shade:#342817}
   <div class="heading"><h2><i data-i="eye"></i>真相的代价</h2><button class="smallbtn" id="dcTeam">研究团队<i data-i="right"></i></button></div>
   <div><strong id="dcFinding"></strong><p id="dcReason"></p></div>
   <div class="dcRow"><button class="smallbtn" id="dcMath">查看规则<i data-i="right"></i></button><button id="dcTest">再骗两拍</button></div>
+ </section>
+</main>
+<main id="genesisLab" hidden>
+ <section class="panel" id="gxStage">
+  <div class="heading">
+   <h2><i data-i="emergence"></i>万象初生</h2>
+   <div id="gxModes" class="segments" role="group" aria-label="观察方式">
+    <button data-mode="field">原场</button><button data-mode="shuffle">打散</button><button data-mode="twin">双界</button>
+   </div>
+   <button class="sq" id="gxZoom" aria-label="放大世界"><i data-i="expand"></i></button>
+  </div>
+  <div id="gxMap">
+   <canvas id="gxField" role="button" tabindex="0" aria-label="点击观测任一格"></canvas>
+   <div id="gxBusy" hidden>推演中</div>
+  </div>
+  <div class="gxRow" id="gxCaption"><span id="gxStatus"></span><span id="gxScale">暗<i></i>亮</span>
+   <label id="gxCounter" hidden>对照法则<select id="gxCompare"></select></label>
+  </div>
+  <div id="gxTransport">
+   <button class="play" id="gxPlay" aria-label="播放推演"><i data-i="play"></i></button>
+   <button class="sq" id="gxBack" aria-label="上一拍"><i data-i="prev"></i></button>
+   <output id="gxBeat" for="gxTime"></output>
+   <button class="sq" id="gxNext" aria-label="下一拍"><i data-i="step"></i></button>
+   <input id="gxTime" type="range" min="0" max="80" aria-label="世界拍号">
+   <button id="gxRestart" class="smallbtn"><i data-i="reset"></i>从零推演</button>
+  </div>
+ </section>
+ <section class="panel" id="gxRules">
+  <div class="heading"><h2><i data-i="laws"></i>十道联动</h2><button class="smallbtn" id="gxReset">恢复初始</button></div>
+  <div class="gxRow" id="gxSeedRow">
+   <label>种子<input id="gxSeed" type="number" min="1" max="999" value="37"></label>
+   <button id="gxRoll" class="smallbtn"><i data-i="paths"></i>换个世界</button>
+   <button id="gxSamples" class="smallbtn">世界样本<i data-i="right"></i></button>
+  </div>
+  <div id="gxLaws" role="group" aria-label="参与推演的法则"></div>
+  <label class="knob"><span>回流速率</span><input id="gxFeed" type="range" min="12" max="65"><output id="gxFeedVal" for="gxFeed"></output></label>
+  <label class="knob"><span>额外耗散</span><input id="gxFade" type="range" min="40" max="75"><output id="gxFadeVal" for="gxFade"></output></label>
+  <div class="gxRow"><button class="smallbtn" id="gxMethod">法则如何作用<i data-i="right"></i></button><button id="gxBalance" class="smallbtn">总量核对<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="gxHistory">
+  <div class="heading"><h2><i data-i="chart"></i>结构演化</h2><button class="smallbtn" id="gxHistoryLog">逐拍记录<i data-i="right"></i></button></div>
+  <div id="gxStats"></div>
+  <canvas id="gxChart" role="slider" tabindex="0" aria-label="查看历史" aria-valuemin="0" aria-valuemax="80"></canvas>
+ </section>
+ <section class="panel" id="gxReport">
+  <div class="heading"><h2><i data-i="eye"></i>涌现检验</h2><button class="smallbtn" id="gxTeam">研究团队<i data-i="right"></i></button></div>
+  <div><h3 id="gxFinding"></h3><p id="gxDetail"></p></div>
+  <div class="gxRow"><button class="smallbtn" id="gxExplain">指标说明<i data-i="right"></i></button><button id="gxTry">查看打散对照</button></div>
  </section>
 </main>
 <main id="daoLab" hidden>
@@ -5280,7 +5437,8 @@ const conflict=installConflict(options,symbiosis);
 const trust=installTrust(options,conflict);
 const deception=installDeception(options,trust);
 const atlas=installAtlas(options),dao=installDao(options,atlas);
-const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity,boundary,emergence,life,evolution,symbiosis,conflict,trust,deception};
+const genesis=installGenesis(options,atlas);
+const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity,boundary,emergence,life,evolution,symbiosis,conflict,trust,deception,genesis};
 $('rInspect').onclick=()=>{awareness.importNetwork();location.hash='awareness'};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
@@ -5625,9 +5783,9 @@ dialog.addEventListener('close',()=>{
 });
 function fromHash(){
  const x=location.hash.slice(1);
- if(x==='dimensions'){if(!current)switchLab('void');atlas.show();return}
+ if(x==='dimensions'){if(!current)switchLab('genesis');atlas.show();return}
  if(dialog.open&&$('dimTable'))close();
- switchLab(WorldAtlas.byKey.has(x)?x:'void')
+ switchLab(WorldAtlas.find(x)?x:'genesis')
 }
 window.addEventListener('hashchange',fromHash);
 document.addEventListener('keydown',e=>{
@@ -17047,21 +17205,23 @@ globalThis.installDeception=function(options,trust){
   ['proton','质子内部','从散射事件推断质子的内部结构。']
  ].map(([key,title,question])=>({key,title,label:title,question,layer:'观测台',group:'scope',summary:''}));
  const byKey=new Map([...entries,...instruments].map(e=>[e.key,e]));
+ const synthesis={key:'genesis',label:'创世 · 万象初生'};
+ const find=key=>key===synthesis.key?synthesis:byKey.get(key);
  const number=id=>String(id).padStart(2,'0');
- globalThis.WorldAtlas={entries,layers,byKey,instruments,number};
+ globalThis.WorldAtlas={entries,layers,byKey,instruments,number,find};
 
  globalThis.installAtlas=function({open,close,icon}){
   const $=id=>document.getElementById(id);
   const bar=$('realms');
   let current;
   function route(key){
-   if(!byKey.has(key))return;
+   if(!find(key))return;
    if($('dialog').open)close();
    location.hash=key
   }
   function mark(key){
    current=key;
-   const item=byKey.get(key);
+   const item=find(key);
    document.title='造物主计划 · '+(key==='gravity'?'引力实验室':item.label);
    for(const b of bar.querySelectorAll('[data-group]')){
     const active=b.dataset.group===item.group;
@@ -17069,6 +17229,7 @@ globalThis.installDeception=function(options,trust){
     b.setAttribute('aria-label',b.textContent+(active?'，当前为'+item.label:'')+'，打开分类')
    }
    $('tenLaws').setAttribute('aria-pressed',dao.order.includes(key));
+   $('worldLaunch').setAttribute('aria-pressed',key==='genesis');
    if(dao.order.includes(key))$('tenLaws').dataset.realm=key
   }
 
@@ -17093,12 +17254,13 @@ globalThis.installDeception=function(options,trust){
   }
   function show(group='all'){
    open('世界总表','catalog',`<div id="atlasFilter" role="group" aria-label="按层级筛选">${groups.map(g=>'<button data-layer="'+g.key+'">'+g.name+'</button>').join('')}</div>
-    <div id="atlasSummary"><b id="atlasIntro"></b><p class="dimIntro" id="atlasWhy"></p></div>
+    <div id="atlasSummary"><button id="atlasGenesis">创世 · 十道联动${icon('right')}</button><b id="atlasIntro"></b><p class="dimIntro" id="atlasWhy"></p></div>
     <table id="dimTable" aria-label="世界分层与实验入口">
       <thead><tr><th>编号与主题</th><th>核心问题</th><th>层级</th><th>实验入口</th></tr></thead>
       <tbody id="atlasRows"></tbody>
     </table><p class="dimFoot">「大道十问」串起十个基础问题，可以在不同层级之间来回探索。</p>`,845);
    display(group);
+   $('atlasGenesis').onclick=()=>route('genesis');
    $('atlasFilter').onclick=e=>{const b=e.target.closest('button');if(b)display(b.dataset.layer)};
    $('dimTable').onclick=e=>{const b=e.target.closest('button[data-go]');if(b)route(b.dataset.go)}
   }
@@ -17332,6 +17494,560 @@ globalThis.installDeception=function(options,trust){
   return {activate,help,save}
  }
 })();
+
+;
+(function(){
+ 'use strict';
+ const threshold=.20,minSize=4;
+ let cache;
+
+ // Reuse the same directed edges for connectivity and spatial correlation.
+ // A wrapped axis with one or two cells adds no distinct neighbours.
+ function grid(w,h,wrap){
+  if(cache&&cache.w===w&&cache.h===h&&cache.wrap===wrap)return cache;
+  const n=w*h,offset=new Int32Array(n+1),edges=new Int32Array(4*n);
+  let k=0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const i=y*w+x;
+   if(x>0)edges[k++]=i-1;
+   else if(wrap&&w>2)edges[k++]=i+w-1;
+   if(x+1<w)edges[k++]=i+1;
+   else if(wrap&&w>2)edges[k++]=i-w+1;
+   if(y>0)edges[k++]=i-w;
+   else if(wrap&&h>2)edges[k++]=i+n-w;
+   if(y+1<h)edges[k++]=i+w;
+   else if(wrap&&h>2)edges[k++]=i-n+w;
+   offset[i+1]=k
+  }
+  cache={w,h,wrap,offset,edges,marked:new Uint8Array(n),queue:new Int32Array(n)};
+  return cache
+ }
+
+ function measure(values,w,h,wrap=true){
+  const n=w*h;
+  if(!Number.isInteger(w)||w<1||!Number.isInteger(h)||h<1||values.length!==n)
+   throw new RangeError('Field dimensions must match the brightness array');
+  const {offset,edges,marked,queue}=grid(w,h,wrap);
+  let peak=values[0],sum=0,active=0,count=0,largest=0;
+  for(let i=0;i<n;i++){
+   const v=values[i];
+   sum+=v;
+   if(v>peak)peak=v;
+   marked[i]=v>=threshold?1:0;
+   active+=marked[i]
+  }
+  const mean=sum/n;
+  let variance=0,cross=0;
+  for(let i=0;i<n;i++){
+   const v=values[i]-mean;
+   variance+=v*v;
+   for(let k=offset[i];k<offset[i+1];k++)cross+=v*(values[edges[k]]-mean);
+   if(!marked[i])continue;
+   let size=1;
+   marked[i]=0;queue[0]=i;
+   for(let head=0;head<size;head++){
+    const at=queue[head];
+    for(let k=offset[at];k<offset[at+1];k++){
+     const j=edges[k];
+     if(marked[j]){marked[j]=0;queue[size++]=j}
+    }
+   }
+   if(size>=minSize){count++;largest=Math.max(largest,size)}
+  }
+  // Global Moran's I with unit edge weights. Flat fields have no contrast.
+  const coherence=offset[n]&&variance>Number.EPSILON*n?n*cross/(offset[n]*variance):0;
+  return {peak,mean,active,count,largest,coherence}
+ }
+
+ function shuffle(values,seed){
+  const out=new Float32Array(values);
+  let state=seed>>>0;
+  for(let i=out.length-1;i>0;i--){
+   state=(Math.imul(1664525,state)+1013904223)>>>0;
+   const j=Math.floor((i+1)*state/4294967296),v=out[i];
+   out[i]=out[j];out[j]=v
+  }
+  return out
+ }
+
+ globalThis.GenesisMetrics={measure,shuffle}
+})();
+
+;
+(function(){
+ 'use strict';
+ const width=144,height=96,N=width*height,limit=80,steps=24;
+ const defaults=Object.freeze({seed:37,feed:36,fade:62,...Object.fromEntries(Dao.order.map(key=>[key,true]))});
+ function settings(options={}){
+  const c={...defaults,...options};
+  for(const [k,min,max] of [['seed',1,999],['feed',12,65],['fade',40,75]]){
+   if(!Number.isInteger(c[k])||c[k]<min||c[k]>max)throw new RangeError('Invalid '+k)
+  }
+  if(Dao.order.some(key=>typeof c[key]!=='boolean'))throw new RangeError('Invalid world laws');
+  return c
+ }
+ function neighbors(wrap){
+  const all=Array.from({length:4},()=>new Int32Array(N)),[left,right,up,down]=all;
+  for(let i=0;i<N;i++){
+   left[i]=i%width?i-1:wrap?i+width-1:i;
+   right[i]=i%width<width-1?i+1:wrap?i-width+1:i;
+   up[i]=i>=width?i-width:wrap?i+N-width:i;
+   down[i]=i<N-width?i+width:wrap?i-N+width:i
+  }
+  return all
+ }
+ const edges=[neighbors(false),neighbors(true)];
+ function create(options){
+  const c=settings(options),[left,right,up,down]=edges[+c.infinity];
+  const field=()=>new Float64Array(N);
+  let u=field(),v=field(),nextU=field(),nextV=field();
+  let t=0,reserve=0,lost=0,mass=0,sumU=0,sumV=0,peak=0,opened=0,step=0;
+  const feed=c.feed/1000,remote=c.nonlocality ? .0015:0;
+  function birth(){
+   if(!c.void)return;
+   let state=c.seed;
+   for(let i=0;i<N;i++){
+    state=(Math.imul(state,1664525)+1013904223)>>>0;
+    const noise=c.chance?state/4294967296-.5:(i===0 ? .5:0);
+    v[i]=.095+(c.symmetry ? .18*noise:0);u[i]=1-v[i];
+    sumU+=u[i];sumV+=v[i];peak=Math.max(peak,v[i])
+   }
+   mass=N
+  }
+  function evolve(){
+   step++;
+   if(!opened&&c.transcendence&&peak>=.48)opened=step;
+   const planar=opened>0;
+   // Only matter already in the reservoir can reenter the field.
+   const turn=sumU<N?Math.min(feed,reserve/(N-sumU)):0;
+   const feedback=c.selfReference ? .04*(sumV/N-.15):0;
+   const fade=c.irreversibility?feed+c.fade/1000+feedback:0;
+   let a=0,b=0,high=0,removed=0;
+   for(let i=0;i<N;i++){
+    const x=u[i],y=v[i],l=left[i],r=right[i];
+    let dx=u[l]+u[r]-2*x,dy=v[l]+v[r]-2*y;
+    if(planar){
+     dx+=u[up[i]]+u[down[i]]-2*x;
+     dy+=v[up[i]]+v[down[i]]-2*y
+    }
+    const dark=x+.16*dx,other=i<N/2?i+N/2:i-N/2;
+    const light=y+.08*dy+remote*(v[other]-y);
+    const fire=c.recursion?Math.min(dark*.55,dark*light*light):0;
+    const spent=fade*light;
+    const d=dark-fire+turn*(1-dark),z=light+fire-spent;
+    nextU[i]=d;nextV[i]=z;a+=d;b+=z;removed+=spent;
+    if(z>high)high=z
+   }
+   if(c.conservation)reserve=Math.max(0,reserve-turn*(N-sumU)+removed);
+   else lost+=removed;
+   sumU=a;sumV=b;peak=high;
+   [u,nextU]=[nextU,u];[v,nextV]=[nextV,v]
+  }
+  function snapshot(){
+   const light=new Float32Array(v),dark=new Float32Array(u);
+   return {t,light,dark,step,opened,mass,sumU,sumV,reserve,lost,
+    error:Math.abs(sumU+sumV+reserve+lost-mass),
+    ...GenesisMetrics.measure(light,width,height,c.infinity)}
+  }
+  function advance(){
+   if(t>=limit)throw new RangeError('End of run');
+   if(++t===1)birth();
+   else if(mass)for(let j=0;j<steps;j++)evolve();
+   return snapshot()
+  }
+  return {snapshot,advance}
+ }
+ globalThis.GenesisModel={width,height,limit,steps,defaults,settings,create}
+})();
+
+;
+(function(){
+ 'use strict';
+ const {width:W,height:H,limit}=GenesisModel;
+ const {fit,ink,glow,text,sky,random}=ConflictView.stars;
+ const mint='#89f0d5',gold='#ffc481',muted='#99adc7';
+ // A fixed transfer function lets a dim world stay dim. Every field, including
+ // the shuffled control, uses exactly the same thresholds and lighting.
+ const stops=[
+  [0,3,8,18],[.028,6,17,36],[.075,13,38,64],[.14,19,95,116],
+  [.19,54,179,168],[.20,128,238,200],[.23,53,156,163],[.29,49,86,115],
+  [.315,116,97,94],[.36,251,155,76],[.395,255,218,145],[.47,255,247,216],[1,255,250,227]
+ ];
+ const palette=Array.from({length:1001},(_,i)=>{
+  const l=i/1000,k=Math.max(1,stops.findIndex(s=>s[0]>=l));
+  const a=stops[k-1],b=stops[k],r=(l-a[0])/(b[0]-a[0]);
+  return a.slice(1).map((v,j)=>v+r*(b[j+1]-v))
+ });
+ function surface(scale){
+  const img=document.createElement('canvas'),w=img.width=W*scale,h=img.height=H*scale;
+  const c=img.getContext('2d'),data=c.createImageData(w,h),buf=data.data;
+  const samples=new Float32Array(w*h),r=random(9001),dust=new Uint8Array(w*h);
+  for(let i=0;i<dust.length;i++)dust[i]=Math.floor(148*r()**60);
+  return (values,wrap)=>{
+   for(let y=0;y<h;y++){
+    const yy=(y+.5)/scale-.5,j=Math.floor(yy),fy=yy-j;
+    const row=(j<0?(wrap?H-1:0):j)*W,row2=(j===H-1?(wrap?0:j):j+1)*W;
+    for(let x=0;x<w;x++){
+     const xx=(x+.5)/scale-.5,i=Math.floor(xx),fx=xx-i;
+     const a=i<0?(wrap?W-1:0):i,b=i===W-1?(wrap?0:i):i+1;
+     const top=values[row+a]*(1-fx)+values[row+b]*fx;
+     const bottom=values[row2+a]*(1-fx)+values[row2+b]*fx;
+     samples[y*w+x]=top+fy*(bottom-top)
+    }
+   }
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const i=y*w+x,v=samples[i],p=i*4,col=palette[Math.min(1000,Math.round(v*1000))];
+    const diff=(samples[x+1<w?i+1:i]-samples[x?i-1:i]+samples[y+1<h?i+w:i]-samples[y?i-w:i])*scale;
+    const lit=1+Math.min(.4,Math.max(-.49,diff*1.24));
+    const contour=Math.max(0,1-170*Math.abs(v-.20))*38;
+    const patina=dust[i]*Math.min(.97,v*3.3)+contour;
+    buf[p]=col[0]*lit+patina;buf[p+1]=col[1]*lit+patina;
+    buf[p+2]=col[2]*lit+patina;buf[p+3]=255
+   }
+   c.putImageData(data,0,0);
+   return img
+  }
+ }
+ function scene(canvas,probe){
+  let stamp,bg,render,boxes=[];
+  canvas.onclick=e=>{
+   const b=canvas.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+   boxes.forEach(([left,top,w,h],i)=>{
+    if(x>=left&&x<left+w&&y>=top&&y<top+h)probe(i,Math.floor((x-left)*W/w),Math.floor((y-top)*H/h))
+   })
+  };
+  canvas.onkeydown=e=>{
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();probe(0,W/2,H/2)}
+  };
+  return (fields,wrap,quick=false)=>{
+   const size=fit(canvas);if(!size)return;
+   const {w,h,d,c}=size,twin=fields.length===2,stack=twin&&w<530,margin=w<520?6:10;
+   const scale=quick?2:Math.max(2,Math.min(7,Math.round(Math.min(w/W,h/H)*d)));
+   const key=[w,h,d,scale].join('/');
+   if(stamp!==key){bg=sky(w,h,d);render=surface(scale);stamp=key}
+   c.drawImage(bg,0,0,w,h);boxes=[];
+   const span=w/(twin&&!stack?2:1),tall=h/(stack?2:1),cap=twin?29:0;
+   const ratio=Math.min((span-margin*2)/W,(tall-margin*2-cap)/H);
+   const fw=ratio*W,fh=ratio*H;
+   for(const [i,f] of fields.entries()){
+    const cx=span*(.5+(stack?0:i)),cy=tall*(.5+(stack?i:0))+cap/2;
+    const x=cx-fw/2,y=cy-fh/2;
+    boxes.push([x,y,fw,fh]);
+    if(twin)text(c,f.name+' · '+f.count+' 个亮区',cx,y-17,w<460?12:14,i?gold:mint,true);
+    if(f.peak>0){
+     glow(c,cx,cy,Math.max(fw,fh)*.7,'#137c8f30');
+     c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+     c.drawImage(render(f.light,f.wrap??wrap),x,y,fw,fh)
+    }else{c.fillStyle='#040914';c.fillRect(x,y,fw,fh)}
+    c.strokeStyle='#849bbc45';c.lineWidth=.85;c.strokeRect(x,y,fw,fh);
+    c.strokeStyle=i?gold:mint;c.lineWidth=1.4;
+    for(const u of [0,1])for(const v of [0,1]){
+     const px=x+u*fw,py=y+v*fh;
+     c.beginPath();c.moveTo(px+(u?-9:9),py);c.lineTo(px,py);c.lineTo(px,py+(v?-9:9));c.stroke()
+    }
+    if(f.peak<.0001)text(c,!f.mass?'空场':'光已衰减',cx,cy,w<550?12:15,muted);
+    else if(f.active===W*H&&f.peak-f.mean<.01)text(c,'均匀发光',cx,cy,14,'#34353c',true)
+   }
+  }
+ }
+ function chart(canvas,seek){
+  let left,step,now;
+  const select=n=>seek(Math.min(limit,Math.max(0,n)));
+  function point(e){select(Math.round((e.clientX-canvas.getBoundingClientRect().left-left)/step))}
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);point(e)};
+  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))point(e)};
+  canvas.onkeydown=e=>{
+   const n={Home:0,End:limit,ArrowLeft:now-1,ArrowDown:now-1,ArrowRight:now+1,ArrowUp:now+1}[e.key];
+   if(n!==undefined){e.preventDefault();select(n)}
+  };
+  return (series,compare,t)=>{
+   const size=fit(canvas);if(!size)return;
+   const {c,w,h}=size,bottom=h-18,top=9;now=t;left=30;step=(w-left-12)/limit;
+   const max=Math.max(5,...series.map(f=>f.count),...(compare||[]).map(f=>f.count));
+   const x=n=>left+step*n,y=n=>bottom-(bottom-top)*n/max;
+   for(const n of [0,max]){
+    c.fillStyle='#8197b931';c.fillRect(left,y(n),w-left-10,1);text(c,n,12,y(n),10,muted)
+   }
+   for(let k=0;k<=limit;k+=20)text(c,k,x(k),h-6,10,muted);
+   for(const [j,set] of [series,compare].entries()){
+    if(!set?.length)continue;
+    c.beginPath();set.forEach((f,i)=>c.lineTo(x(i),y(f.count)));
+    c.strokeStyle=j?gold:mint;c.lineWidth=1.8;
+    if(j)c.setLineDash([3,3]);c.stroke();c.setLineDash([]);
+    if(!j){
+     c.lineTo(x(set.length-1),bottom);c.lineTo(x(0),bottom);c.closePath();
+     const grad=c.createLinearGradient(0,top,0,bottom);grad.addColorStop(0,'#65efcb40');grad.addColorStop(1,'#65efcb05');
+     c.fillStyle=grad;c.fill()
+    }
+    ink(c,x(t),y(set[t].count),j?2.7:3.6,j?gold:mint)
+   }
+   c.fillStyle='#d0e0fc9c';c.fillRect(x(t),3,1,bottom-2)
+  }
+ }
+ globalThis.GenesisView={scene,chart}
+})();
+
+;
+globalThis.installGenesis=function(options,atlas){
+ 'use strict';
+ const {icon,open,close,downloadCSV,names,palette,badge}=options;
+ const {width:W,height:H,limit,defaults,create}=GenesisModel,N=W*H;
+ const $=id=>document.getElementById(id),lab=$('genesisLab');
+ const {order,models}=Dao,title=k=>models[k].title;
+ const rules={
+  void:['成对生成','第 1 拍，每格生成一份可转化物质，并记下等量负值。负值只作记账。关闭后，空场一直为空。'],
+  infinity:['边界相接','让左右、上下边缘相接，穿过边界仍是邻居。关闭后，物质在边界反射。'],
+  symmetry:['允许破缺','允许每格初始的明暗比例偏离均值。关闭后，所有格都从同一个亮度 0.095 出发。'],
+  conservation:['物质回流','耗散的光进入公共储池，下一步按各格暗质的缺口回流。关闭后，耗散量永久离场。'],
+  recursion:['局部放大','亮度越高，暗质转成光就越快。每步转化暗质的比例为局部亮度的平方，上限 55%。关闭后停止转化。'],
+  nonlocality:['远端交换','每格和同列相距半个世界的格子，同时交换亮度差的 1.5‰。关闭后切断远端连接。'],
+  chance:['随机微扰','用种子决定每格初始偏移。关闭后只扰动左上角一格。关闭对称破缺时，两种扰动都无效。'],
+  irreversibility:['亮度耗散','光在每一步丢失一部分。即使回流，原本的位置也已丢失。关闭后光不再耗散。'],
+  selfReference:['全场反馈','平均亮度每高于 0.15 一点，耗散率就增加相应差值的 4%，低于时反向调节。关闭后移除这项反馈。'],
+  transcendence:['展开纵向','最初只沿行扩散。任一格的亮度达到 0.48 后，从下一步起增加纵向扩散。关闭后始终只沿行扩散。']
+ };
+ const draw=GenesisView.scene($('gxField'),probe),chart=GenesisView.chart($('gxChart'),seek);
+ const dec=n=>n.toFixed(3),pct=n=>(100*n/N).toFixed(1)+'%';
+ let config=defaults,mode='field',key='recursion',t=24,target=t,world,twin,mixed;
+ let visible=false,full=false,playing=false,task=0,timer=0;
+ function start(c){
+  const engine=create(c);
+  return {engine,frames:[engine.snapshot()],wrap:c.infinity}
+ }
+ function control(f){
+  const light=GenesisMetrics.shuffle(f.light,config.seed);
+  return {t:f.t,light,mass:f.mass,...GenesisMetrics.measure(light,W,H,config.infinity)}
+ }
+ const main=()=>world.frames[t],other=()=>twin.frames[t];
+ const change=()=>(config[key]?'关闭':'开启')+title(key);
+ const recipe=()=>'种子 '+config.seed+'　回流 '+config.feed+'‰　额外耗散 '+config.fade+'‰';
+ const params=()=>recipe()+'<br>已关闭　'+(order.filter(k=>!config[k]).map(title).join('、')||'无');
+ const current=()=>mode==='shuffle'?mixed:main();
+ function picture(){
+  if(!visible||task||!world||!main()||!mixed)return;
+  const two=mode==='twin';
+  draw(two?[{...main(),name:'原场'},{...other(),name:change(),wrap:twin.wrap}]:[current()],config.infinity,playing);
+  chart(world.frames,two?twin.frames:null,t)
+ }
+ function update(){
+  const f=main(),g=current(),two=mode==='twin',shuffled=mode==='shuffle';
+  const notes=!f.mass?'空场':f.opened?'纵向已展开':t===1?'初始分布':'仅沿行扩散';
+  $('gxStatus').textContent=two?'同一种子 · 只改一条':shuffled?'打散位置 · 保留全部亮度':W+' × '+H+'　'+notes+'　点格观测';
+  $('gxBeat').value='第 '+t+' 拍';
+  $('gxTime').value=t;
+  $('gxChart').setAttribute('aria-valuenow',t);
+  $('gxBack').disabled=!t;$('gxNext').disabled=t===limit;
+  $('gxStats').innerHTML=[
+   [shuffled?'打散亮区':'原场亮区',g.count],['最大亮区',g.largest+' 格'],['亮格占比',pct(g.active)],['空间相关',dec(g.coherence)]
+  ].map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('');
+  let finding,detail;
+  if(two){
+   const h=other();
+   finding='原场 '+f.count+' 个亮区，'+change()+'后 '+h.count+' 个';
+   detail='最大亮区从 '+f.largest+' 格变为 '+h.largest+' 格。两界从第 0 拍各自推演，绿线和橙线分别记录亮区数。'
+  }else if(shuffled){
+   finding='同样的 '+f.active+' 个亮格，位置已打散';
+   detail='空间相关从 '+dec(f.coherence)+' 变为 '+dec(g.coherence)+'。最大亮区从 '+f.largest+' 格变为 '+g.largest+' 格。曲线仍记录原场亮区数。'
+  }else if(!f.mass){
+   finding=t?'没有物质生成':'第 0 拍，空无一物';
+   detail=config.void?'下一拍会生成等量的正负值。只有正值参与明暗转化。':'虚无已关闭。没有初始物质，其他法则也无从作用。'
+  }else if(!f.active||!f.count){
+   finding=f.active?'亮格尚未连成区':'还没有亮格';
+   detail='峰值亮度 '+dec(f.peak)+'。亮度达到 0.20 且至少四格相连，才会计为一个亮区。'
+  }else if(f.active===N){
+   finding='整个世界连成一片';
+   detail='所有格子都超过亮度门槛。这时单看亮区大小无法判断内部有没有结构。'
+  }else{
+   finding=f.largest>mixed.largest&&f.coherence-mixed.coherence>.2?'原场的亮格更集中':'对照两种排列';
+   detail='打散后，空间相关从 '+dec(f.coherence)+' 变为 '+dec(mixed.coherence)+'，最大亮区从 '+f.largest+' 格变为 '+mixed.largest+' 格。'
+  }
+  $('gxFinding').textContent=finding;$('gxDetail').textContent=detail;
+  $('gxTry').textContent=two?'返回原场':shuffled?'两界对照':'查看打散对照';
+  picture()
+ }
+ function playback(on){
+  const wasPlaying=playing;
+  clearTimeout(timer);playing=on;
+  $('gxPlay').innerHTML=icon(on?'pause':'play');
+  $('gxPlay').setAttribute('aria-label',on?'暂停推演':'播放推演');
+  if(!on&&wasPlaying)picture()
+ }
+ function tick(){
+  if(!playing)return;
+  if(target===limit){playback(false);return}
+  timer=setTimeout(()=>{
+   if(document.hidden||$('dialog').open)playback(false);
+   else request(target+1)
+  },165)
+ }
+ // One pending task follows the latest target. A new recipe discards both histories.
+ function compute(){
+  const end=performance.now()+14;
+  const runs=mode==='twin'?[world,twin]:[world];
+  for(const run of runs){
+   while(run.frames.length<=target){
+    run.frames.push(run.engine.advance());
+    if(performance.now()>end){task=requestAnimationFrame(compute);return}
+   }
+  }
+  task=0;t=target;mixed=control(main());$('gxBusy').hidden=true;
+  update();tick()
+ }
+ function request(n){
+  target=n;
+  if(!visible)return;
+  if(!world)world=start(config);
+  if(mode==='twin'&&!twin)twin=start({...config,[key]:!config[key]});
+  cancelAnimationFrame(task);
+  if(world.frames.length<=n||mode==='twin'&&twin.frames.length<=n){
+   $('gxBusy').hidden=false;task=requestAnimationFrame(compute)
+  }else compute()
+ }
+ function seek(n){playback(false);request(n)}
+ function controls(){
+  $('gxSeed').value=config.seed;
+  for(const id of ['Feed','Fade']){
+   const value=config[id.toLowerCase()];
+   $('gx'+id).value=value;$('gx'+id+'Val').value=value+'‰'
+  }
+  for(const b of $('gxLaws').children)b.setAttribute('aria-pressed',config[b.dataset.law]);
+  for(const b of $('gxModes').children){
+   const selected=b.dataset.mode===mode;
+   b.setAttribute('aria-pressed',selected);b.classList.toggle('on',selected)
+  }
+  $('gxCompare').value=key;
+  $('gxCounter').hidden=mode!=='twin';$('gxScale').hidden=mode==='twin';
+  lab.classList.toggle('gxTwin',mode==='twin')
+ }
+ function reset(c,n=target){
+  playback(false);world=twin=mixed=null;config=c;controls();request(n)
+ }
+ function sample(fade,n){
+  mode='field';key='recursion';reset({...defaults,fade},n)
+ }
+ function switchMode(next){
+  playback(false);mode=next;controls();request(target)
+ }
+ function zoom(on){
+  full=on;document.body.classList.toggle('gxFull',on);
+  $('gxZoom').innerHTML=icon(on?'shrink':'expand');
+  $('gxZoom').setAttribute('aria-label',on?'退出放大':'放大世界')
+ }
+ function modal(name,symbol,content,w=550){
+  playback(false);open(name,symbol,content,w)
+ }
+ function probe(side,x,y){
+  if(task)return;
+  const f=side?other():current(),i=x+y*W;
+  const label=side?change():mode==='shuffle'?'打散对照':'原场';
+  modal(label+' · 第 '+t+' 拍','eye','<div class="dMath">第 '+(y+1)+' 行，第 '+(x+1)+' 列<br>亮度 '+f.light[i].toFixed(5)+(f.dark?'　暗质 '+f.dark[i].toFixed(5):'')+'</div><p>'+(f.light[i]>=.2?'这是一格亮格。':'这里的亮度低于 0.20。')+'全场平均亮度为 '+dec(f.mean)+'，峰值为 '+dec(f.peak)+'。</p>')
+ }
+ function help(){
+  modal('创世 · 万象初生','guide','<div class="noticebox">十条大道同时作用于同一片场。世界从空场开始，形状由每格的扩散、转化和耗散逐步形成。</div>'+
+   '<h3>从哪一拍看起</h3><p>首页停在第 24 拍。点「从零推演」回到生成之前。点亮区可以读数，拖动进度条或点击曲线可以回看和向前推演。</p>'+
+   '<h3>结构从哪里来</h3><p>「打散」只重排此刻的亮度。「双界」让同一种子从零开始，只翻转选中的一条法则。切换视图会保留原场。</p>'+
+   '<h3>改写世界</h3><p>点法则可开关它。改变种子或速率会重新推演到当前拍。世界样本提供三组可复现的起点。导出会计算完整的 0 至 80 拍。</p>'+
+   '<p>这是一个虚构的反应扩散模型。空间聚集本身无法证明出现了生命、意志或意识。</p>')
+ }
+ function method(){
+  modal('十道如何共同作用','laws','<p>这里将十问各自的思想转成同一模型里的规则。点名称可返回各自的独立实验。</p>'+
+   '<div class="dMath">初始生成 → 明暗扩散与远端交换 → 暗质转光 → 耗散与回流<br>每拍 '+GenesisModel.steps+' 步。暗质向每个邻格扩散 16%，光扩散 8%。基础耗散率等于回流速率加额外耗散。</div>'+
+   '<div id="gxMethods">'+order.map(k=>'<div><button data-key="'+k+'">'+title(k)+icon('right')+'</button><p>'+rules[k][1]+'</p></div>').join('')+'</div>',660);
+  $('gxMethods').onclick=e=>{const b=e.target.closest('button');if(b)atlas.route(b.dataset.key)}
+ }
+ function balance(){
+  function row(f,label){
+   return '<h3>'+label+'</h3><div class="dMath">暗质 '+dec(f.sumU)+' ＋ 光 '+dec(f.sumV)+' ＋ 储池 '+dec(f.reserve)+'<br>＋ 离场 '+dec(f.lost)+' − 初始正值 '+f.mass+'<br>核算误差 '+f.error.toExponential(2)+'</div>'+
+    '<p>场内和储池还剩 '+dec(f.sumU+f.sumV+f.reserve)+' 份。'+(f.opened?'第 '+f.opened+' 个演化步开放纵向扩散。':'纵向扩散尚未开放。')+'</p>'
+  }
+  modal('第 '+t+' 拍 · 总量核对','laws',row(main(),'原场')+(mode==='twin'?row(other(),change()):'')+
+   '<p>生成时记下等额负值。守恒开启时，耗散的光可以回流。关闭时，离场量单独记账。显示值取三位小数，核算用未舍入的总量。</p>')
+ }
+ function explain(){
+  modal('怎样辨认结构','chart','<h3>亮格和亮区</h3><p>亮度至少为 0.20 的格子记为亮格。上下左右相连的亮格达到四格，就算一个亮区。开启无限时跨边界也算相连。青色勾勒门槛，橙色表示更亮的内部。</p>'+
+   '<h3>空间相关</h3><p>用全局 Moran’s I 比较相邻格的亮度。接近 1 表示相邻格很相似，接近 0 表示相邻关系弱。均匀场记作 0。</p>'+
+   '<h3>打散对照</h3><p>保留每个亮度值，按种子重排一次。亮格总数不变，比较最大亮区和空间相关。碎片变多也会增加亮区数，单凭数量无法判断有序程度。一次重排只提供直观对照。</p>'+
+   '<p>曲线横轴为拍号，纵轴为原场亮区数。双界模式另有橙色虚线代表对照场。</p>')
+ }
+ function team(){
+  const f=main(),first=world.frames.slice(0,t+1).find(a=>a.count);
+  const notes=[
+   ['生成',f.mass?'从 '+f.mass+' 份物质出发，当前有 '+f.active+' 个亮格。':'此刻没有可供转化的物质。'],
+   ['方向',f.opened?'亮度峰值触发了第 '+f.opened+' 步的纵向扩散。':'尚无纵向扩散，远端交换由非局域性单独控制。'],
+   ['连通',first?'第 '+first.t+' 拍首次出现亮区，目前最大亮区有 '+f.largest+' 格。':'到这一拍为止，还没有出现过四格相连的亮区。'],
+   ['对照','原场的空间相关为 '+dec(f.coherence)+'。打散后为 '+dec(mixed.coherence)+'。'],
+   ['核算','当前储池有 '+dec(f.reserve)+' 份，累计离场 '+dec(f.lost)+' 份。']
+  ];
+  modal('五位研究者 · 原场第 '+t+' 拍','group',notes.map(([k,v],i)=>'<div class="iReview" style="--tone:'+palette[i]+'">'+badge(i)+'<div><b>'+names[i]+' · '+k+'</b><p>'+v+'</p></div></div>').join(''))
+ }
+ function log(){
+  const two=mode==='twin',end=two?Math.min(world.frames.length,twin.frames.length):world.frames.length;
+  const rows=world.frames.slice(0,end).map((f,i)=>'<tr><td><button data-t="'+i+'">'+i+'</button></td><td>'+f.count+'</td><td>'+f.largest+'</td><td>'+pct(f.active)+'</td><td>'+dec(f.coherence)+'</td>'+(two?'<td>'+twin.frames[i].count+'</td>':'')+'</tr>');
+  modal('原场 · 逐拍记录','chart','<p>'+params()+'</p><p>已推演至第 '+(end-1)+' 拍，点拍号跳转。</p><div class="trRecords" id="gxRows"><table><thead><tr><th>拍</th><th>亮区</th><th>最大格数</th><th>亮格占比</th><th>空间相关</th>'+(two?'<th>'+change()+'后亮区</th>':'')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>',680);
+  $('gxRows').onclick=e=>{const b=e.target.closest('button');if(b){close();seek(+b.dataset.t)}}
+ }
+ function save(){
+  playback(false);
+  const two=mode==='twin';
+  for(const run of two?[world,twin]:[world])while(run.frames.length<=limit)run.frames.push(run.engine.advance());
+  const rows=[['种子','回流‰','额外耗散‰',...order.map(title),'拍','场','亮区','最大亮区','亮格','空间相关','峰值','平均亮度','纵向展开步','暗质','光','储池','离场','误差']];
+  function add(f,label,flip=false){
+   rows.push([config.seed,config.feed,config.fade,...order.map(k=>+(flip&&k===key?!config[k]:config[k])),f.t,label,f.count,f.largest,f.active,f.coherence,f.peak,f.mean,f.opened??'',f.sumU??'',f.sumV??'',f.reserve??'',f.lost??'',f.error??''])
+  }
+  for(const f of world.frames){
+   add(f,'原场');add(control(f),'打散');
+   if(two)add(twin.frames[f.t],change(),true)
+  }
+  picture();downloadCSV('Genesis-World-'+config.seed+'.csv',rows)
+ }
+ function samples(){
+  modal('世界样本','paths','<p>种子 37，十道全开，回流速率 36‰。选取样本会重置参数并重新推演。</p><div id="gxChoices">'+
+   [['初生',62,24],['长脉',60,80],['群岛',64,80]].map(([name,fade,n])=>'<button data-fade="'+fade+'" data-beat="'+n+'"><b>'+name+'</b>额外耗散 '+fade+'‰　·　第 '+n+' 拍'+icon('right')+'</button>').join('')+'</div>');
+  $('gxChoices').onclick=e=>{const b=e.target.closest('button');if(b){close();sample(+b.dataset.fade,+b.dataset.beat)}}
+ }
+ $('gxLaws').innerHTML=order.map(k=>'<button data-law="'+k+'" title="'+rules[k][1]+'"><i></i><b>'+title(k)+'</b><small>'+rules[k][0]+'</small></button>').join('');
+ $('gxCompare').innerHTML=order.map(k=>'<option value="'+k+'">'+title(k)+'</option>').join('');
+ $('gxCompare').onchange=e=>{playback(false);key=e.target.value;twin=null;request(target)};
+ $('gxLaws').onclick=e=>{
+  const k=e.target.closest('button')?.dataset.law;
+  if(k)reset({...config,[k]:!config[k]})
+ };
+ $('gxModes').onclick=e=>{if(e.target.dataset.mode)switchMode(e.target.dataset.mode)};
+ $('gxTry').onclick=()=>switchMode({field:'shuffle',shuffle:'twin',twin:'field'}[mode]);
+ $('gxTime').oninput=e=>seek(+e.target.value);
+ $('gxPlay').onclick=()=>{
+  if(playing){playback(false);return}
+  playback(true);request(target===limit?0:target)
+ };
+ $('gxRestart').onclick=()=>{playback(true);request(0)};
+ $('gxBack').onclick=()=>seek(Math.max(0,target-1));
+ $('gxNext').onclick=()=>seek(Math.min(limit,target+1));
+ $('gxSeed').onchange=e=>{
+  if(e.target.value&&e.target.validity.valid)reset({...config,seed:+e.target.value});
+  else e.target.value=config.seed
+ };
+ $('gxRoll').onclick=()=>reset({...config,seed:config.seed%999+1});
+ for(const id of ['Feed','Fade'])$('gx'+id).oninput=e=>reset({...config,[id.toLowerCase()]:+e.target.value});
+ $('gxReset').onclick=()=>sample(defaults.fade,24);
+ $('gxSamples').onclick=samples;$('gxZoom').onclick=()=>zoom(!full);
+ $('gxMethod').onclick=method;$('gxExplain').onclick=explain;
+ for(const [id,fn] of [['Balance',balance],['HistoryLog',log],['Team',team]])$('gx'+id).onclick=()=>{if(!task)fn()};
+ const watcher=new ResizeObserver(picture);
+ watcher.observe($('gxMap'));watcher.observe($('gxChart'));
+ document.addEventListener('keydown',e=>{
+  if(!visible||$('dialog').open)return;
+  if(e.key==='Escape'&&full)zoom(false);
+  if(e.code==='Space'&&document.activeElement===document.body){e.preventDefault();$('gxPlay').click()}
+ });
+ document.addEventListener('visibilitychange',()=>{if(playing&&document.hidden)playback(false)});
+ function activate(on){
+  if(on===visible)return;
+  visible=on;lab.hidden=!on;
+  if(!on){cancelAnimationFrame(task);task=0;playback(false);zoom(false);return}
+  controls();request(target)
+ }
+ return {activate,help,save}
+};
 
 ;
 (function(){

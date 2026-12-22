@@ -26,7 +26,8 @@ const conflict=installConflict(options,symbiosis);
 const trust=installTrust(options,conflict);
 const deception=installDeception(options,trust);
 const atlas=installAtlas(options),dao=installDao(options,atlas);
-const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity,boundary,emergence,life,evolution,symbiosis,conflict,trust,deception};
+const genesis=installGenesis(options,atlas);
+const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity,boundary,emergence,life,evolution,symbiosis,conflict,trust,deception,genesis};
 $('rInspect').onclick=()=>{awareness.importNetwork();location.hash='awareness'};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
@@ -371,9 +372,9 @@ dialog.addEventListener('close',()=>{
 });
 function fromHash(){
  const x=location.hash.slice(1);
- if(x==='dimensions'){if(!current)switchLab('void');atlas.show();return}
+ if(x==='dimensions'){if(!current)switchLab('genesis');atlas.show();return}
  if(dialog.open&&$('dimTable'))close();
- switchLab(WorldAtlas.byKey.has(x)?x:'void')
+ switchLab(WorldAtlas.find(x)?x:'genesis')
 }
 window.addEventListener('hashchange',fromHash);
 document.addEventListener('keydown',e=>{

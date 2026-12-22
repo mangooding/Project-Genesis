@@ -54,8 +54,10 @@
 @media(max-width:480px){
  :root,body[data-realm=gravity]{--bar:144px}
  .mainbar,body[data-realm=gravity] .mainbar{padding-bottom:81px}
- #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
  #realms button,body[data-realm=gravity] #realms button{height:29px;font-size:12px}
+ #realms #dimensions,body[data-realm=gravity] #realms #dimensions{grid-row:span 2;height:100%}
+ #realms #dimensions span,#realms #tenLaws span{white-space:normal;line-height:1.2}
  #atlasFilter button{padding:4px 6px}
  #dimTable button{white-space:normal;line-height:1.4}
  #dimTable tbody th{white-space:normal;min-width:4.5em}

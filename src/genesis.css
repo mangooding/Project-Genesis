@@ -1,0 +1,105 @@
+body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
+#atlasGenesis{float:right;margin:0 0 6px 8px;color:#8aefd4;font-size:13px}
+#atlasGenesis svg,#gxChoices svg,#gxMethods svg{width:14px;height:14px}
+#genesisLab{grid-template-columns:minmax(0,1.84fr) clamp(370px,30vw,550px);grid-template-rows:minmax(458px,1fr) clamp(192px,23vh,300px);min-height:calc(650px + var(--gap)*3 + 3px)}
+#genesisLab .panel{padding:clamp(14px,1.2vw,22px)}
+#genesisLab h2 .ico{color:var(--accent)}
+#genesisLab input[type=range]{accent-color:var(--accent);width:100%;min-width:0;padding:0;margin:0;cursor:ew-resize}
+.gxRow,#gxTransport,#gxScale,#gxCounter,#gxSeedRow label{display:flex;align-items:center;gap:8px}
+.gxRow{justify-content:space-between;color:var(--sub);font-size:13px}
+#gxStage{background:linear-gradient(165deg,#111d28,#0d131e 65%)}
+#gxModes{margin-left:auto;padding:2px;border-radius:9px;background:#080f19;border:1px solid #283442}
+#gxModes button{padding:5px 15px}
+#gxModes button.on,#gxTry{background:var(--shade);color:var(--accent)}
+#gxMap{position:relative;border-radius:10px;flex:1;min-height:0;margin-top:11px;overflow:hidden;box-shadow:0 0 0 1px #283547}
+#gxField{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+#gxBusy{position:absolute;inset:0;display:grid;place-items:center;color:#b4fce6;background:#050c17ab;letter-spacing:.1em}
+#gxCaption{height:39px;font-size:12px;letter-spacing:.02em}
+#gxScale i{width:75px;height:6px;border-radius:4px;background:linear-gradient(90deg,#0d2640,#137479,#80eec8,#315673,#ff9e4e,#fff8d9)}
+#gxSeed,#gxCompare{height:27px;background:#0b111b;border:1px solid #334052;border-radius:6px;color:#e7f2fc;padding:0 6px}
+#gxCompare{color:#ffcb8a;cursor:pointer}
+#gxTransport{gap:10px}
+#gxPlay{width:35px;height:35px;border-radius:50%;color:#0c1d23;background:var(--accent);flex:none}
+#gxBeat{font:600 14px var(--mono);min-width:58px;text-align:center;color:var(--accent);white-space:nowrap}
+#gxRestart{margin-left:5px}
+#gxRules,#gxReport{justify-content:space-between;gap:8px}
+#gxSeed{width:68px;font:14px var(--mono)}
+#gxRoll{color:var(--accent);margin-right:auto}
+#gxLaws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;flex:1;max-height:55%}
+#gxLaws button{border:1px solid #293141;border-radius:8px;padding:0 clamp(6px,.75vw,12px);gap:7px;background:#0c121b;color:#95a3b8}
+#gxLaws button[aria-pressed=true]{background:linear-gradient(115deg,#162a30,#121d29);border-color:#28434a;color:#e1f4f3}
+#gxLaws button:hover,#gxChoices button:hover{border-color:var(--accent)}
+#gxLaws i{width:7px;height:7px;border-radius:50%;border:1px solid #627385;flex:none}
+#gxLaws [aria-pressed=true] i{border:0;background:var(--accent);box-shadow:0 0 9px #63e2c26b}
+#gxLaws b{font-size:14px;font-weight:500}
+#gxLaws small{font-size:12px;color:#94a6bb;margin-left:auto}
+#gxRules .knob{flex:none;white-space:nowrap}
+#gxRules output{color:var(--accent);font:14px var(--mono);min-width:32px;text-align:right}
+#gxStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0 6px}
+#gxStats div{display:flex;align-items:baseline;gap:8px;padding-left:10%;border-left:1px solid var(--line)}
+#gxStats div:first-child{padding:0;border:none}
+#gxStats span{color:var(--sub);font-size:12px}
+#gxStats b{font:600 clamp(15px,1.25vw,21px) var(--mono);color:#e6edf9}
+#gxStats div:first-child b{color:var(--accent)}
+#gxChart{flex:1;min-height:0;height:0;width:100%;cursor:ew-resize;touch-action:pan-y}
+#gxReport{background:radial-gradient(ellipse at right top,#13282d,transparent 75%),#101620}
+#gxFinding{font-size:16px;line-height:1.4;color:#daf9f0}
+#gxDetail{color:#aab8cb;font-size:13px;line-height:1.65;margin-top:5px}
+#gxTry,#gxChoices button{font-size:13px;padding:6px 12px;border-radius:7px;border:1px solid #25534e}
+#gxMethods>div{display:grid;grid-template-columns:110px 1fr;border-bottom:1px solid var(--line);padding:10px 0}
+#gxMethods p{margin:0}
+#gxMethods button,#gxChoices b{color:var(--accent);justify-content:start}
+#gxChoices button{width:100%;justify-content:space-between;background:#112329;margin-top:9px;padding:13px}
+#gxRows button{padding:3px 9px;color:var(--accent);text-decoration:underline}
+.gxFull{overflow:hidden}
+.gxFull #gxStage{position:fixed;inset:0;z-index:100;border:0;border-radius:0}
+@media(max-width:1200px){
+ #gxStats div{flex-direction:column;gap:3px}
+ #gxLaws button{padding:0 7px;gap:5px}
+}
+@media(max-width:940px){
+ #genesisLab{height:auto;min-height:0;max-height:none;grid-template-columns:1fr 1fr;grid-template-rows:clamp(435px,68vw,592px) auto auto}
+ #gxStage,#gxHistory{grid-column:1/-1}
+ #gxRules{grid-row:span 2;min-height:448px}
+ #gxHistory{grid-column:2;min-height:218px}
+ #gxReport{min-height:218px}
+ #gxStats div{padding-left:7%}
+}
+@media(max-width:765px){
+ #genesisLab{grid-template-columns:1fr;grid-template-rows:clamp(354px,calc(65vw + 115px),560px) auto auto auto}
+ #genesisLab.gxTwin{grid-template-rows:clamp(512px,calc(128vw + 120px),740px) auto auto auto}
+ #gxHistory,#gxRules{grid-column:1;grid-row:auto}
+ #gxReport{min-height:185px}
+ #gxHistory{height:207px;min-height:0}
+ #gxLaws button{min-height:38px}
+ #gxLaws{max-height:none}
+ #gxModes button{padding:5px 10px}
+ #gxTransport{gap:5px}
+}
+@media(max-width:500px){
+ #genesisLab .panel{padding:12px}
+ #gxModes button{padding:5px 7px;font-size:12px}
+ #gxStage .heading{gap:4px}
+ #gxScale i{width:34px}
+ #gxStage .sq{width:25px}
+ #gxPlay{width:31px;height:31px}
+ #gxBeat{font-size:12px;min-width:46px}
+ #gxRestart{font-size:12px;margin:0}
+ #gxRestart .ico{display:none}
+ #gxLaws b,#gxSeedRow button{font-size:13px}
+ #gxLaws small{font-size:11px}
+ #gxStats b{font-size:14px}
+ #gxStats span{font-size:11px}
+ #gxMethods>div{grid-template-columns:1fr}
+ #gxCounter{gap:4px}
+}
+@media(max-width:380px){
+ #gxLaws button{padding-inline:5px;gap:4px}
+ #gxLaws b{font-size:12px}
+ #gxScale,#gxSeedRow .ico{display:none}
+ #gxStats b{font-size:12px}
+ #gxSeedRow{gap:5px}
+ #gxSeed{width:52px}
+ #gxCounter{font-size:11px}
+ #gxCompare{width:82px}
+}

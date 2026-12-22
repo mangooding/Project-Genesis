@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b11">
-<title>造物主计划 · 大道十问</title>
+<title>造物主计划 · 创世</title>
 <style>/*css*/</style>
 </head>
 <body>
@@ -12,6 +12,7 @@
  <div class="brand"><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6"><circle cx="25" cy="25" r="17.8" opacity=".88" stroke-dasharray="30 5 36 6 30 4" transform="rotate(-22 25 25)"/><ellipse cx="25" cy="25" rx="26.1" ry="8.1" transform="rotate(-38 25 25)"/></g><g fill="currentColor"><path d="M25 11 Q26 24 37 25 Q26 26 25 39 Q24 26 13 25 Q24 24 25 11Z"/><circle cx="35" cy="10" r="2.5"/></g></svg><div><h1>造物主计划</h1><span>PROJECT GENESIS</span></div></div>
  <nav id="realms" aria-label="世界层级与实验">
   <button id="dimensions" aria-haspopup="dialog"><i data-i="catalog"></i><span>世界总表</span></button>
+  <button id="worldLaunch" data-realm="genesis"><i data-i="emergence"></i>创世</button>
   <button id="tenLaws" data-realm="void"><i data-i="star"></i><span>大道十问</span></button>
   <button data-group="dao" aria-haspopup="dialog">道</button>
   <button data-group="law" aria-haspopup="dialog">法则</button>
@@ -924,6 +925,54 @@
   <div class="heading"><h2><i data-i="eye"></i>真相的代价</h2><button class="smallbtn" id="dcTeam">研究团队<i data-i="right"></i></button></div>
   <div><strong id="dcFinding"></strong><p id="dcReason"></p></div>
   <div class="dcRow"><button class="smallbtn" id="dcMath">查看规则<i data-i="right"></i></button><button id="dcTest">再骗两拍</button></div>
+ </section>
+</main>
+<main id="genesisLab" hidden>
+ <section class="panel" id="gxStage">
+  <div class="heading">
+   <h2><i data-i="emergence"></i>万象初生</h2>
+   <div id="gxModes" class="segments" role="group" aria-label="观察方式">
+    <button data-mode="field">原场</button><button data-mode="shuffle">打散</button><button data-mode="twin">双界</button>
+   </div>
+   <button class="sq" id="gxZoom" aria-label="放大世界"><i data-i="expand"></i></button>
+  </div>
+  <div id="gxMap">
+   <canvas id="gxField" role="button" tabindex="0" aria-label="点击观测任一格"></canvas>
+   <div id="gxBusy" hidden>推演中</div>
+  </div>
+  <div class="gxRow" id="gxCaption"><span id="gxStatus"></span><span id="gxScale">暗<i></i>亮</span>
+   <label id="gxCounter" hidden>对照法则<select id="gxCompare"></select></label>
+  </div>
+  <div id="gxTransport">
+   <button class="play" id="gxPlay" aria-label="播放推演"><i data-i="play"></i></button>
+   <button class="sq" id="gxBack" aria-label="上一拍"><i data-i="prev"></i></button>
+   <output id="gxBeat" for="gxTime"></output>
+   <button class="sq" id="gxNext" aria-label="下一拍"><i data-i="step"></i></button>
+   <input id="gxTime" type="range" min="0" max="80" aria-label="世界拍号">
+   <button id="gxRestart" class="smallbtn"><i data-i="reset"></i>从零推演</button>
+  </div>
+ </section>
+ <section class="panel" id="gxRules">
+  <div class="heading"><h2><i data-i="laws"></i>十道联动</h2><button class="smallbtn" id="gxReset">恢复初始</button></div>
+  <div class="gxRow" id="gxSeedRow">
+   <label>种子<input id="gxSeed" type="number" min="1" max="999" value="37"></label>
+   <button id="gxRoll" class="smallbtn"><i data-i="paths"></i>换个世界</button>
+   <button id="gxSamples" class="smallbtn">世界样本<i data-i="right"></i></button>
+  </div>
+  <div id="gxLaws" role="group" aria-label="参与推演的法则"></div>
+  <label class="knob"><span>回流速率</span><input id="gxFeed" type="range" min="12" max="65"><output id="gxFeedVal" for="gxFeed"></output></label>
+  <label class="knob"><span>额外耗散</span><input id="gxFade" type="range" min="40" max="75"><output id="gxFadeVal" for="gxFade"></output></label>
+  <div class="gxRow"><button class="smallbtn" id="gxMethod">法则如何作用<i data-i="right"></i></button><button id="gxBalance" class="smallbtn">总量核对<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="gxHistory">
+  <div class="heading"><h2><i data-i="chart"></i>结构演化</h2><button class="smallbtn" id="gxHistoryLog">逐拍记录<i data-i="right"></i></button></div>
+  <div id="gxStats"></div>
+  <canvas id="gxChart" role="slider" tabindex="0" aria-label="查看历史" aria-valuemin="0" aria-valuemax="80"></canvas>
+ </section>
+ <section class="panel" id="gxReport">
+  <div class="heading"><h2><i data-i="eye"></i>涌现检验</h2><button class="smallbtn" id="gxTeam">研究团队<i data-i="right"></i></button></div>
+  <div><h3 id="gxFinding"></h3><p id="gxDetail"></p></div>
+  <div class="gxRow"><button class="smallbtn" id="gxExplain">指标说明<i data-i="right"></i></button><button id="gxTry">查看打散对照</button></div>
  </section>
 </main>
 <main id="daoLab" hidden>

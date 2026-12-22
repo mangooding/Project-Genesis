@@ -45,21 +45,23 @@
   ['proton','质子内部','从散射事件推断质子的内部结构。']
  ].map(([key,title,question])=>({key,title,label:title,question,layer:'观测台',group:'scope',summary:''}));
  const byKey=new Map([...entries,...instruments].map(e=>[e.key,e]));
+ const synthesis={key:'genesis',label:'创世 · 万象初生'};
+ const find=key=>key===synthesis.key?synthesis:byKey.get(key);
  const number=id=>String(id).padStart(2,'0');
- globalThis.WorldAtlas={entries,layers,byKey,instruments,number};
+ globalThis.WorldAtlas={entries,layers,byKey,instruments,number,find};
 
  globalThis.installAtlas=function({open,close,icon}){
   const $=id=>document.getElementById(id);
   const bar=$('realms');
   let current;
   function route(key){
-   if(!byKey.has(key))return;
+   if(!find(key))return;
    if($('dialog').open)close();
    location.hash=key
   }
   function mark(key){
    current=key;
-   const item=byKey.get(key);
+   const item=find(key);
    document.title='造物主计划 · '+(key==='gravity'?'引力实验室':item.label);
    for(const b of bar.querySelectorAll('[data-group]')){
     const active=b.dataset.group===item.group;
@@ -67,6 +69,7 @@
     b.setAttribute('aria-label',b.textContent+(active?'，当前为'+item.label:'')+'，打开分类')
    }
    $('tenLaws').setAttribute('aria-pressed',dao.order.includes(key));
+   $('worldLaunch').setAttribute('aria-pressed',key==='genesis');
    if(dao.order.includes(key))$('tenLaws').dataset.realm=key
   }
 
@@ -91,12 +94,13 @@
   }
   function show(group='all'){
    open('世界总表','catalog',`<div id="atlasFilter" role="group" aria-label="按层级筛选">${groups.map(g=>'<button data-layer="'+g.key+'">'+g.name+'</button>').join('')}</div>
-    <div id="atlasSummary"><b id="atlasIntro"></b><p class="dimIntro" id="atlasWhy"></p></div>
+    <div id="atlasSummary"><button id="atlasGenesis">创世 · 十道联动${icon('right')}</button><b id="atlasIntro"></b><p class="dimIntro" id="atlasWhy"></p></div>
     <table id="dimTable" aria-label="世界分层与实验入口">
       <thead><tr><th>编号与主题</th><th>核心问题</th><th>层级</th><th>实验入口</th></tr></thead>
       <tbody id="atlasRows"></tbody>
     </table><p class="dimFoot">「大道十问」串起十个基础问题，可以在不同层级之间来回探索。</p>`,845);
    display(group);
+   $('atlasGenesis').onclick=()=>route('genesis');
    $('atlasFilter').onclick=e=>{const b=e.target.closest('button');if(b)display(b.dataset.layer)};
    $('dimTable').onclick=e=>{const b=e.target.closest('button[data-go]');if(b)route(b.dataset.go)}
   }

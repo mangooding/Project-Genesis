@@ -2035,6 +2035,103 @@ body[data-realm=boundary]{--accent:#c8adff;--shade:#302545}
  #boundTeam .ico{display:none}
 }
 
+body[data-realm=emergence]{--accent:#74ebda;--shade:#183b40}
+#emergenceLab h2 .ico{color:var(--accent)}
+#emScope{isolation:isolate;padding:0;background:#050b18}
+#emScene{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+#emScene.drawing{touch-action:none}
+#emScope .sceneHeading::before{content:"";position:absolute;inset:-20px -36px -20px -26px;z-index:-1;background:radial-gradient(ellipse at 46% 50%,#040916e8 29%,#04091699 52%,transparent 74%)}
+#emergenceLab .panel[inert]{opacity:.5}
+#emScene:focus-visible,#emChart:focus-visible{outline:1px solid var(--accent);outline-offset:-2px}
+.emFull{overflow:hidden}
+.emFull #emScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#emCaption{color:#c1d8e6;font-size:12px;margin-top:6px}
+#emCases{font-size:13px;padding:0 10px;height:34px;gap:6px;border-radius:9px;color:#e1f9fa}
+#emCases .ico{width:16px;color:var(--accent)}
+#emScope .playbar{padding:6px 9px;gap:7px;bottom:clamp(10px,1.7vh,22px)}
+#emBeat{width:72px;font-size:14px;text-align:center;color:#edf1ff}
+#emPlay,#emPlay:not(:disabled):hover{background:var(--accent);color:#0a2633}
+#emTest,#emStart,#emRun{padding:8px 14px;background:var(--accent);color:#0a212b;border-radius:8px;font-weight:600;font-size:13px}
+#emStart{background:#1d414b;color:#a4f7ee}
+#emFlip{display:none;padding:8px 12px;background:#47302b;color:#ffbe8e;font-size:13px;border-radius:8px}
+.emFull #emFlip{display:inline-flex}
+#emCancel{font-size:13px;margin:0 6px;color:#c1cbe4}
+#emTest:hover,#emStart:hover,#emRun:hover{filter:brightness(1.13)}
+#emRules,#emReport,#emPlot{gap:9px;justify-content:space-between}
+.emRow{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#a4b7cd;font-size:13px}
+#emOrigin{padding-bottom:8px;border-bottom:1px solid var(--line)}
+#emLoad,#emEdit{color:var(--accent)}
+#emWorlds{padding:3px;border:1px solid #253446;border-radius:9px;background:#090f1a}
+#emergenceLab .segments [aria-pressed=true]{background:var(--shade);color:var(--accent);box-shadow:inset 0 0 0 1px #95e3dc33}
+#emWorlds [data-world="1"][aria-pressed=true]{background:#442e28;color:#ffc08f;box-shadow:inset 0 0 0 1px #ffc08f33}
+#emRules .knob span{width:63px}
+#emRules .knob output{width:58px;font-size:13px}
+#emCool{accent-color:#ad9aff}
+#emProbe{display:flex;gap:clamp(12px,1.4vw,26px);align-items:center;padding:clamp(10px,1.7vh,21px);background:linear-gradient(105deg,#091320,#0a101c);border:1px solid #253044;border-radius:12px}
+#emLocal{width:clamp(73px,9.3vh,109px);height:auto;flex:none}
+#emCoord{font-size:14px;color:#f9ddb1;font-weight:500}
+#emProbe p{color:#acbed5;font-size:13px;line-height:1.55;margin-top:5px}
+#emProbe #emFate{color:#ddedea}
+#emChart{flex:1;width:100%;min-height:0;cursor:ew-resize;touch-action:pan-y}
+#emKey span{font-size:12px}
+#emKey span:first-child{color:var(--accent)}
+#emKey span:nth-child(2){color:#ffb77d;margin-right:auto;margin-left:12px}
+#emKey b{margin-left:4px;font-variant-numeric:tabular-nums}
+#emFinding{color:#92eee2;font-size:16px}
+#emReason{font-size:13px;color:#c0cce2;margin-top:6px;line-height:1.65}
+#emReadings{margin:12px 0;font-size:13px}
+#emReadings :is(th,td){padding:8px 5px}
+@media(min-width:941px) and (max-height:835px){
+ #emRules,#emPlot,#emReport{padding-top:13px;padding-bottom:13px;gap:6px}
+ #emOrigin{padding-bottom:6px}
+ #emReason{font-size:12.5px}
+}
+@media(max-width:940px){
+ #emFlip{display:inline-flex}
+ #emergenceLab{grid-template-rows:clamp(416px,58vw,510px) 370px 270px}
+ #emScope,#emPlot{grid-column:1/-1}
+ #emRules{grid-row:2;grid-column:1}
+ #emReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+ #emLocal{width:73px}
+ #emProbe{padding:10px}
+}
+@media(max-width:765px){
+ #emergenceLab{grid-template-rows:clamp(328px,82vw,452px) 342px 243px 225px}
+ #emReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #emRules,#emPlot,#emReport{padding-left:12px;padding-right:12px;gap:6px}
+ #emScope .playbar{gap:4px;padding:5px 7px}
+ #emBar .sq{width:28px}
+ #emBeat{font-size:13px;width:60px}
+ #emCases{font-size:12px;height:30px;padding:0 7px}
+ #emCaption{font-size:11px}
+ #emWorlds button,#emPens button{padding:6px 8px;font-size:12px}
+ #emOrigin{padding-bottom:4px}
+ #emStart,#emRun,#emFlip{font-size:12px;padding:7px 9px}
+}
+@media(max-width:460px){
+ #emCases .ico,#emProof .ico{display:none}
+ #emOrigin,#emHint,#emProbe p,#emMath,#emTeam,#emHint button,#emLoad{font-size:12px}
+ #emKey b{margin-left:1px}
+ #emKey span:nth-child(2){margin-left:1px}
+ #emKey span,#emProof{font-size:11px}
+ #emRules .knob{font-size:13px;gap:7px}
+ #emPlot h2{font-size:15px;gap:5px}
+ #emReadings :is(th,td){font-size:11px}
+}
+@media(max-width:365px){
+ #emBar .sep{display:none}
+ #emStart,#emFlip{padding:7px}
+ #emScope .sceneHeading{left:10px}
+ #emScope .sceneTools{right:10px}
+ #emScope h2,#emPlot h2{font-size:14px;gap:4px}
+ #emWorlds button,#emPens button{padding:6px 4px;font-size:11px}
+ #emReason{font-size:12px}
+ #emTeam .ico{display:none}
+ #emProbe{gap:8px;padding:9px}
+ #emCoord{font-size:13px}
+ #emLocal{width:64px}
+}
+
 /* Size the shared navigation by the space left by each lab's controls. */
 .brand{flex:none;white-space:nowrap}
 @media(min-width:721px){
@@ -2048,19 +2145,19 @@ body[data-realm=boundary]{--accent:#c8adff;--shade:#302545}
 @media(min-width:1381px){
  body[data-realm=gravity] #realms{margin:0 12px 0 18px}
 }
-@container realms (max-width:734px){
+@container realms (max-width:774px){
  #realms .realmLong{display:none}
 }
-@container realms (max-width:585px){
+@container realms (max-width:620px){
  #realms button,body[data-realm=gravity] #realms button{font-size:11px}
 }
 @container realms (min-width:830px){
  #realms button,body[data-realm=gravity] #realms button{font-size:13px}
 }
-@container realms (min-width:1190px){
+@container realms (min-width:1260px){
  #realms button .ico,body[data-realm=gravity] #realms button .ico{display:block}
 }
-@container realms (min-width:1320px){
+@container realms (min-width:1410px){
  #realms button,body[data-realm=gravity] #realms button{font-size:14px;gap:6px}
 }
 @media(max-width:720px){
@@ -2068,7 +2165,7 @@ body[data-realm=boundary]{--accent:#c8adff;--shade:#302545}
  .mainbar{padding-bottom:81px}
  #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}
  #realms button,body[data-realm=gravity] #realms button{font-size:clamp(9.5px,3vw,12px);padding:0}
- #realms #dimensions{grid-row:span 2;white-space:normal;height:100%;padding:0;line-height:1.6}
+ #realms #dimensions{white-space:normal;padding:0;line-height:1.1}
  #realms #dimensions span{max-width:2.1em}
 }
 @media(max-width:525px){
@@ -2097,6 +2194,7 @@ body[data-realm=boundary]{--accent:#c8adff;--shade:#302545}
   <button data-realm="existence"><i data-i="existence"></i>存在</button>
   <button data-realm="identity"><i data-i="identity"></i>同一性</button>
   <button data-realm="boundary"><i data-i="boundary"></i>边界</button>
+  <button data-realm="emergence"><i data-i="emergence"></i>涌现</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -2701,6 +2799,51 @@ body[data-realm=boundary]{--accent:#c8adff;--shade:#302545}
   <div class="boundRow"><button class="smallbtn" id="boundMath">查看推导<i data-i="right"></i></button><button id="boundTest"></button></div>
  </section>
 </main>
+<main id="emergenceLab" hidden>
+ <section class="panel" id="emScope">
+  <canvas id="emScene" tabindex="0" aria-label="点按星群或用方向键移动探针"></canvas>
+  <div class="sceneHeading"><h2><i data-i="emergence"></i>谁在指挥旋涡？</h2><div id="emCaption"></div></div>
+  <div class="sceneTools">
+   <button id="emCases"><i data-i="star"></i>思想实验</button>
+   <button id="emZoom" class="sq" aria-label="放大星群"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="emBar">
+   <button id="emPlay" class="play" aria-label="播放演化"><i data-i="play"></i></button>
+   <button id="emBack" class="sq" aria-label="上一拍"><i data-i="prev"></i></button>
+   <span id="emBeat"></span>
+   <button id="emNext" class="sq" aria-label="下一拍"><i data-i="step"></i></button>
+   <span class="sep"></span><button id="emStart">从头看</button>
+   <button id="emFlip">断联</button>
+  </div>
+  <div class="playbar" id="emBrush" hidden>
+   <div class="segments" id="emPens" role="group" aria-label="选择画笔"><button data-pen="1">点亮</button><button data-pen="2">冷却</button><button data-pen="0">擦除</button></div>
+   <button id="emCancel">取消</button><button id="emRun">演化</button>
+  </div>
+ </section>
+ <section class="panel" id="emRules">
+  <div class="heading"><h2><i data-i="tune"></i>一颗星的规则</h2><button id="emReset" class="smallbtn">恢复初始</button></div>
+  <div class="emRow" id="emOrigin"><span id="emSource"></span><button id="emLoad" class="smallbtn">读入 13 边界</button></div>
+  <label class="knob"><span>点亮门槛</span><input id="emThreshold" type="range" min="1" max="9"><output id="emThresholdVal" for="emThreshold"></output></label>
+  <label class="knob"><span>冷却时间</span><input id="emCool" type="range" min="5" max="19"><output id="emCoolVal" for="emCool"></output></label>
+  <div id="emProbe">
+   <canvas id="emLocal" width="150" height="150" aria-hidden="true"></canvas>
+   <div><b id="emCoord"></b><p id="emSignals"></p><p id="emFate"></p></div>
+  </div>
+  <div class="emRow" id="emHint"><span>点按星群，追踪一颗星</span><button id="emEdit" class="smallbtn">手绘初态<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="emPlot">
+  <div class="heading"><h2><i data-i="chart"></i>每拍点亮数</h2>
+   <div class="segments" id="emWorlds" role="group" aria-label="切换上图显示的世界"><button data-world="0">始终相连</button><button data-world="1">断联对照</button></div>
+  </div>
+  <canvas id="emChart" role="slider" tabindex="0" aria-label="选择星群演化拍号" aria-valuemin="0"></canvas>
+  <div class="emRow" id="emKey"><span>相连 <b id="emOn"></b></span><span>断联 <b id="emOff"></b></span><button class="smallbtn" id="emProof">核对读数<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="emReport">
+  <div class="heading"><h2><i data-i="eye"></i>整体从何而来？</h2><button class="smallbtn" id="emTeam">研究团队<i data-i="right"></i></button></div>
+  <div><strong id="emFinding"></strong><p id="emReason"></p></div>
+  <div class="emRow"><button class="smallbtn" id="emMath">查看推导<i data-i="right"></i></button><button id="emTest"></button></div>
+ </section>
+</main>
 <template id="dimensionIndex">
  <p class="dimIntro">按世界运行所需的规则编号。星系、电子和质子是研究对象，四维投影是观察空间的一种方法。</p>
  <table id="dimTable" aria-label="底层维度与实现进度">
@@ -2719,6 +2862,7 @@ body[data-realm=boundary]{--accent:#c8adff;--shade:#302545}
    <tr><th scope="row"><span>11</span>存在</th><td>无人记得，还算存在过吗？<small>对比始终在、中途消失和从未存在的三段历史，寻找仍在传播的证据。</small></td><td>已有模型</td><td><button data-go="existence">存在</button></td></tr>
    <tr><th scope="row"><span>12</span>同一性</th><td>一切都换过，还是原来的自己吗？<small>逐颗替换甲，用原粒子重建乙，比较材料、记忆、关系、意志与连续性。</small></td><td>已有模型</td><td><button data-go="identity">同一性</button></td></tr>
    <tr><th scope="row"><span>13</span>边界</th><td>我的经历，能在你心里留下什么？<small>分开控制感知、记忆和意志的共享，用两次试探分辨新影响与旧回声。</small></td><td>已有模型</td><td><button data-go="boundary">边界</button></td></tr>
+   <tr><th scope="row"><span>14</span>涌现</th><td>没有一颗星在转，旋涡从何而来？<small>让星群只回应身边的信号。在同一拍切断联系，看看旋涡还能维持多久。</small></td><td>已有模型</td><td><button data-go="emergence">涌现</button></td></tr>
   </tbody>
  </table>
  <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>
@@ -4150,7 +4294,8 @@ const meaning=installMeaning(options,{laws,will});
 const existence=installExistence(options,{laws,meaning});
 const identity=installIdentity(options,{existence,will});
 const boundary=installBoundary(options,{identity,will});
-const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity,boundary};
+const emergence=installEmergence(options,boundary);
+const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity,boundary,emergence};
 $('rInspect').onclick=()=>{awareness.importNetwork();location.hash='awareness'};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
@@ -10937,6 +11082,568 @@ globalThis.installBoundary=function(options,labs){
  }
  const resize=new ResizeObserver(redraw);
  resize.observe($('boundScene'));resize.observe($('boundChart'));
+ function snapshot(){
+  if(!config)preset(0);
+  return structuredClone({t,states:result.both[t]})
+ }
+ return {activate,help,save,snapshot}
+};
+
+;
+(() => {
+  'use strict';
+  const width=144,height=80,size=width*height;
+  const defaults=Object.freeze({threshold:3,recovery:11,connected:true});
+
+  function seed(kind='pair'){
+    const cells=new Uint8Array(size);
+    function disk(cx,cy,r,age){
+      for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){
+        if(x*x+y*y<=r*r)cells[(cy+y)*width+cx+x]=age;
+      }
+    }
+    if(kind==='pair'){
+      // A finite straight front with a refractory strip behind it.
+      for(let y=32;y<41;y++)cells.fill(y<35?1:2,y*width+36,y*width+108);
+    }else if(kind==='dot'){
+      disk(width/2,height/2,4,1);
+    }else if(kind==='scatter'){
+      // The same five pulses and five cooling spots for every comparison.
+      let state=171;
+      const center=n=>{
+        state=(Math.imul(state,1664525)+1013904223)>>>0;
+        return 7+Math.floor(state/4294967296*(n-14));
+      };
+      for(let i=0;i<10;i++)disk(center(width),center(height),7,i<5?1:2);
+    }else if(kind!=='empty'){
+      throw new RangeError('Unknown excitation seed');
+    }
+    return cells;
+  }
+
+  // Cache only the geometry. Each site has up to 20 contacts within sqrt(5)
+  // lattice units. Sites at the edge have fewer contacts, without wraparound.
+  let contacts;
+  function neighborhood(){
+    if(contacts)return contacts;
+    const starts=new Uint32Array(size+1),indices=new Uint16Array(size*20);
+    let cursor=0;
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+      for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+        if(!(dx||dy)||dx*dx+dy*dy>5)continue;
+        if(x+dx<0||x+dx>=width||y+dy<0||y+dy>=height)continue;
+        indices[cursor++]=(y+dy)*width+x+dx;
+      }
+      starts[y*width+x+1]=cursor;
+    }
+    contacts={starts,indices};
+    return contacts;
+  }
+  function neighbors(cells,x,y){
+    if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||x>=width||y<0||y>=height){
+      throw new RangeError('Expected a grid location');
+    }
+    const {starts,indices}=neighborhood(),i=y*width+x;
+    let count=0;
+    for(let k=starts[i];k<starts[i+1];k++)if(cells[indices[k]]===1)count++;
+    return count;
+  }
+
+  function step(cells,{threshold=defaults.threshold,recovery=defaults.recovery,connected=true}={}){
+    if(!Number.isInteger(threshold)||threshold<1||threshold>20||
+       !Number.isInteger(recovery)||recovery<2||recovery>255){
+      throw new RangeError('Invalid excitation rule');
+    }
+    const next=new Uint8Array(size),counts=new Uint8Array(size);
+    const {starts,indices}=neighborhood();
+    for(let i=0;i<size;i++){
+      const age=cells[i];
+      if(age>0&&age<recovery)next[i]=age+1;
+      if(connected&&age===1){
+        for(let k=starts[i];k<starts[i+1];k++)counts[indices[k]]++;
+      }
+    }
+    // A cooling site must spend at least one beat at rest before it can fire.
+    for(let i=0;i<size;i++)if(cells[i]===0&&counts[i]>=threshold)next[i]=1;
+    return next;
+  }
+
+  function stats(cells,{recovery=defaults.recovery}={}){
+    let active=0,cooling=0;
+    const cores=[],half=(recovery+1)/2;
+    // Follow the phases clockwise around each elementary square. The raw
+    // differences telescope to zero, so only full turns from unwrapping
+    // count. Keep the raw sign for ties exactly half a turn apart.
+    const turn=(a,b)=>a-b>half?1:b-a>half?-1:0;
+    for(let i=0;i<size;i++){
+      if(cells[i]===1)active++;
+      else if(cells[i]>1)cooling++;
+      if(i>=size-width||i%width===width-1)continue;
+      const a=Math.min(cells[i],recovery),b=Math.min(cells[i+1],recovery);
+      const c=Math.min(cells[i+width+1],recovery),d=Math.min(cells[i+width],recovery);
+      const sign=turn(a,b)+turn(b,c)+turn(c,d)+turn(d,a);
+      if(sign)cores.push({x:i%width+.5,y:Math.floor(i/width)+.5,sign});
+    }
+    return {active,cooling,cores};
+  }
+  globalThis.EmergenceModel={width,height,defaults,seed,step,stats,neighbors};
+})();
+
+;
+(function(){
+ 'use strict';
+ const {width:cols,height:rows}=EmergenceModel,cyan='#74ebda',amber='#ffb77d';
+ function fit(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,devicePixelRatio||1);
+  if(!w||!h)return;
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+   canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
+  }
+  const c=canvas.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+  return {c,w,h,d}
+ }
+ function dot(c,x,y,r,ink){
+  c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle=ink;c.fill()
+ }
+ function geometry(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  const dx=Math.min(w/cols,(h-40)/rows*1.24),dy=Math.min((h-40)/rows,dx*1.12);
+  return {dx,dy,left:(w-cols*dx)/2,top:(h-rows*dy)/2}
+ }
+ function pick(canvas,e){
+  const {dx,dy,left,top}=geometry(canvas),r=canvas.getBoundingClientRect();
+  const x=Math.floor((e.clientX-r.left-left)/dx),y=Math.floor((e.clientY-r.top-top)/dy);
+  if(x>=0&&x<cols&&y>=0&&y<rows)return {x,y}
+ }
+ function color(age,recovery){
+  if(age===0)return '#374865';
+  if(age===1)return '#fff7d9';
+  const v=(age-2)/(recovery-2);
+  return `hsl(${162+92*v} 90% ${74-47*v}%)`
+ }
+ // Bake each phase's halo and point of light once per scale.
+ function sprites(unit,d,recovery){
+  const size=Math.ceil(unit*d*4),r=size/2;
+  return Array.from({length:recovery+1},(_,age)=>{
+   const star=document.createElement('canvas');star.width=star.height=size;
+   const c=star.getContext('2d'),ink=color(age,recovery);
+   const glow=c.createRadialGradient(r,r,0,r,r,r);
+   glow.addColorStop(0,age===1?'#c6fff6':ink);glow.addColorStop(1,'transparent');
+   c.fillStyle=glow;c.globalAlpha=age===1?.55:.16;c.fillRect(0,0,size,size);
+   c.globalAlpha=1;dot(c,r,r,r*(age===1?.185:.145-.06*age/recovery),ink);
+   return star
+  })
+ }
+ function scene(canvas){
+  let stamp,cache;
+  const dust=Float32Array.from({length:cols*rows},(_,i)=>((Math.imul(i^929,1664525)^Math.imul(i*i,1013904223))>>>0)/4294967296);
+  return (cells,cores,recovery,point)=>{
+   const frame=fit(canvas);if(!frame)return;
+   const {c,w,h,d}=frame,{dx,dy,left,top}=geometry(canvas);
+   const unit=Math.min(dx,dy),key=[unit,d,recovery].join('/');
+   if(stamp!==key){stamp=key;cache=sprites(unit,d,recovery)}
+   const x=a=>left+dx*(a+.5),y=b=>top+dy*(b+.5);
+   const sky=c.createRadialGradient(w/2,h*.54,0,w/2,h*.54,Math.max(w,h)*.61);
+   sky.addColorStop(0,'#0a1931');sky.addColorStop(1,'#040711');
+   c.fillStyle=sky;c.fillRect(0,0,w,h);
+   for(let i=0;i<1200;i++){
+    const l=dust[i]*w,t=dust[i+2013]*h;
+    c.fillStyle=i%9?'#809bd34a':'#e1e7ff90';c.fillRect(l,t,i%5?.7:1.3,i%5?.7:1.3)
+   }
+   c.globalCompositeOperation='lighter';
+   for(let i=0;i<cells.length;i++){
+    const a=cells[i],u=x(i%cols),v=y(Math.floor(i/cols)),shine=dust[i];
+    if(!a){
+     const side=Math.max(.6,unit*(.07+.14*shine));
+     c.fillStyle=shine>.87?'#5a8aa68a':'#31528b66';c.fillRect(u-side/2,v-side/2,side,side);continue
+    }
+    const r=unit*(1.36+.95*shine);
+    c.drawImage(cache[a],u-r,v-r,2*r,2*r)
+   }
+   c.globalCompositeOperation='source-over';
+   const fade=c.createLinearGradient(0,0,0,h);
+   fade.addColorStop(0,'#040815fc');fade.addColorStop(.18,'#04081537');
+   fade.addColorStop(.31,'#04081500');fade.addColorStop(.72,'#04081500');
+   fade.addColorStop(.88,'#04081566');fade.addColorStop(1,'#040815f5');
+   c.fillStyle=fade;c.fillRect(0,0,w,h);
+   if(cores.length<=24)for(const core of cores){
+    const u=x(core.x),v=y(core.y),r=Math.max(5,unit*1.52);
+    dot(c,u,v,r,'#081322dc');
+    c.strokeStyle=core.sign>0?'#bda1ff':'#86edff';c.lineWidth=1.2;c.stroke();
+    c.beginPath();c.moveTo(u-r*.5,v);c.lineTo(u+r*.5,v);
+    if(core.sign>0){c.moveTo(u,v-r*.5);c.lineTo(u,v+r*.5)}
+    c.stroke()
+   }
+   if(point){
+    const u=x(point.x),v=y(point.y),r=Math.max(8,unit*2.55);
+    c.strokeStyle='#ffcf84';c.lineWidth=1.4;c.shadowColor='#090710';c.shadowBlur=3;
+    for(const a of [-1,1])for(const b of [-1,1]){
+     c.beginPath();c.moveTo(u+a*r*.45,v+b*r);c.lineTo(u+a*r,v+b*r);c.lineTo(u+a*r,v+b*r*.45);c.stroke()
+    }
+    dot(c,u,v,1.7,'#ffd389');c.shadowBlur=0
+   }
+  }
+ }
+ function local(canvas,cells,recovery,point){
+  const c=canvas.getContext('2d');c.clearRect(0,0,150,150);
+  for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){
+   const x=point.x+i,y=point.y+j;
+   if(i*i+j*j>5||x<0||x>=cols||y<0||y>=rows)continue;
+   const a=cells[y*cols+x],u=75+i*29,v=75+j*29;
+   if(!i&&!j){c.strokeStyle=amber;c.lineWidth=2.5;c.strokeRect(u-14,v-14,28,28)}
+   dot(c,u,v,a===1?10:8,color(a,recovery))
+  }
+ }
+
+ function chart(canvas,limit,seek){
+  let left,step,current;
+  canvas.setAttribute('aria-valuemax',limit);
+  function select(e){seek(Math.round((e.clientX-canvas.getBoundingClientRect().left-left)/step))}
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);select(e)};
+  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))select(e)};
+  canvas.onkeydown=e=>{
+   const next={ArrowRight:current+1,ArrowUp:current+1,ArrowLeft:current-1,ArrowDown:current-1,Home:0,End:limit}[e.key];
+   if(next!==undefined){e.preventDefault();seek(next)}
+  };
+  return (worlds,t,cut)=>{
+   const frame=fit(canvas);if(!frame)return;
+   const {c,w,h}=frame,small=w<480,bottom=h-23;
+   current=t;left=small?35:43;step=(w-left-15)/limit;
+   const high=Math.max(1,...worlds[0].map(f=>f.active)),unit=10**Math.floor(Math.log10(high/4));
+   const scale=Math.ceil(high/4/unit)*4*unit;
+   const x=i=>left+step*i,y=n=>bottom-(bottom-14)*n/scale;
+   c.font=`${small?10:11}px Consolas,monospace`;c.textBaseline='middle';
+   for(let n=0;n<=4;n++){
+    const v=n*scale/4;
+    c.fillStyle='#92b1db24';c.fillRect(left,y(v),w-left-12,1);
+    c.textAlign='right';c.fillStyle='#95a9c4';c.fillText(v,left-7,y(v))
+   }
+   c.textAlign='center';
+   for(let n=0;n<=limit;n+=small?60:30){
+    c.fillStyle='#92b1db14';c.fillRect(x(n),7,1,bottom-7);
+    c.fillStyle='#95a9c4';c.fillText(n,x(n),h-9)
+   }
+   worlds.forEach((history,i)=>{
+    const ink=i?amber:cyan;
+    c.beginPath();
+    for(let j=i?cut:0;j<=limit;j++)c.lineTo(x(j),y(history[j].active));
+    c.lineWidth=i?1.7:1.6;c.strokeStyle=ink;
+    if(i)c.setLineDash([5,3]);c.stroke();c.setLineDash([]);
+    if(!i){
+     const gradient=c.createLinearGradient(0,10,0,bottom);
+     gradient.addColorStop(0,'#56efd530');gradient.addColorStop(1,'#56efd503');
+     c.lineTo(x(limit),bottom);c.lineTo(left,bottom);c.fillStyle=gradient;c.fill()
+    }
+   });
+   c.fillStyle='#ffb77d77';c.fillRect(x(cut),6,1,bottom-6);
+   c.fillStyle=amber;c.textAlign=cut>limit*.75?'right':'left';
+   c.fillText(`${cut} 拍后断联`,x(cut)+(cut>limit*.75?-5:5),8);
+   c.fillStyle='#dde9ffaa';c.fillRect(x(t),15,1,bottom-13);
+   if(t>cut)dot(c,x(t),y(worlds[1][t].active),3.7,amber);
+   dot(c,x(t),y(worlds[0][t].active),3.7,cyan)
+  }
+ }
+ globalThis.EmergenceView={scene,chart,pick,local}
+})();
+
+;
+globalThis.installEmergence=function(options,boundary){
+ 'use strict';
+ const {icon,open,close,downloadCSV,names,palette,badge}=options;
+ const $=id=>document.getElementById(id),M=EmergenceModel,V=EmergenceView;
+ const {width:w,height:h}=M,limit=240,canvas=$('emScene');
+ const draw=V.scene(canvas),plot=V.chart($('emChart'),limit,seek);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const cases=[
+  ['双生旋涡','先看一条光带怎样卷出两个方向相反的旋涡，再从同一拍切断所有联系。','pair',54],
+  ['只有一次的浪潮','从中心点亮一小片星。波到达边缘之后，还会有新的光出现吗？','dot',15],
+  ['碎星群岛','五处闪光和五片冷却区交错。看看不同的旋涡能否在同一片星群里维持。','scatter',54],
+  ['旋涡的前夜','回到第 0 拍。把一条光带放在冷却区上方，用下一拍追踪两端的变化。','pair',0],
+  ['无人响应','还是那条光带，提高点亮门槛。试着调低门槛，看波能否再次传开。','pair',14,9],
+  ['亲手点亮','在空白星群上画一段亮线，再沿一侧涂一层冷却区。点「演化」，看它会长成什么。','empty',0]
+ ];
+ let active=false,running=false,frame,last,end,worlds,rule,initial,source,origin;
+ let t,cut,world,point,draft,pen,tail;
+ const clamp=(n,max)=>Math.max(0,Math.min(n,max));
+ const state=age=>age===0?'静息':age===1?'刚亮':'冷却';
+ const current=()=>worlds[world][t];
+ const record=cells=>({cells,...M.stats(cells,rule)});
+ function compare(){
+  // Both worlds share the same history through the intervention.
+  const branch=worlds[0].slice(0,cut+1),off={...rule,connected:false};
+  for(let j=cut+1;j<=limit;j++){
+   const prev=branch[j-1];
+   branch.push(prev.active||prev.cooling?record(M.step(prev.cells,off)):prev)
+  }
+  worlds[1]=branch
+ }
+ function compute(){
+  stop();
+  const cells=initial.map(a=>Math.min(a,rule.recovery));
+  const linked=[record(cells)];
+  for(let j=1;j<=limit;j++){
+   const prev=linked[j-1];
+   linked.push(prev.active||prev.cooling?record(M.step(prev.cells,rule)):prev)
+  }
+  worlds=[linked];compare();render()
+ }
+ function begin(cells,name,beat,threshold=M.defaults.threshold,info=''){
+  initial=cells;rule={...M.defaults,threshold};t=beat;cut=0;world=0;
+  source=name;origin=info;point={x:53,y:40};compute()
+ }
+ function preset(i){
+  const [name,,kind,beat,threshold]=cases[i];
+  begin(M.seed(kind),name,beat,threshold);
+  if(kind==='empty')edit()
+ }
+ function playLabel(){
+  $('emPlay').innerHTML=icon(running?'pause':'play');
+  $('emPlay').setAttribute('aria-label',running?'暂停演化':t===limit?'从头播放':'播放演化')
+ }
+ function stop(){running=false;cancelAnimationFrame(frame);playLabel()}
+ function seek(n){
+  if(draft)return;
+  stop();t=clamp(n,limit);render()
+ }
+ function tick(now){
+  if(!running||!active)return;
+  if(document.hidden||$('dialog').open){stop();return}
+  if(now-last>=(reduced.matches?260:100)){
+   last=now;t++;
+   if(t>=end)stop();
+   render()
+  }
+  if(running)frame=requestAnimationFrame(tick)
+ }
+ function play(until=limit){
+  stop();if(t===limit)t=0;
+  end=until;last=performance.now();running=true;playLabel();render();frame=requestAnimationFrame(tick)
+ }
+ function probe(){
+  const {cells}=current(),{x,y}=point,i=y*w+x,a=cells[i];
+  const lit=M.neighbors(cells,x,y),off=world===1&&t>=cut;
+  V.local($('emLocal'),cells,rule.recovery,point);
+  $('emCoord').textContent=`星 (${x+1}, ${y+1}) · ${state(a)}`;
+  $('emSignals').textContent=`邻居亮了 ${lit} 颗，收到 ${off?0:lit} 个信号`;
+  const next=t<limit?worlds[world][t+1].cells[i]:M.step(cells,{...rule,connected:!off})[i];
+  $('emFate').textContent=next===1?'达到门槛，下一拍点亮':next===0?(a?'下一拍恢复静息':'下一拍保持静息'):
+   `还要冷却 ${rule.recovery-next+1} 拍`
+ }
+ function report(){
+  const {active:lit,cooling,cores}=current(),n=cores.length;
+  const paired=n===2&&cores[0].sign!==cores[1].sign;
+  let title,reason;
+  if(world&&t>=cut){
+   title=t===cut?'信号从下一拍起中断':cooling?'星群只剩余光':'星群已完全沉寂';
+   reason=`第 ${cut} 拍结束时切断联系。`+(t===cut?'两份星群此刻完全相同。再走一拍，看还有没有新星点亮。':
+    `此刻还有 ${cooling} 颗在冷却，${lit} 颗刚亮。同一拍，保持联系的星群有 ${worlds[0][t].active} 颗刚亮。`)
+  }else if(!lit){
+   title=cooling?'最后一圈余光':'没有新的光了';
+   reason=`刚亮的星为零，${cooling} 颗还在冷却。没有新的信号，星群无法自行重启。试着回到第 0 拍，降低门槛或改画初态。`
+  }else if(paired){
+   let start=t;
+   while(start>0){
+    const prev=worlds[0][start-1],p=prev.cores;
+    if(!prev.active||p.length!==2||p[0].sign===p[1].sign)break;
+    start--
+   }
+   title=`一正一负，已持续 ${t-start+1} 拍`;
+   reason=`每颗星都留在原地，只有亮起的位置在变。第 ${start} 拍起，连续检测到两个方向相反的相位核。试试切断联系。`
+  }else if(n){
+   title=`星群中出现了 ${n} 个相位核`;
+   reason=`${lit} 颗星刚亮，${cooling} 颗在冷却。沿小方格一圈，状态也能绕一圈。继续播放，看看这些核能维持多久。`
+  }else{
+   title=t?'信号在传播，还没有相位核':'最初只给一次信号';
+   reason=`${lit} 颗星刚亮，${cooling} 颗在冷却。静息的星只要同时收到至少 ${rule.threshold} 个信号，下一拍就会点亮。观察光带的边缘。`
+  }
+  $('emFinding').textContent=title;$('emReason').textContent=reason;
+  $('emTest').textContent=world?'看相连的世界':!lit||t===limit?'回到第 0 拍':'从此刻断联'
+  $('emFlip').textContent=world?'相连':'断联';
+  $('emFlip').disabled=!world&&(!lit||t===limit);
+  $('emFlip').setAttribute('aria-label',world?'看相连的世界':'从此刻断联')
+ }
+ function redraw(){
+  if(!active||!worlds)return;
+  const f=current();
+  if(draft)draw(draft,[],rule.recovery,null);else draw(f.cells,f.cores,rule.recovery,point);
+  plot(worlds,t,cut)
+ }
+ function render(){
+  const f=current();
+  $('emSource').textContent=source;$('emBeat').textContent=`第 ${t} 拍`;
+  $('emBack').disabled=t===0;$('emNext').disabled=t===limit;
+  $('emThreshold').value=rule.threshold;$('emThresholdVal').textContent=rule.threshold+' 颗';
+  $('emCool').value=rule.recovery-1;$('emCoolVal').textContent=rule.recovery-1+' 拍';
+  for(const b of $('emWorlds').children)b.setAttribute('aria-pressed',+b.dataset.world===world);
+  $('emCaption').textContent=draft?'拖动画笔 · 完成后从第 0 拍演化':
+   `${world?`第 ${cut} 拍后断联`:'始终相连'} · ${f.active} 刚亮 · ${f.cooling} 冷却`;
+  $('emOn').textContent=worlds[0][t].active;$('emOff').textContent=worlds[1][t].active;
+  $('emChart').setAttribute('aria-valuenow',t);
+  $('emChart').setAttribute('aria-valuetext',`第 ${t} 拍，相连 ${worlds[0][t].active} 颗，断联对照 ${worlds[1][t].active} 颗`);
+  canvas.setAttribute('aria-label',draft?'拖动画笔，方向键移位，空格落笔':`第 ${t} 拍，${f.active} 颗刚亮，${f.cooling} 颗冷却，${f.cores.length} 个相位核。点按星群或用方向键移动探针`);
+  report();probe();redraw()
+ }
+
+ $('emPlay').onclick=()=>running?stop():play();
+ $('emStart').onclick=()=>{t=0;play()};
+ $('emBack').onclick=()=>seek(t-1);$('emNext').onclick=()=>seek(t+1);
+ $('emFlip').onclick=$('emTest').onclick=()=>{
+  stop();
+  canvas.scrollIntoView({block:'nearest'});
+  if(world){world=0;render();return}
+  if(!current().active||t===limit){seek(0);return}
+  cut=t;compare();world=1;
+  const until=Math.min(limit,cut+rule.recovery);
+  if(reduced.matches)seek(until);else play(until)
+ };
+ $('emWorlds').onclick=e=>{
+  if(e.target.dataset.world!==undefined){world=+e.target.dataset.world;seek(t)}
+ };
+ $('emThreshold').oninput=e=>{rule.threshold=+e.target.value;compute()};
+ $('emCool').oninput=e=>{rule.recovery=+e.target.value+1;compute()};
+ $('emReset').onclick=()=>preset(0);
+ $('emLoad').onclick=()=>{
+  const snap=boundary.snapshot(),cells=M.seed('empty'),rows=[];
+  snap.states.forEach((s,i)=>{
+   const values=[s.sense,s.memory,s.will];
+   rows.push((i?'乙':'甲')+'（'+values.map(v=>Number(v.toPrecision(4))).join('，')+'）');
+   values.forEach((value,j)=>{
+    if(!value)return;
+    const radius=2+Math.round(4*Math.min(1,Math.abs(value)));
+    const cx=i?95:48,cy=17+23*j;
+    for(let y=-radius;y<=radius;y++)for(let x=-radius;x<=radius;x++){
+     if(x*x+y*y<=radius*radius)cells[(cy+y)*w+cx+x]=value>0?1:2
+    }
+   })
+  });
+  begin(cells,`13 边界 · 第 ${snap.t} 拍`,0,M.defaults.threshold,rows.join('，'))
+ };
+ function zoom(){
+  const full=document.body.classList.toggle('emFull');
+  $('emZoom').setAttribute('aria-label',full?'退出放大':'放大星群');
+  $('emZoom').innerHTML=icon(full?'shrink':'expand')
+ }
+ $('emZoom').onclick=zoom;
+ document.addEventListener('keydown',e=>{
+  if(!active||e.key!=='Escape'||$('dialog').open)return;
+  if(draft)finish(false);else if(document.body.classList.contains('emFull'))zoom()
+ });
+ function choosePen(n){
+  pen=n;
+  for(const b of $('emPens').children)b.setAttribute('aria-pressed',+b.dataset.pen===n)
+ }
+ function editing(on){
+  $('emBar').hidden=on;$('emBrush').hidden=!on;$('emCases').disabled=on;
+  for(const id of ['emRules','emPlot','emReport'])$(id).inert=on;
+  canvas.classList.toggle('drawing',on);tail=null
+ }
+ function edit(){
+  stop();draft=current().cells.slice();choosePen(1);editing(true);render();
+  canvas.scrollIntoView({block:'nearest'})
+ }
+ function finish(commit){
+  const next=draft;draft=null;editing(false);
+  if(commit){
+   initial=next;source='手绘星群';origin='';cut=t=world=0;compute();
+   if(!reduced.matches)play()
+  }else render()
+ }
+ $('emEdit').onclick=edit;
+ $('emPens').onclick=e=>{if(e.target.dataset.pen!==undefined)choosePen(+e.target.dataset.pen)};
+ $('emCancel').onclick=()=>finish(false);
+ $('emRun').onclick=()=>finish(true);
+ function paint(p){
+  const prev=tail||p,n=Math.max(1,Math.ceil(Math.hypot(p.x-prev.x,p.y-prev.y)));
+  for(let k=1;k<=n;k++){
+   const cx=Math.round(prev.x+(p.x-prev.x)*k/n),cy=Math.round(prev.y+(p.y-prev.y)*k/n);
+   for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){
+    if(i*i+j*j<=5&&cx+i>=0&&cx+i<w&&cy+j>=0&&cy+j<h)draft[(cy+j)*w+cx+i]=pen
+   }
+  }
+  tail=p;draw(draft,[],rule.recovery,null)
+ }
+ canvas.onpointerdown=e=>{
+  const p=V.pick(canvas,e);if(!p)return;
+  if(draft){canvas.setPointerCapture(e.pointerId);tail=null;point=p;paint(p)}
+  else{point=p;probe();redraw()}
+ };
+ canvas.onpointermove=e=>{
+  if(!draft||!canvas.hasPointerCapture(e.pointerId))return;
+  const p=V.pick(canvas,e);
+  if(p)paint(p);else tail=null
+ };
+ canvas.onkeydown=e=>{
+  if(draft&&e.key===' '){e.preventDefault();tail=null;paint(point);return}
+  const move={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(!move)return;
+  e.preventDefault();point={x:clamp(point.x+move[0],w-1),y:clamp(point.y+move[1],h-1)};
+  if(draft)draw(draft,[],rule.recovery,point);else{probe();redraw()}
+ };
+ $('emCases').onclick=()=>{
+  stop();
+  open('涌现 · 思想实验','star','<div class="qStories" id="emStories">'+cases.map(([title,desc],i)=>`<button data-case="${i}"><b>0${i+1}</b><span>${title}<small>${desc}</small></span>${icon('right')}</button>`).join('')+'</div><p class="fine">选择场景会重置本页的初态和规则，其他维度保持原样。</p>');
+  $('emStories').onclick=e=>{const b=e.target.closest('button');if(b){close();preset(+b.dataset.case)}}
+ };
+ function method(){
+  return `<h3>每颗星只看邻居</h3>
+   <p>${w} × ${h} 个位置固定不动。每颗星看周围 5 × 5 的方格，去掉自身和四角，最多能收到 20 个信号。边缘之外没有邻居。全体按上一拍的状态同步更新。</p>
+   <div class="dMath">静息且收到 ≥ ${rule.threshold} 个信号 → 点亮 1 拍 → 冷却 ${rule.recovery-1} 拍 → 静息</div>
+   <p>只有刚亮的星发信号。冷却中即使收到信号也无法点亮。断联只把收到的信号数改为零，冷却过程继续。</p>
+   <h3>怎样找到旋涡中心？</h3>
+   <p>把静息、刚亮、依次冷却看作一圈，共 ${rule.recovery+1} 个阶段。沿 2 × 2 方格顺时针走一圈，相邻两格取较短的相位差，正好半圈保留原方向。累积为正或负一整圈，便用 ＋ 或 − 标记相位核。超过 24 个核时只统计数量。</p>
+   <p class="fine">相位核只用于读图，不参与传播。冷却的余迹也可能短暂产生相位核。判断波是否还在传播，要同时看连续多拍的点亮数。</p>`
+ }
+ $('emMath').onclick=()=>{stop();open('涌现 · 从局部到整体','emergence',method(),585)};
+ $('emProof').onclick=()=>{
+  stop();
+  const rows=worlds.map((history,j)=>{
+   const {active,cooling,cores}=history[t],plus=cores.filter(p=>p.sign>0).length;
+   return `<tr><th>${j?'断联对照':'始终相连'}</th><td>${active}</td><td>${cooling}</td><td>${w*h-active-cooling}</td><td>${plus} / ${cores.length-plus}</td></tr>`
+  }).join('');
+  open(`第 ${t} 拍 · 两个世界`,'chart',`<p>${source}。两个世界在第 ${cut} 拍结束时仍逐格相同，之后仅对照组切断所有联系。</p>
+   <table id="emReadings"><thead><tr><th>星群</th><th>刚亮</th><th>冷却</th><th>静息</th><th>核 ＋ / −</th></tr></thead><tbody>${rows}</tbody></table>
+   <div class="dMath">每行刚亮、冷却、静息合计 ${w*h} 颗</div>
+   <p>白金色表示刚亮，青色到紫色为冷却，暗点为静息。图中小框对应右侧探针。切换世界时，探针仍指向同一颗星。</p>${origin?`<p>感知、记忆、意志的初始读数依次为${origin}。</p>`:''}`,555)
+ };
+ $('emTeam').onclick=()=>{
+  stop();
+  const rows=[
+   ['位置与波速','选一颗星逐拍看。它从未移动，前一颗星发出的信号却能让更远的星接着亮起。'],
+   ['切断联系',`如果图案需要信号接力，那么第 ${cut} 拍后断联，对照组下一拍就应有 0 颗刚亮。可以用导出的逐拍记录检验。`],
+   ['多看几拍',`这一拍记录了 ${current().cores.length} 个相位核。单凭一帧无法判断旋涡是否稳定，也要观察后续的点亮数。`],
+   ['改一个条件','先保留点亮门槛，只延长冷却时间，观察光带间距。恢复初始后再单独改变门槛。'],
+   ['整体的身份','第 54 拍的旋涡和第 80 拍的旋涡，还是同一个吗？试着追踪相位核，再比较不同时刻组成旋臂的星。']
+  ];
+  open('五位研究者 · 涌现','group',rows.map(([title,value],i)=>`<div class="iReview" style="--tone:${palette[i]}">${badge(i)}<div><b>${names[i]} · ${title}</b><p>${value}</p></div></div>`).join(''),545)
+ };
+
+ function help(){
+  stop();
+  open('涌现维度 · 谁在指挥旋涡？','emergence',`<div class="noticebox">点「从头看」，观察光带两端怎样卷起。等旋涡出现后点「从此刻断联」，再点「看相连的世界」，比较同一拍的两种结果。</div>
+   <p>点按星群移动金框，或选中画面后用方向键逐格移动。探针方框标记中央的星，周围是它能接收信号的邻居。白金色表示刚亮，青到紫表示冷却，暗点表示静息。</p>
+   <p>下图青线显示相连世界每拍刚亮的星数。橙色虚线从断联时刻开始，此前两组完全相同。默认在第 0 拍结束时断联。点按、拖动或用方向键选择拍号。改动规则会从相同初态重新推演。</p>
+   <h3>自己创造初态</h3><p>点「手绘初态」可在当前画面上涂画。用「点亮」画一条线，在一侧涂上「冷却」，点「演化」从第 0 拍开始新实验。「思想实验」里也能选空白星群。</p>
+   <p>「读入 13 边界」复制甲乙当拍的读数，左甲右乙，从上到下分别为感知、记忆、意志。正值点亮，负值冷却，零保持静息。圆斑半径为 2 加上读数绝对值乘 4 后取整，最多 6 格。读入后用默认规则独立演化。</p>
+   ${method()}<p class="fine">这是一个虚构的离散世界。出现稳定的整体图案，无法据此推断它具有意识或意志。</p>`,610)
+ }
+ function save(){
+  stop();
+  const rows=[['拍','世界','来源','边界初值','门槛','冷却拍数','对照断联于拍末','刚亮','冷却','静息','正核','负核','探针列','探针行','探针状态','探针收到信号']];
+  for(let j=0;j<=limit;j++)worlds.forEach((history,k)=>{
+   const {cells,active,cooling,cores}=history[j],pos=cores.filter(p=>p.sign>0).length;
+   rows.push([j,k?'断联对照':'始终相连',source,origin,rule.threshold,rule.recovery-1,cut,
+    active,cooling,w*h-active-cooling,pos,cores.length-pos,point.x+1,point.y+1,state(cells[point.y*w+point.x]),k&&j>=cut?0:M.neighbors(cells,point.x,point.y)])
+  });
+  downloadCSV('Genesis-Emergence.csv',rows)
+ }
+ function activate(on){
+  active=on;$('emergenceLab').hidden=!on;
+  if(!on){stop();if(document.body.classList.contains('emFull'))zoom();return}
+  if(!worlds)preset(0);else redraw()
+ }
+ const resize=new ResizeObserver(redraw);
+ resize.observe(canvas);resize.observe($('emChart'));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()});
  return {activate,help,save}
 };
 
@@ -10952,6 +11659,7 @@ const paths={
  existence:'<path d="M12 2a10 10 0 0 1 0 20"/><path d="M12 22a10 10 0 0 1 0-20" stroke-dasharray="2 4"/><path d="M12 6q.6 5.4 6 6-5.4.6-6 6-.6-5.4-6-6 5.4-.6 6-6Z" fill="currentColor"/>',
  identity:'<circle cx="8.5" cy="12" r="7"/><circle cx="15.5" cy="12" r="7"/><path d="M12 8v8M10.5 12h3"/>',
  boundary:'<path d="M12 2v4m0 4v4m0 4v4M8 5a7.5 7.5 0 0 0 0 14m8-14a7.5 7.5 0 0 1 0 14M5 12h3m8 0h3"/>',
+ emergence:'<path d="M21 11a9 9 0 1 0-9 10 7 7 0 1 0-7-7 5 5 0 1 0 5-5 3 3 0 1 0 3 3"/>',
  relation:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7.5-4.5M8 13l7.5 4.5M18 8v8"/>',
  paths:'<path d="M2 12c5 0 5-8 10-8s5 8 10 8M2 12c5 0 5 8 10 8s5-8 10-8M2 12h7m6 0h7"/><circle cx="12" cy="12" r="3"/>',
  memory:'<path d="M3 12a9 9 0 1 1 13 8M6 19a9 9 0 0 1-2-3M7 12a5 5 0 1 1 5 5H9m3 4h-2M12 12a1 1 0 0 1 1-1" stroke-linecap="round"/>',

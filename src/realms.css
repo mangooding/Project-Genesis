@@ -11,19 +11,19 @@
 @media(min-width:1381px){
  body[data-realm=gravity] #realms{margin:0 12px 0 18px}
 }
-@container realms (max-width:734px){
+@container realms (max-width:774px){
  #realms .realmLong{display:none}
 }
-@container realms (max-width:585px){
+@container realms (max-width:620px){
  #realms button,body[data-realm=gravity] #realms button{font-size:11px}
 }
 @container realms (min-width:830px){
  #realms button,body[data-realm=gravity] #realms button{font-size:13px}
 }
-@container realms (min-width:1190px){
+@container realms (min-width:1260px){
  #realms button .ico,body[data-realm=gravity] #realms button .ico{display:block}
 }
-@container realms (min-width:1320px){
+@container realms (min-width:1410px){
  #realms button,body[data-realm=gravity] #realms button{font-size:14px;gap:6px}
 }
 @media(max-width:720px){
@@ -31,7 +31,7 @@
  .mainbar{padding-bottom:81px}
  #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}
  #realms button,body[data-realm=gravity] #realms button{font-size:clamp(9.5px,3vw,12px);padding:0}
- #realms #dimensions{grid-row:span 2;white-space:normal;height:100%;padding:0;line-height:1.6}
+ #realms #dimensions{white-space:normal;padding:0;line-height:1.1}
  #realms #dimensions span{max-width:2.1em}
 }
 @media(max-width:525px){

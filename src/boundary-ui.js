@@ -224,5 +224,9 @@ globalThis.installBoundary=function(options,labs){
  }
  const resize=new ResizeObserver(redraw);
  resize.observe($('boundScene'));resize.observe($('boundChart'));
- return {activate,help,save}
+ function snapshot(){
+  if(!config)preset(0);
+  return structuredClone({t,states:result.both[t]})
+ }
+ return {activate,help,save,snapshot}
 };

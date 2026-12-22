@@ -1,0 +1,92 @@
+body[data-realm=conflict]{--accent:#ff9d85;--shade:#482b31}
+#conflictLab h2 .ico{color:var(--accent)}
+#cfScope{isolation:isolate;padding:0;background:#040811}
+#cfScene{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+#cfScene:focus-visible,#cfChart:focus-visible{outline:1px solid var(--accent);outline-offset:-2px}
+.cfFull{overflow:hidden}
+.cfFull #cfScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#cfScope .sceneHeading{text-shadow:0 1px 6px #000}
+#cfCaption{color:#c8d1e7;font-size:12px;margin-top:6px;font-variant-numeric:tabular-nums}
+#cfCases{font-size:13px;padding:0 10px;height:34px;gap:6px;border-radius:9px;color:#f5e5ed}
+#cfCases .ico{width:16px;color:var(--accent)}
+#cfBar{padding:6px 9px;gap:7px;bottom:clamp(10px,1.7vh,22px)}
+#cfBeat{width:68px;font-size:14px;text-align:center;color:#edf1ff;white-space:nowrap}
+#cfPlay,#cfPlay:not(:disabled):hover{background:var(--accent);color:#331722}
+#cfTest,#cfTruce{padding:8px 14px;background:var(--accent);color:#35141a;border-radius:8px;font-weight:600;font-size:13px}
+#cfTruce{background:#203f42;color:#a2f0df}
+#cfTruce.on{background:#3e2b35;color:#ffc4ab}
+#cfTruce:not(:disabled):hover,#cfTest:not(:disabled):hover{filter:brightness(1.14)}
+#cfRules,#cfReport,#cfPlot{gap:8px;justify-content:space-between}
+.cfRow{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#c1ccde;font-size:13px}
+#cfOrigin{padding-bottom:7px;border-bottom:1px solid var(--line)}
+#cfLoad{color:var(--accent)}
+#cfRules .knob span{width:74px}
+#cfRules .knob output{width:42px;font-size:13px}
+#conflictLab .segments{padding:3px;border:1px solid #2a3449;border-radius:9px;background:#090f1a}
+#cfRules .segments{flex:1;max-width:73%}
+#cfRules .segments button{flex:1;padding:6px 4px}
+#conflictLab .segments [aria-pressed=true]{background:var(--shade);color:var(--accent);box-shadow:inset 0 0 0 1px #ff957f38}
+#cfRules #cfB [aria-pressed=true]{background:#193345;color:#7edaff;box-shadow:inset 0 0 0 1px #7edaff38}
+#cfRules #cfPriority [aria-pressed=true],#cfPlot [data-mode=peace][aria-pressed=true]{background:#193938;color:#99eddb;box-shadow:inset 0 0 0 1px #8de6dc2a}
+#cfAllocation{border-radius:11px;padding:8px 0;background:#0a101c;border:1px solid #263145;gap:0}
+#cfAllocation button{width:33.33%;display:flex;flex-direction:column;gap:5px;color:#9dafc7;font-size:12px}
+#cfAllocation button+button{border-left:1px solid var(--line)}
+#cfAllocation button:hover{color:white}
+#cfAllocation b{font:600 17px var(--mono);color:#ffd29b}
+#cfAllocation #cfBurn{color:#ff908a}
+#cfAllocation #cfTakeB{color:#86d9ff}
+#cfChart{flex:1;width:100%;min-height:0;cursor:ew-resize;touch-action:pan-y}
+#cfKey{justify-content:start;gap:clamp(8px,1.2vw,22px)}
+#cfKey>span{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
+#cfKey>span:nth-child(2){color:#88e8cf}
+#cfLedger{margin-left:auto}
+#cfFinding{color:#ffb09a;font-size:16px}
+#cfReason{font-size:13px;color:#c1cde0;margin-top:6px;line-height:1.65}
+#cfRecords{margin:12px 0;overflow:auto}
+#cfRecords :is(th,td){font-size:13px;padding:8px 5px}
+@media(min-width:941px) and (max-height:835px){
+ #cfRules,#cfPlot,#cfReport{padding-top:13px;padding-bottom:13px;gap:5px}
+ #cfOrigin{padding-bottom:4px}
+ #cfReason{font-size:12.5px}
+ #cfRules .segments button{padding:5px 4px}
+}
+@media(max-width:940px){
+ #conflictLab{grid-template-rows:clamp(412px,57vw,510px) 380px 269px}
+ #cfScope,#cfPlot{grid-column:1/-1}
+ #cfRules{grid-row:2;grid-column:1}
+ #cfReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+}
+@media(max-width:765px){
+ #conflictLab{grid-template-rows:clamp(333px,83vw,450px) 367px 249px 230px}
+ #cfReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #cfRules,#cfPlot,#cfReport{padding-left:12px;padding-right:12px;gap:5px}
+ #cfBar{gap:4px;padding:5px 7px}
+ #cfBar .sq{width:28px}
+ #cfBeat{font-size:13px;width:60px}
+ #cfCases{font-size:12px;height:30px;padding:0 7px}
+ #cfCaption{font-size:11px}
+ #cfModes button{padding:6px 8px;font-size:12px}
+ #cfOrigin{padding-bottom:4px}
+ #cfTruce{font-size:12px;padding:7px 9px}
+}
+@media(max-width:460px){
+ #cfCases .ico,#cfLedger .ico{display:none}
+ #cfOrigin,#cfMath,#cfTeam,#cfLoad{font-size:12px}
+ #cfKey>span,#cfLedger{font-size:11px}
+ #cfKey{gap:7px}
+ #cfRules .knob{font-size:13px;gap:7px}
+ #cfPlot h2{font-size:15px;gap:5px}
+ #cfRecords :is(th,td){font-size:11px;padding:8px 3px}
+}
+@media(max-width:365px){
+ #cfScope .sceneHeading{left:10px}
+ #cfScope .sceneTools{right:10px}
+ #cfScope h2,#cfPlot h2{font-size:14px;gap:4px}
+ #cfBar .sep,#cfTeam .ico{display:none}
+ #cfBar .sq{width:25px}
+ #cfBeat{width:54px}
+ #cfReason{font-size:12px}
+ #cfModes button{font-size:11px;padding:6px}
+ #cfKey>span,#cfLedger{font-size:10px}
+ #cfKey{gap:5px}
+}

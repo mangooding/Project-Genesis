@@ -2443,6 +2443,99 @@ body[data-realm=symbiosis]{--accent:#92ebd9;--shade:#1a3a3d}
  #syStocks>* :last-child{font-size:11px}
 }
 
+body[data-realm=conflict]{--accent:#ff9d85;--shade:#482b31}
+#conflictLab h2 .ico{color:var(--accent)}
+#cfScope{isolation:isolate;padding:0;background:#040811}
+#cfScene{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+#cfScene:focus-visible,#cfChart:focus-visible{outline:1px solid var(--accent);outline-offset:-2px}
+.cfFull{overflow:hidden}
+.cfFull #cfScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#cfScope .sceneHeading{text-shadow:0 1px 6px #000}
+#cfCaption{color:#c8d1e7;font-size:12px;margin-top:6px;font-variant-numeric:tabular-nums}
+#cfCases{font-size:13px;padding:0 10px;height:34px;gap:6px;border-radius:9px;color:#f5e5ed}
+#cfCases .ico{width:16px;color:var(--accent)}
+#cfBar{padding:6px 9px;gap:7px;bottom:clamp(10px,1.7vh,22px)}
+#cfBeat{width:68px;font-size:14px;text-align:center;color:#edf1ff;white-space:nowrap}
+#cfPlay,#cfPlay:not(:disabled):hover{background:var(--accent);color:#331722}
+#cfTest,#cfTruce{padding:8px 14px;background:var(--accent);color:#35141a;border-radius:8px;font-weight:600;font-size:13px}
+#cfTruce{background:#203f42;color:#a2f0df}
+#cfTruce.on{background:#3e2b35;color:#ffc4ab}
+#cfTruce:not(:disabled):hover,#cfTest:not(:disabled):hover{filter:brightness(1.14)}
+#cfRules,#cfReport,#cfPlot{gap:8px;justify-content:space-between}
+.cfRow{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#c1ccde;font-size:13px}
+#cfOrigin{padding-bottom:7px;border-bottom:1px solid var(--line)}
+#cfLoad{color:var(--accent)}
+#cfRules .knob span{width:74px}
+#cfRules .knob output{width:42px;font-size:13px}
+#conflictLab .segments{padding:3px;border:1px solid #2a3449;border-radius:9px;background:#090f1a}
+#cfRules .segments{flex:1;max-width:73%}
+#cfRules .segments button{flex:1;padding:6px 4px}
+#conflictLab .segments [aria-pressed=true]{background:var(--shade);color:var(--accent);box-shadow:inset 0 0 0 1px #ff957f38}
+#cfRules #cfB [aria-pressed=true]{background:#193345;color:#7edaff;box-shadow:inset 0 0 0 1px #7edaff38}
+#cfRules #cfPriority [aria-pressed=true],#cfPlot [data-mode=peace][aria-pressed=true]{background:#193938;color:#99eddb;box-shadow:inset 0 0 0 1px #8de6dc2a}
+#cfAllocation{border-radius:11px;padding:8px 0;background:#0a101c;border:1px solid #263145;gap:0}
+#cfAllocation button{width:33.33%;display:flex;flex-direction:column;gap:5px;color:#9dafc7;font-size:12px}
+#cfAllocation button+button{border-left:1px solid var(--line)}
+#cfAllocation button:hover{color:white}
+#cfAllocation b{font:600 17px var(--mono);color:#ffd29b}
+#cfAllocation #cfBurn{color:#ff908a}
+#cfAllocation #cfTakeB{color:#86d9ff}
+#cfChart{flex:1;width:100%;min-height:0;cursor:ew-resize;touch-action:pan-y}
+#cfKey{justify-content:start;gap:clamp(8px,1.2vw,22px)}
+#cfKey>span{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
+#cfKey>span:nth-child(2){color:#88e8cf}
+#cfLedger{margin-left:auto}
+#cfFinding{color:#ffb09a;font-size:16px}
+#cfReason{font-size:13px;color:#c1cde0;margin-top:6px;line-height:1.65}
+#cfRecords{margin:12px 0;overflow:auto}
+#cfRecords :is(th,td){font-size:13px;padding:8px 5px}
+@media(min-width:941px) and (max-height:835px){
+ #cfRules,#cfPlot,#cfReport{padding-top:13px;padding-bottom:13px;gap:5px}
+ #cfOrigin{padding-bottom:4px}
+ #cfReason{font-size:12.5px}
+ #cfRules .segments button{padding:5px 4px}
+}
+@media(max-width:940px){
+ #conflictLab{grid-template-rows:clamp(412px,57vw,510px) 380px 269px}
+ #cfScope,#cfPlot{grid-column:1/-1}
+ #cfRules{grid-row:2;grid-column:1}
+ #cfReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+}
+@media(max-width:765px){
+ #conflictLab{grid-template-rows:clamp(333px,83vw,450px) 367px 249px 230px}
+ #cfReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #cfRules,#cfPlot,#cfReport{padding-left:12px;padding-right:12px;gap:5px}
+ #cfBar{gap:4px;padding:5px 7px}
+ #cfBar .sq{width:28px}
+ #cfBeat{font-size:13px;width:60px}
+ #cfCases{font-size:12px;height:30px;padding:0 7px}
+ #cfCaption{font-size:11px}
+ #cfModes button{padding:6px 8px;font-size:12px}
+ #cfOrigin{padding-bottom:4px}
+ #cfTruce{font-size:12px;padding:7px 9px}
+}
+@media(max-width:460px){
+ #cfCases .ico,#cfLedger .ico{display:none}
+ #cfOrigin,#cfMath,#cfTeam,#cfLoad{font-size:12px}
+ #cfKey>span,#cfLedger{font-size:11px}
+ #cfKey{gap:7px}
+ #cfRules .knob{font-size:13px;gap:7px}
+ #cfPlot h2{font-size:15px;gap:5px}
+ #cfRecords :is(th,td){font-size:11px;padding:8px 3px}
+}
+@media(max-width:365px){
+ #cfScope .sceneHeading{left:10px}
+ #cfScope .sceneTools{right:10px}
+ #cfScope h2,#cfPlot h2{font-size:14px;gap:4px}
+ #cfBar .sep,#cfTeam .ico{display:none}
+ #cfBar .sq{width:25px}
+ #cfBeat{width:54px}
+ #cfReason{font-size:12px}
+ #cfModes button{font-size:11px;padding:6px}
+ #cfKey>span,#cfLedger{font-size:10px}
+ #cfKey{gap:5px}
+}
+
 /* Size the shared navigation by the space left by each lab's controls. */
 .brand{flex:none;white-space:nowrap}
 @media(min-width:721px){
@@ -2456,22 +2549,22 @@ body[data-realm=symbiosis]{--accent:#92ebd9;--shade:#1a3a3d}
 @media(min-width:1381px){
  body[data-realm=gravity] #realms{margin:0 12px 0 18px}
 }
-@container realms (max-width:890px){
+@container realms (max-width:925px){
  #realms .realmLong{display:none}
 }
-@container realms (max-width:700px){
+@container realms (max-width:735px){
  #realms button,body[data-realm=gravity] #realms button{font-size:11px}
 }
-@container realms (max-width:560px){
+@container realms (max-width:600px){
  #realms button,body[data-realm=gravity] #realms button{font-size:10px;letter-spacing:0}
 }
-@container realms (min-width:960px){
+@container realms (min-width:1000px){
  #realms button,body[data-realm=gravity] #realms button{font-size:13px}
 }
-@container realms (min-width:1470px){
+@container realms (min-width:1540px){
  #realms button .ico,body[data-realm=gravity] #realms button .ico{display:block}
 }
-@container realms (min-width:1640px){
+@container realms (min-width:1720px){
  #realms button,body[data-realm=gravity] #realms button{font-size:14px;gap:6px}
 }
 @media(max-width:720px){
@@ -2479,7 +2572,7 @@ body[data-realm=symbiosis]{--accent:#92ebd9;--shade:#1a3a3d}
  .mainbar{padding-bottom:81px}
  #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px}
  #realms button,body[data-realm=gravity] #realms button{font-size:clamp(9.5px,3vw,12px);padding:0}
- #realms #dimensions{grid-row:span 2;height:100%;white-space:normal;padding:0;line-height:1.55}
+ #realms #dimensions{grid-row:auto;height:29px;white-space:normal;padding:0;line-height:1.1}
  #realms #dimensions span{max-width:2.1em}
 }
 @media(max-width:610px){
@@ -2488,9 +2581,9 @@ body[data-realm=symbiosis]{--accent:#92ebd9;--shade:#1a3a3d}
 @media(max-width:480px){
  :root{--bar:175px}
  .mainbar{padding-bottom:112px}
- #realms,body[data-realm=gravity] #realms{grid-template-columns:repeat(7,minmax(0,1fr))}
+ #realms,body[data-realm=gravity] #realms{grid-template-columns:repeat(8,minmax(0,1fr))}
  #realms button,body[data-realm=gravity] #realms button{font-size:clamp(11px,3vw,12px)}
- #realms #dimensions{grid-row:auto;height:29px;line-height:1.12}
+ #realms #dimensions{grid-row:span 3;height:100%;line-height:1.6}
 }
 </style>
 </head>
@@ -2519,6 +2612,7 @@ body[data-realm=symbiosis]{--accent:#92ebd9;--shade:#1a3a3d}
   <button data-realm="life"><i data-i="life"></i>生命</button>
   <button data-realm="evolution"><i data-i="evolution"></i>进化</button>
   <button data-realm="symbiosis"><i data-i="symbiosis"></i>共生</button>
+  <button data-realm="conflict"><i data-i="conflict"></i>冲突</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -3293,6 +3387,49 @@ body[data-realm=symbiosis]{--accent:#92ebd9;--shade:#1a3a3d}
   <div class="syRow"><button class="smallbtn" id="syMath">查看规则<i data-i="right"></i></button><button class="smallbtn" id="syDelay" hidden>推迟一拍</button><button id="syTest">制造日蚀</button></div>
  </section>
 </main>
+<main id="conflictLab" hidden>
+ <section class="panel" id="cfScope">
+  <canvas id="cfScene" tabindex="0" aria-label="甲乙争夺共生环的光"></canvas>
+  <div class="sceneHeading"><h2><i data-i="conflict"></i>共生环之争</h2><div id="cfCaption"></div></div>
+  <div class="sceneTools">
+   <button id="cfCases"><i data-i="star"></i>思想实验</button>
+   <button id="cfZoom" class="sq" aria-label="放大星群"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="cfBar">
+   <button id="cfPlay" class="play" aria-label="播放实验"><i data-i="play"></i></button>
+   <button id="cfRestart" class="sq" aria-label="从头播放" title="从头播放"><i data-i="reset"></i></button>
+   <button id="cfBack" class="sq" aria-label="上一拍"><i data-i="prev"></i></button>
+   <span id="cfBeat"></span>
+   <button id="cfNext" class="sq" aria-label="下一拍"><i data-i="step"></i></button>
+   <span class="sep"></span><button id="cfTruce">此刻停战</button>
+  </div>
+ </section>
+ <section class="panel" id="cfRules">
+  <div class="heading"><h2><i data-i="tune"></i>分光规则</h2><button class="smallbtn" id="cfReset">恢复初始</button></div>
+  <div class="cfRow" id="cfOrigin"><span id="cfSource"></span><button id="cfLoad" class="smallbtn">读入 17 共生</button></div>
+  <div class="cfRow cfChoice"><span>甲的策略</span><div class="segments" id="cfA" role="group" aria-label="甲的策略"><button data-value="share">守约</button><button data-value="grab">抢占</button><button data-value="reply">反制</button></div></div>
+  <div class="cfRow cfChoice"><span>乙的策略</span><div class="segments" id="cfB" role="group" aria-label="乙的策略"><button data-value="share">守约</button><button data-value="grab">抢占</button><button data-value="reply">反制</button></div></div>
+  <div class="cfRow cfChoice"><span>争抢顺序</span><div class="segments" id="cfPriority" role="group" aria-label="争抢顺序"><button data-value="a">甲先</button><button data-value="alternate">轮流</button><button data-value="b">乙先</button></div></div>
+  <label class="knob"><span>短缺期供光</span><input id="cfSupply" type="range" min="0" max="12"><output id="cfSupplyVal" for="cfSupply"></output></label>
+  <div id="cfAllocation" class="cfRow">
+   <button id="cfLeft"><span>甲领取</span><b id="cfTakeA"></b></button>
+   <button id="cfLoss"><span>冲突损耗</span><b id="cfBurn"></b></button>
+   <button id="cfRight"><span>乙领取</span><b id="cfTakeB"></b></button>
+  </div>
+ </section>
+ <section class="panel" id="cfPlot">
+  <div class="heading"><h2><i data-i="chart"></i><span id="cfPlotTitle">剩余光能</span></h2>
+   <div class="segments" id="cfModes" role="group" aria-label="选择观察方式"><button data-mode="time">逐拍变化</button><button data-mode="peace">停战时机</button></div>
+  </div>
+  <canvas id="cfChart" tabindex="0" role="slider" aria-label="选择观察拍号" aria-valuemin="0"></canvas>
+  <div class="cfRow" id="cfKey"><span id="cfActual"></span><span id="cfOther"></span><button class="smallbtn" id="cfLedger">核对收支<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="cfReport">
+  <div class="heading"><h2><i data-i="eye"></i>冲突的代价</h2><button class="smallbtn" id="cfTeam">研究团队<i data-i="right"></i></button></div>
+  <div><strong id="cfFinding"></strong><p id="cfReason"></p></div>
+  <div class="cfRow"><button class="smallbtn" id="cfMath">查看规则<i data-i="right"></i></button><button id="cfTest">寻找停战时机</button></div>
+ </section>
+</main>
 <template id="dimensionIndex">
  <p class="dimIntro">按世界运行所需的规则编号。星系、电子和质子是研究对象，四维投影是观察空间的一种方法。</p>
  <table id="dimTable" aria-label="底层维度与实现进度">
@@ -3315,6 +3452,7 @@ body[data-realm=symbiosis]{--accent:#92ebd9;--shade:#1a3a3d}
    <tr><th scope="row"><span>15</span>生命</th><td>一个旋涡能养活自己，还能留下后代吗？<small>用有限的星光维持、修复和繁衍，追踪断供后每个家族的命运。</small></td><td>已有模型</td><td><button data-go="life">生命</button></td></tr>
    <tr><th scope="row"><span>16</span>进化</th><td>星光变了，谁的后代能适应？<small>给亲代不同的繁衍机会，追溯色阶的遗传与变异，和关闭变异的世界对照。</small></td><td>已有模型</td><td><button data-go="evolution">进化</button></td></tr>
    <tr><th scope="row"><span>17</span>共生</th><td>独自活不下去的两颗星，能一起活多久？<small>交换互补的星光，把余光存进共生环。用一次日蚀检验它们的共同储备。</small></td><td>已有模型</td><td><button data-go="symbiosis">共生</button></td></tr>
+   <tr><th scope="row"><span>18</span>冲突</th><td>两颗星都想先拿光，谁能活到天亮？<small>改变抢占和反制的规则，逐拍寻找还能救下双方的停战时机。</small></td><td>已有模型</td><td><button data-go="conflict">冲突</button></td></tr>
   </tbody>
  </table>
  <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>
@@ -4750,7 +4888,8 @@ const emergence=installEmergence(options,boundary);
 const life=installLife(options,emergence);
 const evolution=installEvolution(options,life);
 const symbiosis=installSymbiosis(options,evolution);
-const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity,boundary,emergence,life,evolution,symbiosis};
+const conflict=installConflict(options,symbiosis);
+const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity,boundary,emergence,life,evolution,symbiosis,conflict};
 $('rInspect').onclick=()=>{awareness.importNetwork();location.hash='awareness'};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
@@ -13849,6 +13988,617 @@ globalThis.installSymbiosis=function(options,evolution){
  const resize=new ResizeObserver(redraw);
  resize.observe(canvas);resize.observe($('syChart'));
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();redraw()}});
+ function snapshot(){
+  if(!series)preset(0);
+  const f=here();
+  return {t,world:worlds[world],units:f.units.map(u=>({...u})),ring:{...f.ring}}
+ }
+ return {activate,help,save,snapshot}
+};
+
+;
+(function(){
+  'use strict';
+  const limit=24,scarcity=12,capacity=8,ringCapacity=16,need=4;
+  const defaults=Object.freeze({a:'grab',b:'reply',priority:'alternate',supply:7,truce:limit});
+  const strategies=['share','grab','reply'];
+  const whole=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
+  // Imported light is measured in hundredths. An equal split can halve that unit.
+  const round=x=>Math.round(x*1000)/1000;
+  const available=(v,max)=>Number.isFinite(v)&&v>=0&&v<=max&&Math.round(100*v)/100===v;
+
+  function seed(snapshot=SymbiosisModel.simulate()[12]){
+    const units=snapshot.units.map(({id,root,trait,alive,gold,blue})=>({
+      id,root,trait,alive,stock:alive?Math.min(gold,blue):0
+    }));
+    const ring=units.length===2&&units.every(u=>u.alive)?Math.min(snapshot.ring.gold,snapshot.ring.blue):0;
+    return {units,ring};
+  }
+
+  function frame(t,previous,peace){
+    const units=previous.units.map(u=>({...u,action:'none',taken:0}));
+    const alive=units.filter(u=>u.alive).length,ring=previous.ring;
+    return {t,units,ring,alive,priority:null,clash:false,peace,
+      income:0,loss:0,spent:0,waste:0,total:round(units.reduce((v,u)=>v+u.stock,ring))};
+  }
+
+  function simulate(initial=seed(),options={}){
+    const {a,b,priority,supply,truce}={...defaults,...options};
+    if(!strategies.includes(a)||!strategies.includes(b)||!['a','b','alternate'].includes(priority)||
+       !whole(supply,12)||!whole(truce,limit))throw new RangeError('Invalid conflict settings');
+    if(!Array.isArray(initial?.units)||![0,2].includes(initial.units.length)||
+       !available(initial.ring,ringCapacity)||new Set(initial.units.map(u=>u.id)).size!==initial.units.length||
+       initial.units.some(u=>!Number.isSafeInteger(u.id)||u.id<1||typeof u.alive!=='boolean'||
+         !available(u.stock,capacity)||(!u.alive&&u.stock!==0))||
+       (initial.ring&&initial.units.filter(u=>u.alive).length!==2))throw new RangeError('Invalid star reserves');
+    const history=[frame(0,initial,false)];
+    for(let t=1;t<=limit;t++){
+      const previous=history[t-1],f=frame(t,previous,t>truce),units=f.units;
+      f.income=(t<=scarcity?supply:12)*f.alive/2;
+      let pool=round(f.income+f.ring);
+      // Decide simultaneously. A response uses only the last observed move.
+      units.forEach((u,i)=>{
+        if(!u.alive)return;
+        const policy=i?b:a;
+        const grab=policy==='grab'||(policy==='reply'&&previous.units[1-i].action==='grab');
+        u.action=f.alive===2&&!f.peace&&grab?'grab':'share';
+      });
+      const first=units.findIndex(u=>u.action==='grab');
+      if(first<0){
+        if(f.alive){
+          const share=Math.min(need,pool/f.alive);
+          for(const u of units)if(u.alive)u.taken=round(share);
+          pool=round(pool-share*f.alive);
+        }
+      }else{
+        f.clash=units.every(u=>u.action==='grab');
+        f.priority=first;
+        if(f.clash){
+          f.loss=Math.min(2,pool);pool=round(pool-f.loss);
+          f.priority=priority==='alternate'?(t-1)%2:priority==='a'?0:1;
+        }
+        for(const i of [f.priority,1-f.priority]){
+          const u=units[i];
+          u.taken=Math.min(u.action==='grab'?6:need,pool);
+          pool=round(pool-u.taken);
+        }
+      }
+      // Only unclaimed light can return to the shared ring. Hoarded excess is lost.
+      for(const u of units){
+        if(!u.alive)continue;
+        const balance=round(u.stock+u.taken);
+        if(balance<need){
+          u.alive=false;u.stock=0;f.alive--;f.waste+=balance;
+        }else{
+          f.spent+=need;
+          u.stock=Math.min(capacity,round(balance-need));
+          f.waste+=Math.max(0,balance-need-capacity);
+        }
+      }
+      f.ring=f.alive===2?Math.min(ringCapacity,pool):0;
+      f.waste=round(f.waste+pool-f.ring);
+      f.total=round(units.reduce((sum,u)=>sum+u.stock,f.ring));
+      history.push(f);
+    }
+    return history;
+  }
+  globalThis.ConflictModel={limit,scarcity,capacity,ringCapacity,need,defaults,seed,simulate};
+})();
+
+;
+(function(){
+ 'use strict';
+ const {limit,scarcity,capacity,ringCapacity}=ConflictModel;
+ const warm='#ff985e',cool='#67d2ff',peace='#86efd3',coral='#ff9d85';
+ const tau=2*Math.PI;
+ const fmt=n=>String(Number(n.toFixed(3)));
+ function fit(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,devicePixelRatio||1);
+  if(!w||!h)return;
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+   canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
+  }
+  const c=canvas.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+  return {c,w,h,d}
+ }
+ function ink(c,x,y,r,col){
+  c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill()
+ }
+ function glow(c,x,y,r,col){
+  const g=c.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');
+  c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
+ }
+ function text(c,s,x,y,size,col,bold=false){
+  c.textAlign='center';c.textBaseline='middle';c.fillStyle=col;
+  c.font=`${bold?600:400} ${size}px "Microsoft YaHei",sans-serif`;c.fillText(s,x,y)
+ }
+ function random(seed){
+  return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ }
+ function surface(w,h,d,paint){
+  const img=document.createElement('canvas');img.width=Math.round(w*d);img.height=Math.round(h*d);
+  const c=img.getContext('2d');c.scale(d,d);paint(c);return img
+ }
+ function sky(w,h,d){
+  const rnd=random(62);
+  return surface(w,h,d,c=>{
+   c.fillStyle='#050813';c.fillRect(0,0,w,h);
+   glow(c,w*.5,h*.51,w*.58,'#24195258');
+   for(let i=0;i<1600;i++){
+    const x=rnd()*w,y=rnd()*h;
+    ink(c,x,y,rnd()**8*1.15+.18,i%13?'#acbdd539':'#dbf1ff90')
+   }
+  })
+ }
+ // Paint the inner disc once at device resolution. The surrounding streams
+ // and the impact front are driven by the current allocations.
+ function vortex(r,d,index){
+  const rnd=random(303+index),hot=index?'#ceffff':'#fff1c0';
+  const tint=index?'#2363ff':'#ff381f',tone=index?cool:warm;
+  return surface(4*r,4*r,d,c=>{
+   c.translate(2*r,2*r);
+   c.globalCompositeOperation='lighter';
+   glow(c,0,0,2*r,tint+'5b');glow(c,0,0,r*1.26,tone+'38');
+   for(let arm=0;arm<6;arm++){
+    const base=arm*tau/6;
+    for(let j=0;j<12;j++){
+     c.beginPath();
+     for(let i=0;i<=86;i++){
+      const t=i/86,a=base+t*3.25+j*.024+.032*Math.sin(19*t+j/4);
+      const dist=r*(.13+t*.74+.05*Math.sin(6*t+j*.48));
+      c.lineTo(Math.cos(a)*dist,Math.sin(a)*dist)
+     }
+     c.strokeStyle=j%3?tint+'3c':tone+'8c';c.lineWidth=.83;c.stroke()
+    }
+   }
+   for(let i=0;i<2300;i++){
+    const q=rnd(),a=i%6*tau/6+q*3.25+rnd()*.82;
+    const dist=(.11+q*.8+.075*rnd())*r,x=dist*Math.cos(a),y=dist*Math.sin(a);
+    ink(c,x,y,rnd()**4*.98+.17,i%4?tone+'85':hot+'9c');
+    if(i%11===0)glow(c,x,y,r*.076,tint+'55')
+   }
+   glow(c,0,0,r*.66,tint+'de');glow(c,0,0,r*.36,tone+'ef');glow(c,0,0,r*.18,hot+'ff');
+   ink(c,0,0,r*.099,hot)
+  })
+ }
+ function stream(c,r,length,col,amount,time,contested){
+  if(!amount&&!contested)return;
+  const rnd=random(322),strength=amount/6;
+  c.save();c.globalCompositeOperation='lighter';
+  for(let i=0;i<52;i++){
+   const side=i%2?1:-1,angle=(.1+rnd()*.95)*side;
+   const end=angle*r*(contested ? .64 : .15);
+   c.beginPath();c.moveTo(-2.4*r,angle*1.58*r);
+   c.bezierCurveTo(-.7*r,angle*1.15*r,.3*r,angle*.9*r,length,end);
+   c.lineWidth=.5+rnd()*.65;
+   c.strokeStyle=col+(i%4?'16':'30');c.stroke()
+  }
+  for(let j=0;j<190;j++){
+   const q=(rnd()+time*(.45+rnd()*.32))%1;
+   const start=contested?q:1-q;
+   const x=length*start,y=r*(rnd()-.5)*(1-start*.69)*1.8;
+   ink(c,x,y,rnd()**3*(.75+strength)+.19,col+(j%5?'83':'ed'))
+  }
+  if(amount){
+   const g=c.createLinearGradient(0,0,length,0);
+   g.addColorStop(0,col+'00');g.addColorStop(.42,col+'bb');g.addColorStop(1,'#fff5ecb8');
+   for(let k=-6;k<=6;k++){
+    const y=k*r*.012*(1+strength);
+    c.beginPath();c.moveTo(0,0);
+    c.bezierCurveTo(.55*length,y*2.9,.77*length,y*Math.cos(time*6+k),length,0);
+    c.lineWidth=k ? .85 : 1.5;c.strokeStyle=g;c.stroke()
+   }
+  }
+  c.restore()
+ }
+ function fracture(c,r,time,damage){
+  const rnd=random(71),s=r*(.9+.15*damage);
+  c.save();c.globalCompositeOperation='lighter';
+  glow(c,0,0,s*1.36,'#ff396548');glow(c,0,0,s*.68,'#ff875a83');
+  for(const dir of [-1,1]){
+   const span=s*(dir<0?1.5:1.03);
+   const edge=c.createLinearGradient(0,0,0,dir*span);
+   edge.addColorStop(0,'#ff8daccc');edge.addColorStop(1,'#fa629000');
+   for(let k=0;k<9;k++){
+    c.beginPath();c.moveTo(0,0);
+    for(let j=1;j<28;j++){
+     const u=j/27,y=dir*span*u;
+     const x=y*.22+s*(.09*Math.sin(u*21+time*3)+u*(rnd()-.5)*(.14+.04*k));
+     c.lineTo(x,y)
+    }
+    c.lineWidth=k ? .9 : 1.7;c.strokeStyle=k?edge:'#ffecd5';c.stroke()
+   }
+   for(let i=0;i<104;i++){
+    const a=(rnd()-.5)*1.25-.22,q=(rnd()+time*.49)%1;
+    const l=span*q;
+    ink(c,l*Math.sin(a),dir*l*Math.cos(a),rnd()*1.25+.25,i%2?'#ff806ccf':'#fff1bbaf')
+   }
+  }
+  glow(c,0,0,r*.26,'#fffbed');c.restore()
+ }
+ function scene(canvas,inspect){
+  let stamp,bg,stars,targets=[];
+  canvas.onclick=e=>{
+   const rect=canvas.getBoundingClientRect();
+   const hit=targets.find(p=>Math.hypot(e.clientX-rect.left-p.x,e.clientY-rect.top-p.y)<p.r);
+   if(hit)inspect(hit.id)
+  };
+  canvas.onkeydown=e=>{
+   const id={ArrowLeft:0,ArrowRight:1,Enter:2}[e.key];
+   if(id!==undefined&&targets.length){e.preventDefault();inspect(id)}
+  };
+  return (f,time=f.t)=>{
+   const dim=fit(canvas);if(!dim)return;
+   const {w,h,c,d}=dim,cx=w/2,cy=h*.466,gap=Math.min(w*.268,h*.58);
+   const r=Math.min(gap*.435,h*.205),key=[w,h,d].join('/'),small=w<460;
+   if(stamp!==key){stamp=key;bg=sky(w,h,d);stars=[vortex(r,d,0),vortex(r,d,1)]}
+   c.drawImage(bg,0,0,w,h);targets=[];
+   if(!f.units.length){text(c,'没有星灵参与分光',cx,cy,15,'#b5c4dc');return}
+   const [a,b]=f.units;
+   const bias=f.clash?(a.taken-b.taken)*.015:0,front=cx+gap*bias;
+   const yLabel=cy+r+Math.max(20,r*.33);
+   for(const [i,u] of f.units.entries()){
+    const dir=i?-1:1,x=cx-dir*gap,col=i?cool:warm;
+    targets.push({x,y:cy,r:r+14,id:i});
+    c.save();c.translate(x,cy);c.scale(dir,1);
+    if(u.action!=='none')stream(c,r,Math.abs(front-x),col,u.taken,time,f.clash);
+    if(u.alive){
+     const radius=r*(.77+.23*u.stock/capacity);
+     c.save();c.rotate(.21*time);c.drawImage(stars[i],-2*radius,-2*radius,4*radius,4*radius);c.restore()
+    }else{
+     glow(c,0,0,r,'#91b3e629');ink(c,0,0,r*.69,'#090c16cf')
+    }
+    for(let k=0;k<capacity;k++){
+     const start=tau*(k/capacity-.25)+.035,end=tau*((k+1)/capacity-.25)-.035;
+     c.beginPath();c.arc(0,0,r*1.04,start,end);
+     c.lineWidth=small?1.5:2.3;c.strokeStyle='#98a9ce4c';c.stroke();
+     if(u.stock>k){
+      c.beginPath();c.arc(0,0,r*1.04,start,start+(end-start)*Math.min(1,u.stock-k));c.strokeStyle=col;c.stroke()
+     }
+    }
+    c.restore();
+    const name=i?'乙':'甲',action={share:'守约',grab:'抢占',none:'待分配'}[u.action];
+    text(c,name+' · '+(u.alive?action:'熄灭'),x,yLabel,small?12:15,u.alive?col:'#93a1be',true);
+    text(c,'余光 '+fmt(u.stock),x,yLabel+19,small?10:12,'#b4c3d8')
+   }
+   targets.push({x:front,y:cy,r:r*.92,id:2});
+   c.save();c.translate(front,cy);
+   if(f.clash)fracture(c,r,time,f.loss);
+   else if(f.alive===2){
+    const R=r*.515;
+    glow(c,0,0,r*1.28,peace+'40');ink(c,0,0,R,'#051625f4');
+    for(let k=0;k<ringCapacity;k++){
+     const start=tau*k/ringCapacity+.028;
+     c.beginPath();c.arc(0,0,R,start,start+tau/ringCapacity-.056);
+     c.lineWidth=2;c.strokeStyle=k<f.ring?peace:'#86c9c253';c.stroke()
+    }
+    text(c,fmt(f.ring),0,0,small?12:17,peace,true)
+   }
+   c.restore();
+   text(c,f.clash?'损耗 '+fmt(f.loss):f.alive===2?'共生环':'环已消散',cx,yLabel,small?11:14,f.clash?'#ff9b97':peace,true);
+   if(f.clash)text(c,'环余 '+fmt(f.ring),cx,yLabel+19,small?10:12,'#b4c3d8')
+  }
+ }
+
+ function chart(canvas,onPick){
+  let x0,step,current,end;
+  function pointer(e){onPick(Math.round((e.clientX-canvas.getBoundingClientRect().left-x0)/step))}
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointer(e)};
+  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))pointer(e)};
+  canvas.onkeydown=e=>{
+   const n={ArrowRight:current+1,ArrowUp:current+1,ArrowLeft:current-1,ArrowDown:current-1,Home:0,End:end}[e.key];
+   if(n!==undefined){e.preventDefault();onPick(n)}
+  };
+  return (mode,history,ref,results,t,cut)=>{
+   const dim=fit(canvas);if(!dim)return;
+   const {c,w,h}=dim,small=w<460,size=small?10:11;
+   const panel=mode==='peace';
+   end=panel?scarcity:limit;current=panel?Math.min(cut,scarcity):t;
+   const left=small?24:31,bottom=h-21,x=i=>x0+i*step;
+   step=(w-left-12)/(end+(panel?1:0));x0=left+(panel?step/2:0);
+   if(panel){
+    const y0=22,row=(bottom-y0)/2,width=step-(small?3:5);
+    text(c,'每列代表在哪一拍结束后停战',w/2,8,size,'#a8b8cc');
+    for(let i=0;i<2;i++){
+     const mid=y0+(i+.5)*row;
+     text(c,i?'乙':'甲',left*.43,mid,size+1,i?cool:warm,true);
+     results.forEach((f,k)=>{
+      const alive=f.units[i]?.alive,col=alive?peace:'#fa8988',y=mid-row/2+2;
+      c.fillStyle=col+(current===k?'49':'18');c.beginPath();
+      c.roundRect(x(k)-width/2,y,width,row-4,Math.min(6,width*.27));c.fill();
+      text(c,alive?'存':'灭',x(k),mid,size+1,col,true)
+     })
+    }
+    c.strokeStyle='#e6eeff';c.lineWidth=1.2;c.beginPath();
+    c.roundRect(x(current)-width/2-1,y0,width+2,2*row,5);c.stroke()
+   }else{
+    const y=v=>bottom-(bottom-19)*v/(capacity*2+ringCapacity);
+    c.fillStyle='#ffa5600b';c.fillRect(x(0),14,step*scarcity,bottom-14);
+    text(c,'短缺期',x(scarcity/2),7,size,'#f4c295');text(c,'回暖期',x((scarcity+limit)/2),7,size,'#86cfeb');
+    for(let k=0;k<=32;k+=8){
+     c.fillStyle='#9baecd25';c.fillRect(left,y(k),w-left-10,1);
+     text(c,k,left*.4,y(k),size,'#a1b1c8')
+    }
+    c.fillStyle='#9baecd55';c.fillRect(x(scarcity),15,1,bottom-14);
+    if(cut<limit){
+     c.fillStyle='#8bf1cc99';c.fillRect(x(cut),15,1.5,bottom-14)
+    }
+    for(const [i,series] of [history,ref].entries()){
+     c.beginPath();for(const f of series)c.lineTo(x(f.t),y(f.total));
+     c.strokeStyle=i?peace:coral;c.lineWidth=i?1.7:2.3;
+     if(i)c.setLineDash([4,4]);c.stroke();c.setLineDash([])
+    }
+    c.fillStyle='#ebf5ff80';c.fillRect(x(t),14,1,bottom-13);
+    ink(c,x(t),y(ref[t].total),3.6,peace);ink(c,x(t),y(history[t].total),3.9,coral)
+   }
+   for(let i=0;i<=end;i+=panel?1:small?4:2)text(c,i,x(i),h-9,size,i===current?'#fff':'#9eb0c9',i===current)
+  }
+ }
+ globalThis.ConflictView={scene,chart,fmt}
+})();
+
+;
+globalThis.installConflict=function(options,symbiosis){
+ 'use strict';
+ const {icon,open,close,downloadCSV,names,palette,badge}=options;
+ const $=id=>document.getElementById(id),M=ConflictModel,V=ConflictView,{fmt}=V;
+ const {scarcity,limit,need}=M,who=['甲','乙'],actions={share:'守约',grab:'抢占',reply:'反制',none:'未行动'};
+ const order={a:'甲先',b:'乙先',alternate:'轮流'};
+ const canvas=$('cfScene'),draw=V.scene(canvas,inspect),plot=V.chart($('cfChart'),pick);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const cases=[
+  ['最后一次机会','甲抢占，乙从下一拍起反制。现在是第 5 拍，试试立即停战，再和晚一拍比较。',5,{}],
+  ['第一轮反制','甲先抢到了 6 份光。再走一拍，看乙会怎样回应，双方还要额外付出多少。',1,{}],
+  ['太晚的停战','第 7 拍结束后改为平分。两颗星能否撑到回暖？撤销停战，比较同一拍。',12,{truce:7}],
+  ['永远的先手','甲乙都抢占，甲始终先领。把顺序改成乙先，看看先手改变了谁的命运。',12,{b:'grab',priority:'a'}],
+  ['单方面守约','乙始终守约，即使甲一再抢占也不反制。没有正面冲突，乙就能活下来吗？',9,{b:'share'}],
+  ['再少两份光','短缺期供光降到 5 份。打开「停战时机」，看看从第 0 拍起就守约够不够。',5,{supply:5}]
+ ];
+ let active=false,running=false,frame,last,until,t,source,initial,rule,history,reference,base,peaceRuns,ends,latest,mode;
+ const here=()=>history[t],settled=()=>rule.truce<=scarcity;
+ const result=f=>!f.units.length?'无星灵':f.alive===2?'双方存活':!f.alive?'双方熄灭':(f.units[0].alive?'仅甲':'仅乙')+'存活';
+ const selected={cfA:'a',cfB:'b',cfPriority:'priority'};
+ function playLabel(){
+  $('cfPlay').innerHTML=icon(running?'pause':'play');
+  $('cfPlay').setAttribute('aria-label',running?'暂停推演':t===limit?'从头播放':'播放推演')
+ }
+ function stop(){running=false;cancelAnimationFrame(frame);playLabel()}
+ function redraw(){
+  if(!active||!history)return;
+  draw(here());plot(mode,history,reference,ends,t,rule.truce)
+ }
+ function tick(now){
+  if(!active||!running)return;
+  if(document.hidden||$('dialog').open){stop();redraw();return}
+  const elapsed=now-last,ms=reduced.matches?850:550;
+  if(elapsed>=ms){
+   last=now;t++;
+   if(t>=until)stop();render()
+  }else if(!reduced.matches)draw(here(),t+elapsed/ms);
+  if(running)frame=requestAnimationFrame(tick)
+ }
+ function play(end=limit){
+  stop();mode='time';if(t===limit)t=0;
+  until=end;last=performance.now();running=true;render();frame=requestAnimationFrame(tick)
+ }
+ function seek(n){stop();mode='time';t=Math.min(limit,Math.max(0,n));render()}
+ function compare(){
+  history=settled()?peaceRuns[rule.truce]:base;
+  reference=settled()?base:peaceRuns[0]
+ }
+ function compute(){
+  stop();
+  base=M.simulate(initial,{...rule,truce:limit});
+  // Enumerate every cutoff. Success is not necessarily monotone in time.
+  peaceRuns=Array.from({length:scarcity+1},(_,truce)=>M.simulate(initial,{...rule,truce}));
+  ends=peaceRuns.map(run=>run[limit]);
+  latest=-1;ends.forEach((f,i)=>{if(f.alive===2)latest=i});
+  compare();render()
+ }
+ function begin(seed,name,beat,settings={}){
+  initial=seed;source=name;t=beat;rule={...M.defaults,...settings};mode='time';compute()
+ }
+ function preset(i){
+  const [name,,beat,settings]=cases[i];begin(M.seed(),name,beat,settings)
+ }
+ function tryTruce(n){
+  stop();mode='peace';t=limit;rule.truce=Math.max(0,Math.min(scarcity,n));compare();render()
+ }
+ function pick(n){if(mode==='peace')tryTruce(n);else seek(n)}
+ function report(){
+  const f=here(),cut=rule.truce,grid=mode==='peace',loss=history.slice(0,t+1).reduce((n,row)=>n+row.loss,0);
+  const [a,b]=f.units;
+  let title,reason,button,run;
+  if(!a||initial.units.filter(u=>u.alive).length<2){
+   title=a?'没有两颗存活的星灵':'没有星灵可供观察';
+   reason='共生实验中已经熄灭的星灵不会复活。选一个甲乙都存活的时刻重新读入，或载入默认星群。';
+   button='载入默认星群';run=()=>preset(0)
+  }else{
+   const next=latest>=0&&latest<scarcity&&cut===latest;
+   if(latest===-1||latest===scarcity){
+    button=grid?'回看短缺期':'比较停战时机';
+    run=grid?()=>seek(1):()=>tryTruce(0)
+   }else{
+    button=next?'再晚一拍停战':`试第 ${latest} 拍停战`;
+    run=()=>tryTruce(next?latest+1:latest)
+   }
+   if(grid){
+    title=`第 ${cut} 拍后停战，${result(f)}`;
+    reason=`到第 ${limit} 拍，若不停战则${result(base[limit])}。`+(latest<0?'所有停战时刻都无法让两颗星同时存活。试试增加供光。':
+     latest===scarcity?'不干预也能让两颗星存活。点选其他列，检查更早停战的结果。':`第 ${latest} 拍末是能保住双方的最晚时刻。点选任一列查看结果。`)
+   }else if(!f.alive||f.alive===1){
+    title=`第 ${t} 拍，${result(f)}`;
+    const deaths=who.map((name,i)=>{const dead=history.find(row=>!row.units[i].alive);return dead&&dead.t<=t?`${name}在第 ${dead.t} 拍熄灭`:''}).filter(Boolean);
+    reason=deaths.join('，')+'。'+(settled()?`如果不停战，同一拍${result(reference[t])}。`:`如果双方一开始就守约，同一拍${result(reference[t])}。`)
+   }else if(f.peace){
+    title='停战后，双方都还在发光';
+    reason=`第 ${cut} 拍结束后双方改为平分。若按原策略继续，第 ${t} 拍${result(reference[t])}。停战前已经损失的 ${fmt(loss)} 份光不能追回。`
+   }else if(!t){
+    title='光还在环里';
+    reason=`甲乙各要 ${need} 份光。接下来 ${scarcity} 拍，每拍两颗星合计只能采到 ${rule.supply} 份。先看谁会改变约定。`
+   }else if(f.clash){
+    title=`双方抢占，${who[f.priority]}先领`;
+    reason=`这拍损耗 ${fmt(f.loss)} 份，甲领到 ${fmt(a.taken)} 份，乙领到 ${fmt(b.taken)} 份。`+
+     (latest>=0&&latest<scarcity&&t===latest?'现在停战还能让双方存活。再晚一拍会怎样？':`冲突已累计损耗 ${fmt(loss)} 份光。`)
+   }else if(f.priority!==null){
+    title=`${who[f.priority]}抢占，${who[1-f.priority]}守约`;
+    reason=`抢占的一方可以先领最多 6 份。只要另一方不抢，就不会额外消耗光。看看下一拍的回应。`
+   }else{
+    title=t>scarcity?'星光回暖，双方存活':'双方都按约定领取';
+    reason=`各自领到 ${fmt(a.taken)} 份光，共生环剩余 ${fmt(f.ring)} 份。${t<=scarcity?'若领到的光不够维持一拍，差额从各自的储备扣除。':'换一种策略，对照同一批星灵的结局。'}`
+   }
+  }
+  $('cfFinding').textContent=title;$('cfReason').textContent=reason;
+  $('cfTest').textContent=button;$('cfTest').onclick=()=>{
+   run();$(mode==='peace'?'cfPlot':'cfScope').scrollIntoView({block:'nearest'})
+  }
+ }
+ function render(){
+  const f=here(),none=!f.units.length,grid=mode==='peace';
+  const resultLabel=settled()?'不停战':'始终守约';
+  $('cfSource').textContent=source;$('cfBeat').textContent=`第 ${t} 拍`;
+  $('cfCaption').textContent=(t===0?'初始储备':t<=scarcity?'短缺期':'回暖期')+' · '+(f.peace?'已停战 · ':'')+`存活 ${f.alive} / ${f.units.length}`;
+  $('cfBack').disabled=t===0;$('cfNext').disabled=t===limit;
+  $('cfPlay').disabled=$('cfRestart').disabled=none;
+  $('cfTruce').disabled=!settled()&&(f.alive!==2||t>scarcity);
+  $('cfTruce').textContent=settled()?'撤销停战':'此刻停战';
+  $('cfTruce').classList.toggle('on',settled());
+  for(const [id,key] of Object.entries(selected)){
+   for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.value===rule[key])
+  }
+  $('cfSupply').value=rule.supply;$('cfSupplyVal').textContent=rule.supply+' 份';
+  $('cfTakeA').textContent=none?'—':fmt(f.units[0].taken);
+  $('cfTakeB').textContent=none?'—':fmt(f.units[1].taken);
+  $('cfBurn').textContent=fmt(f.loss);
+  $('cfLeft').disabled=$('cfRight').disabled=none;
+  for(const b of $('cfModes').children)b.setAttribute('aria-pressed',b.dataset.mode===mode);
+  $('cfPlotTitle').textContent=grid?'存活结果':'剩余光能';
+  $('cfActual').textContent=grid?`第 ${rule.truce} 拍后停战`:`当前 ${fmt(f.total)}`;
+  $('cfOther').textContent=grid?result(f):`${resultLabel} ${fmt(reference[t].total)}`;
+  const chart=$('cfChart');
+  chart.setAttribute('aria-label',grid?'选择从哪一拍结束后停战':'选择观察拍号');
+  chart.setAttribute('aria-valuemax',grid?scarcity:limit);
+  chart.setAttribute('aria-valuenow',grid?rule.truce:t);
+  chart.setAttribute('aria-valuetext',grid?`第 ${rule.truce} 拍后停战，${result(f)}`:`第 ${t} 拍，当前余光 ${fmt(f.total)}，${resultLabel}余光 ${fmt(reference[t].total)}`);
+  canvas.setAttribute('aria-label',`第 ${t} 拍，甲乙的行动为${f.units.map(u=>actions[u.action]).join('、')}，环中余光 ${fmt(f.ring)}。左右方向键查看甲乙，回车核对收支。`);
+  playLabel();report();redraw()
+ }
+
+ $('cfPlay').onclick=()=>{if(running){stop();redraw()}else play()};
+ $('cfRestart').onclick=()=>{t=0;play()};
+ $('cfBack').onclick=()=>seek(t-1);$('cfNext').onclick=()=>seek(t+1);
+ $('cfReset').onclick=()=>preset(0);
+ $('cfLoad').onclick=()=>{
+  const snap=symbiosis.snapshot();
+  begin(M.seed(snap),`17 共生 · ${snap.world} · ${snap.t} 拍`,0);canvas.scrollIntoView({block:'nearest'})
+ };
+ for(const [id,key] of Object.entries(selected))$(id).onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  rule[key]=b.dataset.value;compute()
+ };
+ $('cfSupply').oninput=e=>{rule.supply=+e.target.value;compute()};
+ $('cfTruce').onclick=()=>{
+  stop();mode='time';
+  if(settled()){rule.truce=limit;compare();render();return}
+  rule.truce=t;compare();
+  if(reduced.matches)seek(scarcity+1);else play(scarcity+1)
+ };
+ $('cfModes').onclick=e=>{
+  if(e.target.dataset.mode==='peace'&&mode!=='peace')tryTruce(settled()?rule.truce:Math.min(t,scarcity));
+  if(e.target.dataset.mode==='time'&&mode!=='time')seek(rule.truce)
+ };
+ function zoom(){
+  const full=document.body.classList.toggle('cfFull');
+  $('cfZoom').setAttribute('aria-label',full?'退出放大':'放大星群');
+  $('cfZoom').innerHTML=icon(full?'shrink':'expand')
+ }
+ $('cfZoom').onclick=zoom;
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('dialog').open&&document.body.classList.contains('cfFull'))zoom()
+ });
+ $('cfCases').onclick=()=>{
+  stop();redraw();
+  open('冲突 · 思想实验','star','<div class="qStories" id="cfStories">'+cases.map(([name,desc],i)=>`<button data-case="${i}"><b>0${i+1}</b><span>${name}<small>${desc}</small></span>${icon('right')}</button>`).join('')+'</div><p class="fine">每个场景都从「共生」默认第 12 拍出发。其他维度的进度保持不变。</p>');
+  $('cfStories').onclick=e=>{const b=e.target.closest('button');if(b){close();preset(+b.dataset.case)}}
+ };
+ function inspect(i){
+  if(i===2){ledger();return}
+  stop();redraw();
+  const f=here(),u=f.units[i];if(!u)return;
+  const prev=history[Math.max(0,t-1)],p=prev.units[i],policy=i?rule.b:rule.a;
+  let reason;
+  if(!t)reason='从这一拍的个人储备出发。下一拍双方同时决定怎样领光。';
+  else if(!p.alive)reason='此前已经熄灭，无法再领取新光。';
+  else if(prev.alive<2)reason='只剩一方时不再争抢。失去对方后，光源也只剩一半。';
+  else if(f.peace)reason=`第 ${rule.truce} 拍后停战，双方都按守约规则领取。`;
+  else if(policy==='reply')reason=`上一拍${who[1-i]}${actions[prev.units[1-i].action]}，所以本拍${who[i]}${actions[u.action]}。反制只看上一拍。`;
+  else reason=policy==='grab'?'选择抢占，本拍争取最多 6 份光。':'选择守约，本拍只领维持所需的光。';
+  const paid=t&&u.alive?need:0,spill=t?p.stock+u.taken-paid-u.stock:0;
+  open(`${who[i]} · ${u.id} 号星灵`,'life',`<p>${source}。色阶 ${u.trait}，始祖 ${u.root} 号。设定策略为${actions[policy]}。</p>
+   <h3>第 ${t} 拍 · ${actions[u.action]}</h3><p>${reason}</p>
+   <div class="dMath">原有 ${fmt(p.stock)} ＋ 领取 ${fmt(u.taken)} − 维持 ${paid} − 散失 ${fmt(spill)} ＝ 剩余 ${fmt(u.stock)}</div>
+   <p>${u.alive?'个人储备上限为 8 份。付完维持费后即使一份不剩，也能活到下一拍。':`第 ${history.find(f=>!f.units[i].alive).t} 拍已经熄灭，余光随之散失。`}</p>`,510)
+ }
+ function ledger(){
+  stop();redraw();
+  const f=here(),prev=history[Math.max(0,t-1)];
+  const rows=f.units.map((u,i)=>`<tr><th>${who[i]}</th><td>${actions[u.action]}</td><td>${fmt(prev.units[i].stock)}</td><td>${fmt(u.taken)}</td><td>${t&&u.alive?need:0}</td><td>${fmt(u.stock)}</td></tr>`).join('');
+  open(`第 ${t} 拍 · 光能收支`,'chart',`<p>${t?'上一拍':'初始'}共生环存光 ${fmt(prev.ring)} 份，本拍新增 ${fmt(f.income)} 份。${f.priority===null?'本拍没有争抢。':`${who[f.priority]}先领。`}结算后环中剩下 ${fmt(f.ring)} 份。</p>
+   <div id="cfRecords"><table><thead><tr><th>星灵</th><th>行动</th><th>原有</th><th>领取</th><th>维持</th><th>剩余</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <div class="dMath">上拍总量 ＋ 新光 − 争抢损耗 − 维持 − 其他散失<br>${fmt(prev.total)} ＋ ${fmt(f.income)} − ${fmt(f.loss)} − ${fmt(f.spent)} − ${fmt(f.waste)} ＝ ${fmt(f.total)}</div>
+   <p class="fine">总量含个人储备和共生环。多领后存不下的光、熄灭时的余额及无法存入环的光都计入其他散失。</p>`,555)
+ }
+ $('cfLeft').onclick=()=>inspect(0);$('cfRight').onclick=()=>inspect(1);
+ $('cfLoss').onclick=$('cfLedger').onclick=ledger;
+ $('cfTeam').onclick=()=>{
+  stop();redraw();
+  const rows=[
+   ['能量去哪了',`这一拍新增 ${fmt(here().income)} 份，争抢损耗 ${fmt(here().loss)} 份，其他散失 ${fmt(here().waste)} 份。进到收支表，区分冲突损耗和储备溢出。`],
+   ['单方面守约','只让一方抢占，另一方始终守约。如果没有双抢损耗，是否就足以保证两颗星都活下来？'],
+   ['谁先行动','保持策略和供光不变，只交换双抢时的先手。比较两种结果，看看获胜的一方是否也随之改变。'],
+   ['扫描所有时机',`逐一比较第 0 至 ${scarcity} 拍结束后停战的结果，其中有 ${ends.filter(f=>f.alive===2).length} 种能保住双方。提前停战也可能改变余光分配。`],
+   ['共同的损失','当一颗星拿走最后的光，它可能也失去了维持共生环的伙伴。从下一拍起，独活的一方只能采到此前一半的光。']
+  ];
+  open('五位研究者 · 冲突','group',rows.map(([title,value],i)=>`<div class="iReview" style="--tone:${palette[i]}">${badge(i)}<div><b>${names[i]} · ${title}</b><p>${value}</p></div></div>`).join(''),545)
+ };
+ function method(){
+  return `<h3>共同的光源</h3>
+   <p>第 1 至 12 拍是短缺期，两颗星共用每拍设定的供光。第 13 拍起回暖，每拍供光 12 份。只剩一颗星时，供光减半。本拍新光与环内储备合并分配。</p>
+   <p>守约只取所需的 4 份。双方守约时平分，每人最多 4 份。抢占最多取 6 份，若只有一方抢占，它先领。反制者第一拍守约，之后只在对方上一拍抢占时才抢占。</p>
+   <div class="dMath">双抢先损耗 2 份光，不足 2 份则全部损耗<br>再按争抢顺序领取。轮流时奇数拍甲先，偶数拍乙先</div>
+   <p>个人原有储备加上领到的光，付满 4 份就能存活，否则熄灭。个人最多存 8 份，溢出部分散失。双方都活着时，尚未分配的光可存入共生环，最多 16 份。失去伙伴后环消散。</p>
+   <p class="fine">这是一个虚构的资源分配实验。每种策略都按照设定执行，结果由库存和规则共同决定。</p>`
+ }
+ $('cfMath').onclick=()=>{stop();redraw();open('冲突 · 分光规则','conflict',method(),575)};
+ function help(){
+  stop();redraw();
+  open('冲突维度 · 共生环之争','conflict',`<div class="noticebox">默认停在第 5 拍。点「此刻停战」，再点「再晚一拍停战」，比较谁能活过短缺期。点两颗星查看它们的决定与个人收支。</div>
+   <p>改动策略、争抢顺序和供光会从同一起点重算。停战在所选拍结束后生效，此后的每一拍双方都守约。撤销停战可在同一拍查看原策略的结果。</p>
+   <p>「逐拍变化」显示个人和共生环的剩余光能总和。实线是当前推演。尚未停战时，虚线是从头守约的对照。停战后，虚线改为沿用原策略的对照。</p>
+   <p>「停战时机」每列代表在这一拍结束后停战，两行分别显示甲乙第 24 拍的存活情况。点按、拖动或用方向键选列，场景会显示终局。切回「逐拍变化」可回到所选拍再播放。</p>
+   <p>「读入 17 共生」复制当前世界的星灵、存活状态和库存。一份金光和一份蓝光配成一份可用光，个人与环分别配对，未配对的余光不带入。默认从共生环世界第 12 拍开始。</p>
+   ${method()}`,610)
+ }
+
+ function save(){
+  stop();redraw();
+  const rows=[['来源','甲策略','乙策略','双抢顺序','短缺期供光','停战于拍末','拍','已停战','双抢','先领','新增','冲突损耗','维持','其他散失','共生环','总量','存活数',...who.flatMap(name=>['编号','始祖','色阶','行动','领取','储备','存活'].map(k=>name+k))]];
+  for(const [cut,run] of [base,...peaceRuns].entries())for(const f of run){
+   const individuals=f.units.flatMap(u=>[u.id,u.root,u.trait,actions[u.action],u.taken,u.stock,+u.alive]);
+   rows.push([source,actions[rule.a],actions[rule.b],order[rule.priority],rule.supply,cut===0?'不停战':cut-1,f.t,+f.peace,+f.clash,who[f.priority]||'',f.income,f.loss,f.spent,f.waste,f.ring,f.total,f.alive,
+    ...(individuals.length?individuals:Array(14).fill(''))])
+  }
+  downloadCSV('Genesis-Conflict.csv',rows)
+ }
+ function activate(on){
+  active=on;$('conflictLab').hidden=!on;
+  if(!active){stop();if(document.body.classList.contains('cfFull'))zoom();return}
+  if(!history)preset(0);else redraw()
+ }
+ const resize=new ResizeObserver(redraw);
+ resize.observe(canvas);resize.observe($('cfChart'));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();redraw()}});
  return {activate,help,save}
 };
 
@@ -13868,6 +14618,7 @@ const paths={
  life:'<path d="M12 21C6 21 3 17 3 12S6 4 12 3s9 3 9 9-4 9-9 9ZM6 17l5-5"/><circle cx="13" cy="11" r="3"/><path d="M7 9h.1m9 7h.1"/>',
  evolution:'<path d="M12 22v-8L5 7V5m7 9 7-7V5m-7 9V8"/><circle cx="5" cy="3.5" r="1.6"/><circle cx="19" cy="3.5" r="1.6"/><circle cx="12" cy="6" r="1.6"/>',
  symbiosis:'<path d="M12 12C7 3 2 6 2 12s5 9 10 0S22 6 22 12s-5 9-10 0Z"/><circle cx="6" cy="12" r="1"/><circle cx="18" cy="12" r="1"/>',
+ conflict:'<path d="M12.5 2 6 13h5l-1 9 8-13h-5zM2 6l3 2m17 10-3-2M2 19l3-2M22 4l-3 2"/>',
  relation:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7.5-4.5M8 13l7.5 4.5M18 8v8"/>',
  paths:'<path d="M2 12c5 0 5-8 10-8s5 8 10 8M2 12c5 0 5 8 10 8s5-8 10-8M2 12h7m6 0h7"/><circle cx="12" cy="12" r="3"/>',
  memory:'<path d="M3 12a9 9 0 1 1 13 8M6 19a9 9 0 0 1-2-3M7 12a5 5 0 1 1 5 5H9m3 4h-2M12 12a1 1 0 0 1 1-1" stroke-linecap="round"/>',

@@ -257,5 +257,10 @@ globalThis.installSymbiosis=function(options,evolution){
  const resize=new ResizeObserver(redraw);
  resize.observe(canvas);resize.observe($('syChart'));
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();redraw()}});
- return {activate,help,save}
+ function snapshot(){
+  if(!series)preset(0);
+  const f=here();
+  return {t,world:worlds[world],units:f.units.map(u=>({...u})),ring:{...f.ring}}
+ }
+ return {activate,help,save,snapshot}
 };

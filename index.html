@@ -1941,6 +1941,100 @@ body[data-realm=identity]{--accent:#97dffc;--shade:#1a3548}
  #idSource{font-size:10px}
 }
 
+body[data-realm=boundary]{--accent:#c8adff;--shade:#302545}
+#boundaryLab h2 .ico{color:var(--accent)}
+#boundScope{isolation:isolate;padding:0;background:#060a16}
+#boundScene{position:absolute;inset:0;width:100%;height:100%}
+.boundFull{overflow:hidden}
+.boundFull #boundScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#boundCases{font-size:13px;padding:0 10px;height:34px;gap:6px;border-radius:9px;color:#e3dff9}
+#boundCases .ico{width:16px;color:var(--accent)}
+#boundCaption{color:#b9c9e4;font-size:12px;margin-top:7px}
+#boundBar{padding:6px 9px;gap:7px;bottom:clamp(10px,1.7vh,22px)}
+#boundBeat{width:65px;font-size:14px;text-align:center;color:#edf1ff;white-space:nowrap}
+#boundPlay,#boundPlay:not(:disabled):hover{background:var(--accent);color:#201338}
+#boundTest,#boundJump{padding:8px 13px;background:var(--accent);color:#211535;border-radius:8px;font-weight:600;font-size:13px}
+#boundJump{background:#372c4a;color:#e6d6ff;min-width:93px}
+#boundTest:hover,#boundJump:hover{filter:brightness(1.13)}
+#boundRules,#boundReport,#boundPlot{gap:9px;justify-content:space-between}
+.boundRow{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#b2c3da;font-size:13px}
+#boundOrigin,#boundEnd{font-size:12px}
+#boundOrigin{padding-bottom:8px;border-bottom:1px solid var(--line)}
+#boundLoad,#boundAll{color:var(--accent)}
+#boundActors,#boundLayers{padding:3px;border:1px solid #28314a;border-radius:9px;background:#090f1a}
+#boundActors button{padding:7px 13px}
+#boundaryLab .segments [aria-pressed=true]{background:var(--shade);color:var(--accent);box-shadow:inset 0 0 0 1px #d2b9ff33}
+#boundEnv{display:flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap}
+#boundCommon{accent-color:var(--accent)}
+#boundShares{display:grid;gap:clamp(8px,1.4vh,19px)}
+#boundRules .knob span{width:63px}
+#boundRules .knob output{width:61px;font-size:13px}
+#boundSense{accent-color:#69e3e9}
+#boundMemory{accent-color:#d7a5ff}
+#boundWill{accent-color:#ffc279}
+#boundLimit{border-top:1px solid var(--line);padding-top:12px}
+#boundChart{flex:1;width:100%;min-height:0;cursor:ew-resize;touch-action:pan-y}
+#boundChart:focus-visible{outline:1px solid var(--accent)}
+#boundKey span{font-size:12px}
+#boundKey span:first-child{color:#7de4f8}
+#boundKey span:nth-child(2){color:#ffb77d;margin-right:auto;margin-left:12px}
+#boundKey b{margin-left:4px;font-variant-numeric:tabular-nums}
+#boundFinding{color:#ddc9ff;font-size:16px}
+#boundReason{font-size:13px;color:#c0cce2;margin-top:6px;line-height:1.65}
+.boundScroll{overflow:auto;margin:12px 0}
+#boundReadings :is(td,th){font-size:13px;padding:8px 4px}
+#boundReadings td:nth-child(5){color:#7de4f8}
+#boundReadings td:nth-child(6){color:#ffb77d}
+@media(min-width:941px) and (max-height:835px){
+ #boundRules,#boundPlot,#boundReport{padding-top:13px;padding-bottom:13px;gap:6px}
+ #boundOrigin{padding-bottom:6px}
+ #boundLimit{padding-top:9px}
+ #boundShares{gap:8px}
+ #boundReason{font-size:12.5px}
+}
+@media(max-width:940px){
+ #boundaryLab{grid-template-rows:clamp(418px,61vw,510px) 382px 273px}
+ #boundScope,#boundPlot{grid-column:1/-1}
+ #boundRules{grid-row:2;grid-column:1}
+ #boundReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+ #boundShares{gap:9px}
+}
+@media(max-width:765px){
+ #boundaryLab{grid-template-rows:clamp(391px,89vw,470px) 365px 253px 230px}
+ #boundReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #boundRules,#boundPlot,#boundReport{padding-left:12px;padding-right:12px;gap:6px}
+ #boundBar{gap:4px;padding:5px 7px}
+ #boundBar .sq{width:28px}
+ #boundBeat{font-size:13px;width:56px}
+ #boundCases{font-size:12px;height:30px;padding:0 7px}
+ #boundCaption{font-size:11px}
+ #boundLayers button{padding:5px 8px;font-size:12px}
+ #boundOrigin{padding-bottom:5px}
+ #boundJump{font-size:12px;min-width:81px;padding:7px 8px}
+}
+@media(max-width:460px){
+ #boundActors button{padding:6px 9px;font-size:12px}
+ #boundCases .ico,#boundProof .ico{display:none}
+ #boundOrigin button,#boundEnd button,#boundMath,#boundTeam,#boundEnv{font-size:12px}
+ #boundKey b{margin-left:1px}
+ #boundKey span:nth-child(2){margin-left:0}
+ #boundKey span,#boundProof{font-size:11px}
+ #boundRules .knob{font-size:13px;gap:7px}
+ #boundPlot h2{font-size:15px;gap:5px}
+ #boundReadings :is(th,td){font-size:11px}
+}
+@media(max-width:365px){
+ #boundScope .sceneHeading{left:10px}
+ #boundScope .sceneTools{right:10px}
+ #boundScope h2,#boundPlot h2{font-size:14px;gap:4px}
+ #boundLayers button{padding:5px}
+ #boundActors button{padding:6px 7px}
+ #boundReason{font-size:12px}
+ #boundCaption,#boundStatus,#boundSource{font-size:11px}
+ #boundKey span b{display:block;margin:4px 0 0}
+ #boundTeam .ico{display:none}
+}
+
 /* Size the shared navigation by the space left by each lab's controls. */
 .brand{flex:none;white-space:nowrap}
 @media(min-width:721px){
@@ -1954,30 +2048,31 @@ body[data-realm=identity]{--accent:#97dffc;--shade:#1a3548}
 @media(min-width:1381px){
  body[data-realm=gravity] #realms{margin:0 12px 0 18px}
 }
-@container realms (max-width:717px){
+@container realms (max-width:734px){
  #realms .realmLong{display:none}
 }
-@container realms (min-width:800px){
+@container realms (max-width:585px){
+ #realms button,body[data-realm=gravity] #realms button{font-size:11px}
+}
+@container realms (min-width:830px){
  #realms button,body[data-realm=gravity] #realms button{font-size:13px}
 }
-@container realms (min-width:1150px){
+@container realms (min-width:1190px){
  #realms button .ico,body[data-realm=gravity] #realms button .ico{display:block}
 }
-@container realms (min-width:1300px){
+@container realms (min-width:1320px){
  #realms button,body[data-realm=gravity] #realms button{font-size:14px;gap:6px}
 }
 @media(max-width:720px){
  :root{--bar:144px}
  .mainbar{padding-bottom:81px}
- #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
- #realms button,body[data-realm=gravity] #realms button{font-size:clamp(10px,3.42vw,12px);padding:0}
- #realms #dimensions{grid-row:auto;white-space:nowrap;height:29px;padding:0}
- #realms #dimensions span{max-width:none}
-}
-@media(max-width:460px){
- #realms .realmLong{display:none}
- #realms #dimensions{white-space:normal;line-height:1.14}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}
+ #realms button,body[data-realm=gravity] #realms button{font-size:clamp(9.5px,3vw,12px);padding:0}
+ #realms #dimensions{grid-row:span 2;white-space:normal;height:100%;padding:0;line-height:1.6}
  #realms #dimensions span{max-width:2.1em}
+}
+@media(max-width:525px){
+ #realms .realmLong{display:none}
 }
 </style>
 </head>
@@ -2001,6 +2096,7 @@ body[data-realm=identity]{--accent:#97dffc;--shade:#1a3548}
   <button data-realm="meaning"><i data-i="meaning"></i>意义</button>
   <button data-realm="existence"><i data-i="existence"></i>存在</button>
   <button data-realm="identity"><i data-i="identity"></i>同一性</button>
+  <button data-realm="boundary"><i data-i="boundary"></i>边界</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -2561,6 +2657,50 @@ body[data-realm=identity]{--accent:#97dffc;--shade:#1a3548}
   <div class="idRow"><button class="smallbtn" id="idProof">查看判定<i data-i="right"></i></button><button id="idSwitch"></button></div>
  </section>
 </main>
+<main id="boundaryLab" hidden>
+ <section class="panel" id="boundScope">
+  <canvas id="boundScene" role="img" aria-label="甲乙之间的三层边界"></canvas>
+  <div class="sceneHeading"><h2><i data-i="boundary"></i>我到哪里为止？</h2><div id="boundCaption"></div></div>
+  <div class="sceneTools">
+   <button id="boundCases"><i data-i="star"></i>思想实验</button>
+   <button id="boundZoom" class="sq" aria-label="放大三层边界"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="boundBar">
+   <button id="boundPlay" class="play" aria-label="播放实验"><i data-i="play"></i></button>
+   <button id="boundBack" class="sq" aria-label="上一拍"><i data-i="prev"></i></button>
+   <span id="boundBeat"></span>
+   <button id="boundNext" class="sq" aria-label="下一拍"><i data-i="step"></i></button>
+   <span class="sep"></span><button id="boundJump"></button>
+  </div>
+ </section>
+ <section class="panel" id="boundRules">
+  <div class="heading"><h2><i data-i="tune"></i>开放哪些边界？</h2><button id="boundReset" class="smallbtn">恢复初始</button></div>
+  <div id="boundOrigin" class="boundRow"><span id="boundSource"></span><button id="boundLoad" class="smallbtn">读入 12 同一性</button></div>
+  <div class="boundRow">
+   <div class="segments" id="boundActors" role="group" aria-label="只对谁施加两次试探"><button data-actor="0">只刺激甲</button><button data-actor="1">只刺激乙</button></div>
+   <label id="boundEnv"><input id="boundCommon" type="checkbox">共同背景光</label>
+  </div>
+  <div id="boundShares">
+   <label class="knob"><span>感知共享</span><input id="boundSense" type="range" min="0" max="100"><output id="boundSenseVal" for="boundSense"></output></label>
+   <label class="knob"><span>记忆共享</span><input id="boundMemory" type="range" min="0" max="100"><output id="boundMemoryVal" for="boundMemory"></output></label>
+   <label class="knob"><span>意志共享</span><input id="boundWill" type="range" min="0" max="100"><output id="boundWillVal" for="boundWill"></output></label>
+  </div>
+  <label class="knob" id="boundLimit"><span>共享至</span><input id="boundCut" type="range" min="0" max="12"><output id="boundCutVal" for="boundCut"></output></label>
+  <div class="boundRow" id="boundEnd"><span id="boundStatus"></span><button id="boundAll" class="smallbtn"></button></div>
+ </section>
+ <section class="panel" id="boundPlot">
+  <div class="heading"><h2><i data-i="chart"></i><span id="boundReceiver"></span></h2>
+   <div id="boundLayers" class="segments" role="group" aria-label="比较哪一层的变化"><button data-layer="sense">感知</button><button data-layer="memory">记忆</button><button data-layer="will">意志</button></div>
+  </div>
+  <canvas id="boundChart" role="slider" tabindex="0" aria-label="选择观察拍号" aria-valuemin="0" aria-valuemax="12"></canvas>
+  <div class="boundRow" id="boundKey"><span>首次影响 <b id="boundEarly"></b></span><span>再次影响 <b id="boundLate"></b></span><button class="smallbtn" id="boundProof">核对读数<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="boundReport">
+  <div class="heading"><h2><i data-i="eye"></i>什么越过了边界？</h2><button class="smallbtn" id="boundTeam">研究团队<i data-i="right"></i></button></div>
+  <div aria-live="polite"><strong id="boundFinding"></strong><p id="boundReason"></p></div>
+  <div class="boundRow"><button class="smallbtn" id="boundMath">查看推导<i data-i="right"></i></button><button id="boundTest"></button></div>
+ </section>
+</main>
 <template id="dimensionIndex">
  <p class="dimIntro">按世界运行所需的规则编号。星系、电子和质子是研究对象，四维投影是观察空间的一种方法。</p>
  <table id="dimTable" aria-label="底层维度与实现进度">
@@ -2578,6 +2718,7 @@ body[data-realm=identity]{--accent:#97dffc;--shade:#1a3548}
    <tr><th scope="row"><span>10</span>意义</th><td>一次选择，究竟对谁值得？<small>对照采纳与跳过的两条未来，衡量双方得失，再作决定。</small></td><td>已有模型</td><td><button data-go="meaning">意义</button></td></tr>
    <tr><th scope="row"><span>11</span>存在</th><td>无人记得，还算存在过吗？<small>对比始终在、中途消失和从未存在的三段历史，寻找仍在传播的证据。</small></td><td>已有模型</td><td><button data-go="existence">存在</button></td></tr>
    <tr><th scope="row"><span>12</span>同一性</th><td>一切都换过，还是原来的自己吗？<small>逐颗替换甲，用原粒子重建乙，比较材料、记忆、关系、意志与连续性。</small></td><td>已有模型</td><td><button data-go="identity">同一性</button></td></tr>
+   <tr><th scope="row"><span>13</span>边界</th><td>我的经历，能在你心里留下什么？<small>分开控制感知、记忆和意志的共享，用两次试探分辨新影响与旧回声。</small></td><td>已有模型</td><td><button data-go="boundary">边界</button></td></tr>
   </tbody>
  </table>
  <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>
@@ -4008,7 +4149,8 @@ const will=installWill(options,laws);
 const meaning=installMeaning(options,{laws,will});
 const existence=installExistence(options,{laws,meaning});
 const identity=installIdentity(options,{existence,will});
-const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity};
+const boundary=installBoundary(options,{identity,will});
+const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity,boundary};
 $('rInspect').onclick=()=>{awareness.importNetwork();location.hash='awareness'};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
@@ -10256,6 +10398,545 @@ globalThis.installIdentity=function(options,labs){
   if(!source)begin(0);else draw()
  }
  new ResizeObserver(()=>draw()).observe($('idScene'));
+ function snapshot(){
+  if(!sim)begin(0);
+  return structuredClone({a:sim.a,b:sim.b,k})
+ }
+ return {activate,help,save,snapshot}
+};
+
+;
+(() => {
+  'use strict';
+  const last=12,retention=.86,goals=['light','quiet','self',null];
+  const beatValid=k=>Number.isInteger(k)&&k>=0&&k<=last;
+  const actorValid=i=>i===0||i===1;
+  const readingValid=s=>Number.isFinite(s?.sense)&&Number.isFinite(s.memory)&&Number.isFinite(s.will);
+
+  // Both halves inherit records measured against the same clock, even when
+  // the newest entry was handed to only one of them in dimension 12.
+  function seed(snapshot){
+    const worlds=[snapshot?.a,snapshot?.b];
+    let latest=0;
+    for(const world of worlds){
+      if(!Array.isArray(world?.memory)||!goals.includes(world.will)){
+        throw new RangeError('Expected two identity states with memories and goals');
+      }
+      const seen=new Set();
+      for(const pair of world.memory){
+        if(!Array.isArray(pair)||pair.length!==2||!beatValid(pair[0])||seen.has(pair[0])||!Number.isFinite(pair[1])){
+          throw new RangeError('Expected unique [beat, reading] records');
+        }
+        seen.add(pair[0]);
+        latest=Math.max(latest,pair[0]);
+      }
+    }
+    return worlds.map(world=>{
+      const memory=world.memory.reduce((sum,[k,v])=>sum+v*retention**(latest-k),0);
+      if(!Number.isFinite(memory))throw new RangeError('Memory overflow');
+      return {memory,goal:world.will};
+    });
+  }
+
+  function mix([a,b],share){
+    if(!share||a===b)return [a,b];
+    if(share===1){
+      const mean=a*.5+b*.5;
+      return [mean,mean];
+    }
+    const w=share*.5;
+    return [(1-w)*a+w*b,(1-w)*b+w*a];
+  }
+  function drive(goal,sense,memory){
+    if(goal==='light')return memory;
+    if(goal==='quiet')return memory===0?0:-memory;
+    if(goal==='self')return sense-memory;
+    return 0;
+  }
+
+  function simulate({initial=[{memory:0,goal:'light'},{memory:0,goal:'light'}],
+    share=[0,1,0],cut=2,actor=0,common=false}={}){
+    if(!Array.isArray(initial)||initial.length!==2||
+       ![...initial].every(s=>Number.isFinite(s?.memory)&&goals.includes(s.goal))){
+      throw new RangeError('Expected two initial memories and goals');
+    }
+    if(!Array.isArray(share)||share.length!==3||![...share].every(v=>Number.isFinite(v)&&v>=0&&v<=1)||
+       !beatValid(cut)||!actorValid(actor)||typeof common!=='boolean'){
+      throw new RangeError('Expected three shares in [0,1], a cut beat, actor 0 or 1 and a boolean common input');
+    }
+    function run(probes){
+      const frames=[initial.map(({memory,goal})=>({sense:0,memory,will:drive(goal,0,memory)}))];
+      for(let k=1;k<=last;k++){
+        const env=common ? (k===1||k===10 ? .5 : k===5 ? -.5 : 0) : 0;
+        const local=[env,env];
+        if(k===2&&probes>=1)local[actor]+=1;
+        if(k===8&&probes===2)local[actor]-=1;
+        // Each layer reads both local values before sharing at that layer.
+        const open=k<=cut;
+        const sense=mix(local,open?share[0]:0);
+        const memory=mix(sense.map((s,i)=>retention*frames[k-1][i].memory+s),open?share[1]:0);
+        const will=mix(initial.map((s,i)=>drive(s.goal,sense[i],memory[i])),open?share[2]:0);
+        const row=sense.map((s,i)=>({sense:s,memory:memory[i],will:will[i]}));
+        if(!row.every(readingValid))throw new RangeError('State overflow');
+        frames.push(row);
+      }
+      return frames;
+    }
+    return {base:run(0),first:run(1),both:run(2)};
+  }
+
+  // Subtract matched histories, not a past reading. The first probe's
+  // decaying memory is present on both sides of the late comparison.
+  function effects(result,actor=0){
+    if(!actorValid(actor))throw new RangeError('Expected actor 0 or 1');
+    const receiver=1-actor;
+    const diff=(a,b)=>Math.abs(a-b)<=32*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b))?0:a-b;
+    for(const key of ['base','first','both']){
+      const frames=result?.[key];
+      if(!Array.isArray(frames)||frames.length!==last+1||
+         ![...frames].every(row=>Array.isArray(row)&&row.length===2&&readingValid(row[0])&&readingValid(row[1]))){
+        throw new RangeError('Expected three 13-beat histories of paired readings');
+      }
+    }
+    const compare=(withProbe,without)=>withProbe.map((row,k)=>{
+      const a=row[receiver],b=without[k][receiver];
+      return {sense:diff(a.sense,b.sense),memory:diff(a.memory,b.memory),will:diff(a.will,b.will)};
+    });
+    return {early:compare(result.first,result.base),late:compare(result.both,result.first)};
+  }
+
+  globalThis.BoundaryModel={simulate,seed,effects};
+})();
+
+;
+(function(){
+ 'use strict';
+ const tau=Math.PI*2,layers=['sense','memory','will'],labels=['感知','记忆','意志'];
+ const colors=['#69e3e9','#d7a5ff','#ffc279'],early='#7de4f8',late='#ffb77d';
+ const fmt=(v,d=3)=>v===0?'0':(v>0?'+':'−')+(Math.abs(v)<.5*10**-d?Math.abs(v).toExponential(1):Math.abs(v).toFixed(d));
+ function fit(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,devicePixelRatio||1);
+  if(!w||!h)return;
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+   canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
+  }
+  const c=canvas.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+  return {c,w,h,d}
+ }
+ function text(c,s,x,y,ink,size,mono=false){
+  c.fillStyle=ink;c.textBaseline='middle';c.textAlign='center';
+  c.font=`${mono?600:500} ${size}px ${mono?'Consolas,monospace':'"Microsoft YaHei",sans-serif'}`;
+  c.fillText(s,x,y)
+ }
+ function dot(c,x,y,r,ink){
+  c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=ink;c.fill()
+ }
+ function halo(c,x,y,r,ink){
+  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,ink);g.addColorStop(1,ink.slice(0,7)+'00');
+  c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
+ }
+ function sky(w,h,d){
+  const bg=document.createElement('canvas');bg.width=Math.round(w*d);bg.height=Math.round(h*d);
+  const c=bg.getContext('2d');c.scale(d,d);c.fillStyle='#060a16';c.fillRect(0,0,w,h);
+  halo(c,.13*w,.51*h,.47*w,'#173c6853');halo(c,w*.88,h*.53,.44*w,'#50206953');
+  let n=1522;const rand=()=>{n=n*16807%2147483647;return n/2147483647};
+  for(let i=0;i<Math.min(2800,w*h/290);i++){
+   c.globalAlpha=.12+rand()*.62;dot(c,w*rand(),h*rand(),.17+rand()**5*1.04,'#dfecff')
+  }
+  return bg
+ }
+ function world(c,x,y,r,state,side,time){
+  const hue=side?'#c590ff':'#69dfff',sign=side?-1:1;
+  c.save();c.translate(x,y);c.scale(sign,1);
+  halo(c,0,0,1.6*r,hue+'44');
+  const {sense,memory,will}=state;
+  const amp=Math.tanh(Math.abs(memory));
+  const pulse=1+.035*Math.sin(time*5)*amp;
+  c.scale(pulse,pulse);
+  const g=c.createRadialGradient(-r*.2,-r*.33,r*.04,0,0,r);
+  g.addColorStop(0,hue+'51');g.addColorStop(.62,'#0c1128da');g.addColorStop(.9,hue+'46');g.addColorStop(1,hue+'08');
+  dot(c,0,0,r,g);
+  c.globalCompositeOperation='lighter';
+  // A set of projected meridians changes its twist with the signed memory.
+  for(let i=0;i<42;i++){
+   const phi=i*tau/42+time*.28+memory*.52;
+   c.beginPath();
+   for(let j=0;j<=56;j++){
+    const a=Math.PI*j/56,lat=Math.cos(a),b=phi+lat*(1.5+.72*Math.tanh(memory))+.17*Math.sin(a*7+phi*3+time*.4);
+    const radial=r*Math.sin(a)*(.9+.07*Math.sin(phi*4+a*3));
+    const px=radial*Math.cos(b),py=lat*r*.94+radial*Math.sin(b)*.2;
+    c.lineTo(.98*px+.18*py,.98*py-.18*px)
+   }
+   c.lineWidth=i%6===0?1.2:.65;c.strokeStyle=hue+(i%6===0?'71':'2b');c.stroke()
+  }
+  for(let i=0;i<105;i++){
+   const a=tau*i/105,rad=r*(1.03+.09*Math.sin(19*a+time));
+   dot(c,Math.cos(a)*rad,Math.sin(a)*rad,.48+(i%4)*.21,hue+'7d')
+  }
+  for(let i=0;i<3;i++){
+   const v=state[layers[i]],mag=Math.tanh(Math.abs(v));
+   c.beginPath();c.ellipse(0,0,r*(.52+i*.22),r*(.22+.1*mag),i*1.01-.9+time*.09,0,tau);
+   c.strokeStyle=colors[i]+(v?'8c':'32');c.lineWidth=1+mag*1.6;c.stroke()
+  }
+  halo(c,0,0,r*(.45+amp*.54),hue+'96');
+  halo(c,0,0,r*.31,will<0?'#ff9eb5b3':'#ffe0b088');
+  dot(c,0,0,r*(.059+.085*Math.tanh(Math.abs(will))),will<0?'#ff8db5':'#efe5ff');
+  if(sense){
+   c.scale(1,.11);halo(c,0,0,r*.95,sense>0?'#bcfffaed':'#ff8da8ed')
+  }
+  c.restore()
+ }
+ function scene(canvas){
+  let bg;
+  return (options,states,t,time=0)=>{
+   const f=fit(canvas);if(!f)return;
+   const {c,w,h,d}=f,mid=w/2,narrow=w<550,tiny=w<365;
+   if(!bg||bg.width!==canvas.width||bg.height!==canvas.height)bg=sky(w,h,d);
+   c.drawImage(bg,0,0,w,h);
+   const cy=h*.48,dy=Math.min((h-160)*.315,Math.max(58,w*.16));
+   const r=Math.max(12,Math.min(w*(narrow?.10:.117),(h-164)*.31));
+   const left=w*(narrow?.148:.167),right=w-left;
+   const gate=narrow?(tiny?24:28):42,open=t>0&&t<=options.cut;
+   const live=options.share.map(v=>open?v:0);
+   const span=dy*1.44;
+   // The central membrane spreads apart at each open layer.
+   c.save();c.globalCompositeOperation='lighter';
+   for(const side of [-1,1])for(let i=0;i<14;i++){
+    c.beginPath();
+    for(let n=0;n<=100;n++){
+     const z=n/50-1,drift=Math.sin(z*7+time+i*.28);
+     const gap=live.reduce((a,value,index)=>a+value*Math.exp(-((z*1.44+1-index)**2)*6),0);
+     const radius=2+i*.54+gap*(gate*.95+i*.61)+drift*(1+i*.22);
+     c.lineTo(mid+side*radius,cy+z*span)
+    }
+    const g=c.createLinearGradient(0,cy-span,0,cy+span);
+    g.addColorStop(0,'#acbfff00');g.addColorStop(.21,'#93cdff29');g.addColorStop(.73,'#d2a3ff29');g.addColorStop(1,'#cda3ff00');
+    c.strokeStyle=g;c.lineWidth=1;c.stroke()
+   }
+   c.restore();
+   for(const [i,key] of layers.entries()){
+    const y=cy+(i-1)*dy,tone=colors[i],v=live[i];
+    for(let j=0;j<2;j++){
+     const start=j?right:left,sign=j?-1:1,end=mid-sign*(gate+(v?0:9));
+     const strength=Math.tanh(Math.abs(states[j][key]));
+     c.save();c.globalCompositeOperation='lighter';
+     for(let a=0;a<(v?14:4);a++){
+      c.beginPath();
+      for(let n=0;n<=50;n++){
+       const p=n/50,q=p*p*(3-2*p);
+       const wave=Math.sin(tau*p*1.5+a*.73-time*2)*Math.sin(p*Math.PI);
+       c.lineTo(start+(end-start)*p,cy+(y-cy)*q+wave*(3+strength*6+v*a*.78))
+      }
+      c.lineWidth=a?1:1.6;c.strokeStyle=tone+(a?(v?'2c':'19'):(v?'88':'45'));c.stroke()
+     }
+     if(v){
+      const p=(time*.42+.64)%1,q=p*p*(3-2*p);
+      const px=start+(end-start)*p,py=cy+(y-cy)*q;
+      halo(c,px,py,12,tone+'80');dot(c,px,py,2.2,tone)
+     }
+     c.restore()
+    }
+    if(v)halo(c,mid,y,gate*1.7,tone+'35');
+    c.beginPath();c.roundRect(mid-gate,y-14,gate*2,28,9);
+    c.fillStyle=v?'#2d2244':'#0d1423';c.fill();c.strokeStyle=v?tone:'#3b465e';c.lineWidth=1;c.stroke();
+    text(c,labels[i]+(narrow?'':v?' '+Math.round(v*100)+'%':' · 关'),mid,y,v?tone:'#a8b7cf',narrow?11:12);
+    if(narrow)text(c,Math.round(v*100)+'%',mid,y+23,v?tone:'#94a2bd',10,true)
+   }
+   for(let j=0;j<2;j++){
+    const x=j?right:left,ink=j?'#dbbaff':'#9ce7ff';
+    world(c,x,cy,r,states[j],j,time);
+    text(c,(j?'乙':'甲')+(options.actor===j?' · 受刺激':' · 观察'),x,cy+Math.max(r*1.19,dy*.94)+16,ink,tiny?11:narrow?12:14);
+    const dx=narrow?Math.max(gate+29,w*.166):Math.max(80,w*.15);
+    for(const [i,key] of layers.entries()){
+     const px=mid+(j?dx:-dx),py=cy+(i-1)*dy,v=states[j][key];
+     const str=fmt(v,narrow?2:3),size=tiny?11:narrow?12:w<680?13:15;
+     const halfWidth=Math.max(1.2*size,str.length*.31*size+5);
+     c.beginPath();c.roundRect(px-halfWidth,py-size*.74,halfWidth*2,size*1.48,5);
+     c.fillStyle='#080d1bf2';c.fill();
+     text(c,str,px,py,v?colors[i]:'#adb9cd',size,true)
+    }
+   }
+  }
+ }
+
+ function chart(canvas,seek){
+  let start,dx;
+  function select(e){
+   if(!dx)return;
+   const x=e.clientX-canvas.getBoundingClientRect().left;
+   seek(Math.round((x-start)/dx))
+  }
+  canvas.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return;
+   canvas.setPointerCapture(e.pointerId);select(e)
+  };
+  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))select(e)};
+  canvas.onkeydown=e=>{
+   const t=Number(canvas.getAttribute('aria-valuenow'));
+   const next={ArrowLeft:t-1,ArrowRight:t+1,ArrowUp:t+1,ArrowDown:t-1,Home:0,End:12}[e.key];
+   if(next!==undefined){e.preventDefault();seek(next)}
+  };
+  return (effects,key,t)=>{
+   const f=fit(canvas);if(!f)return;
+   const {c,w,h}=f,small=w<450;
+   start=small?32:43;dx=(w-start-15)/12;
+   const x=i=>start+i*dx,rows=[effects.early,effects.late].map(row=>row.map(v=>v[key]));
+   const size=Math.max(.01,...rows.flat().map(Math.abs)),mid=(h-19)/2,half=Math.max(1,mid-12);
+   const y=v=>mid-half*v/size;
+   for(const v of [-size,0,size]){
+    c.fillStyle=v?'#98b4d223':'#839dc868';c.fillRect(start,y(v),w-start-10,1);
+    text(c,Number(v.toFixed(3)),start*.4,y(v),'#a1b6ce',small?9:11,true)
+   }
+   for(let i=0;i<=12;i++){
+    const active=i===t,ink=i===2?early:i===8?late:'#94aaca';
+    c.fillStyle=active?'#e0ebff7a':ink+(i===2||i===8?'42':'14');
+    c.fillRect(x(i),4,active?1.5:1,h-25);
+    if(active)dot(c,x(i),h-10,9,'#cfdeff');
+    text(c,i,x(i),h-10,active?'#10182c':ink,small?10:11,true)
+   }
+   rows.forEach((row,j)=>{
+    const ink=j?late:early,begin=j?7:1;
+    c.beginPath();c.moveTo(x(begin),y(row[begin]));
+    for(let i=begin+1;i<13;i++)c.lineTo(x(i),y(row[i]));
+    c.lineWidth=2;c.strokeStyle=ink;
+    if(j)c.setLineDash([5,3]);c.stroke();c.setLineDash([]);
+    for(let i=begin+1;i<13;i++){
+     if(i===t)halo(c,x(i),y(row[i]),11,ink+'ba');
+     dot(c,x(i),y(row[i]),i===t?4:2.25,ink)
+    }
+   })
+  }
+ }
+ globalThis.BoundaryView={scene,chart,layers,labels,fmt}
+})();
+
+;
+globalThis.installBoundary=function(options,labs){
+ 'use strict';
+ const {icon,open,close,downloadCSV,names,palette,badge}=options;
+ const {identity,will}=labs,$=id=>document.getElementById(id);
+ const M=BoundaryModel,{layers,labels,fmt}=BoundaryView,who=['甲','乙'];
+ const draw=BoundaryView.scene($('boundScene')),plot=BoundaryView.chart($('boundChart'),seek);
+ const sliders=['boundSense','boundMemory','boundWill'];
+ const cases=[
+  ['没看见，却记住了','第 2 拍只有甲看到光，乙却有了记忆。跳到第 8 拍，区分残留的旧记忆和新试探。',[0,1,0],2,2,'memory'],
+  ['从未相通的同步','边界完全关闭，共同背景光让两边的读数同步。只刺激一方，另一方还会跟着动吗？',[0,0,0],12,1,'sense',true],
+  ['借来的念头','只让意志相通。乙没有看到光，也没有记住光，却有了行动的倾向。',[0,0,1],12,2,'will'],
+  ['同感，反向选择','甲追求亮度，乙想要安静。同一份感知和记忆会让两者想做同一件事吗？试着把意志共享拉满。',[1,1,0],12,2,'will',false,'quiet'],
+  ['两个世界，一个当下','共享全部三层，直到第 7 拍。用第二次试探，看看完全重合的读数能否再次分开。',[1,1,1],7,2,'sense'],
+  ['半开的边界','三层都开放一半。逐层比较乙的读数，追踪同一次试探如何在不同环节传递。',[.5,.5,.5],12,2,'memory']
+ ];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const impact=row=>layers.some(key=>row[key]!==0);
+ const aim=goal=>will.namesOf[goal]||'无目标';
+ let config,result,effects,t,layer,source,active=false,running=false,frame,started,test;
+ function playLabel(){
+  $('boundPlay').innerHTML=icon(running?'pause':'play');
+  $('boundPlay').setAttribute('aria-label',running?'暂停实验':t===12?'从头播放':'播放实验')
+ }
+ function stop(){
+  running=false;cancelAnimationFrame(frame);playLabel()
+ }
+ function redraw(){
+  if(!active||!result)return;
+  draw(config,result.both[t],t);plot(effects,layer,t)
+ }
+ function tick(now){
+  if(!active||!running)return;
+  if(document.hidden||$('dialog').open){stop();redraw();return}
+  if(now-started>=1000){
+   started=now;t++;
+   if(t===12)stop();
+   render()
+  }else if(!reduced.matches)draw(config,result.both[t],t,now/1000);
+  if(running)frame=requestAnimationFrame(tick)
+ }
+ function seek(n){
+  stop();t=Math.min(12,Math.max(0,n));render()
+ }
+ function report(){
+  const {actor,common,share,cut}=config;
+  const a=who[actor],b=who[1-actor],first=effects.early[2],late=effects.late[8];
+  const [x,y]=result.both[t],same=layers.every(key=>x[key]===y[key]);
+  let title,reason;
+  if(t<2){
+   title=t===1&&common?'两边都看到了背景光':'第一次试探之前';
+   reason=t===1&&common?'甲乙同时收到 +0.5。相同的输入也能带来相同的读数。下一拍只给'+a+'一束光。':`第 2 拍给${a}正向刺激，第 8 拍再给反向刺激。观察${b}和对照组之间的差别。`
+  }else if(t>=8&&!impact(late)&&effects.early[t].memory!==0){
+   title='旧记忆还在，新刺激没传过来';
+   reason=`第 ${t} 拍，第一次试探对${b}的记忆仍有 ${fmt(effects.early[t].memory,4)} 的影响。去掉第二次试探，${b}的三项读数都不变。`
+  }else if(!impact(first)&&!impact(late)&&!impact(effects.early[t])){
+   title='没有测到跨界影响';
+   reason=`只刺激${a}时，${b}的读数与无试探的对照相同。`+(common?'两边都受共同背景光影响。':cut<2?'第一次试探前，边界已经关闭。':'可以单独开放记忆，再看差别。')
+  }else if(t>=8){
+   title=impact(late)?'第二次试探也传了过来':'第二次试探没有传过来';
+   const affected=layers.map((key,i)=>late[key]?`${labels[i]} ${fmt(late[key])}`:'').filter(Boolean);
+   reason=affected.length?`只去掉第二次试探作比较。第 8 拍，${b}的变化为${affected.join('、')}。`:`保留第一次试探，去掉第二次，${b}在第 8 拍的三项读数都相同。`
+  }else if(same&&share.every(v=>v===1)&&t<=cut){
+   title='三层读数完全重合';
+   reason=`${b}也收到了${a}的试探。把共享截止时间放在第 8 拍之前，再给${a}一次刺激，看两边还会不会同步。`
+  }else if(x.sense===y.sense&&x.memory===y.memory&&x.will*y.will<0){
+   title='感受相同，意志相反';
+   reason=`甲想${aim(config.initial[0].goal)}，乙想${aim(config.initial[1].goal)}。共同的记忆产生了方向相反的行动倾向。`
+  }else if(!first.sense&&first.memory){
+   title=`${b}没有看见，却记住了`;
+   reason=`第 2 拍，光只照到${a}。${b}的感知没有变化，记忆却增加了 ${fmt(first.memory)}。`+(first.will?`${b}的意志也随之改变。`:'')
+  }else if(!first.sense&&!first.memory&&first.will){
+   title='只有意志越过了边界';
+   reason=`第 2 拍，${b}的感知和记忆都没有改变，行动倾向却改变了 ${fmt(first.will)}。`
+  }else{
+   title='一次试探，三层变化';
+   reason=`与没有试探时相比，第 2 拍${b}的感知、记忆与意志分别变化了 ${layers.map(key=>fmt(first[key])).join('、')}。`
+  }
+  $('boundFinding').textContent=title;$('boundReason').textContent=reason;
+  let caption;
+  if(!share.some(Boolean)||cut<2){
+   caption='只开放记忆';test=()=>{config.share=[0,1,0];config.cut=2;layer='memory';t=2;compute()}
+  }else if(cut<8){
+   caption='开放到第 8 拍';test=()=>{config.cut=8;t=8;compute()}
+  }else{
+   caption='第 2 拍后关闭';test=()=>{config.cut=2;t=8;compute()}
+  }
+  $('boundTest').textContent=caption
+ }
+ function render(){
+  const {initial,actor,share,cut,common}=config,full=share.every(v=>v===1)&&cut===12;
+  const receiving=who[1-actor],focus=labels[layers.indexOf(layer)];
+  $('boundSource').textContent=source;
+  $('boundBeat').textContent=`第 ${t} 拍`;
+  $('boundBack').disabled=t===0;$('boundNext').disabled=t===12;
+  $('boundJump').textContent=t<2||t>=8?'首次试探':'第二次试探';
+  $('boundCaption').textContent=`试探${who[actor]} · 2 拍 +1 ／ 8 拍 −1`;
+  $('boundCommon').checked=common;
+  for(const b of $('boundActors').children)b.setAttribute('aria-pressed',+b.dataset.actor===actor);
+  for(const b of $('boundLayers').children)b.setAttribute('aria-pressed',b.dataset.layer===layer);
+  sliders.forEach((id,i)=>{
+   const v=Math.round(share[i]*100);
+   $(id).value=v;$(id+'Val').textContent=v+'%'
+  });
+  $('boundCut').value=cut;
+  $('boundCutVal').textContent=cut?`第 ${cut} 拍`:'不共享';
+  $('boundStatus').textContent=t===0?'尚未开始':t>cut||!share.some(Boolean)?'三层均已关闭':labels.filter((_,i)=>share[i]).join('、')+'开放中';
+  $('boundAll').textContent=full?'全部隔开':'全程共享三层';
+  $('boundReceiver').textContent=`${receiving}受到的影响`;
+  const one=t<2?'待试探':fmt(effects.early[t][layer],4),two=t<8?'待试探':fmt(effects.late[t][layer],4);
+  $('boundEarly').textContent=one;$('boundLate').textContent=two;
+  $('boundChart').setAttribute('aria-valuenow',t);
+  $('boundChart').setAttribute('aria-valuetext',`第 ${t} 拍，${receiving}的${focus}。首次影响 ${one}，再次影响 ${two}`);
+  $('boundScene').setAttribute('aria-label',`第 ${t} 拍，`+result.both[t].map((row,i)=>`${who[i]}目标${aim(initial[i].goal)}，`+layers.map((key,j)=>labels[j]+fmt(row[key])).join('，')).join('。'));
+  playLabel();report();redraw()
+ }
+ function compute(){
+  stop();result=M.simulate(config);effects=M.effects(result,config.actor);render()
+ }
+ function preset(i){
+  const [title,,share,cut,beat,key,common=false,goal='light']=cases[i];
+  config={actor:0,share:[...share],cut,common,initial:[{memory:0,goal:'light'},{memory:0,goal}]};
+  t=beat;layer=key;source=title;compute()
+ }
+ $('boundReset').onclick=()=>preset(0);
+ $('boundLoad').onclick=()=>{
+  const snapshot=identity.snapshot();
+  config.initial=M.seed(snapshot);source=`12 同一性 · 已换 ${snapshot.k} 颗`;compute()
+ };
+ $('boundPlay').onclick=()=>{
+  if(running){stop();redraw();return}
+  if(t===12)t=0;
+  running=true;started=performance.now();render();frame=requestAnimationFrame(tick)
+ };
+ $('boundBack').onclick=()=>seek(t-1);$('boundNext').onclick=()=>seek(t+1);
+ $('boundJump').onclick=()=>seek(t<2||t>=8?2:8);
+ $('boundTest').onclick=()=>test();
+ $('boundAll').onclick=()=>{
+  config.share=Array(3).fill(config.share.every(v=>v===1)&&config.cut===12?0:1);config.cut=12;compute()
+ };
+ $('boundCommon').onchange=e=>{config.common=e.target.checked;compute()};
+ $('boundActors').onclick=e=>{
+  if(e.target.dataset.actor!==undefined){config.actor=+e.target.dataset.actor;compute()}
+ };
+ sliders.forEach((id,i)=>$(id).oninput=e=>{config.share[i]=+e.target.value/100;compute()});
+ $('boundCut').oninput=e=>{config.cut=+e.target.value;compute()};
+ $('boundLayers').onclick=e=>{if(e.target.dataset.layer){layer=e.target.dataset.layer;render()}};
+ function zoom(){
+  const full=document.body.classList.toggle('boundFull');
+  $('boundZoom').setAttribute('aria-label',full?'退出放大':'放大三层边界');
+  $('boundZoom').innerHTML=icon(full?'shrink':'expand')
+ }
+ $('boundZoom').onclick=zoom;
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('dialog').open&&document.body.classList.contains('boundFull'))zoom()
+ });
+ $('boundCases').onclick=()=>{
+  stop();
+  open('边界 · 思想实验','star','<div class="qStories" id="boundStories">'+cases.map(([title,desc],i)=>`<button data-case="${i}"><b>0${i+1}</b><span>${title}<small>${desc}</small></span>${icon('right')}</button>`).join('')+'</div><p class="fine">选择场景会重置本页设置，其他维度的进度不变。</p>');
+  $('boundStories').onclick=e=>{const b=e.target.closest('button');if(b){close();preset(+b.dataset.case)}}
+ };
+
+ function method(){
+  return `<h3>每拍按顺序处理三层</h3>
+   <p>先接收本地的光并共享感知。再把上一拍记忆的 86% 加上本拍感知，随后共享记忆。最后按各自的目标算出意志，再共享意志。过了设定的截止拍，三层都停止共享。</p>
+   <div class="dMath">共享后 = (1 − 共享率) × 自己的值 + 共享率 × 双方均值</div>
+   <p>共享率为 0 时各自独立，为 100% 时双方取均值。这里用有方向的行动倾向表示意志。争取亮度取记忆，抑制回声取记忆的相反数，辨认自我取感知减记忆，无目标时取零。共享意志只改变当拍的行动倾向。</p>`
+ }
+ $('boundProof').onclick=()=>{
+  stop();
+  const b=1-config.actor;
+  const rows=layers.map((key,i)=>`<tr><th>${labels[i]}</th>${
+   [result.base[t][b],result.first[t][b],result.both[t][b],effects.early[t],effects.late[t]].map(row=>`<td>${fmt(row[key],4)}</td>`).join('')
+  }</tr>`).join('');
+  open(`第 ${t} 拍 · ${who[b]}的三组读数`,'chart',`<p>只给${who[config.actor]}试探信号。三组的初始状态、共享率、截止时间与背景光完全相同。</p>
+   <div class="boundScroll"><table id="boundReadings"><thead><tr><th>层</th><th>无试探</th><th>仅首次</th><th>两次都做</th><th>首次影响</th><th>再次影响</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <div class="dMath">首次影响 = 仅首次 − 无试探<br>再次影响 = 两次都做 − 仅首次</div>
+   <p>第一束光在第 2 拍到达，第二束反向信号在第 8 拍到达。比较同一拍的两个版本，就能扣掉旧记忆和共同背景光的影响。尚未发生的试探在表里记为零。</p>`,648)
+ };
+ $('boundMath').onclick=()=>{
+  stop();
+  const profile=config.initial.map(({goal,memory},i)=>`${who[i]}　${aim(goal)}　初始记忆 ${fmt(memory,4)}`).join('<br>');
+  const values=layers.map((key,i)=>`${labels[i]}　${t&&t<=config.cut?Math.round(config.share[i]*100):0}%`).join('　');
+  open('边界 · 本拍推导','boundary',`<p>${source}</p><div class="dMath">${profile}<br>第 ${t} 拍　${values}</div>
+   ${method()}
+   <p>${t?result.both[t].map((row,i)=>`${who[i]}　共享前记忆 ≈ ${fmt(result.both[t-1][i].memory,4)} × 0.86 + (${fmt(row.sense,4)}) = ${fmt(result.both[t-1][i].memory*.86+row.sense,4)}<br>共享后记忆 ${fmt(row.memory,4)}，意志 ${fmt(row.will,4)}`).join('<br>'):'第 0 拍保留初始状态，尚未共享。'}</p>
+   <p class="fine">读入 12 时，以双方记录中最晚的拍号为准。每条读数乘以 0.86 的相隔拍数次方，再分别求和。无记录时初值设为零。目标取自 12 中各自留下的意志。</p>`,590)
+ };
+ $('boundTeam').onclick=()=>{
+  stop();
+  const b=who[1-config.actor];
+  const rows=[
+   ['传递顺序','先看感知，再看记忆，最后看意志。只开放前一层，也可能改变后两层。'],
+   ['相同的读数','试试「从未相通的同步」。若边界关闭时仍能同步，光看同步就不能证明双方之间有传递。'],
+   ['排除旧影响',`去掉第二次试探，${b}在第 8 拍的记忆是 ${fmt(result.first[8][1-config.actor].memory,4)}。第二次试探带来的净变化为 ${fmt(effects.late[8].memory,4)}。`],
+   ['定位通路','把三项共享调到零，再一次只打开一层。保持试探和截止时间相同，逐层比较对照读数。'],
+   ['自我的范围','即使每一拍的读数都相同，只要还有机会关上边界、单独改变其中一方，我们就有办法检验两者的差异。']
+  ];
+  open('五位研究者 · 边界','group',rows.map(([title,value],i)=>`<div class="iReview" style="--tone:${palette[i]}">${badge(i)}<div><b>${names[i]} · ${title}</b><p>${value}</p></div></div>`).join(''),545)
+ };
+ function help(){
+  stop();
+  open('边界维度 · 我到哪里为止？','boundary',`<div class="noticebox">默认只在前两拍共享记忆。点「第二次试探」，再点「开放到第 8 拍」。保持刺激不变，看第二束光能否穿过去。</div>
+   <h3>两次试探</h3><p>只给一方信号，第 2 拍输入 +1，第 8 拍输入 −1。打开共同背景光后，双方在第 1、5、10 拍额外收到 +0.5、−0.5、+0.5。</p>
+   <p>上图显示两次试探都发生时双方的实时读数，中间三条通路标明当拍的共享率。下图分别画出两次试探对另一方的净影响。青色实线是第一次，橙色虚线是第二次。选中感知、记忆或意志，可点按、拖动或用方向键选拍。</p>
+   ${method()}
+   <h3>从同一性出发</h3><p>「读入 12 同一性」复制甲乙各自的记忆与目标，保留当前的探测设置。原实验的进度不变。点「查看推导」核对初值，导出可获得完整三组历史。</p>
+   <p class="fine">这些数值只描述虚构模型里的信息传递。完全同步仍不足以证明双方共用一个意识。</p>`,605)
+ }
+ function save(){
+  stop();
+  const rows=[['拍','对象','刺激对象','试探信号','共同背景光','三层共享截止拍','设定感知共享','设定记忆共享','设定意志共享','初始记忆','初始目标','层','无试探','仅首次','两次都做','首次影响','再次影响','来源']];
+  for(let k=0;k<=12;k++)for(let i=0;i<2;i++)layers.forEach((key,j)=>{
+   const values=[result.base[k][i][key],result.first[k][i][key],result.both[k][i][key]];
+   rows.push([k,who[i],who[config.actor],i!==config.actor?0:k===2?1:k===8?-1:0,config.common?1:0,config.cut,...config.share,
+    config.initial[i].memory,aim(config.initial[i].goal),labels[j],...values,
+    i===config.actor?values[1]-values[0]:effects.early[k][key],i===config.actor?values[2]-values[1]:effects.late[k][key],source])
+  });
+  downloadCSV('Genesis-Boundary.csv',rows)
+ }
+ function activate(on){
+  active=on;$('boundaryLab').hidden=!on;
+  if(!on){stop();if(document.body.classList.contains('boundFull'))zoom();return}
+  if(!config)preset(0);else redraw()
+ }
+ const resize=new ResizeObserver(redraw);
+ resize.observe($('boundScene'));resize.observe($('boundChart'));
  return {activate,help,save}
 };
 
@@ -10270,6 +10951,7 @@ const paths={
  meaning:'<path d="M12 3v18m-4 0h8M3 7l18-2M5 7l-4 8h8L5 7Zm14-2-4 8h8l-4-8Z"/><circle cx="12" cy="6" r="1.6"/>',
  existence:'<path d="M12 2a10 10 0 0 1 0 20"/><path d="M12 22a10 10 0 0 1 0-20" stroke-dasharray="2 4"/><path d="M12 6q.6 5.4 6 6-5.4.6-6 6-.6-5.4-6-6 5.4-.6 6-6Z" fill="currentColor"/>',
  identity:'<circle cx="8.5" cy="12" r="7"/><circle cx="15.5" cy="12" r="7"/><path d="M12 8v8M10.5 12h3"/>',
+ boundary:'<path d="M12 2v4m0 4v4m0 4v4M8 5a7.5 7.5 0 0 0 0 14m8-14a7.5 7.5 0 0 1 0 14M5 12h3m8 0h3"/>',
  relation:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7.5-4.5M8 13l7.5 4.5M18 8v8"/>',
  paths:'<path d="M2 12c5 0 5-8 10-8s5 8 10 8M2 12c5 0 5 8 10 8s5-8 10-8M2 12h7m6 0h7"/><circle cx="12" cy="12" r="3"/>',
  memory:'<path d="M3 12a9 9 0 1 1 13 8M6 19a9 9 0 0 1-2-3M7 12a5 5 0 1 1 5 5H9m3 4h-2M12 12a1 1 0 0 1 1-1" stroke-linecap="round"/>',

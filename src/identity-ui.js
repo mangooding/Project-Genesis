@@ -219,5 +219,9 @@ globalThis.installIdentity=function(options,labs){
   if(!source)begin(0);else draw()
  }
  new ResizeObserver(()=>draw()).observe($('idScene'));
- return {activate,help,save}
+ function snapshot(){
+  if(!sim)begin(0);
+  return structuredClone({a:sim.a,b:sim.b,k})
+ }
+ return {activate,help,save,snapshot}
 };

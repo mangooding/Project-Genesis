@@ -295,5 +295,10 @@ globalThis.installEmergence=function(options,boundary){
  const resize=new ResizeObserver(redraw);
  resize.observe(canvas);resize.observe($('emChart'));
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()});
- return {activate,help,save}
+ function snapshot(){
+  if(!worlds)preset(0);
+  const {active,cores}=current();
+  return {width:w,height:h,t,active,cores:cores.map(p=>({...p})),disconnected:world===1&&t>cut}
+ }
+ return {activate,help,save,snapshot}
 };

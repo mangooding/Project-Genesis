@@ -2132,6 +2132,111 @@ body[data-realm=emergence]{--accent:#74ebda;--shade:#183b40}
  #emLocal{width:64px}
 }
 
+body[data-realm=life]{--accent:#aff1a9;--shade:#203d30}
+#lifeLab h2 .ico{color:var(--accent)}
+#lfScope{isolation:isolate;padding:0;background:#050e19}
+#lfScene{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+#lfScene:focus-visible,#lfChart:focus-visible{outline:1px solid var(--accent);outline-offset:-2px}
+.lfFull{overflow:hidden}
+.lfFull #lfScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#lfScope .sceneHeading{filter:drop-shadow(0 1px 5px #050e19)}
+#lfCaption{color:#c1d6d5;font-size:12px;margin-top:7px;font-variant-numeric:tabular-nums}
+#lfCases{font-size:13px;padding:0 10px;height:34px;gap:6px;border-radius:9px;color:#e1f5eb}
+#lfCases .ico{width:16px;color:var(--accent)}
+#lfBar{padding:6px 9px;gap:7px;bottom:clamp(10px,1.7vh,22px)}
+#lfBeat{width:70px;font-size:14px;text-align:center;color:#edf1ff;white-space:nowrap}
+#lfPlay,#lfPlay:not(:disabled):hover{background:var(--accent);color:#102d21}
+#lfTest,#lfCut,#lfHit{padding:8px 14px;background:var(--accent);color:#102619;border-radius:8px;font-weight:600;font-size:13px}
+#lfCut,#lfHit{background:#47302c;color:#ffc498}
+#lfCut.on,#lfHit.on{background:#244033;color:#b8edbb}
+#lfHit{background:#382820;color:#ffc297;font-weight:500;padding:7px 13px}
+#lfCut:not(:disabled):hover,#lfHit:not(:disabled):hover,#lfTest:hover{filter:brightness(1.13)}
+#lfRules,#lfReport,#lfPlot{gap:8px;justify-content:space-between}
+.lfRow{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#b5c4d9;font-size:13px}
+#lfOrigin{padding-bottom:8px;border-bottom:1px solid var(--line)}
+#lfLoad,#lfTrace{color:var(--accent)}
+#lfRules .knob span{width:63px}
+#lfRules .knob output{width:32px;color:#f9d394}
+#lfSupply{accent-color:#ffc98a}
+#lfSwitch{display:flex;align-items:center;gap:8px;color:#d7e0ea;cursor:pointer}
+#lfRepair{accent-color:var(--accent);width:16px;height:16px;margin:0}
+#lfSpecimen{display:grid;gap:clamp(7px,1.15vh,14px);padding:10px 15px;background:linear-gradient(115deg,#0d1e22,#0a111d);border:1px solid #273b40;border-radius:12px}
+#lfName{font-size:14px;color:var(--accent);font-weight:500}
+#lfSelect{display:flex;gap:5px}
+#lfSelect button{width:26px;height:26px;border-radius:6px;background:#ffffff09}
+#lfSelect .ico{width:15px}
+#lfPrevUnit{transform:rotate(180deg)}
+.lfGauge{display:flex;align-items:center;gap:12px;color:#adbed3;font-size:12px}
+.lfGauge b{font:500 13px var(--mono);color:#edf4ff;width:42px;text-align:right}
+.lfGauge meter{appearance:none;flex:1;min-width:0;border:0;height:6px;border-radius:4px;background:#243240;overflow:hidden;--meter:#ffcc88}
+.lfGauge meter::-webkit-meter-bar{height:6px;background:#243240;border:0}
+.lfGauge meter::-webkit-meter-optimum-value{background:var(--meter);border-radius:4px}
+.lfGauge meter::-moz-meter-bar{background:var(--meter)}
+#lfShell{--meter:#7be0bc}
+#lfFamily,#lfTrace{font-size:12px}
+#lfMetrics{padding:3px;border:1px solid #253446;border-radius:9px;background:#090f1a}
+#lfMetrics [aria-pressed=true]{background:var(--shade);color:var(--accent);box-shadow:inset 0 0 0 1px #95e3dc33}
+#lfChart{flex:1;width:100%;min-height:0;cursor:ew-resize;touch-action:pan-y}
+#lfKey>span{font-size:12px;color:var(--accent)}
+#lfKey>span:nth-child(2){color:#b7a4fc;margin-right:auto;margin-left:12px}
+#lfKey b{margin-left:3px;font-variant-numeric:tabular-nums}
+#lfFinding{color:#b9edb3;font-size:16px}
+#lfReason{font-size:13px;color:#c1cde0;margin-top:6px;line-height:1.65}
+#lfRegister{margin:14px 0;display:grid;gap:8px}
+#lfRegister button{font-size:13px;padding:11px 12px;background:#131e2b;justify-content:space-between;border:1px solid #29374c;border-radius:9px;white-space:normal;text-align:left}
+#lfRegister button:hover,#lfRegister button[aria-current=true]{border-color:#91d6ae;color:#b7f3af}
+#lfRegister button span{font-size:12px;color:#aebed5}
+@media(min-width:941px) and (max-height:835px){
+ #lfRules,#lfPlot,#lfReport{padding-top:13px;padding-bottom:13px;gap:6px}
+ #lfOrigin{padding-bottom:5px}
+ #lfReason{font-size:12.5px}
+ #lfSpecimen{gap:7px;padding:9px 12px}
+}
+@media(max-width:940px){
+ #lifeLab{grid-template-rows:clamp(412px,57vw,510px) 370px 269px}
+ #lfScope,#lfPlot{grid-column:1/-1}
+ #lfRules{grid-row:2;grid-column:1}
+ #lfReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+ #lfSpecimen{gap:7px;padding:9px 12px}
+}
+@media(max-width:765px){
+ #lifeLab{grid-template-rows:clamp(324px,81vw,450px) 354px 243px 226px}
+ #lfReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #lfRules,#lfPlot,#lfReport{padding-left:12px;padding-right:12px;gap:6px}
+ #lfBar{gap:4px;padding:5px 7px}
+ #lfBar .sq{width:28px}
+ #lfBeat{font-size:13px;width:60px}
+ #lfCases{font-size:12px;height:30px;padding:0 7px}
+ #lfCaption{font-size:11px}
+ #lfMetrics button{padding:6px 8px;font-size:12px}
+ #lfOrigin{padding-bottom:4px}
+ #lfCut{font-size:12px;padding:7px 9px}
+}
+@media(max-width:460px){
+ #lfScope .sceneHeading::before{content:"";position:absolute;inset:-14px -26px -18px -15px;z-index:-1;background:radial-gradient(ellipse at 46% 47%,#050e19ee 35%,transparent 73%)}
+ #lfCases .ico,#lfLedger .ico{display:none}
+ #lfOrigin,#lfMath,#lfTeam,#lfLoad{font-size:12px}
+ #lfKey b{margin-left:1px}
+ #lfKey>span:nth-child(2){margin-left:2px}
+ #lfKey>span,#lfLedger{font-size:11px}
+ #lfRules .knob{font-size:13px;gap:7px}
+ #lfPlot h2{font-size:15px;gap:6px}
+ #lfRegister button{padding:10px 8px;font-size:12px}
+ #lfRegister button span{font-size:11px}
+}
+@media(max-width:365px){
+ #lfScope .sceneHeading{left:10px}
+ #lfScope .sceneTools{right:10px}
+ #lfScope h2,#lfPlot h2{font-size:14px;gap:4px}
+ #lfBar .sep,#lfTeam .ico{display:none}
+ #lfBar .sq{width:25px}
+ #lfBeat{width:54px}
+ #lfReason,#lfSpecimen #lfFamily{font-size:12px}
+ #lfName{font-size:13px}
+ #lfSpecimen{padding:9px}
+ #lfMetrics button{font-size:11px;padding:6px}
+}
+
 /* Size the shared navigation by the space left by each lab's controls. */
 .brand{flex:none;white-space:nowrap}
 @media(min-width:721px){
@@ -2145,27 +2250,27 @@ body[data-realm=emergence]{--accent:#74ebda;--shade:#183b40}
 @media(min-width:1381px){
  body[data-realm=gravity] #realms{margin:0 12px 0 18px}
 }
-@container realms (max-width:774px){
+@container realms (max-width:815px){
  #realms .realmLong{display:none}
 }
-@container realms (max-width:620px){
+@container realms (max-width:650px){
  #realms button,body[data-realm=gravity] #realms button{font-size:11px}
 }
-@container realms (min-width:830px){
+@container realms (min-width:875px){
  #realms button,body[data-realm=gravity] #realms button{font-size:13px}
 }
-@container realms (min-width:1260px){
+@container realms (min-width:1330px){
  #realms button .ico,body[data-realm=gravity] #realms button .ico{display:block}
 }
-@container realms (min-width:1410px){
+@container realms (min-width:1490px){
  #realms button,body[data-realm=gravity] #realms button{font-size:14px;gap:6px}
 }
 @media(max-width:720px){
  :root{--bar:144px}
  .mainbar{padding-bottom:81px}
- #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px}
+ #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}
  #realms button,body[data-realm=gravity] #realms button{font-size:clamp(9.5px,3vw,12px);padding:0}
- #realms #dimensions{white-space:normal;padding:0;line-height:1.1}
+ #realms #dimensions{grid-row:span 2;height:100%;white-space:normal;padding:0;line-height:1.55}
  #realms #dimensions span{max-width:2.1em}
 }
 @media(max-width:525px){
@@ -2195,6 +2300,7 @@ body[data-realm=emergence]{--accent:#74ebda;--shade:#183b40}
   <button data-realm="identity"><i data-i="identity"></i>同一性</button>
   <button data-realm="boundary"><i data-i="boundary"></i>边界</button>
   <button data-realm="emergence"><i data-i="emergence"></i>涌现</button>
+  <button data-realm="life"><i data-i="life"></i>生命</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -2844,6 +2950,48 @@ body[data-realm=emergence]{--accent:#74ebda;--shade:#183b40}
   <div class="emRow"><button class="smallbtn" id="emMath">查看推导<i data-i="right"></i></button><button id="emTest"></button></div>
  </section>
 </main>
+<main id="lifeLab" hidden>
+ <section class="panel" id="lfScope">
+  <canvas id="lfScene" tabindex="0" aria-label="点按星灵，或用左右方向键追踪个体"></canvas>
+  <div class="sceneHeading"><h2><i data-i="life"></i>当旋涡有了后代</h2><div id="lfCaption"></div></div>
+  <div class="sceneTools">
+   <button id="lfCases"><i data-i="star"></i>思想实验</button>
+   <button id="lfZoom" class="sq" aria-label="放大星群"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="lfBar">
+   <button id="lfPlay" class="play" aria-label="播放演化"><i data-i="play"></i></button>
+   <button id="lfRestart" class="sq" aria-label="从头播放" title="从头播放"><i data-i="reset"></i></button>
+   <button id="lfBack" class="sq" aria-label="上一拍"><i data-i="prev"></i></button>
+   <span id="lfBeat"></span>
+   <button id="lfNext" class="sq" aria-label="下一拍"><i data-i="step"></i></button>
+   <span class="sep"></span><button id="lfCut">切断星光</button>
+  </div>
+ </section>
+ <section class="panel" id="lfRules">
+  <div class="heading"><h2><i data-i="tune"></i>生存条件</h2><button class="smallbtn" id="lfReset">恢复初始</button></div>
+  <div class="lfRow" id="lfOrigin"><span id="lfSource"></span><button id="lfLoad" class="smallbtn">读入 14 涌现</button></div>
+  <label class="knob"><span>每拍光能</span><input id="lfSupply" type="range" min="0" max="96" step="1"><output id="lfSupplyVal" for="lfSupply"></output></label>
+  <div class="lfRow"><label id="lfSwitch"><input id="lfRepair" type="checkbox">自我修复</label><button id="lfHit">冲击星群</button></div>
+  <div id="lfSpecimen">
+   <div class="lfRow"><strong id="lfName"></strong><div id="lfSelect"><button aria-label="追踪上一个星灵" id="lfPrevUnit"><i data-i="right"></i></button><button aria-label="追踪下一个星灵" id="lfNextUnit"><i data-i="right"></i></button></div></div>
+   <div class="lfGauge"><span>储能</span><meter id="lfEnergy" aria-label="储能" min="0" max="36"></meter><b id="lfEnergyVal"></b></div>
+   <div class="lfGauge"><span>外壳</span><meter id="lfShell" aria-label="外壳完整度" min="0" max="100"></meter><b id="lfShellVal"></b></div>
+   <div class="lfRow" id="lfFamily"><span id="lfKin"></span><button id="lfTrace" class="smallbtn">追溯谱系<i data-i="right"></i></button></div>
+  </div>
+ </section>
+ <section class="panel" id="lfPlot">
+  <div class="heading"><h2><i data-i="chart"></i>族群兴衰</h2>
+   <div class="segments" id="lfMetrics" role="group" aria-label="选择观察指标"><button data-metric="count">存活数</button><button data-metric="energy">总储能</button></div>
+  </div>
+  <canvas id="lfChart" tabindex="0" role="slider" aria-label="选择演化拍号" aria-valuemin="0"></canvas>
+  <div class="lfRow" id="lfKey"><span>当前 <b id="lfActual"></b></span><span><span id="lfAltLabel"></span> <b id="lfAlt"></b></span><button class="smallbtn" id="lfLedger">能量收支<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="lfReport">
+  <div class="heading"><h2><i data-i="eye"></i>生命的代价</h2><button class="smallbtn" id="lfTeam">研究团队<i data-i="right"></i></button></div>
+  <div><strong id="lfFinding"></strong><p id="lfReason"></p></div>
+  <div class="lfRow"><button class="smallbtn" id="lfMath">查看规则<i data-i="right"></i></button><button id="lfTest"></button></div>
+ </section>
+</main>
 <template id="dimensionIndex">
  <p class="dimIntro">按世界运行所需的规则编号。星系、电子和质子是研究对象，四维投影是观察空间的一种方法。</p>
  <table id="dimTable" aria-label="底层维度与实现进度">
@@ -2863,6 +3011,7 @@ body[data-realm=emergence]{--accent:#74ebda;--shade:#183b40}
    <tr><th scope="row"><span>12</span>同一性</th><td>一切都换过，还是原来的自己吗？<small>逐颗替换甲，用原粒子重建乙，比较材料、记忆、关系、意志与连续性。</small></td><td>已有模型</td><td><button data-go="identity">同一性</button></td></tr>
    <tr><th scope="row"><span>13</span>边界</th><td>我的经历，能在你心里留下什么？<small>分开控制感知、记忆和意志的共享，用两次试探分辨新影响与旧回声。</small></td><td>已有模型</td><td><button data-go="boundary">边界</button></td></tr>
    <tr><th scope="row"><span>14</span>涌现</th><td>没有一颗星在转，旋涡从何而来？<small>让星群只回应身边的信号。在同一拍切断联系，看看旋涡还能维持多久。</small></td><td>已有模型</td><td><button data-go="emergence">涌现</button></td></tr>
+   <tr><th scope="row"><span>15</span>生命</th><td>一个旋涡能养活自己，还能留下后代吗？<small>用有限的星光维持、修复和繁衍，追踪断供后每个家族的命运。</small></td><td>已有模型</td><td><button data-go="life">生命</button></td></tr>
   </tbody>
  </table>
  <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>
@@ -4295,7 +4444,8 @@ const existence=installExistence(options,{laws,meaning});
 const identity=installIdentity(options,{existence,will});
 const boundary=installBoundary(options,{identity,will});
 const emergence=installEmergence(options,boundary);
-const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity,boundary,emergence};
+const life=installLife(options,emergence);
+const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity,boundary,emergence,life};
 $('rInspect').onclick=()=>{awareness.importNetwork();location.hash='awareness'};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
@@ -11644,6 +11794,634 @@ globalThis.installEmergence=function(options,boundary){
  const resize=new ResizeObserver(redraw);
  resize.observe(canvas);resize.observe($('emChart'));
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()});
+ function snapshot(){
+  if(!worlds)preset(0);
+  const {active,cores}=current();
+  return {width:w,height:h,t,active,cores:cores.map(p=>({...p})),disconnected:world===1&&t>cut}
+ }
+ return {activate,help,save,snapshot}
+};
+
+;
+(function(){
+  'use strict';
+  const width=160,height=90,limit=180,capacity=26;
+  const defaults=Object.freeze({supply:48,repair:true,cut:limit,hit:0});
+  const whole=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
+
+  // Keep clear of the playback controls. Search from the nearest ring
+  // outward, so descendants usually form small groups around their parent.
+  function place(x,y,others,phase,distances){
+    for(const radius of distances)for(let k=0;k<24;k++){
+      const angle=phase+k*Math.PI/12;
+      const px=x+radius*Math.cos(angle),py=y+radius*Math.sin(angle);
+      if(px<10||px>width-10||py<19||py>height-19)continue;
+      if(others.every(u=>(px-u.x)**2+(py-u.y)**2>=17**2))return {x:px,y:py};
+    }
+  }
+
+  function newborn(id,point,sign,parent){
+    return {id,parent:parent?.id??0,gen:(parent?.gen??0)+1,...point,sign,age:0,energy:14,shell:100};
+  }
+
+  function founders(snapshot){
+    if(snapshot===undefined){
+      // Reference pair from the default wave at beat 54 of dimension 14.
+      snapshot={width:144,height:80,active:980,cores:[{x:36.5,y:39.5,sign:1},{x:106.5,y:39.5,sign:-1}]};
+    }
+    const units=[];
+    if(!(snapshot?.active>0)||!Array.isArray(snapshot.cores)||
+       !(snapshot.width>0&&snapshot.height>0))return units;
+    for(const {x,y,sign} of snapshot.cores){
+      if(!(x>=0&&x<snapshot.width&&y>=0&&y<snapshot.height)||(sign!==1&&sign!==-1))continue;
+      const cx=Math.max(10,Math.min(width-10,width*(x+.5)/snapshot.width));
+      const cy=Math.max(19,Math.min(height-19,height*(y+.5)/snapshot.height));
+      const pos=place(cx,cy,units,0,[0,19,26,38,52,68]);
+      if(pos)units.push(newborn(units.length+1,pos,sign));
+      if(units.length===8)break;
+    }
+    return units;
+  }
+
+  function frame(t,units){
+    return {t,units,born:0,lost:0,energy:units.reduce((sum,u)=>sum+u.energy,0),
+      income:0,upkeep:0,healing:0,division:0,waste:0};
+  }
+
+  function simulate(initial=founders(),options={}){
+    const {supply,repair,cut,hit}={...defaults,...options};
+    if(!whole(supply,96)||typeof repair!=='boolean'||!whole(cut,limit)||!whole(hit,limit)){
+      throw new RangeError('Invalid light, repair or intervention setting');
+    }
+    const history=[frame(0,initial.map(u=>({...u})))];
+    let id=Math.max(0,...initial.map(u=>u.id));
+    for(let t=1;t<=limit;t++){
+      const prev=history[t-1].units,n=prev.length;
+      const f=frame(t,[]),alive=f.units;
+      f.income=t<=cut?Math.min(supply,6*n):0;
+      for(let i=0;i<n;i++){
+        const u={...prev[i]};
+        // Share whole light units; rotate the first receiver of leftovers.
+        u.energy+=Math.floor(f.income/n)+((i+t)%n<f.income%n?1:0);
+        u.age++;
+        u.shell-=2+(hit===t?68:0);
+        const cost=Math.min(u.energy,3+Math.floor(u.age/40));
+        u.energy-=cost;f.upkeep+=cost;
+        if(repair&&u.shell>0){
+          const heal=Math.min(u.energy,4,(100-u.shell)/2);
+          u.shell+=2*heal;u.energy-=heal;f.healing+=heal;
+        }
+        if(u.energy<=0||u.shell<=0){f.waste+=u.energy;f.lost++}
+        else alive.push(u);
+      }
+      // Only survivors from the previous beat can divide. A child inherits
+      // 14 stored units; the additional four are spent, not transferred.
+      const survivors=alive.length;
+      for(let i=0;i<survivors;i++){
+        const u=alive[i];
+        if(u.energy>=36&&u.shell>=80&&alive.length<capacity){
+          // A deterministic growth direction breaks radial symmetry.
+          const phase=u.id*4.1+u.age*1.2*u.sign;
+          const pos=place(u.x,u.y,alive,phase,[19,23,28,35,44]);
+          if(pos){
+            alive.push(newborn(++id,pos,u.sign,u));
+            u.energy-=18;f.born++;f.division+=4;
+          }
+        }
+        if(u.energy>36){f.waste+=u.energy-36;u.energy=36}
+      }
+      f.energy=alive.reduce((sum,u)=>sum+u.energy,0);
+      history.push(f);
+    }
+    return history;
+  }
+  globalThis.LifeModel={width,height,limit,defaults,founders,simulate};
+})();
+
+;
+(function(){
+ 'use strict';
+ const {width,height,limit}=LifeModel,tau=Math.PI*2,ink='#aff1a9',violet='#b7a4fc';
+ const hue=sign=>sign>0?'#ffbe78':'#62e5ee';
+ function fit(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,window.devicePixelRatio||1);
+  if(!w||!h)return;
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+   canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
+  }
+  const c=canvas.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+  return {c,w,h,d}
+ }
+ function dot(c,x,y,r,col){
+  c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill()
+ }
+ function haze(c,x,y,r,color){
+  const g=c.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');
+  c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
+ }
+ function path(c,points,color,line){
+  c.strokeStyle=color;c.lineWidth=line;c.beginPath();
+  for(const p of points)c.lineTo(...p);
+  c.stroke()
+ }
+ function random(seed){
+  return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ }
+ function backdrop(w,h,d,light){
+  const surface=document.createElement('canvas');surface.width=Math.round(w*d);surface.height=Math.round(h*d);
+  const c=surface.getContext('2d'),rnd=random(332);
+  c.scale(d,d);
+  c.fillStyle='#040b14';c.fillRect(0,0,w,h);
+  c.globalCompositeOperation='lighter';
+  haze(c,w*.19,h*.5,w*.47,'#276c701e');
+  haze(c,w*.78,h*.55,w*.52,'#21458530');
+  for(let i=0;i<1800;i++){
+   const x=w*rnd(),y=h*rnd(),b=rnd();
+   dot(c,x,y,b**6*1.1+.18,b>.98?'#bbffe37a':'#88bfdd47')
+  }
+  if(light){
+   const a=w/2,r=Math.min(h*.15,w*.094),b=-r/3;
+   c.globalAlpha=.45+.55*light/96;
+   haze(c,a,b,r*5,'#72ffd74e');haze(c,a,b,r*2,'#beef9c69');
+   for(let i=0;i<48;i++){
+    c.save();c.translate(a,b);c.rotate((rnd()-.5)*2.8);
+    const length=(.42+rnd()*.74)*h,fade=c.createLinearGradient(0,0,0,length);
+    fade.addColorStop(0,'#b8ffbb1f');fade.addColorStop(1,'#6effa300');
+    c.fillStyle=fade;c.beginPath();c.moveTo(0,0);c.lineTo(length*rnd()*.15,length);c.lineTo(-length*.02,length);
+    c.fill();c.restore()
+   }
+   for(let i=0;i<800;i++){
+    const angle=.2+rnd()*(Math.PI-.4),radius=r*(.9+.25*rnd()+rnd()**4*1.5);
+    dot(c,a+radius*Math.cos(angle),b+radius*Math.sin(angle),rnd()*.98+.15,'#ebffb159')
+   }
+   c.globalAlpha=1;
+   const sun=c.createRadialGradient(a,b,0,a,b,r);
+   sun.addColorStop(0,'#b4ef9282');sun.addColorStop(.93,'#fff79d73');sun.addColorStop(1,'#fffabbdf');
+   dot(c,a,b,r,sun)
+  }
+  return surface
+ }
+ // Radius encodes charge. Gaps in the outer ring track shell loss.
+ function spirit(c,u,r,time,selected){
+  const col=hue(u.sign),p=u.id*7.73+time*.08,hot=u.sign>0?'#fff4bc':'#c2fff5';
+  const rnd=random(u.id*9173);
+  const polar=(a,s)=>[Math.cos(a)*r*s,Math.sin(a)*r*s];
+  const rim=a=>1+.036*Math.sin(5*a+p)+.045*Math.cos(3*a-p)+.022*Math.sin(8*a+p);
+  c.save();
+  c.globalCompositeOperation='lighter';
+  haze(c,0,0,2.2*r,col+'37');
+  const g=c.createRadialGradient(-r*.15,-r*.12,0,0,0,r);
+  g.addColorStop(0,col+'75');g.addColorStop(.47,col+'0e');
+  g.addColorStop(.9,col+'3b');g.addColorStop(1,col+'0b');
+  dot(c,0,0,r,g);
+  for(let j=0;j<3;j++){
+   const ring=[];
+   for(let i=0;i<=84;i++){
+    const a=tau*i/84,rad=rim(a)+j*.042*Math.sin(4*a+p*j);
+    ring.push(polar(a,rad))
+   }
+   path(c,ring,col+(j?'55':'a5'),j?.75:1.1)
+  }
+  const whole=u.shell/100;
+  for(let j=0;j<48;j++){
+   const a=tau*j/48+p;
+   if((j*13%48)/48>=whole)continue;
+   const [x,y]=polar(a,1.12*rim(a));
+   dot(c,x,y,Math.max(.62,.032*r),col+'c5')
+  }
+  c.lineCap='round';
+  for(let j=0;j<5;j++){
+   const s=[];
+   for(let i=0;i<=32;i++){
+    const v=i/32,a=p*2+tau*j/5+u.sign*(v*2.9+.23*Math.sin(7*v+p));
+    s.push(polar(a,.14+.74*v))
+   }
+   path(c,s,col+'72',Math.max(.65,r*.025))
+  }
+  for(let j=0;j<44;j++){
+   const [x,y]=polar(tau*rnd()+p,rnd()*.79+.14);
+   dot(c,x,y,Math.max(.42,rnd()**3*r*.058),j%4?col+'ac':hot+'cf')
+  }
+  haze(c,0,0,r*.65,col+'cc');dot(c,0,0,r*.15,hot);
+  dot(c,-r*.28,-r*.4,r*.075,hot+'bc');
+  c.restore();
+  if(selected){
+   c.lineWidth=1.7;c.strokeStyle='#e4fff2';
+   for(let i=0;i<4;i++){
+    const a=tau/4*i;
+    c.beginPath();c.arc(0,0,r*1.34,a-.28,a+.28);c.stroke()
+   }
+  }
+ }
+ function scene(canvas,onPick){
+  let targets=[],sky,key;
+  canvas.onclick=e=>{
+   const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+   const nearest=targets.map(p=>({...p,dist:Math.hypot(p.x-x,p.y-y)})).sort((a,b)=>a.dist-b.dist)[0];
+   if(nearest&&nearest.dist<=Math.max(16,nearest.r*1.6))onPick(nearest.id)
+  };
+  return (history,t,rule,focus,fraction=1)=>{
+   const f=fit(canvas);if(!f)return;
+   const {c,w,h,d}=f,frame=history[t],units=frame.units,prev=history[t-1]?.units||[];
+   const light=t>rule.cut?0:rule.supply;
+   const stamp=[w,h,d,light].join('/');
+   if(key!==stamp){key=stamp;sky=backdrop(w,h,d,light)}
+   c.drawImage(sky,0,0,w,h);
+   const dx=Math.min(w/width,h/height*1.28),dy=Math.min((h-20)/height,dx*1.16);
+   const unit=Math.min(dx,dy),time=t+fraction-1;
+   const x=u=>w*.5+(u.x-width*.5)*dx,y=u=>h*.5+(u.y-height*.5)*dy;
+   const smooth=1-(1-fraction)**3;
+   targets=units.map(u=>{
+    const parent=!u.age&&u.parent&&prev.find(p=>p.id===u.parent);
+    const radius=unit*(5.45+u.energy/14)*(1+.025*Math.sin(time*.9+u.id));
+    return {u,id:u.id,x:parent?x(parent)+(x(u)-x(parent))*smooth:x(u),
+     y:parent?y(parent)+(y(u)-y(parent))*smooth:y(u),r:radius*(parent ? .2+.8*smooth : 1)}
+   });
+   c.globalCompositeOperation='lighter';
+   for(const p of targets){
+    const parent=targets.find(q=>q.id===p.u.parent),col=hue(p.u.sign);
+    if(parent){
+     const mx=(p.x+parent.x)/2,my=(p.y+parent.y)/2;
+     for(const k of [-1,1]){
+      c.beginPath();c.moveTo(parent.x,parent.y);
+      c.quadraticCurveTo(mx+k*(parent.y-p.y)*.16,my+k*(p.x-parent.x)*.16,p.x,p.y);
+      c.strokeStyle=col+'66';c.lineWidth=1;c.stroke()
+     }
+    }
+    if(light&&frame.income){
+     const stream=random(p.id*417);
+     for(let k=0;k<9;k++){
+      const a=(stream()+time*.035)%1;
+      const u=w*.5+(p.x-w*.5)*a+(stream()-.5)*unit*5;
+      const v=p.y*a+(stream()-.5)*unit*4;
+      dot(c,u,v,unit*(.085+stream()*.15),'#daffbd72')
+     }
+    }
+   }
+   if(rule.hit&&t>=rule.hit&&t<rule.hit+4){
+    c.globalAlpha=1-(t-rule.hit)/4;haze(c,w/2,h/2,w*.63,'#ff48344d');c.globalAlpha=1
+   }
+   c.globalCompositeOperation='source-over';
+   for(const p of targets){
+    c.save();c.translate(p.x,p.y);spirit(c,p.u,p.r,time,p.id===focus);c.restore()
+   }
+   if(fraction<1){
+    for(const a of prev)if(!units.some(u=>u.id===a.id)){
+     c.save();c.translate(x(a),y(a));c.globalAlpha=1-fraction;
+     spirit(c,a,unit*6*(1+fraction*.4),time,false);c.restore()
+    }
+   }
+   if(!units.length){
+    c.fillStyle='#c0d6dc';c.textAlign='center';c.font='500 15px "Microsoft YaHei",sans-serif';
+    c.fillText(history[0].units.length?'最后一颗星灵已熄灭':'未找到活跃的旋涡核心',w/2,h*.52)
+   }
+  }
+ }
+
+ const value=(f,metric)=>metric==='count'?f.units.length:f.energy;
+ function chart(canvas,seek){
+  let current,left,dx;
+  canvas.setAttribute('aria-valuemax',limit);
+  function pick(e){seek(Math.round((e.clientX-canvas.getBoundingClientRect().left-left)/dx))}
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pick(e)};
+  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))pick(e)};
+  canvas.onkeydown=e=>{
+   const n={ArrowLeft:current-1,ArrowDown:current-1,ArrowRight:current+1,ArrowUp:current+1,Home:0,End:limit}[e.key];
+   if(n!==undefined){e.preventDefault();seek(n)}
+  };
+  return (history,reference,rule,metric,t)=>{
+   const f=fit(canvas);if(!f)return;
+   const {c,w,h}=f,bottom=h-23;
+   left=w<450?31:40;dx=(w-left-15)/limit;current=t;
+   const curves=[history,reference].map(a=>a.map(f=>value(f,metric)));
+   const peak=Math.max(1,...curves[0],...curves[1]);
+   const step=peak>100?25:peak>30?5:1,top=4*step*Math.ceil(peak/(4*step));
+   const x=i=>left+i*dx,y=v=>bottom-(bottom-19)*v/top;
+   c.font=`${w<450?10:11}px Consolas,monospace`;c.textBaseline='middle';
+   for(let i=0;i<=4;i++){
+    const v=i*top/4;
+    c.fillStyle='#a7c4db21';c.fillRect(left,y(v),w-left-10,1);
+    c.fillStyle='#a0b2c8';c.textAlign='right';c.fillText(v,left-7,y(v))
+   }
+   c.textAlign='center';
+   for(let i=0;i<=limit;i+=30){
+    c.fillStyle='#a7c4db15';c.fillRect(x(i),17,1,bottom-17);
+    c.fillStyle='#a0b2c8';c.fillText(i,x(i),h-9)
+   }
+   function marker(i,label,color){
+    c.fillStyle=color;c.fillRect(x(i),14,1,bottom-14);
+    const pad=c.measureText(label).width/2+2;
+    c.fillText(label,Math.max(pad,Math.min(w-pad,x(i))),7)
+   }
+   if(rule.hit)marker(rule.hit,rule.hit+' 冲击','#ff9e84');
+   if(rule.cut<limit){
+    const near=rule.hit&&Math.abs(rule.cut-rule.hit)*dx<70;
+    if(near)c.clearRect(0,0,w,14);
+    marker(rule.cut,near?`冲击 ${rule.hit} · 断光 ${rule.cut}`:rule.cut+' 断光','#ffce8a')
+   }
+   curves.forEach((series,i)=>{
+    c.beginPath();
+    for(let j=0;j<series.length;j++){
+     if(j&&metric==='count')c.lineTo(x(j),y(series[j-1]));
+     c.lineTo(x(j),y(series[j]))
+    }
+    c.strokeStyle=i?violet:ink;c.lineWidth=i?1.6:2;
+    if(i)c.setLineDash([4,4]);c.stroke();c.setLineDash([]);
+    if(!i){
+     const shade=c.createLinearGradient(0,18,0,bottom);
+     shade.addColorStop(0,'#abff9e38');shade.addColorStop(1,'#abff9e03');
+     c.lineTo(x(limit),bottom);c.lineTo(left,bottom);c.fillStyle=shade;c.fill()
+    }
+   });
+   c.fillStyle='#def4f49a';c.fillRect(x(t),16,1,bottom-15);
+   dot(c,x(t),y(curves[1][t]),3.7,violet);dot(c,x(t),y(curves[0][t]),3.8,ink)
+  }
+ }
+ globalThis.LifeView={scene,chart,hue,value}
+})();
+
+;
+globalThis.installLife=function(options,emergence){
+ 'use strict';
+ const {icon,open,close,downloadCSV,names,palette,badge}=options;
+ const $=id=>document.getElementById(id),M=LifeModel,V=LifeView,{limit}=M;
+ const canvas=$('lfScene'),draw=V.scene(canvas,select),plot=V.chart($('lfChart'),seek);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const scenarios=[
+  ['双生家族','两枚反向旋涡成为两个家族。点选一颗星灵，从它的谱系回到诞生的那一拍。',30,{}],
+  ['第一位后代','从两个始祖开始。用「看首次繁衍」追踪第一次分裂，核对亲代交出的能量。',0,{}],
+  ['无光之夜','第 30 拍结束后切断光源。继续播放，观察它们靠各自的储能能撑多久。',30,{cut:30}],
+  ['破碎的外壳','第 31 拍遭受冲击。继续推演，观察修复中的消耗，再和从未修复的星群比较。',31,{hit:31}],
+  ['只管繁衍','从一开始就省去修复费。追踪第一代，看看省下的能量能否换来更久的存续。',18,{repair:false}],
+  ['丰饶的极限','把星光调到最大。每个星灵能吸收的光有上限，空间和年龄也影响族群规模。',50,{supply:96}]
+ ];
+ let active=false,running=false,frame,last,end,t,initial,rule,history,reference,origin,focus,registry,metric;
+ const here=()=>history[t],chosen=()=>here().units.find(u=>u.id===focus);
+ const number=id=>String(id).padStart(2,'0');
+ const label=()=>rule.cut<limit?'不断供':rule.repair?'不修复':'有修复';
+ function playLabel(){
+  $('lfPlay').innerHTML=icon(running?'pause':'play');
+  $('lfPlay').setAttribute('aria-label',running?'暂停演化':t===limit?'从头播放':'播放演化')
+ }
+ function stop(){
+  running=false;cancelAnimationFrame(frame);playLabel()
+ }
+ function redraw(){
+  if(!active||!history)return;
+  draw(history,t,rule,focus);plot(history,reference,rule,metric,t)
+ }
+ function seek(n){
+  stop();t=Math.max(0,Math.min(limit,n));render()
+ }
+ function tick(now){
+  if(!active||!running)return;
+  if(document.hidden||$('dialog').open){stop();redraw();return}
+  const duration=reduced.matches?400:205;
+  if(now-last>=duration){
+   last=now;t++;
+   if(t>=end)stop();
+   render(running&&!reduced.matches?0:1)
+  }else if(!reduced.matches)draw(history,t,rule,focus,(now-last)/duration);
+  if(running)frame=requestAnimationFrame(tick)
+ }
+ function play(until=limit){
+  stop();if(t===limit)t=0;
+  end=until;last=performance.now();running=true;playLabel();render();
+  frame=requestAnimationFrame(tick)
+ }
+ function indexFamily(){
+  registry=new Map();
+  for(const f of history){
+   for(const u of f.units){
+    if(!registry.has(u.id)){
+     registry.set(u.id,{...u,birth:f.t,children:[]});
+     if(u.parent)registry.get(u.parent).children.push(u.id)
+    }
+    registry.get(u.id).last=f.t
+   }
+  }
+ }
+ function compute(){
+  stop();
+  history=M.simulate(initial,rule);
+  const alternative=rule.cut<limit?{cut:limit}:{repair:!rule.repair};
+  reference=M.simulate(initial,{...rule,...alternative});
+  indexFamily();render()
+ }
+ function begin(seed,source,beat,settings={}){
+  initial=seed;origin=source;rule={...M.defaults,...settings};metric='count';t=beat;
+  focus=seed[0]?.id;compute()
+ }
+ function preset(i){
+  const [name,,beat,settings]=scenarios[i];
+  begin(M.founders(),name,beat,settings)
+ }
+ function select(id){
+  if(!here().units.some(u=>u.id===id))return;
+  focus=id;specimen();draw(history,t,rule,focus)
+ }
+ function cycle(by){
+  const list=here().units,n=list.length;if(!n)return;
+  const index=list.findIndex(u=>u.id===focus);
+  select(list[index<0?(by<0?n-1:0):(index+by+n)%n].id)
+ }
+ function specimen(){
+  const list=here().units;
+  let node=registry.get(focus);
+  while(node&&node.birth>t)node=registry.get(node.parent);
+  focus=node?.id??list[0]?.id;node=registry.get(focus);
+  const u=chosen(),energy=u?.energy??0,shell=u?.shell??0;
+  $('lfName').textContent=node?`${number(node.id)} 号 · 第 ${node.gen} 代 · ${u?'已活 '+u.age+' 拍':'已消亡'}`:'暂无星灵';
+  $('lfName').style.color=node?V.hue(node.sign):'';
+  $('lfPrevUnit').disabled=$('lfNextUnit').disabled=list.length<=(u?1:0);
+  $('lfEnergy').value=energy;$('lfEnergyVal').textContent=energy+'/36';
+  $('lfShell').value=shell;$('lfShellVal').textContent=shell+'%';
+  const children=node?.children.filter(id=>registry.get(id).birth<=t).length;
+  $('lfKin').textContent=!node?'需要活跃的旋涡核心':!u?`第 ${node.last+1} 拍消亡 · ${children} 个后代`:
+   (node.parent?`亲代 ${number(node.parent)} 号`:'始祖')+` · 直接后代 ${children} 个`;
+  $('lfTrace').disabled=!node
+ }
+ function report(){
+  const f=here(),n=f.units.length,other=reference[t].units.length;
+  const first=history.findIndex(row=>row.born>0);
+  const total=[...registry.values()].filter(u=>u.birth<=t).length;
+  const generation=Math.max(0,...f.units.map(u=>u.gen));
+  let title,reason,action,run;
+  if(!initial.length){
+   title='这一拍没有生命的起点';
+   reason='需要星群仍在点亮，并且能测到相位核。回到「涌现」选择有旋涡的时刻，或用双生旋涡重新开始。';
+   action='载入双生旋涡';run=()=>preset(0)
+  }else if(rule.cut<limit&&t>=rule.cut){
+   title=!n?'星群已全部消亡':t===rule.cut?'最后一拍星光':`断光 ${t-rule.cut} 拍，剩下 ${n} 个`;
+   reason=`第 ${rule.cut} 拍结束后断供。此刻星群还剩 ${f.energy} 份能量。保持供给的对照还有 ${other} 个星灵存活。`;
+   action=n&&t<limit?'看断光之后':'回到断光前';run=n&&t<limit?()=>advance(16):()=>seek(rule.cut)
+  }else if(!n){
+   title=`第 ${history.findIndex(row=>!row.units.length)} 拍，族群消亡`;
+   reason=`从 ${initial.length} 个始祖开始，诞生了 ${total-initial.length} 个后代。同一拍，${label()}的对照还有 ${other} 个星灵。`;
+   action='重看最后一拍';run=()=>seek(history.findIndex(row=>!row.units.length)-1)
+  }else if(rule.hit&&t>=rule.hit){
+   const healed=f.units.filter(u=>u.shell===100).length;
+   title=`冲击后，${healed} / ${n} 个外壳完好`;
+   reason=`第 ${rule.hit} 拍的冲击额外扣去 68 点外壳。本拍修复花了 ${f.healing} 份能量。`+comparison();
+   action=t<Math.min(limit,rule.hit+12)?'看冲击之后':'回到冲击时';
+   run=t<Math.min(limit,rule.hit+12)?()=>advance(rule.hit+12-t):()=>seek(rule.hit)
+  }else{
+   title=f.born?`新生 ${f.born} 个，消亡 ${f.lost} 个`:total===initial.length?'第一代正在积蓄能量':`从 ${initial.length} 个始祖，到 ${n} 个星灵`;
+   reason=total===initial.length?`储能达到 36、外壳至少 80，附近有空位时才能繁衍。${first>0?'首次繁衍发生在第 '+first+' 拍。':'这段历史中没有出现后代。'}`:
+    `在世的星灵已到第 ${generation} 代。累计诞生 ${total-initial.length} 个后代，消亡 ${total-n} 个。`+comparison();
+   action=first>0?'看首次繁衍':'恢复初始';
+   run=first>0?()=>{focus=history[first].units.find(u=>!u.age).id;seek(first)}:()=>preset(0)
+  }
+  $('lfFinding').textContent=title;$('lfReason').textContent=reason;
+  $('lfTest').textContent=action;$('lfTest').onclick=()=>{canvas.scrollIntoView({block:'nearest'});run()}
+ }
+ function comparison(){
+  return rule.cut<limit?`对照组持续供光，存活 ${reference[t].units.length} 个。`:
+   `从一开始${rule.repair?'关闭':'开启'}修复的对照存活 ${reference[t].units.length} 个。`
+ }
+ function render(fraction=1){
+  const f=here(),n=f.units.length;
+  $('lfBeat').textContent=`第 ${t} 拍`;$('lfSource').textContent=origin;
+  $('lfCaption').textContent=`存活 ${n} · 新生 ${f.born} · 消亡 ${f.lost}`+(t>rule.cut||!rule.supply?' · 无光':'');
+  $('lfBack').disabled=!t;$('lfNext').disabled=t===limit;
+  $('lfSupply').value=rule.supply;$('lfSupplyVal').textContent=rule.supply;
+  $('lfRepair').checked=rule.repair;
+  $('lfHit').disabled=!rule.hit&&(!n||t===limit);
+  $('lfHit').classList.toggle('on',!!rule.hit);
+  $('lfHit').textContent=rule.hit?`撤销第 ${rule.hit} 拍冲击`:'冲击星群';
+  $('lfCut').disabled=rule.cut===limit&&(!n||!rule.supply||t===limit);
+  $('lfCut').textContent=rule.cut<limit?'撤销断供':'切断星光';
+  $('lfCut').classList.toggle('on',rule.cut<limit);
+  for(const b of $('lfMetrics').children)b.setAttribute('aria-pressed',b.dataset.metric===metric);
+  const measured=V.value(f,metric),other=V.value(reference[t],metric);
+  $('lfActual').textContent=measured;$('lfAltLabel').textContent=label();$('lfAlt').textContent=other;
+  $('lfChart').setAttribute('aria-valuenow',t);
+  $('lfChart').setAttribute('aria-valuetext',`第 ${t} 拍，${metric==='count'?'存活数':'总储能'} ${measured}，${label()}对照 ${other}`);
+  canvas.setAttribute('aria-label',`第 ${t} 拍，存活 ${n} 个星灵，总储能 ${f.energy}。点按或使用左右方向键追踪个体`);
+  specimen();report();draw(history,t,rule,focus,fraction);plot(history,reference,rule,metric,t)
+ }
+
+ function advance(steps){
+  const death=history.findIndex(f=>f.t>t&&!f.units.length);
+  const until=Math.min(t+steps,limit,death<0?limit:death);
+  if(reduced.matches||t>=until)seek(until);else play(until)
+ }
+ $('lfPlay').onclick=()=>{if(running){stop();redraw()}else play()};
+ $('lfRestart').onclick=()=>{t=0;play()};
+ $('lfBack').onclick=()=>seek(t-1);$('lfNext').onclick=()=>seek(t+1);
+ $('lfPrevUnit').onclick=()=>cycle(-1);$('lfNextUnit').onclick=()=>cycle(1);
+ canvas.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();cycle(e.key==='ArrowLeft'?-1:1)}
+ };
+ $('lfLoad').onclick=()=>{
+  const snap=emergence.snapshot();
+  begin(M.founders(snap),`14 涌现 · 第 ${snap.t} 拍${snap.disconnected?'（断联）':''}`,0);
+  canvas.scrollIntoView({block:'nearest'})
+ };
+ $('lfReset').onclick=()=>preset(0);
+ $('lfSupply').oninput=e=>{rule.supply=+e.target.value;compute()};
+ $('lfRepair').onchange=e=>{rule.repair=e.target.checked;compute()};
+ $('lfCut').onclick=()=>{
+  if(rule.cut<limit){rule.cut=limit;compute();return}
+  rule.cut=t;compute();advance(16)
+ };
+ $('lfHit').onclick=()=>{
+  if(rule.hit)rule.hit=0;
+  else{rule.hit=t+1;t++}
+  compute();canvas.scrollIntoView({block:'nearest'})
+ };
+ $('lfMetrics').onclick=e=>{
+  if(e.target.dataset.metric){metric=e.target.dataset.metric;render()}
+ };
+ function zoom(){
+  const full=document.body.classList.toggle('lfFull');
+  $('lfZoom').setAttribute('aria-label',full?'退出放大':'放大星群');
+  $('lfZoom').innerHTML=icon(full?'shrink':'expand')
+ }
+ $('lfZoom').onclick=zoom;
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('dialog').open&&document.body.classList.contains('lfFull'))zoom()
+ });
+ $('lfCases').onclick=()=>{
+  stop();redraw();
+  open('生命 · 思想实验','star','<div class="qStories" id="lfStories">'+scenarios.map(([name,desc],i)=>`<button data-case="${i}"><b>0${i+1}</b><span>${name}<small>${desc}</small></span>${icon('right')}</button>`).join('')+'</div><p class="fine">每个场景从同一对旋涡出发。选择场景会重置生命实验。</p>');
+  $('lfStories').onclick=e=>{const b=e.target.closest('button');if(b){close();preset(+b.dataset.case)}}
+ };
+ $('lfTrace').onclick=()=>{
+  stop();redraw();
+  const path=[],target=registry.get(focus);
+  for(let u=target;u;u=registry.get(u.parent))path.unshift(u);
+  const children=target.children.map(id=>registry.get(id)).filter(u=>u.birth<=t);
+  function entry(u){
+   return `<button data-member="${u.id}" aria-current="${u===target}"><b>${number(u.id)} 号 · 第 ${u.gen} 代</b><span>${u.birth} 拍出生 · ${u.last<t?u.last+1+' 拍消亡':'仍在世'}</span>${icon('right')}</button>`
+  }
+  open(`${number(focus)} 号 · 第 ${t} 拍的谱系`,'branch',`<p>从始祖到当前个体。点一行，回到它出生的那一拍。</p>
+   <div id="lfRegister">${path.map(entry).join('')}<h3>直接后代</h3>${children.length?children.map(entry).join(''):'<p>截至这一拍还没有直接后代。</p>'}</div>`,480);
+  $('lfRegister').onclick=e=>{
+   const b=e.target.closest('button');if(!b)return;
+   close();focus=+b.dataset.member;seek(registry.get(focus).birth);canvas.scrollIntoView({block:'nearest'})
+  }
+ };
+ $('lfLedger').onclick=()=>{
+  stop();redraw();
+  const f=here(),before=history[t? t-1:0].energy;
+  open(`第 ${t} 拍 · 能量收支`,'chart',`<p>${t?'上一拍总储能':'初始总储能'} ${before}。本拍可用星光 ${t&&t<=rule.cut?rule.supply:0}，实际吸收 ${f.income}。每个星灵一拍最多吸收 6 份。</p>
+   <div class="dMath">${before} ＋ ${f.income} 吸收 − ${f.upkeep} 维持 − ${f.healing} 修复<br>− ${f.division} 繁衍 − ${f.waste} 损失 ＝ ${f.energy} 剩余</div>
+   <p>新生 ${f.born} 个，亲代转交的 ${f.born*14} 份储能仍在族群里。每次繁衍另消耗 4 份。损失含消亡个体带走的余额与储能溢出。</p>
+   <p class="fine">左图显示到第 ${limit} 拍。${rule.cut<limit?'紫色虚线只撤销断供，其他规则不变。':'紫色虚线只将修复开关从第 0 拍起取反，两组在冲击前就可能不同。'}</p>`,540)
+ };
+ $('lfTeam').onclick=()=>{
+  stop();redraw();
+  const f=here();
+  const rows=[
+   ['收支守恒',`本拍吸收 ${f.income} 份能量，花在维持和修复上的有 ${f.upkeep+f.healing} 份。繁衍另花 ${f.division} 份。比较相邻两拍的总储能。`],
+   ['断光检验','切断星光后，若还能永远维持自身，能量账本就有问题。看看最后一颗星灵在哪一拍熄灭。'],
+   ['同一项干预',rule.cut<limit?'紫线保留原供给，与当前实验在断供前完全一致。':'两组从开始就使用不同的修复策略。若要比较冲击本身，用「撤销冲击」在同一拍复核。'],
+   ['留多少余量','亲代每次交出 14 份能量，还要支付 4 份繁衍费用。试试在第一批后代出现的前后分别断光。'],
+   ['家族也会老去吗','个体年龄不断增长，后代却从零开始。追溯一颗年轻星灵的谱系，看看它的始祖是否仍与它同在。']
+  ];
+  open('五位研究者 · 生命','group',rows.map(([title,value],i)=>`<div class="iReview" style="--tone:${palette[i]}">${badge(i)}<div><b>${names[i]} · ${title}</b><p>${value}</p></div></div>`).join(''),545)
+ };
+ function method(){
+  return `<h3>星光怎样换来时间？</h3>
+   <p>每个始祖带着 14 份能量和 100 点外壳。每拍先平分星光，余数轮流分配，每个个体最多收 6 份。然后年龄增加 1 拍，外壳磨损 2 点。冲击额外扣去 68 点。</p>
+   <div class="dMath">维持费 ＝ 3 ＋ 已活满的 40 拍数<br>修复 2 点外壳花费 1 份能量，每拍最多花 4 份</div>
+   <p>先付维持费，再用余量修复未破碎的外壳。能量或外壳归零，星灵就消亡。储能至少 36 且外壳至少 80 的幸存者，在附近有空位时可以分出后代。</p>
+   <h3>后代继承什么？</h3>
+   <p>亲代交出 14 份能量，再花 4 份繁衍费用。后代继承旋涡方向和颜色，年龄归零，外壳完整。每个个体最多存 36 份能量。空间上限为 26 个星灵，体型相互避让。</p>
+   <p class="fine">这是人为设定的虚构生命模型。旋涡提供起点，代谢、修复与繁衍来自这一维新增的规则。</p>`
+ }
+ $('lfMath').onclick=()=>{stop();redraw();open('生命 · 星灵的规则','life',method(),585)};
+ function help(){
+  stop();redraw();
+  open('生命维度 · 当旋涡有了后代','life',`<div class="noticebox">点「恢复初始」，再点「冲击星群」，看外壳从 100% 降到 38%。选「看冲击之后」，追踪哪些星灵能活下来。也可以切断星光，再撤销断供，比较同一拍。</div>
+   <p>点按星灵或用左右方向键追踪个体。金色和青色代表两种旋涡方向。个体越大，储能越多。外圈的点越完整，外壳越完好。弧线连接在世的亲子。点「追溯谱系」可以回到某个祖先出生的那一拍。</p>
+   <p>改变供光或修复开关会从初态重新推演。每次实验可以安排一次冲击和一次断供。冲击发生在下一拍，断供从当前拍结束后生效。撤销会按原规则重算。</p>
+   <p>点按、拖动或用方向键在下图选拍。绿线显示当前族群，紫色虚线把修复开关从头反过来。安排断供后，紫线改为只撤销断供。两条曲线可以切换存活数和总储能。</p>
+   <h3>从第 14 维出发</h3><p>默认取双生旋涡第 54 拍的两个核。「读入 14 涌现」复制当前已演化画面中的相位核，按位置和方向放置最多 8 个始祖，太近的起点会错开。若没有刚亮的星或没有相位核，就不会产生生命。</p>
+   ${method()}`,610)
+ }
+
+ function save(){
+  stop();redraw();
+  const rows=[['拍','来源','组别','供光','自我修复','断供于拍末','冲击拍','存活','新生','消亡','总储能','吸收','维持','修复','繁衍','损失','个体','亲代','代数','年龄','方向','横坐标','纵坐标','个体储能','外壳']];
+  for(let i=0;i<=limit;i++)[history,reference].forEach((series,k)=>{
+   const f=series[i],cut=k?limit:rule.cut,repair=k&&rule.cut===limit?!rule.repair:rule.repair;
+   const shared=[i,origin,k?label()+'对照':'当前',rule.supply,repair?1:0,cut===limit?'':cut,rule.hit||'',f.units.length,f.born,f.lost,f.energy,f.income,f.upkeep,f.healing,f.division,f.waste];
+   for(const u of f.units)rows.push([...shared,u.id,u.parent,u.gen,u.age,u.sign,u.x,u.y,u.energy,u.shell]);
+   if(!f.units.length)rows.push([...shared,...Array(9).fill('')])
+  });
+  downloadCSV('Genesis-Life.csv',rows)
+ }
+ function activate(on){
+  active=on;$('lifeLab').hidden=!on;
+  if(!on){stop();if(document.body.classList.contains('lfFull'))zoom();return}
+  if(!history)preset(0);else redraw()
+ }
+ const resize=new ResizeObserver(redraw);
+ resize.observe(canvas);resize.observe($('lfChart'));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();redraw()}});
  return {activate,help,save}
 };
 
@@ -11660,6 +12438,7 @@ const paths={
  identity:'<circle cx="8.5" cy="12" r="7"/><circle cx="15.5" cy="12" r="7"/><path d="M12 8v8M10.5 12h3"/>',
  boundary:'<path d="M12 2v4m0 4v4m0 4v4M8 5a7.5 7.5 0 0 0 0 14m8-14a7.5 7.5 0 0 1 0 14M5 12h3m8 0h3"/>',
  emergence:'<path d="M21 11a9 9 0 1 0-9 10 7 7 0 1 0-7-7 5 5 0 1 0 5-5 3 3 0 1 0 3 3"/>',
+ life:'<path d="M12 21C6 21 3 17 3 12S6 4 12 3s9 3 9 9-4 9-9 9ZM6 17l5-5"/><circle cx="13" cy="11" r="3"/><path d="M7 9h.1m9 7h.1"/>',
  relation:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7.5-4.5M8 13l7.5 4.5M18 8v8"/>',
  paths:'<path d="M2 12c5 0 5-8 10-8s5 8 10 8M2 12c5 0 5 8 10 8s5-8 10-8M2 12h7m6 0h7"/><circle cx="12" cy="12" r="3"/>',
  memory:'<path d="M3 12a9 9 0 1 1 13 8M6 19a9 9 0 0 1-2-3M7 12a5 5 0 1 1 5 5H9m3 4h-2M12 12a1 1 0 0 1 1-1" stroke-linecap="round"/>',

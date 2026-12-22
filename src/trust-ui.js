@@ -283,5 +283,10 @@ globalThis.installTrust=function(options,conflict){
  const resize=new ResizeObserver(redraw);
  resize.observe(canvas);resize.observe($('trChart'));
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();redraw()}});
- return {activate,help,save}
+ function snapshot(){
+  if(!history)preset(0);
+  const f=here();
+  return {frame:{...f,units:f.units.map(u=>({...u}))},supply:initial.supply,priority:initial.priority,gain:rule.gain,penalty:rule.penalty}
+ }
+ return {activate,help,save,snapshot}
 };

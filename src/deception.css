@@ -1,0 +1,79 @@
+body[data-realm=deception]{--accent:#d0b5ff;--shade:#342750}
+#deceptionLab h2 .ico,#dcLoad,#dcCases .ico,#dcFinding,#dcActual{color:var(--accent)}
+#dcScene{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+#dcScene:focus-visible,#dcChart:focus-visible{outline:1px solid var(--accent);outline-offset:-2px}
+.dcFull{overflow:hidden}
+.dcFull #dcScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#dcCaption{color:#c9d5e8;font-size:12px;margin-top:6px;font-variant-numeric:tabular-nums}
+#dcCases{font-size:13px;padding:0 10px;height:34px;gap:6px;border-radius:9px}
+#dcCases .ico{width:16px}
+#dcBar{padding:6px 9px;gap:7px;bottom:clamp(10px,1.7vh,22px)}
+#dcBeat{width:68px;text-align:center;white-space:nowrap}
+#dcPlay,#dcPlay:not(:disabled):hover,#dcTest{background:var(--accent);color:#25123b}
+#dcTest,#dcAudit{padding:8px 14px;border-radius:8px;font-weight:600;font-size:13px}
+#dcAudit{background:var(--shade);color:var(--accent)}
+#dcAudit.on{background:#193a3c;color:#a0f3dd}
+#dcAudit:not(:disabled):hover,#dcTest:not(:disabled):hover{filter:brightness(1.14)}
+#dcRules,#dcPlot,#dcReport{gap:7px;justify-content:space-between}
+.dcRow{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#c1ccde;font-size:13px}
+#dcOrigin{padding-bottom:5px;border-bottom:1px solid var(--line)}
+#dcRules .knob span{width:62px}
+#dcRules .knob input{flex:1}
+#dcRules .knob output{font-size:13px;width:64px}
+#deceptionLab .segments{padding:3px;border:1px solid #2a3449;border-radius:9px;background:#090f1a}
+#dcRules .segments{flex:1;max-width:74%}
+#dcRules .segments button{flex:1;padding:6px 5px}
+#deceptionLab .segments [aria-pressed=true]{background:var(--shade);color:var(--accent)}
+#deceptionLab [data-side=a][aria-pressed=true]{background:#442d27;color:#ffc187}
+#deceptionLab [data-side=b][aria-pressed=true]{background:#18394e;color:#88daff}
+#dcReadings{padding:6px 12px 11px;background:#090f1a;border-radius:11px;border:1px solid #2b3148}
+#dcValues{border-top:1px solid #252d41;margin-top:4px;padding-top:9px;gap:0}
+#dcValues button{flex:1;flex-direction:column;color:#a9bcd2;font-size:12px;gap:4px}
+#dcValues button:hover{color:#fff}
+#dcValues button+button{border-left:1px solid var(--line)}
+#dcValues b{font:600 19px var(--mono)}
+#dcInformed{color:#83edd3}
+#dcCount{color:#ffbc85}
+#dcChart{flex:1;width:100%;min-height:0;cursor:ew-resize;touch-action:pan-y}
+#dcNote{color:#b1cad7;font-size:12px}
+#dcFinding{font-size:16px}
+#dcReason{font-size:13px;color:#c1cde0;margin-top:6px;line-height:1.65}
+@media(min-width:941px) and (max-height:860px){
+ #dcRules,#dcPlot,#dcReport{padding-block:12px;gap:4px}
+ #dcReason{font-size:12.5px}
+ #dcRules .knob{min-height:21px}
+}
+@media(max-width:940px){
+ #deceptionLab{grid-template-rows:clamp(414px,58vw,516px) 394px 265px}
+ #dcScope,#dcPlot{grid-column:1/-1}
+ #dcRules{grid-row:2;grid-column:1}
+ #dcReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+}
+@media(max-width:765px){
+ #deceptionLab{grid-template-rows:clamp(338px,87vw,455px) 384px 250px 225px}
+ #dcReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #dcRules,#dcPlot,#dcReport{padding-inline:12px;gap:4px}
+ #dcBar{gap:4px;padding:5px 7px}
+ #dcBar .sq{width:28px}
+ #dcBeat{font-size:13px;width:60px}
+ #dcCases{font-size:12px;height:30px;padding:0 7px}
+ #dcCaption{font-size:11px}
+ #dcModes button{padding:6px 8px;font-size:12px}
+ #dcAudit{font-size:12px;padding:7px 9px}
+}
+@media(max-width:460px){
+ #dcCases .ico,#dcLog .ico{display:none}
+ #dcOrigin,#dcTeam,#dcLoad,#dcNote,#dcLog,#dcValues button{font-size:11px}
+ #dcPlot h2{font-size:15px;gap:5px}
+}
+@media(max-width:365px){
+ #dcScope .sceneHeading{left:10px}
+ #dcScope .sceneTools{right:10px}
+ #dcScope h2,#dcPlot h2{font-size:14px;gap:4px}
+ #dcBar .sep,#dcTeam .ico,#dcPlot h2 .ico{display:none}
+ #dcBar .sq{width:25px}
+ #dcBeat{width:54px}
+ #dcReason{font-size:12px}
+ #dcModes button{font-size:11px;padding:5px}
+ #dcNote,#dcLog{font-size:10px}
+}

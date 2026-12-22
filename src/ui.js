@@ -15,6 +15,7 @@ const paths={
  symbiosis:'<path d="M12 12C7 3 2 6 2 12s5 9 10 0S22 6 22 12s-5 9-10 0Z"/><circle cx="6" cy="12" r="1"/><circle cx="18" cy="12" r="1"/>',
  conflict:'<path d="M12.5 2 6 13h5l-1 9 8-13h-5zM2 6l3 2m17 10-3-2M2 19l3-2M22 4l-3 2"/>',
  trust:'<path d="M9 15l6-6m-4-2 2-2a4.25 4.25 0 0 1 6 6l-3 3m-3 3-2 2a4.25 4.25 0 0 1-6-6l3-3"/>',
+ deception:'<path d="M2 12Q12-3 22 12Q12 27 2 12ZM12 4v16M9 2l3 2 3-2M9 22l3-2 3 2"/><path d="M12 8a4 4 0 0 1 0 8" fill="currentColor"/>',
  relation:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7.5-4.5M8 13l7.5 4.5M18 8v8"/>',
  paths:'<path d="M2 12c5 0 5-8 10-8s5 8 10 8M2 12c5 0 5 8 10 8s5-8 10-8M2 12h7m6 0h7"/><circle cx="12" cy="12" r="3"/>',
  memory:'<path d="M3 12a9 9 0 1 1 13 8M6 19a9 9 0 0 1-2-3M7 12a5 5 0 1 1 5 5H9m3 4h-2M12 12a1 1 0 0 1 1-1" stroke-linecap="round"/>',

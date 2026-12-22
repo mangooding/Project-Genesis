@@ -30,6 +30,7 @@
   <button data-realm="boundary"><i data-i="boundary"></i>边界</button>
   <button data-realm="emergence"><i data-i="emergence"></i>涌现</button>
   <button data-realm="life"><i data-i="life"></i>生命</button>
+  <button data-realm="evolution"><i data-i="evolution"></i>进化</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -721,6 +722,47 @@
   <div class="lfRow"><button class="smallbtn" id="lfMath">查看规则<i data-i="right"></i></button><button id="lfTest"></button></div>
  </section>
 </main>
+<main id="evolutionLab" hidden>
+ <section class="panel" id="evScope">
+  <canvas id="evScene" tabindex="0" aria-label="点按星灵追溯谱系"></canvas>
+  <div class="sceneHeading"><h2><i data-i="evolution"></i>星灵进化树</h2><div id="evCaption"></div></div>
+  <div class="sceneTools">
+   <button id="evCases"><i data-i="star"></i>思想实验</button>
+   <button id="evZoom" class="sq" aria-label="放大进化树"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="evBar">
+   <button id="evPlay" class="play" aria-label="播放进化"><i data-i="play"></i></button>
+   <button id="evRestart" class="sq" aria-label="从头播放" title="从头播放"><i data-i="reset"></i></button>
+   <button id="evBack" class="sq" aria-label="上一代"><i data-i="prev"></i></button>
+   <span id="evGen"></span>
+   <button id="evNext" class="sq" aria-label="下一代"><i data-i="step"></i></button>
+   <span class="sep"></span><button id="evShift">下代换光</button>
+  </div>
+ </section>
+ <section class="panel" id="evRules">
+  <div class="heading"><h2><i data-i="tune"></i>遗传与选择</h2><button id="evReset" class="smallbtn">恢复初始</button></div>
+  <div class="evRow" id="evOrigin"><span id="evSource"></span><button class="smallbtn" id="evLoad">读入 15 生命</button></div>
+  <label class="knob"><span>变异概率</span><input id="evRate" type="range" min="0" max="100"><output id="evRateVal" for="evRate"></output></label>
+  <label class="knob"><span>光色反转</span><input id="evFlip" type="range" min="1" max="49"><output id="evFlipVal" for="evFlip"></output></label>
+  <div class="evRow"><label id="evSelect"><input id="evSelection" type="checkbox">光色匹配优先</label><button id="evDirection" title="交换两种星光的顺序"></button></div>
+  <div id="evSpectrum">
+   <div class="evRow"><b>当代色阶分布</b><span id="evMutation"></span></div>
+   <div id="evBins" role="group" aria-label="按色阶追溯一位星灵"></div>
+  </div>
+ </section>
+ <section class="panel" id="evPlot">
+  <div class="heading"><h2><i data-i="chart"></i>平均色阶</h2>
+   <div class="segments" id="evWorlds" role="group" aria-label="切换进化树和色阶分布"><button data-world="0">实验组</button><button data-world="1">无变异对照</button></div>
+  </div>
+  <canvas id="evChart" role="slider" tabindex="0" aria-label="选择观察代数" aria-valuemin="0"></canvas>
+  <div class="evRow" id="evKey"><span>实验组 <b id="evActual"></b></span><span>无变异 <b id="evAlt"></b></span><button class="smallbtn" id="evLedger">核对记录<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="evReport">
+  <div class="heading"><h2><i data-i="eye"></i>谁留下了后代？</h2><button class="smallbtn" id="evTeam">研究团队<i data-i="right"></i></button></div>
+  <div><strong id="evFinding"></strong><p id="evReason"></p></div>
+  <div class="evRow"><button class="smallbtn" id="evDice" title="换一组随机数，重新推演"><i data-i="dice"></i><span id="evSeed"></span></button><button id="evTest"></button></div>
+ </section>
+</main>
 <template id="dimensionIndex">
  <p class="dimIntro">按世界运行所需的规则编号。星系、电子和质子是研究对象，四维投影是观察空间的一种方法。</p>
  <table id="dimTable" aria-label="底层维度与实现进度">
@@ -741,6 +783,7 @@
    <tr><th scope="row"><span>13</span>边界</th><td>我的经历，能在你心里留下什么？<small>分开控制感知、记忆和意志的共享，用两次试探分辨新影响与旧回声。</small></td><td>已有模型</td><td><button data-go="boundary">边界</button></td></tr>
    <tr><th scope="row"><span>14</span>涌现</th><td>没有一颗星在转，旋涡从何而来？<small>让星群只回应身边的信号。在同一拍切断联系，看看旋涡还能维持多久。</small></td><td>已有模型</td><td><button data-go="emergence">涌现</button></td></tr>
    <tr><th scope="row"><span>15</span>生命</th><td>一个旋涡能养活自己，还能留下后代吗？<small>用有限的星光维持、修复和繁衍，追踪断供后每个家族的命运。</small></td><td>已有模型</td><td><button data-go="life">生命</button></td></tr>
+   <tr><th scope="row"><span>16</span>进化</th><td>星光变了，谁的后代能适应？<small>给亲代不同的繁衍机会，追溯色阶的遗传与变异，和关闭变异的世界对照。</small></td><td>已有模型</td><td><button data-go="evolution">进化</button></td></tr>
   </tbody>
  </table>
  <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>

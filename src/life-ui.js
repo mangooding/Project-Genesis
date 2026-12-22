@@ -278,5 +278,9 @@ globalThis.installLife=function(options,emergence){
  const resize=new ResizeObserver(redraw);
  resize.observe(canvas);resize.observe($('lfChart'));
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();redraw()}});
- return {activate,help,save}
+ function snapshot(){
+  if(!history)preset(0);
+  return {t,units:here().units.map(({id,sign,energy})=>({id,sign,energy}))}
+ }
+ return {activate,help,save,snapshot}
 };

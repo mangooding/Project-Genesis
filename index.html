@@ -2237,6 +2237,110 @@ body[data-realm=life]{--accent:#aff1a9;--shade:#203d30}
  #lfMetrics button{font-size:11px;padding:6px}
 }
 
+body[data-realm=evolution]{--accent:#c2b4ff;--shade:#352b54}
+#evolutionLab h2 .ico{color:var(--accent)}
+#evScope{isolation:isolate;padding:0;background:#060b19}
+#evScene{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+#evScene:focus-visible,#evChart:focus-visible{outline:1px solid var(--accent);outline-offset:-2px}
+.evFull{overflow:hidden}
+.evFull #evScope{position:fixed;inset:0;z-index:100;border-radius:0}
+#evScope .sceneHeading{text-shadow:0 1px 4px #050a14}
+#evCaption{color:#bbccdf;font-size:12px;margin-top:7px;font-variant-numeric:tabular-nums}
+#evCases{font-size:13px;padding:0 10px;height:34px;gap:6px;border-radius:9px;color:#ebe7ff}
+#evCases .ico{width:16px;color:var(--accent)}
+#evBar{padding:6px 9px;gap:7px;bottom:clamp(10px,1.7vh,22px)}
+#evGen{width:68px;font-size:14px;text-align:center;color:#edf1ff;white-space:nowrap}
+#evPlay,#evPlay:not(:disabled):hover{background:var(--accent);color:#241744}
+#evTest,#evShift,#evDirection{padding:8px 14px;background:var(--accent);color:#25173a;border-radius:8px;font-weight:600;font-size:13px}
+#evShift{background:#393054;color:#e6ddff}
+#evDirection{background:#192033;border:1px solid #303b53;padding:6px 12px;color:#a5b3cc;font-size:12px;font-weight:500}
+#evDirection span:first-child,#evDirection[aria-pressed=true] span:last-child{color:#ffc17b}
+#evDirection span:last-child,#evDirection[aria-pressed=true] span:first-child{color:#84d9ff}
+#evShift:not(:disabled):hover,#evDirection:hover,#evTest:hover{filter:brightness(1.14)}
+#evRules,#evReport,#evPlot{gap:8px;justify-content:space-between}
+.evRow{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#b6c4db;font-size:13px}
+#evOrigin{padding-bottom:8px;border-bottom:1px solid var(--line)}
+#evLoad,#evDice .ico{color:var(--accent)}
+#evDice{gap:7px}
+#evRules .knob span{width:63px}
+#evRules .knob output{width:60px;font-size:13px}
+#evFlip{accent-color:#80d4f5}
+#evSelect{display:flex;align-items:center;gap:8px;color:#d7e0ea;cursor:pointer}
+#evSelection{accent-color:var(--accent);width:16px;height:16px;margin:0}
+#evSpectrum{background:linear-gradient(105deg,#141622,#09111f);border:1px solid #2a3446;border-radius:11px;padding:10px 14px}
+#evSpectrum b{font-weight:500;color:#dbe3f3}
+#evMutation{font-size:12px;color:#a3b6d0}
+#evBins{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;height:clamp(81px,10.5vh,129px);margin-top:6px}
+#evBins button{font:12px var(--mono);flex-direction:column;justify-content:end;gap:4px;border-radius:5px;color:var(--ink);position:relative}
+#evBins button:disabled{opacity:.68}
+#evBins button:not(:disabled):hover{background:#ffffff10}
+#evBins button i{width:65%;background:var(--ink);border-radius:3px 3px 0 0;min-height:2px}
+#evBins button span{color:#f1f4ff}
+#evWorlds{padding:3px;border:1px solid #28354a;border-radius:9px;background:#080f1c}
+#evWorlds [aria-pressed=true]{background:var(--shade);color:var(--accent);box-shadow:inset 0 0 0 1px #b696ed44}
+#evWorlds [data-world="1"][aria-pressed=true]{background:#153b45;color:#84e6e7}
+#evChart{flex:1;width:100%;min-height:0;cursor:ew-resize;touch-action:pan-y}
+#evKey>span{font-size:12px;color:var(--accent)}
+#evKey>span:nth-child(2){color:#78e0df;margin-right:auto;margin-left:12px}
+#evKey b{margin-left:3px;font-variant-numeric:tabular-nums}
+#evFinding{color:#d3c5ff;font-size:16px}
+#evReason{font-size:13px;color:#c1cde0;margin-top:6px;line-height:1.65}
+#evTreePath{margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(49px,1fr));gap:6px}
+#evTreePath button{background:#121c2e;color:#ebf4ff;border:1px solid #27344a;border-radius:7px;flex-direction:column;gap:3px;padding:6px 2px;font-size:11px}
+#evTreePath button:hover{background:#24344c}
+#evTreePath b{font:600 15px var(--mono)}
+#evRecords{margin:12px 0;overflow:auto}
+#evRecords :is(th,td){font-size:13px;padding:8px 5px}
+@media(min-width:941px) and (max-height:835px){
+ #evRules,#evPlot,#evReport{padding-top:13px;padding-bottom:13px;gap:6px}
+ #evOrigin{padding-bottom:5px}
+ #evReason{font-size:12.5px}
+ #evSpectrum{padding:8px 12px}
+}
+@media(max-width:940px){
+ #evolutionLab{grid-template-rows:clamp(412px,57vw,510px) 370px 269px}
+ #evScope,#evPlot{grid-column:1/-1}
+ #evRules{grid-row:2;grid-column:1}
+ #evReport{grid-row:2;grid-column:2;justify-content:space-evenly}
+ #evSpectrum{padding:8px 12px}
+ #evBins{height:80px}
+}
+@media(max-width:765px){
+ #evolutionLab{grid-template-rows:clamp(337px,84vw,450px) 359px 243px 226px}
+ #evReport{grid-row:4;grid-column:1;justify-content:space-between}
+ #evRules,#evPlot,#evReport{padding-left:12px;padding-right:12px;gap:6px}
+ #evBar{gap:4px;padding:5px 7px}
+ #evBar .sq{width:28px}
+ #evGen{font-size:13px;width:60px}
+ #evCases{font-size:12px;height:30px;padding:0 7px}
+ #evCaption{font-size:11px}
+ #evWorlds button{padding:6px 8px;font-size:12px}
+ #evOrigin{padding-bottom:4px}
+ #evShift{font-size:12px;padding:7px 9px}
+}
+@media(max-width:460px){
+ #evCases .ico,#evLedger .ico{display:none}
+ #evOrigin,#evDice,#evTeam,#evLoad,#evDirection{font-size:12px}
+ #evKey b{margin-left:1px}
+ #evKey>span:nth-child(2){margin-left:2px}
+ #evKey>span,#evLedger{font-size:11px}
+ #evRules .knob{font-size:13px;gap:7px}
+ #evPlot h2{font-size:15px;gap:6px}
+ #evRecords :is(th,td){font-size:11px;padding:7px 3px}
+}
+@media(max-width:365px){
+ #evScope .sceneHeading{left:10px}
+ #evScope .sceneTools{right:10px}
+ #evScope h2,#evPlot h2{font-size:14px;gap:4px}
+ #evBar .sep,#evTeam .ico{display:none}
+ #evBar .sq{width:25px}
+ #evGen{width:54px}
+ #evReason{font-size:12px}
+ #evDirection{padding:6px 9px}
+ #evWorlds button{font-size:11px;padding:6px}
+ #evKey>span,#evLedger{font-size:10.5px}
+}
+
 /* Size the shared navigation by the space left by each lab's controls. */
 .brand{flex:none;white-space:nowrap}
 @media(min-width:721px){
@@ -2250,19 +2354,19 @@ body[data-realm=life]{--accent:#aff1a9;--shade:#203d30}
 @media(min-width:1381px){
  body[data-realm=gravity] #realms{margin:0 12px 0 18px}
 }
-@container realms (max-width:815px){
+@container realms (max-width:850px){
  #realms .realmLong{display:none}
 }
-@container realms (max-width:650px){
+@container realms (max-width:680px){
  #realms button,body[data-realm=gravity] #realms button{font-size:11px}
 }
-@container realms (min-width:875px){
+@container realms (min-width:920px){
  #realms button,body[data-realm=gravity] #realms button{font-size:13px}
 }
-@container realms (min-width:1330px){
+@container realms (min-width:1400px){
  #realms button .ico,body[data-realm=gravity] #realms button .ico{display:block}
 }
-@container realms (min-width:1490px){
+@container realms (min-width:1560px){
  #realms button,body[data-realm=gravity] #realms button{font-size:14px;gap:6px}
 }
 @media(max-width:720px){
@@ -2270,7 +2374,7 @@ body[data-realm=life]{--accent:#aff1a9;--shade:#203d30}
  .mainbar{padding-bottom:81px}
  #realms,body[data-realm=gravity] #realms{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}
  #realms button,body[data-realm=gravity] #realms button{font-size:clamp(9.5px,3vw,12px);padding:0}
- #realms #dimensions{grid-row:span 2;height:100%;white-space:normal;padding:0;line-height:1.55}
+ #realms #dimensions{white-space:normal;padding:0;line-height:1.1}
  #realms #dimensions span{max-width:2.1em}
 }
 @media(max-width:525px){
@@ -2301,6 +2405,7 @@ body[data-realm=life]{--accent:#aff1a9;--shade:#203d30}
   <button data-realm="boundary"><i data-i="boundary"></i>边界</button>
   <button data-realm="emergence"><i data-i="emergence"></i>涌现</button>
   <button data-realm="life"><i data-i="life"></i>生命</button>
+  <button data-realm="evolution"><i data-i="evolution"></i>进化</button>
  </nav>
  <button id="mode" class="mode"></button>
  <div class="barRight">
@@ -2992,6 +3097,47 @@ body[data-realm=life]{--accent:#aff1a9;--shade:#203d30}
   <div class="lfRow"><button class="smallbtn" id="lfMath">查看规则<i data-i="right"></i></button><button id="lfTest"></button></div>
  </section>
 </main>
+<main id="evolutionLab" hidden>
+ <section class="panel" id="evScope">
+  <canvas id="evScene" tabindex="0" aria-label="点按星灵追溯谱系"></canvas>
+  <div class="sceneHeading"><h2><i data-i="evolution"></i>星灵进化树</h2><div id="evCaption"></div></div>
+  <div class="sceneTools">
+   <button id="evCases"><i data-i="star"></i>思想实验</button>
+   <button id="evZoom" class="sq" aria-label="放大进化树"><i data-i="expand"></i></button>
+  </div>
+  <div class="playbar" id="evBar">
+   <button id="evPlay" class="play" aria-label="播放进化"><i data-i="play"></i></button>
+   <button id="evRestart" class="sq" aria-label="从头播放" title="从头播放"><i data-i="reset"></i></button>
+   <button id="evBack" class="sq" aria-label="上一代"><i data-i="prev"></i></button>
+   <span id="evGen"></span>
+   <button id="evNext" class="sq" aria-label="下一代"><i data-i="step"></i></button>
+   <span class="sep"></span><button id="evShift">下代换光</button>
+  </div>
+ </section>
+ <section class="panel" id="evRules">
+  <div class="heading"><h2><i data-i="tune"></i>遗传与选择</h2><button id="evReset" class="smallbtn">恢复初始</button></div>
+  <div class="evRow" id="evOrigin"><span id="evSource"></span><button class="smallbtn" id="evLoad">读入 15 生命</button></div>
+  <label class="knob"><span>变异概率</span><input id="evRate" type="range" min="0" max="100"><output id="evRateVal" for="evRate"></output></label>
+  <label class="knob"><span>光色反转</span><input id="evFlip" type="range" min="1" max="49"><output id="evFlipVal" for="evFlip"></output></label>
+  <div class="evRow"><label id="evSelect"><input id="evSelection" type="checkbox">光色匹配优先</label><button id="evDirection" title="交换两种星光的顺序"></button></div>
+  <div id="evSpectrum">
+   <div class="evRow"><b>当代色阶分布</b><span id="evMutation"></span></div>
+   <div id="evBins" role="group" aria-label="按色阶追溯一位星灵"></div>
+  </div>
+ </section>
+ <section class="panel" id="evPlot">
+  <div class="heading"><h2><i data-i="chart"></i>平均色阶</h2>
+   <div class="segments" id="evWorlds" role="group" aria-label="切换进化树和色阶分布"><button data-world="0">实验组</button><button data-world="1">无变异对照</button></div>
+  </div>
+  <canvas id="evChart" role="slider" tabindex="0" aria-label="选择观察代数" aria-valuemin="0"></canvas>
+  <div class="evRow" id="evKey"><span>实验组 <b id="evActual"></b></span><span>无变异 <b id="evAlt"></b></span><button class="smallbtn" id="evLedger">核对记录<i data-i="right"></i></button></div>
+ </section>
+ <section class="panel" id="evReport">
+  <div class="heading"><h2><i data-i="eye"></i>谁留下了后代？</h2><button class="smallbtn" id="evTeam">研究团队<i data-i="right"></i></button></div>
+  <div><strong id="evFinding"></strong><p id="evReason"></p></div>
+  <div class="evRow"><button class="smallbtn" id="evDice" title="换一组随机数，重新推演"><i data-i="dice"></i><span id="evSeed"></span></button><button id="evTest"></button></div>
+ </section>
+</main>
 <template id="dimensionIndex">
  <p class="dimIntro">按世界运行所需的规则编号。星系、电子和质子是研究对象，四维投影是观察空间的一种方法。</p>
  <table id="dimTable" aria-label="底层维度与实现进度">
@@ -3012,6 +3158,7 @@ body[data-realm=life]{--accent:#aff1a9;--shade:#203d30}
    <tr><th scope="row"><span>13</span>边界</th><td>我的经历，能在你心里留下什么？<small>分开控制感知、记忆和意志的共享，用两次试探分辨新影响与旧回声。</small></td><td>已有模型</td><td><button data-go="boundary">边界</button></td></tr>
    <tr><th scope="row"><span>14</span>涌现</th><td>没有一颗星在转，旋涡从何而来？<small>让星群只回应身边的信号。在同一拍切断联系，看看旋涡还能维持多久。</small></td><td>已有模型</td><td><button data-go="emergence">涌现</button></td></tr>
    <tr><th scope="row"><span>15</span>生命</th><td>一个旋涡能养活自己，还能留下后代吗？<small>用有限的星光维持、修复和繁衍，追踪断供后每个家族的命运。</small></td><td>已有模型</td><td><button data-go="life">生命</button></td></tr>
+   <tr><th scope="row"><span>16</span>进化</th><td>星光变了，谁的后代能适应？<small>给亲代不同的繁衍机会，追溯色阶的遗传与变异，和关闭变异的世界对照。</small></td><td>已有模型</td><td><button data-go="evolution">进化</button></td></tr>
   </tbody>
  </table>
  <p class="dimFoot">编号用于整理这个虚构世界。不同实验可以共用同一项规则。</p>
@@ -4445,7 +4592,8 @@ const identity=installIdentity(options,{existence,will});
 const boundary=installBoundary(options,{identity,will});
 const emergence=installEmergence(options,boundary);
 const life=installLife(options,emergence);
-const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity,boundary,emergence,life};
+const evolution=installEvolution(options,life);
+const labs={paradox,imaginary,projection,memory,possibility,relation,awareness,laws,will,meaning,existence,identity,boundary,emergence,life,evolution};
 $('rInspect').onclick=()=>{awareness.importNetwork();location.hash='awareness'};
 $('memSend').onclick=()=>{imaginary.probe(memory.send());location.hash='imaginary'};
 const before={energy:100,spacing:100,width:20,phase:0,slits:'both',marker:0};
@@ -12422,6 +12570,514 @@ globalThis.installLife=function(options,emergence){
  const resize=new ResizeObserver(redraw);
  resize.observe(canvas);resize.observe($('lfChart'));
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){stop();redraw()}});
+ function snapshot(){
+  if(!history)preset(0);
+  return {t,units:here().units.map(({id,sign,energy})=>({id,sign,energy}))}
+ }
+ return {activate,help,save,snapshot}
+};
+
+;
+(function(){
+  'use strict';
+  const limit=48,capacity=32;
+  const defaults=Object.freeze({seed:42,mutation:24,selection:true,reverse:false,flip:24});
+  const integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+
+  function founders(snapshot=LifeModel.simulate()[30]){
+    return snapshot.units.map(({id,sign,energy})=>({
+      id,parent:0,root:id,trait:energy>=24?4-sign:4,delta:0
+    }));
+  }
+
+  // Address each draw by its own generation, slot and purpose. Turning
+  // mutation off must not shift the draws used for parent selection.
+  function draw(seed,t,slot,channel){
+    let n=seed+Math.imul((t*capacity+slot)*3+channel,0x9e3779b9);
+    n=Math.imul(n^(n>>>16),0x85ebca6b);
+    n=Math.imul(n^(n>>>13),0xc2b2ae35);
+    return ((n^(n>>>16))>>>0)/4294967296;
+  }
+
+  function frame(t,units,target){
+    const counts=Array(9).fill(0),roots=new Set();
+    let sum=0,mutations=0;
+    for(const u of units){
+      counts[u.trait]++;roots.add(u.root);sum+=u.trait;
+      if(u.delta)mutations++;
+    }
+    return {t,units,target,mean:units.length?sum/units.length:null,mutations,counts,roots:roots.size};
+  }
+
+  function simulate(initial=founders(),options={}){
+    const {seed,mutation,selection,reverse,flip}={...defaults,...options};
+    if(!integer(seed,0,4294967295)||!integer(mutation,0,100)||!integer(flip,1,limit+1)||
+       typeof selection!=='boolean'||typeof reverse!=='boolean'){
+      throw new RangeError('Invalid evolution settings');
+    }
+    const ids=new Set();
+    let id=0;
+    const start=initial.map(u=>{
+      if(!integer(u.id,1,Number.MAX_SAFE_INTEGER-limit*capacity)||ids.has(u.id)||!integer(u.trait,0,8)){
+        throw new RangeError('Expected distinct founders with valid traits');
+      }
+      ids.add(u.id);id=Math.max(id,u.id);
+      return {id:u.id,parent:0,root:u.id,trait:u.trait,delta:0};
+    });
+    const firstLight=reverse?8:0,history=[frame(0,start,firstLight)];
+    for(let t=1;t<=limit;t++){
+      const parents=history[t-1].units,units=[];
+      // The new light governs the draw that produces generation flip.
+      const target=t<flip?firstLight:8-firstLight;
+      let total=0;
+      const cumulative=parents.map(p=>{
+        total+=selection?2**(8-Math.abs(p.trait-target)):1;
+        return total;
+      });
+      for(let j=0;parents.length&&j<capacity;j++){
+        const ticket=draw(seed,t,j,0)*total;
+        const p=parents[cumulative.findIndex(end=>ticket<end)];
+        let trait=p.trait;
+        if(draw(seed,t,j,1)*100<mutation){
+          // A step beyond either end leaves the inherited trait unchanged.
+          trait=Math.max(0,Math.min(8,trait+(draw(seed,t,j,2)<.5?-1:1)));
+        }
+        units.push({id:++id,parent:p.id,root:p.root,trait,delta:trait-p.trait});
+      }
+      history.push(frame(t,units,target));
+    }
+    return history;
+  }
+  globalThis.EvolutionModel={limit,capacity,defaults,founders,simulate};
+})();
+
+;
+(function(){
+ 'use strict';
+ const {limit}=EvolutionModel;
+ const colors=['#ffab49','#ffc46c','#ffdf9e','#f6dfce','#dcbefa','#b9adff','#809dff','#57bdff','#75edff'];
+ const real='#c9acff',control='#78e0df',tau=2*Math.PI;
+ function fit(canvas){
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(2,devicePixelRatio||1);
+  if(!w||!h)return;
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){
+   canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)
+  }
+  const c=canvas.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+  return {c,w,h,d}
+ }
+ function dot(c,x,y,r,ink){
+  c.fillStyle=ink;c.beginPath();c.arc(x,y,r,0,tau);c.fill()
+ }
+ function haze(c,x,y,r,ink){
+  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,ink);g.addColorStop(1,ink.slice(0,7)+'00');
+  c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
+ }
+ function label(c,text,x,y,ink,size,align='center'){
+  c.textAlign=align;c.textBaseline='middle';c.font=`${size}px "Microsoft YaHei",sans-serif`;
+  c.fillStyle=ink;c.fillText(text,x,y)
+ }
+ function random(seed){
+  return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ }
+ function background(w,h,d){
+  const surface=document.createElement('canvas'),rnd=random(187);
+  surface.width=w*d;surface.height=h*d;
+  const c=surface.getContext('2d');c.scale(d,d);
+  c.fillStyle='#050919';c.fillRect(0,0,w,h);
+  haze(c,w*.41,h*.55,w*.67,'#39295545');
+  haze(c,w*.92,h*.39,w*.53,'#16448136');
+  for(let i=0;i<1800;i++){
+   const x=rnd()*w,y=rnd()*h,s=rnd();
+   dot(c,x,y,s**8*1.15+.18,s>.97?'#c4d7ff86':'#9197cd3d')
+  }
+  return surface
+ }
+ // Keep siblings together. Vertical position has no numerical meaning.
+ function branches(history){
+  const rows=[],nodes=new Map();
+  for(const f of history){
+   const row=f.units.map(u=>({u,t:f.t,parent:nodes.get(u.parent)}));
+   row.sort((a,b)=>(a.parent?.index??0)-(b.parent?.index??0)||a.u.trait-b.u.trait||a.u.id-b.u.id);
+   row.forEach((p,i)=>{
+    p.index=i;
+    const lane=(i+.5)/row.length-.5;
+    p.y=p.parent?lane*.32+p.parent.y*.68:lane*.57;
+    nodes.set(p.u.id,p)
+   });
+   rows.push(row)
+  }
+  return rows
+ }
+ function scene(canvas,inspect){
+  let surface,stamp,targets=[];
+  canvas.onclick=e=>{
+   const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+   let best,dist=18;
+   for(const p of targets){
+    const d=Math.hypot(p.x-x,p.y-y);
+    if(d<dist){dist=d;best=p}
+   }
+   if(best)inspect(best.t,best.u.id)
+  };
+  return (rows,t,flip,focus)=>{
+   const dim=fit(canvas);if(!dim)return;
+   const {c,w,h,d}=dim,small=w<480,mark=[w,h,d].join('/');
+   if(stamp!==mark){surface=background(w,h,d);stamp=mark}
+   c.drawImage(surface,0,0,w,h);
+   targets=[];
+   const living=rows[t];
+   if(!living.length){
+    label(c,'没有星灵留下后代',w/2,h/2,'#c8d3ea',15);return
+   }
+   const trail=new Set();
+   for(let p=living.find(p=>p.u.id===focus);p;p=p.parent)trail.add(p);
+   const pad=small?21:43,spread=h-(small?134:148),mid=h*.51;
+   const x=g=>pad+(w-2*pad)*g/Math.max(t,5);
+   for(let g=t;g>=0;g--){
+    const row=rows[g];
+    row.forEach((p,i)=>{
+     p.flow=g===t?1:p.total||0;p.total=0;
+     if(p.parent)p.parent.total=(p.parent.total||0)+p.flow;
+     p.x=x(g);
+     const age=t-g,tip=Math.max(0,1-age/6)**2;
+     const wave=Math.sin(g*.31+.45)*.08+Math.sin(g*.59-1)*.032;
+     p.yPos=mid+spread*((1-tip)*(p.y*.88+wave)+tip*((i+.5)/row.length-.5));
+     targets.push({x:p.x,y:p.yPos,t:g,u:p.u})
+    })
+   }
+   c.globalCompositeOperation='lighter';
+   if(flip<=t){
+    const split=(x(flip-1)+x(flip))/2;
+    const g=c.createLinearGradient(0,57,0,h-77);
+    g.addColorStop(0,'#9d84ff15');g.addColorStop(.5,'#b39aff9e');g.addColorStop(1,'#9d84ff0e');
+    c.fillStyle=g;c.fillRect(split,57,1,h-134);
+    if(split>200&&split<w-180)label(c,'换光',split,47,'#bcace6',11)
+   }
+   const rnd=random(701);
+   for(let g=0;g<=t;g++){
+    const row=rows[g];
+    for(const p of row){
+     const ink=colors[p.u.trait],x1=p.x,y1=p.yPos;
+     if(p.index%5===0)haze(c,x1,y1,Math.min(h*.22,w*.12),ink+(small?'05':'0a'));
+     for(let i=0;i<5;i++){
+      const j=rnd(),u=x1+(rnd()-.5)*w*.06,v=y1+(rnd()-.5)*h*.25*j;
+      dot(c,u,v,rnd()**4*.82+.18,ink+(j<.44?'a5':'44'))
+     }
+     const a=p.parent;if(!a)continue;
+     const dx=x1-a.x;
+     c.beginPath();c.moveTo(a.x,a.yPos);
+     c.bezierCurveTo(a.x+dx*.45,a.yPos,x1-dx*.44,y1,x1,y1);
+     const lit=trail.has(p),width=p.flow?1+Math.sqrt(p.flow)*.42:.8;
+     c.lineWidth=lit?2.4:width*(small ? .75 : 1);
+     c.strokeStyle=lit?'#fff3cd':ink+(trail.size?'38':p.flow?'e3':'59');c.stroke()
+    }
+   }
+   for(let g=0;g<=t;g++){
+    for(const p of rows[g]){
+     const {x,yPos:y,flow,u}=p,edge=g===0||g===t,lit=trail.has(p);
+     const r=edge?Math.min(3.2,spread/rows[g].length*(g===0 ? .16 : .235)):lit?2.8:flow?2:u.delta?1.35:.72;
+     const ink=colors[u.trait];
+     if(edge||lit||flow&&u.delta)haze(c,x,y,r*4.7,ink+'78');
+     if(edge||lit){
+      c.strokeStyle=ink+'93';c.lineWidth=.8;
+      c.beginPath();c.arc(x,y,r*1.74,0,tau);c.stroke()
+     }
+     dot(c,x,y,r,ink+(edge||flow?'fe':u.delta?'bf':'6f'));
+     if(edge||lit||flow&&u.delta)dot(c,x,y,r*.57,'#fff5f0ea')
+    }
+   }
+   c.globalCompositeOperation='source-over';
+   const bottom=h-(small?63:59);
+   label(c,'始祖',pad,bottom,'#cac8e1',11);
+   if(t>0&&x(t)-pad>42)label(c,`第 ${t} 代`,Math.min(w-27,x(t)),bottom,'#dee7f9',11)
+  }
+ }
+
+ function chart(canvas,seek){
+  let current,left,dx;
+  canvas.setAttribute('aria-valuemax',limit);
+  function point(e){seek(Math.round((e.clientX-canvas.getBoundingClientRect().left-left)/dx))}
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);point(e)};
+  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))point(e)};
+  canvas.onkeydown=e=>{
+   const n={ArrowLeft:current-1,ArrowDown:current-1,ArrowRight:current+1,ArrowUp:current+1,Home:0,End:limit}[e.key];
+   if(n!==undefined){e.preventDefault();seek(n)}
+  };
+  return (histories,t,flip)=>{
+   const f=fit(canvas);if(!f)return;
+   const {c,w,h}=f,bottom=h-22,small=w<445;
+   left=33;dx=(w-left-13)/limit;current=t;
+   const x=i=>left+dx*i,y=v=>bottom-(bottom-23)*v/8;
+   for(const [i,j] of [[0,Math.min(limit,flip)],[flip,limit]]){
+    if(i>=j)continue;
+    const target=histories[0][i].target,ink=colors[target],length=x(j)-x(i);
+    c.fillStyle=ink+'0c';c.fillRect(x(i),18,length,bottom-18);
+    c.fillStyle=ink+'8a';c.fillRect(x(i),16,length,2);
+    if(length>38)label(c,target?'蓝光':'金光',x(i)+length/2,7,ink,11)
+   }
+   if(flip<=limit){c.fillStyle='#b7c3e854';c.fillRect(x(flip),16,1,bottom-16)}
+   for(let k=0;k<=8;k+=2){
+    c.fillStyle='#a7c4db24';c.fillRect(left,y(k),w-left-11,1);
+    label(c,k===0?'金 0':k===8?'蓝 8':k,left-7,y(k),colors[k],small?10:11,'right')
+   }
+   for(let i=0;i<=limit;i+=small?8:4)label(c,i,x(i),h-9,'#a0b2c8',small?10:11);
+   c.fillStyle='#dce5f88a';c.fillRect(x(t),15,1,bottom-15);
+   if(histories[0][0].mean===null)return;
+   histories.forEach((history,k)=>{
+    const ink=k?control:real;c.strokeStyle=ink;c.lineWidth=k?1.8:2.3;
+    c.beginPath();history.forEach(f=>c.lineTo(x(f.t),y(f.mean)));
+    if(k)c.setLineDash([5,4]);c.stroke();c.setLineDash([]);
+    const v=y(history[t].mean);haze(c,x(t),v,10,ink+'ac');dot(c,x(t),v,3.7,ink)
+   })
+  }
+ }
+ globalThis.EvolutionView={scene,chart,branches,colors}
+})();
+
+;
+globalThis.installEvolution=function(options,life){
+ 'use strict';
+ const {icon,open,close,downloadCSV,names,palette,badge}=options;
+ const $=id=>document.getElementById(id),M=EvolutionModel,V=EvolutionView,{limit}=M;
+ const canvas=$('evScene'),draw=V.scene(canvas,inspect),plot=V.chart($('evChart'),seek);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const cases=[
+  ['星光反转','第 24 代起金光变成蓝光。两组共用同一套抽签随机数，看看哪一组还能靠近蓝端。',36,{}],
+  ['换光前夜','从最后一个金光世代开始。单步观察换光后的第一代，追踪哪一支留下了后代。',23,{}],
+  ['被锁住的颜色','禁止变异。初代拥有的颜色会减少，光色反转后，已经消失的颜色还能回来吗？',48,{mutation:0}],
+  ['幸运的家族','关闭光色选择，亲代机会均等。只靠抽签，有多少个始祖家族能留到最后？',48,{selection:false}],
+  ['另一片天空','先蓝后金。把同一群始祖放在相反的星光下，比较哪支家族留到了最后。',36,{reverse:true}],
+  ['永恒金光','始终保持金光。即使没有环境反转，持续变异也会让部分后代离开金端。',32,{flip:limit+1}]
+ ];
+ const light=v=>v===0?'金光':'蓝光',mean=f=>f.mean===null?'—':f.mean.toFixed(2);
+ const num=id=>String(id).padStart(2,'0');
+ let active=false,running=false,frame,last,initial,origin,rule,t,world,series,trees,focus;
+ const here=()=>series[world][t];
+ const group=()=>world?'无变异组':'实验组';
+ const bins=V.colors.map((color,i)=>{
+  const b=document.createElement('button');
+  b.style.setProperty('--ink',color);b.innerHTML=`<span></span><i></i>${i}`;
+  b.onclick=()=>{const u=here().units.find(u=>u.trait===i);if(u)inspect(t,u.id)};
+  $('evBins').append(b);return b
+ });
+ function playLabel(){
+  $('evPlay').innerHTML=icon(running?'pause':'play');
+  $('evPlay').setAttribute('aria-label',running?'暂停进化':t===limit?'从头播放':'播放进化')
+ }
+ function stop(){running=false;cancelAnimationFrame(frame);playLabel()}
+ function redraw(){
+  if(!active||!series)return;
+  draw(trees[world],t,rule.flip,focus);plot(series,t,rule.flip)
+ }
+ function tick(now){
+  if(!active||!running)return;
+  if(document.hidden||$('dialog').open){stop();return}
+  if(now-last>=(reduced.matches?700:365)){
+   t++;last=now;
+   if(t>=limit)stop();
+   render()
+  }
+  if(running)frame=requestAnimationFrame(tick)
+ }
+ function play(from=t){
+  stop();t=from===limit?0:from;focus=null;
+  running=true;playLabel();render();last=performance.now();frame=requestAnimationFrame(tick)
+ }
+ function seek(n,id=null){stop();t=Math.max(0,Math.min(limit,n));focus=id;playLabel();render()}
+ function compute(){
+  stop();focus=null;
+  series=[M.simulate(initial,rule),M.simulate(initial,{...rule,mutation:0})];
+  trees=series.map(V.branches);render()
+ }
+ function begin(seed,name,gen,settings={}){
+  initial=seed;origin=name;t=gen;world=0;rule={...M.defaults,...settings};compute()
+ }
+ function preset(i){
+  const [name,,gen,settings]=cases[i];begin(M.founders(),name,gen,settings)
+ }
+ function report(){
+  const f=here(),a=series[0][t],b=series[1][t],n=f.units.length,flipped=t>=rule.flip;
+  const root=f.units[0]?.root;
+  let title,reason;
+  if(!n){
+   title='没有星灵可以繁衍';
+   reason='这一拍的生命已经全部消亡。回到「生命」选择还有星灵的一拍，或恢复双生家族。'
+  }else if(!t){
+   title=`${n} 个始祖，${f.counts.filter(Boolean).length} 种色阶`;
+   reason='色阶 0 偏金，8 偏蓝。第 0 代来自「生命」。从下一代起，每代有 32 个位置，亲代可以多次中选。'
+  }else if(!rule.selection){
+   title=`没有偏好，${f.roots} 个家族延续至今`;
+   reason=`亲代机会均等。从 ${initial.length} 个家族出发，即使没有光色选择，抽签也能让一些支系消失。换一组随机数再看。`
+  }else if(world||!rule.mutation){
+   title=f.counts.includes(n)?`这一代只剩色阶 ${f.units[0].trait}`:`仍保留 ${f.counts.filter(Boolean).length} 种色阶`;
+   reason=`关闭变异后，后代只能继承已有色阶。${flipped?'即使换了星光，已经消失的色阶也无法再出现。':'下一代的抽签可能让稀有色阶消失。'}`
+  }else if(flipped){
+   const diff=Math.abs(b.mean-f.target)-Math.abs(a.mean-f.target);
+   title=diff===0?'两组离目标同样远':`${diff>0?'实验组':'无变异组'}更接近${light(f.target)}端`;
+   reason=`第 ${rule.flip} 代起转为${light(f.target)}。`+(f.roots===1?`当前 ${n} 个星灵都来自 ${num(root)} 号始祖，分布在 ${f.counts.filter(Boolean).length} 种色阶上。`:
+    `当前有 ${f.roots} 个始祖家族留下后代，平均色阶为 ${mean(f)}。`)
+  }else{
+   title=f.roots===1?`只剩 ${num(root)} 号的家族`:`${f.roots} 个始祖家族仍有后代`;
+   reason=`在${light(f.target)}下，越靠近色阶 ${f.target} 的亲代越容易中选。本代有 ${f.mutations} 个后代的色阶与亲代不同。`
+  }
+  $('evFinding').textContent=title;$('evReason').textContent=reason;
+  $('evTest').textContent=n?'追溯一条谱系':'恢复双生家族'
+ }
+ function render(){
+  const f=here(),n=f.units.length,peak=Math.max(1,...f.counts);
+  $('evSource').textContent=origin;
+  $('evGen').textContent=`第 ${t} 代`;
+  $('evCaption').textContent=`${group()} · ${light(f.target)} · ${f.roots} 个始祖家族`;
+  $('evBack').disabled=!t;$('evNext').disabled=t===limit;
+  $('evPlay').disabled=$('evRestart').disabled=!n;
+  $('evShift').disabled=!n||(t===limit&&rule.flip>limit);
+  $('evShift').textContent=t>=rule.flip?'重看换光':'下代换光';
+  $('evRate').value=rule.mutation;$('evRateVal').textContent=rule.mutation+'%';
+  $('evFlip').value=rule.flip;$('evFlipVal').textContent=rule.flip>limit?'不反转':`第 ${rule.flip} 代`;
+  $('evSelection').checked=rule.selection;
+  const [start,end]=rule.reverse?['蓝光','金光']:['金光','蓝光'];
+  $('evDirection').innerHTML=`<span>${start}</span> → <span>${end}</span>`;
+  $('evDirection').setAttribute('aria-pressed',rule.reverse);
+  $('evMutation').textContent=`本代变异 ${f.mutations} / ${n}`;
+  bins.forEach((b,i)=>{
+   const count=f.counts[i];
+   b.disabled=!count;b.firstChild.textContent=count||'';
+   b.children[1].style.height=57*count/peak+'%';
+   b.title=`色阶 ${i}，${count} 个星灵`+(count?'，点按追溯一位成员':'');
+   b.setAttribute('aria-label',b.title)
+  });
+  for(const b of $('evWorlds').children)b.setAttribute('aria-pressed',+b.dataset.world===world);
+  const actual=mean(series[0][t]),alt=mean(series[1][t]);
+  $('evActual').textContent=actual;$('evAlt').textContent=alt;
+  $('evChart').setAttribute('aria-valuenow',t);
+  $('evChart').setAttribute('aria-valuetext',`第 ${t} 代，实验组 ${actual}，无变异 ${alt}`);
+  $('evSeed').textContent=`换一组 · ${rule.seed}`;
+  canvas.setAttribute('aria-label',`${group()}第 ${t} 代，共 ${n} 个星灵，${f.roots} 个家族。点按任意星灵查看亲子关系，或用左右方向键选取当代星灵并按回车追溯。`);
+  playLabel();report();redraw()
+ }
+ $('evPlay').onclick=()=>running?stop():play();
+ $('evRestart').onclick=()=>play(0);
+ $('evBack').onclick=()=>seek(t-1);$('evNext').onclick=()=>seek(t+1);
+ $('evReset').onclick=()=>preset(0);
+ $('evShift').onclick=()=>{
+  if(t<rule.flip){rule.flip=t+1;compute()}
+  const start=Math.max(0,rule.flip-1);
+  if(reduced.matches)seek(Math.min(limit,rule.flip+10));else play(start)
+ };
+ $('evLoad').onclick=()=>{
+  const snap=life.snapshot();
+  begin(M.founders(snap),`15 生命 · 第 ${snap.t} 拍`,0);
+  canvas.scrollIntoView({block:'nearest'})
+ };
+ $('evRate').oninput=e=>{rule.mutation=+e.target.value;world=0;compute()};
+ $('evFlip').oninput=e=>{rule.flip=+e.target.value;compute()};
+ $('evSelection').onchange=e=>{rule.selection=e.target.checked;compute()};
+ $('evDirection').onclick=()=>{rule.reverse=!rule.reverse;compute()};
+ $('evDice').onclick=()=>{rule.seed=(rule.seed+1)>>>0;compute()};
+ $('evWorlds').onclick=e=>{
+  if(e.target.dataset.world!==undefined){world=+e.target.dataset.world;seek(t)}
+ };
+ function zoom(){
+  const full=document.body.classList.toggle('evFull');
+  $('evZoom').setAttribute('aria-label',full?'退出放大':'放大进化树');
+  $('evZoom').innerHTML=icon(full?'shrink':'expand')
+ }
+ $('evZoom').onclick=zoom;
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('dialog').open&&document.body.classList.contains('evFull'))zoom()
+ });
+ $('evCases').onclick=()=>{
+  stop();
+  open('进化 · 思想实验','star','<div class="qStories" id="evStories">'+cases.map(([title,desc],i)=>`<button data-case="${i}"><b>0${i+1}</b><span>${title}<small>${desc}</small></span>${icon('right')}</button>`).join('')+'</div><p class="fine">选择场景会从「生命」默认第 30 拍的 10 个星灵重新开始，其他维度的进度保持不变。</p>');
+  $('evStories').onclick=e=>{const b=e.target.closest('button');if(b){close();preset(+b.dataset.case)}}
+ };
+
+ function inspect(g,id){
+  stop();
+  const path=[];
+  for(let p=trees[world][g].find(p=>p.u.id===id);p;p=p.parent)path.unshift(p);
+  if(!path.length)return;
+  const u=path.at(-1).u,changes=path.filter(p=>p.u.delta).length;
+  const descendants=series[world][t].units.filter(v=>v.root===u.root).length;
+  open(`${group()} · ${num(u.id)} 号的谱系`,'evolution',`<p>始祖是 ${num(u.root)} 号。从第 0 代到第 ${g} 代，这条亲子链发生了 ${changes} 次色阶变化。到第 ${t} 代，该始祖家族还有 ${descendants} 个成员。</p>
+   <p>每格上方是代数，下方是色阶。箭头表示与亲代相比的变化。点一格回到那一代，查看高亮的祖先路径。</p>
+   <div id="evTreePath">${path.map(({t,u})=>`<button data-gen="${t}" title="${num(u.id)} 号"><span>${t} 代</span><b style="color:${V.colors[u.trait]}">${u.trait}${u.delta>0?'↑':u.delta<0?'↓':''}</b></button>`).join('')}</div>
+   <p class="fine">第 ${g} 代 · ${num(u.id)} 号 · ${u.parent?`亲代 ${num(u.parent)} 号`:'来自生命维度'} · 色阶 ${u.trait}</p>`,585);
+  $('evTreePath').onclick=e=>{
+   const b=e.target.closest('button');if(!b)return;
+   const p=path[+b.dataset.gen];close();seek(p.t,p.u.id);canvas.scrollIntoView({block:'nearest'})
+  }
+ }
+ $('evTest').onclick=()=>{
+  const f=here();
+  if(!f.units.length){preset(0);return}
+  const best=f.units.reduce((a,b)=>Math.abs(a.trait-f.target)<=Math.abs(b.trait-f.target)?a:b);
+  inspect(t,focus??best.id)
+ };
+ canvas.onkeydown=e=>{
+  const row=trees[world][t],n=row.length;
+  if(!n)return;
+  if(e.key==='Enter'){e.preventDefault();$('evTest').click();return}
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  e.preventDefault();stop();
+  const i=row.findIndex(p=>p.u.id===focus),by=e.key==='ArrowRight'?1:-1;
+  focus=row[i<0?(by>0?0:n-1):(i+by+n)%n].u.id;
+  redraw()
+ };
+ $('evLedger').onclick=()=>{
+  stop();
+  const gens=[...new Set([0,rule.flip-1,rule.flip,t,limit])].filter(g=>g<=limit).sort((a,b)=>a-b);
+  const table=gens.map(g=>{
+   const [a,b]=series.map(s=>s[g]);
+   return `<tr><th>${g}</th><td>${light(a.target)}</td><td>${mean(a)}</td><td>${mean(b)}</td><td>${a.mutations}</td><td>${a.roots}</td></tr>`
+  }).join('');
+  open('进化 · 两组演化记录','chart',`<p>随机种子 ${rule.seed}。两组从同一批始祖出发，共用相同的光色、选择方式和抽签随机数。对照组的变异概率固定为零。</p>
+   <div id="evRecords"><table><thead><tr><th>代</th><th>光色</th><th>实验均值</th><th>对照均值</th><th>变异</th><th>家族</th></tr></thead><tbody>${table}</tbody></table></div>
+   <p>最后两列只统计实验组里色阶不同于亲代的个体数，以及留下当代后裔的始祖家族数。个体编号只在各自的历史中有效。</p>
+   <div class="dMath">第 ${t} 代 · ${group()}<br>从色阶 0 到 8 的个体数<br>${here().counts.join('　')}</div>`,570)
+ };
+ $('evTeam').onclick=()=>{
+  stop();
+  const f=here();
+  const rows=[
+   ['先看守恒量',`本代共 ${f.units.length} 个星灵。只要还有始祖，此后的每代都有 32 个位置。观察各种颜色所占的份额。`],
+   ['让猜想冒险','关闭变异，记下还有哪些色阶。若彻底消失的色阶后来又出现，就推翻了这条遗传规则。'],
+   ['偶然也能集中','关闭匹配优先，多换几组随机数。机会相等时，某个始祖家族仍可能占据全部位置。'],
+   ['控制抽签','每个位置分别抽取亲代、变异机会和变化方向。关闭变异不会错开后续抽签，亲代群体却会逐代分化。'],
+   ['谁在变化','一颗星灵的色阶终身固定。进化树沿亲子链记录变化，折线则记录整个族群的均值。试着比较这两种尺度。']
+  ];
+  open('五位研究者 · 进化','group',rows.map(([title,value],i)=>`<div class="iReview" style="--tone:${palette[i]}">${badge(i)}<div><b>${names[i]} · ${title}</b><p>${value}</p></div></div>`).join(''),545)
+ };
+ function help(){
+  stop();
+  open('进化维度 · 星光变了，谁留下后代？','evolution',`<div class="noticebox">默认第 24 代起由金光换成蓝光。点「重看换光」，再切换「无变异对照」。星光相同，为什么两棵树会长成不同的颜色？</div>
+   <h3>读懂这棵树</h3><p>从左往右读，每条线连接亲代与后代。亮枝延续到了当前一代，暗枝已经中断。上下位置用于分开家族。点按树上的星点或色阶柱，追溯这条亲子链。也可以在树上用左右键选择当代个体，按回车查看。</p>
+   <p>下方点按、拖动或用方向键选代。紫线是实验组，青色虚线是无变异对照。切换组别会同时切换上图与分布。用「下代换光」安排一次反转，滑块推到最右可以保持恒定星光。</p>
+   <h3>什么能够传下去？</h3><p>「读入 15 生命」只复制当拍存活的星灵，保留编号作为始祖。储能不足 24 的个体从色阶 4 起步。其余按正、反旋涡方向分别取 3 和 5。没有始祖就没有后代。</p>
+   <p>每代重新分配 32 个星位。金光偏好色阶 0，蓝光偏好色阶 8。在新光色下，每个星位独立抽一次亲代，同一亲代可以多次中选。</p>
+   <div class="dMath">匹配优先时，抽签权重 ＝ 2 的（8 − 色阶与目标的距离）次方<br>关闭匹配优先时，每个亲代的权重都为 1</div>
+   <p>后代继承亲代色阶。按设定的概率尝试变异，向上或向下移动一档的机会各半。越界则留在原档，只统计实际变化。重算时保持抽签随机数不变。「换一组」会更换随机种子。</p>
+   <p class="fine">这是虚构的星灵模型。它固定了每代的位置数，用来观察家族和性状分布的变化。</p>`,610)
+ }
+ function save(){
+  stop();
+  const rows=[['代','组别','来源','种子','变异概率百分比','匹配优先','反转代','光色','目标色阶','平均色阶','实际变异数','家族数','编号','亲代','始祖','个体色阶','变化']];
+  series.forEach((history,k)=>history.forEach(f=>{
+   const base=[f.t,k?'无变异':'实验组',origin,rule.seed,k?0:rule.mutation,rule.selection?1:0,rule.flip>limit?'':rule.flip,light(f.target),f.target,f.mean,f.mutations,f.roots];
+   for(const u of f.units)rows.push([...base,u.id,u.parent,u.root,u.trait,u.delta]);
+   if(!f.units.length)rows.push([...base,...Array(5).fill('')])
+  }));
+  downloadCSV('Genesis-Evolution.csv',rows)
+ }
+ function activate(on){
+  active=on;$('evolutionLab').hidden=!on;
+  if(!active){stop();if(document.body.classList.contains('evFull'))zoom();return}
+  if(!series)preset(0);else redraw()
+ }
+ const resize=new ResizeObserver(redraw);
+ resize.observe(canvas);resize.observe($('evChart'));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()});
  return {activate,help,save}
 };
 
@@ -12439,6 +13095,7 @@ const paths={
  boundary:'<path d="M12 2v4m0 4v4m0 4v4M8 5a7.5 7.5 0 0 0 0 14m8-14a7.5 7.5 0 0 1 0 14M5 12h3m8 0h3"/>',
  emergence:'<path d="M21 11a9 9 0 1 0-9 10 7 7 0 1 0-7-7 5 5 0 1 0 5-5 3 3 0 1 0 3 3"/>',
  life:'<path d="M12 21C6 21 3 17 3 12S6 4 12 3s9 3 9 9-4 9-9 9ZM6 17l5-5"/><circle cx="13" cy="11" r="3"/><path d="M7 9h.1m9 7h.1"/>',
+ evolution:'<path d="M12 22v-8L5 7V5m7 9 7-7V5m-7 9V8"/><circle cx="5" cy="3.5" r="1.6"/><circle cx="19" cy="3.5" r="1.6"/><circle cx="12" cy="6" r="1.6"/>',
  relation:'<circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7.5-4.5M8 13l7.5 4.5M18 8v8"/>',
  paths:'<path d="M2 12c5 0 5-8 10-8s5 8 10 8M2 12c5 0 5 8 10 8s5-8 10-8M2 12h7m6 0h7"/><circle cx="12" cy="12" r="3"/>',
  memory:'<path d="M3 12a9 9 0 1 1 13 8M6 19a9 9 0 0 1-2-3M7 12a5 5 0 1 1 5 5H9m3 4h-2M12 12a1 1 0 0 1 1-1" stroke-linecap="round"/>',

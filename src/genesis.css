@@ -189,7 +189,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gwSteps button{padding-inline:1px}
  #gwViews.compare figcaption{font-size:10px}
 }
-#gxInherit{color:var(--accent);margin-left:auto}
+#gxInherit,#gxSelection{color:var(--accent);margin-left:auto}
 #gwTabs,#gtFrames{border-radius:8px;padding:2px;background:#0b121c}
 #gwTabs button.on,#gtFrames button.on{color:var(--accent);background:var(--shade)}
 #gtPanel{margin-top:13px;font-size:13px;font-variant-numeric:tabular-nums}
@@ -335,7 +335,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 }
 @media(max-width:400px){
  #gpMenu select{flex-basis:100%}
- #gwTabs button{padding-inline:3px;font-size:11px}
+ #gxHistory .smallbtn{font-size:12px}
 }
 #gxLoop,#gxRelay,#grEqual,#grMethod summary{color:var(--accent)}
 #gxReport .gxRow{gap:4px}
@@ -401,8 +401,8 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #grSource{grid-template-columns:78px 1fr}
 }
 @media(max-width:530px){
- #gwTabs{gap:2px}
- #gwTabs button{padding:5px 2px;font-size:12px}
+ #gwTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ #gwTabs button{padding:6px 2px;font-size:12px}
  #grIntro,#grMethod{font-size:12px}
  #grModes{grid-template-columns:1fr}
  #grModes button{font-size:12px}
@@ -418,7 +418,6 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gxReport #gxTry{flex-basis:100%}
 }
 @media(max-width:380px){
- #gwTabs button{font-size:10px}
  #grFacts{font-size:10px}
  #grMarks{gap:3px}
  #grPlayer #grRestart{font-size:11px}
@@ -493,4 +492,90 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #glTools label,#glPlayer #glRestart{font-size:11px}
  #glSettings{flex-wrap:wrap}
  #glLegend{gap:7px}
+}
+#gxWatch:has(#gsPanel:not([hidden])) #gwTop>span{display:none}
+#gsPanel{font-size:13px;color:#b7c9dc;font-variant-numeric:tabular-nums}
+#gsIntro{margin:8px 0;line-height:1.65}
+#gsMenu,#gsModes,#gsPlayer,#gsKey,#gsHeading,#gsMeans>div{display:flex;align-items:center;gap:8px}
+#gsMenu,#gsKey{justify-content:space-between}
+#gsMenu{margin:6px 0 10px}
+#gsModes{gap:5px}
+#gsModes button{padding:5px 10px;color:#b9cce0;border:1px solid #2a4155;border-radius:7px;background:#0a1624}
+#gsModes button[aria-pressed=true]{background:#11302e;border-color:#397968;color:var(--accent)}
+#gsModes button:hover{border-color:#589f91}
+#gsGrid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(342px,1fr);gap:20px;align-items:start}
+#gsView,#gsLab{min-width:0}
+#gsMap,#gsPlot{display:block;width:100%;cursor:crosshair}
+#gsMap{height:clamp(268px,38vh,420px);border-radius:10px;background:#061426;border:1px solid #274362}
+#gsKey,#gsSpot,#gsMutation,#gsVerdict,#gsMethod,#gsStatus{font-size:12px;line-height:1.65;color:#a1b7ca}
+#gsKey{margin:5px 0 2px;flex-wrap:wrap;gap:0 5px}
+#gsKey span:first-child{color:#80cfed}
+#gsKey span:nth-child(2){color:#ffb379}
+#gsSpot{color:#bdcfe1;min-height:21px}
+#gsPlayer{margin-top:6px}
+#gsPlayer button,#gsTick,#gsReset{flex:none}
+#gsPlayer button:disabled{opacity:.4}
+#gsPlayer svg{width:17px;height:17px}
+#gsPlay{width:31px;height:31px;border-radius:50%;background:var(--accent);color:#092128}
+#gsTick{font-size:12px;min-width:51px;text-align:center;color:var(--accent)}
+#gsTime{flex:1;min-width:0;width:100%;cursor:ew-resize;accent-color:var(--accent)}
+#gsTable{width:100%;border-collapse:collapse;line-height:1.45}
+#gsTable tr{border-bottom:1px solid #213346}
+#gsTable th,#gsTable td{text-align:right;padding:5px 3px;font-weight:400}
+#gsTable th:first-child{text-align:left}
+#gsTable thead th{font-size:12px;padding-top:0;color:#9cb1ca}
+#gsTable td:last-child{font-weight:650}
+#gsMeans i,#gsTable i{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%}
+#gsPlot{height:clamp(100px,14.4vh,166px);margin:7px 0;cursor:ew-resize}
+#gsReport{color:#dce7f2;line-height:1.7}
+#gsConfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+#gsConfig label{font-size:12px;white-space:nowrap}
+#gsConfig input,#gsConfig select{width:100%;min-width:0;display:block;margin-top:5px;padding:4px 5px;height:29px;font-size:12px;color:#d7ecff;background:#081321;border:1px solid #304760;border-radius:6px}
+#gsConfig input:disabled{opacity:.6}
+#gsRepeat{border-top:1px solid var(--line);padding-top:8px;margin-top:12px}
+#gsHeading{flex-wrap:wrap;gap:3px 12px}
+#gsHeading b{color:#d4e4f4}
+#gsSave{margin-left:auto}
+#gsSave:disabled{opacity:.45}
+#gsMeans{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:12px}
+#gsMeans>div{gap:3px;padding:6px 8px;background:#0b1725;border-radius:7px}
+#gsMeans i{margin-right:2px}
+#gsMeans b{font-size:14px;margin-left:5px}
+#gsMeans span{font-size:11px;color:#acc0d5;margin-left:auto}
+#gsVerdict{margin:6px 0;color:#c9d8e8}
+#gsMethod summary{cursor:pointer;color:var(--accent)}
+#gsMethod p{margin-top:8px}
+@media(max-width:945px){
+ #gsMeans{grid-template-columns:repeat(2,1fr)}
+ #gsGrid{gap:12px}
+ #gsSpot,#gsKey{font-size:11px}
+}
+@media(max-width:790px){
+ #gsGrid{grid-template-columns:1fr}
+ #gsMap{height:clamp(230px,63vw,400px)}
+ #gsTable th,#gsTable td{padding:4px}
+ #gsPlot{height:135px}
+}
+@media(max-width:590px){
+ #gsMenu{gap:4px;align-items:flex-start}
+ #gsModes{flex:1;display:grid;grid-template-columns:1fr 1fr}
+ #gsModes button{font-size:12px;padding:5px 2px}
+ #gsIntro,#gsReport{font-size:12px}
+ #gsMeans>div{display:grid;grid-template-columns:12px 1fr auto;font-size:11px;padding:5px 6px}
+ #gsMeans span{grid-column:2/-1;margin:0}
+ #gsMeans b{font-size:12px;margin:0}
+ #gsTime{width:55px}
+ #gsPlayer{gap:4px}
+ #gsKey,#gsSpot{font-size:10.5px}
+ #gsConfig{gap:5px}
+ #gsConfig select,#gsConfig input{padding:3px}
+ #gsConfig label{font-size:11px}
+ #gsHeading b{width:100%}
+}
+@media(max-width:370px){
+ #gsConfig{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #gsMeans{grid-template-columns:1fr}
+ #gsMeans>div{display:flex}
+ #gsMeans span{margin-left:auto}
+ #gsReset,#gsPlayer #gsReplay{font-size:11px}
 }

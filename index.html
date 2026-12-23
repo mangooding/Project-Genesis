@@ -3076,7 +3076,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gwSteps button{padding-inline:1px}
  #gwViews.compare figcaption{font-size:10px}
 }
-#gxInherit{color:var(--accent);margin-left:auto}
+#gxInherit,#gxSelection{color:var(--accent);margin-left:auto}
 #gwTabs,#gtFrames{border-radius:8px;padding:2px;background:#0b121c}
 #gwTabs button.on,#gtFrames button.on{color:var(--accent);background:var(--shade)}
 #gtPanel{margin-top:13px;font-size:13px;font-variant-numeric:tabular-nums}
@@ -3222,7 +3222,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 }
 @media(max-width:400px){
  #gpMenu select{flex-basis:100%}
- #gwTabs button{padding-inline:3px;font-size:11px}
+ #gxHistory .smallbtn{font-size:12px}
 }
 #gxLoop,#gxRelay,#grEqual,#grMethod summary{color:var(--accent)}
 #gxReport .gxRow{gap:4px}
@@ -3288,8 +3288,8 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #grSource{grid-template-columns:78px 1fr}
 }
 @media(max-width:530px){
- #gwTabs{gap:2px}
- #gwTabs button{padding:5px 2px;font-size:12px}
+ #gwTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ #gwTabs button{padding:6px 2px;font-size:12px}
  #grIntro,#grMethod{font-size:12px}
  #grModes{grid-template-columns:1fr}
  #grModes button{font-size:12px}
@@ -3305,7 +3305,6 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gxReport #gxTry{flex-basis:100%}
 }
 @media(max-width:380px){
- #gwTabs button{font-size:10px}
  #grFacts{font-size:10px}
  #grMarks{gap:3px}
  #grPlayer #grRestart{font-size:11px}
@@ -3380,6 +3379,92 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #glTools label,#glPlayer #glRestart{font-size:11px}
  #glSettings{flex-wrap:wrap}
  #glLegend{gap:7px}
+}
+#gxWatch:has(#gsPanel:not([hidden])) #gwTop>span{display:none}
+#gsPanel{font-size:13px;color:#b7c9dc;font-variant-numeric:tabular-nums}
+#gsIntro{margin:8px 0;line-height:1.65}
+#gsMenu,#gsModes,#gsPlayer,#gsKey,#gsHeading,#gsMeans>div{display:flex;align-items:center;gap:8px}
+#gsMenu,#gsKey{justify-content:space-between}
+#gsMenu{margin:6px 0 10px}
+#gsModes{gap:5px}
+#gsModes button{padding:5px 10px;color:#b9cce0;border:1px solid #2a4155;border-radius:7px;background:#0a1624}
+#gsModes button[aria-pressed=true]{background:#11302e;border-color:#397968;color:var(--accent)}
+#gsModes button:hover{border-color:#589f91}
+#gsGrid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(342px,1fr);gap:20px;align-items:start}
+#gsView,#gsLab{min-width:0}
+#gsMap,#gsPlot{display:block;width:100%;cursor:crosshair}
+#gsMap{height:clamp(268px,38vh,420px);border-radius:10px;background:#061426;border:1px solid #274362}
+#gsKey,#gsSpot,#gsMutation,#gsVerdict,#gsMethod,#gsStatus{font-size:12px;line-height:1.65;color:#a1b7ca}
+#gsKey{margin:5px 0 2px;flex-wrap:wrap;gap:0 5px}
+#gsKey span:first-child{color:#80cfed}
+#gsKey span:nth-child(2){color:#ffb379}
+#gsSpot{color:#bdcfe1;min-height:21px}
+#gsPlayer{margin-top:6px}
+#gsPlayer button,#gsTick,#gsReset{flex:none}
+#gsPlayer button:disabled{opacity:.4}
+#gsPlayer svg{width:17px;height:17px}
+#gsPlay{width:31px;height:31px;border-radius:50%;background:var(--accent);color:#092128}
+#gsTick{font-size:12px;min-width:51px;text-align:center;color:var(--accent)}
+#gsTime{flex:1;min-width:0;width:100%;cursor:ew-resize;accent-color:var(--accent)}
+#gsTable{width:100%;border-collapse:collapse;line-height:1.45}
+#gsTable tr{border-bottom:1px solid #213346}
+#gsTable th,#gsTable td{text-align:right;padding:5px 3px;font-weight:400}
+#gsTable th:first-child{text-align:left}
+#gsTable thead th{font-size:12px;padding-top:0;color:#9cb1ca}
+#gsTable td:last-child{font-weight:650}
+#gsMeans i,#gsTable i{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:50%}
+#gsPlot{height:clamp(100px,14.4vh,166px);margin:7px 0;cursor:ew-resize}
+#gsReport{color:#dce7f2;line-height:1.7}
+#gsConfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+#gsConfig label{font-size:12px;white-space:nowrap}
+#gsConfig input,#gsConfig select{width:100%;min-width:0;display:block;margin-top:5px;padding:4px 5px;height:29px;font-size:12px;color:#d7ecff;background:#081321;border:1px solid #304760;border-radius:6px}
+#gsConfig input:disabled{opacity:.6}
+#gsRepeat{border-top:1px solid var(--line);padding-top:8px;margin-top:12px}
+#gsHeading{flex-wrap:wrap;gap:3px 12px}
+#gsHeading b{color:#d4e4f4}
+#gsSave{margin-left:auto}
+#gsSave:disabled{opacity:.45}
+#gsMeans{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:12px}
+#gsMeans>div{gap:3px;padding:6px 8px;background:#0b1725;border-radius:7px}
+#gsMeans i{margin-right:2px}
+#gsMeans b{font-size:14px;margin-left:5px}
+#gsMeans span{font-size:11px;color:#acc0d5;margin-left:auto}
+#gsVerdict{margin:6px 0;color:#c9d8e8}
+#gsMethod summary{cursor:pointer;color:var(--accent)}
+#gsMethod p{margin-top:8px}
+@media(max-width:945px){
+ #gsMeans{grid-template-columns:repeat(2,1fr)}
+ #gsGrid{gap:12px}
+ #gsSpot,#gsKey{font-size:11px}
+}
+@media(max-width:790px){
+ #gsGrid{grid-template-columns:1fr}
+ #gsMap{height:clamp(230px,63vw,400px)}
+ #gsTable th,#gsTable td{padding:4px}
+ #gsPlot{height:135px}
+}
+@media(max-width:590px){
+ #gsMenu{gap:4px;align-items:flex-start}
+ #gsModes{flex:1;display:grid;grid-template-columns:1fr 1fr}
+ #gsModes button{font-size:12px;padding:5px 2px}
+ #gsIntro,#gsReport{font-size:12px}
+ #gsMeans>div{display:grid;grid-template-columns:12px 1fr auto;font-size:11px;padding:5px 6px}
+ #gsMeans span{grid-column:2/-1;margin:0}
+ #gsMeans b{font-size:12px;margin:0}
+ #gsTime{width:55px}
+ #gsPlayer{gap:4px}
+ #gsKey,#gsSpot{font-size:10.5px}
+ #gsConfig{gap:5px}
+ #gsConfig select,#gsConfig input{padding:3px}
+ #gsConfig label{font-size:11px}
+ #gsHeading b{width:100%}
+}
+@media(max-width:370px){
+ #gsConfig{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #gsMeans{grid-template-columns:1fr}
+ #gsMeans>div{display:flex}
+ #gsMeans span{margin-left:auto}
+ #gsReset,#gsPlayer #gsReplay{font-size:11px}
 }
 </style>
 </head>
@@ -4343,7 +4428,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
   <div class="gxRow"><button class="smallbtn" id="gxMethod">法则如何作用<i data-i="right"></i></button><button id="gxBalance" class="smallbtn">总量核对<i data-i="right"></i></button></div>
  </section>
  <section class="panel" id="gxHistory">
-  <div class="heading"><h2><i data-i="chart"></i>结构演化</h2><button class="smallbtn" id="gxHistoryLog">逐拍记录<i data-i="right"></i></button></div>
+  <div class="heading"><h2><i data-i="chart"></i>结构演化</h2><button class="smallbtn" id="gxSelection" aria-haspopup="dialog">自然选择</button><button class="smallbtn" id="gxHistoryLog">逐拍记录<i data-i="right"></i></button></div>
   <div id="gxStats"></div>
   <canvas id="gxChart" role="slider" tabindex="0" aria-label="查看历史" aria-valuemin="0" aria-valuemax="80"></canvas>
  </section>
@@ -6179,12 +6264,13 @@ dialog.addEventListener('close',()=>{
 });
 function fromHash(){
  const x=location.hash.slice(1);
- dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay','genesis-loop'].includes(x)?location.hash:'';
+ dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay','genesis-loop','genesis-selection'].includes(x)?location.hash:'';
  if(x==='dimensions'){if(!current)switchLab('genesis');atlas.show();return}
  if(x==='genesis-life'){switchLab('genesis');genesis.trace();return}
  if(x==='genesis-copy'){switchLab('genesis');genesis.trace(2,'repeat');return}
  if(x==='genesis-relay'){switchLab('genesis');genesis.trace(3);return}
  if(x==='genesis-loop'){switchLab('genesis');genesis.trace(4);return}
+ if(x==='genesis-selection'){switchLab('genesis');genesis.trace(5);return}
  if(x==='genesis-traits'||x==='genesis-variation'){
   switchLab('genesis');genesis.trace(1,x==='genesis-variation');return
  }
@@ -18790,6 +18876,230 @@ globalThis.installDeception=function(options,trust){
 ;
 (function(){
  'use strict';
+ const W=16,H=12,N=W*H,beats=32;
+ const {seed:trace,reach,deposit}=GenesisLoop;
+ const zeros=()=>[0,0,0,0],sum=a=>a.reduce((v,n)=>v+n,0);
+ const nearby=Array.from({length:N},(_,i)=>{
+  const x=i%W;
+  return [i-x+(x+1)%W,(i+W)%N,i-x+(x+W-1)%W,(i+N-W)%N]
+ });
+ function quadrant(i){return +(i%W>=W/2)+2*(i>=N/2)}
+ const islands=nearby.map((_,i)=>{
+  const x=i%(W/2),y=Math.floor(i/W)%(H/2);
+  return [i+(x+1<W/2?1:1-W/2),i+W*(y+1<H/2?1:1-H/2),
+   i+(x?-1:W/2-1),i+W*(y?-1:H/2-1)]
+ });
+ // The founding cohort is always the previous experiment's reference world,
+ // even when entered from a world with different laws.
+ function origins(history){
+  if(!history){
+   const world=GenesisModel.create({seed:37}),frames=[world.snapshot()];
+   while(frames.length<=24)frames.push(world.advance());
+   history=GenesisTrace.scan(frames).history[24]
+  }
+  return history.filter(n=>n.live).map((n,i)=>{
+   const edges=GenesisRelay.emit(GenesisRelay.source(n,true));
+   return {region:i+1,area:n.area,ring:trace(edges)}
+  }).filter(v=>v.ring.length&&GenesisLoop.run(v.ring,{record:false}).completed===8)
+ }
+ function stream(seed){
+  let state=seed>>>0;
+  return n=>{
+   state=(state+0x6d2b79f5)>>>0;
+   let x=Math.imul(state^state>>>15,state|1);
+   x^=x+Math.imul(x^x>>>7,x|61);
+   return Math.floor(((x^x>>>14)>>>0)/4294967296*n)
+  }
+ }
+ function shuffle(a,rnd){
+  for(let i=a.length-1;i>0;i--){const j=rnd(i+1),p=a[i];a[i]=a[j];a[j]=p}
+ }
+ function run(cohort,{seed=37,stock=40,period=2,mutation=12,rounds=96,mode='shared',record=true}={}){
+  const ok=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max;
+  if(cohort.length!==4||cohort.some(o=>!o.ring.length)||!ok(seed,0xffffffff)||
+   !ok(rounds,512)||!ok(stock,256)||stock%4||!ok(period,8)||!ok(mutation,1000)||
+   !['shared','split','instant'].includes(mode))throw new RangeError('Invalid ecology settings');
+  const split=mode==='split',links=split?islands:nearby;
+  const land=new Int32Array(N).fill(stock),sediment=new Int32Array(N);
+  const mix=stream(seed),drift=stream(seed^0x6e2ac741),noise=stream(seed^0x124af085);
+  const order=Array.from({length:N},(_,i)=>i);
+  shuffle(order,mix);
+  // Four independent 8 x 6 tori, same density and total amount of material.
+  if(split)order.splice(0,N,...zeros().flatMap((_,k)=>order.filter(i=>quadrant(i)===k).slice(0,4)));
+  const frames=[],births=zeros(),deaths=zeros(),reasons={wave:0,matter:0,energy:0};
+  let agents=[],energy=0,spent=0,mutations=0,passed=0,clock=0;
+  function create(ring,cell,root,g,edits=[]){
+   return {ring,cell,root,g,edits,
+    head:0,wait:0,wave:1,held:0,charge:0,echoes:[],age:0}
+  }
+  for(let id=0;id<16;id++)agents.push(create(cohort[Math.floor(id/4)].ring,order[id],id,0));
+  const total=N*stock+sum(agents.map(a=>a.ring.length));
+  const family=a=>Math.floor(a.root/4);
+  function snap(t){
+   if(!record)return;
+   const counts=zeros();
+   let held=0,bound=0,charge=0;
+   const view=agents.map(a=>{
+    counts[family(a)]++;held+=a.held;bound+=a.ring.length;charge+=a.charge;
+    return {cell:a.cell,family:family(a),g:a.g,age:a.age,root:a.root,edits:a.edits.length}
+   });
+   frames.push({t,counts,births:births.slice(),deaths:deaths.slice(),reasons:{...reasons},
+    free:sum(land),held,bound,buried:sum(sediment),energy,spent,charge,mutations,passed,
+    land:land.slice(),sediment:sediment.slice(),agents:view})
+  }
+  // Local debris becomes available again gradually. Diffusion moves free
+  // grains without creating any.
+  function weather(){
+   const delta=new Int32Array(land.length);
+   for(let i=0;i<N;i++){
+    const to=links[i][drift(4)];
+    const released=Math.ceil(sediment[i]/8);
+    sediment[i]-=released;land[i]+=released;
+    const flow=Math.floor(land[i]/5);
+    delta[i]-=flow;delta[to]+=flow
+   }
+   for(let i=0;i<land.length;i++)land[i]+=delta[i]
+  }
+  function dissolve(a,cause){
+   const i=a.cell;
+   (mode==='instant'?land:sediment)[i]+=a.held+a.ring.length;
+   spent+=a.charge;deaths[family(a)]++;
+   if(cause)reasons[cause]++
+  }
+  // The steering channel is unchanged. A perturbed echo may connect a
+  // different port or none at all. New connections must work to be passed on.
+  function bud(a){
+   const edits=[],ring=[];
+   let front={x:0,y:0,dir:a.ring.at(-1).dir};
+   for(let i=0;i<a.ring.length;i++){
+    const turn=(a.ring[i].dir-a.ring.at(i-1).dir+5)%4-1;
+    let echo=a.echoes[i];
+    if(noise(1000)<mutation){
+     echo=((echo??3)+1+noise(3))%4;
+     if(echo===3)echo=null;
+     edits.push(i);mutations++
+    }
+    const part=deposit(front,{turn,echo},i);
+    ring.push(part.part);front=part.front
+   }
+   for(const k of a.edits){
+    if(!k.sent&&!edits.includes(k.i)&&ring[k.i].port===a.ring[k.i].port){
+     k.sent=true;passed++
+    }
+   }
+   const cell=links[a.cell][mix(4)];
+   return create(ring,cell,a.root,a.g+1,edits.map(i=>({i,sent:false})))
+  }
+  // Process a single microbeat. No score, lineage rank, population target
+  // or prescribed lifetime enters the local resource and propagation rules.
+  function tick(a,newborn){
+   const i=a.head,v=a.ring[i];
+   if(!a.wait){
+    if(v.port===0)a.wave=reach;
+    if(!a.wave){dissolve(a,'wave');return false}
+    a.wave--;a.wait=v.dir===a.ring.at(i-1).dir?1:8;
+    a.echoes[i]=v.port===0?0:null
+   }
+   a.age++;
+   if(v.port===-1&&!(clock%2)){
+    const local=a.cell,other=links[local][v.dir];
+    const src=land[local]?local:other;
+    if(land[src]){land[src]--;a.held++;a.echoes[i]=1}
+   }
+   if(v.port===1&&period&&clock%period===0){energy++;a.charge++;a.echoes[i]=2}
+   if(--a.wait||++a.head<a.ring.length)return true;
+   const n=a.ring.length;
+   if(a.held<n||a.charge<n){dissolve(a,a.held<n?'matter':'energy');return false}
+   newborn.push(bud(a));births[family(a)]++;
+   a.held-=n;a.charge-=n;spent+=n;
+   // A residual charge can send another pulse around the existing ring.
+   // A new ring has no stock, and the old ring never banks the surplus.
+   if(!a.charge){dissolve(a);return false}
+   spent+=a.charge;land[a.cell]+=a.held;
+   a.held=0;a.charge=0;a.wave=1;a.head=0;
+   return true
+  }
+  snap(0);
+  for(let t=1;t<=rounds;t++){
+   weather();
+   for(let h=0;h<beats&&agents.length;h++){
+    clock++;
+    const newborn=[];
+    if(!(clock%2))shuffle(agents,mix);
+    let alive=0;
+    for(const a of agents)if(tick(a,newborn))agents[alive++]=a;
+    agents.length=alive;agents.push(...newborn)
+   }
+   snap(t)
+  }
+  const families=Array(16).fill(0);
+  for(const a of agents)families[a.root]++;
+  return {frames,families,total}
+ }
+ globalThis.GenesisSelection={origins,run,width:W,height:H,beats}
+})();
+
+;
+(function(){
+ 'use strict';
+ // This observer has its own deterministic stream. Replaying or changing
+ // the number of permutations cannot consume the world's random draws.
+ function generator(seed){
+  let state=seed>>>0;
+  return ()=>{
+   state=(state+0x6d2b79f5)>>>0;
+   let n=Math.imul(state^(state>>>15),state|1);
+   n^=n+Math.imul(n^(n>>>7),n|61);
+   return ((n^(n>>>14))>>>0)/4294967296
+  }
+ }
+ function shuffle(counts,random){
+  for(let i=counts.length-1;i>0;i--){
+   const j=Math.floor(random()*(i+1));
+   [counts[i],counts[j]]=[counts[j],counts[i]]
+  }
+ }
+ function shares(worlds,random){
+  const sums=[0,0,0,0];
+  for(const {counts,total} of worlds){
+   // Permuting the 16 family sizes is equivalent to reassigning four
+   // founder labels of each kind. Never split an individual family.
+   if(random)shuffle(counts,random);
+   for(let k=0;k<4;k++){
+    const i=k*4;
+    sums[k]+=(counts[i]+counts[i+1]+counts[i+2]+counts[i+3])/total
+   }
+  }
+  return sums.map(s=>s/worlds.length)
+ }
+ const range=a=>Math.max(...a)-Math.min(...a);
+ function compare(samples,{seed=37,iterations=999}={}){
+  if(!Array.isArray(samples)||!Number.isSafeInteger(seed)||!Number.isSafeInteger(iterations)||iterations<1)
+   throw new RangeError('Invalid permutation settings');
+  const worlds=[];
+  for(const row of samples){
+   if(row?.length!==16)throw new RangeError('Expected 16 founder counts');
+   const counts=Array.from(row);
+   if(counts.some(n=>!Number.isSafeInteger(n)||n<0))throw new RangeError('Invalid family size');
+   const total=counts.reduce((sum,n)=>sum+n,0);
+   if(!Number.isSafeInteger(total))throw new RangeError('Invalid population total');
+   if(total)worlds.push({counts,total})
+  }
+  const used=worlds.length,extinct=samples.length-used;
+  if(!used)return {means:null,spread:null,p:null,used,extinct,iterations};
+  const means=shares(worlds),spread=range(means),random=generator(seed);
+  let hits=0;
+  // Include ties, allowing for rounding in the cross-world means.
+  const tolerance=4*Number.EPSILON*used;
+  for(let i=0;i<iterations;i++)if(range(shares(worlds,random))>=spread-tolerance)hits++;
+  return {means,spread,p:(hits+1)/(iterations+1),used,extinct,iterations}
+ }
+ globalThis.GenesisSelectionStats={compare}
+})();
+
+;
+(function(){
+ 'use strict';
  const {width:W,height:H,limit}=GenesisModel;
  const {fit,ink,glow,text,sky,random}=ConflictView.stars;
  const mint='#89f0d5',gold='#ffc481',muted='#99adc7';
@@ -19839,6 +20149,304 @@ globalThis.installDeception=function(options,trust){
 ;
 (function(){
  'use strict';
+ const {fit,ink,glow,text,random}=ConflictView.stars;
+ const {origins,run,width:W,height:H,beats}=GenesisSelection;
+ const $=id=>document.getElementById(id);
+ const colors=['#ffb558','#cf9aff','#57f2c1','#70bcff'];
+ const label=n=>'第 '+String(n).padStart(2,'0')+' 区';
+ const modes={shared:'共享资源',stable:'关随机变异',split:'分区供给',instant:'立即回收'};
+ const percent=x=>(100*x).toFixed(1)+'%';
+ const sum=a=>a.reduce((x,y)=>x+y,0);
+ const frames=96,repeats=16;
+ function outline(ring){
+  const xs=ring.map(p=>p.x),ys=ring.map(p=>p.y);
+  const extent=v=>Math.max(...v)-Math.min(...v);
+  const scale=2/Math.max(extent(xs),extent(ys));
+  const a=Math.min(...xs)+extent(xs)/2,b=Math.min(...ys)+extent(ys)/2;
+  const path=new Path2D();
+  for(const s of ring)path.lineTo((s.x-a)*scale,(s.y-b)*scale);
+  path.closePath();return path
+ }
+ function stroke(c,a,b,x,y,color,width=1){
+  c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(a,b);c.lineTo(x,y);c.stroke()
+ }
+ function landscape(canvas,cohort){
+  const paths=cohort.map(s=>outline(s.ring));
+  const rand=random(482),dust=Array.from({length:W*H},()=>Array.from({length:18},()=>[rand(),rand()]));
+  return (f,mode,selected)=>{
+   const size=fit(canvas);if(!size)return;
+   const {c,w,h}=size,u=w/W,v=h/H,r=Math.min(u,v);
+   c.fillStyle='#040b15';c.fillRect(0,0,w,h);
+   const groups=Array.from({length:W*H},()=>[]);
+   for(const a of f.agents)groups[a.cell].push(a);
+   for(let i=0;i<W*H;i++){
+    const x=i%W*u,y=Math.floor(i/W)*v,q=f.land[i],buried=f.sediment[i];
+    const cx=x+u/2,cy=y+v/2;
+    const amount=Math.min(1,q/85);
+    c.fillStyle='rgba(14,111,135,'+(.04+.32*amount)+')';
+    c.fillRect(x+.5,y+.5,u-1,v-1);
+    if(q)glow(c,cx,cy,r*1.05,q<20?'#236cc51a':q<50?'#149ad23d':'#16c3d654');
+    if(buried){
+     glow(c,cx,cy,r*1.18,buried>34?'#fa79448a':'#bd62395b');
+     const length=Math.min(1,buried/90);
+     stroke(c,x+2,y+v-2,x+2+length*(u-4),y+v-2,'#ff955caa',1.6)
+    }
+    for(let j=0;j<Math.min(18,Math.ceil(q/5));j++){
+     const p=dust[i][j];
+     ink(c,x+u*p[0],y+v*p[1],j%3 ? .68:1,j%4?'#8bcbed58':'#9df8fb9e')
+    }
+   }
+   for(const [i,list] of groups.entries()){
+    if(!list.length)continue;
+    const cols=Math.ceil(Math.sqrt(list.length)),rows=Math.ceil(list.length/cols);
+    const radius=Math.max(2.1,r*(cols===1 ? .385:.425/cols));
+    for(const [j,a] of list.entries()){
+     const x=(i%W+(j%cols+.5)/cols)*u,y=(Math.floor(i/W)+(Math.floor(j/cols)+.5)/rows)*v;
+     const col=colors[a.family];
+     glow(c,x,y,radius*2.4,col+'6c');
+     c.save();c.translate(x,y);c.scale(radius,radius);
+     const shape=paths[a.family];
+     c.lineJoin='round';c.fillStyle='#030b1b';c.fill(shape);
+     c.strokeStyle='#020a12';c.lineWidth=4/radius;c.stroke(shape);
+     c.fillStyle=col+'4f';c.fill(shape);
+     c.strokeStyle=col;c.lineWidth=Math.max(.18,1.7/radius);c.stroke(shape);c.restore();
+     if(a.edits)ink(c,x,y,Math.min(2.1,radius*.32),'#ffffff')
+    }
+   }
+   if(mode==='split'){
+    c.setLineDash([5,4]);
+    stroke(c,w/2,0,w/2,h,'#fff1a4b0',1.5);stroke(c,0,h/2,w,h/2,'#fff1a4b0',1.5);
+    c.setLineDash([])
+   }
+   if(selected!==null){
+    c.lineWidth=1.5;c.strokeStyle='#ffe7af';
+    c.strokeRect((selected%W)*u+1,Math.floor(selected/W)*v+1,u-2,v-2)
+   }
+  }
+ }
+ function graph(canvas,trial,t){
+  const size=fit(canvas);if(!size)return;
+  const {w,h,c}=size,series=trial.frames;
+  const max=Math.max(10,Math.ceil(Math.max(...series.map(f=>Math.max(...f.counts)))/10)*10);
+  const X=i=>23+i*(w-36)/frames,Y=n=>h-20-n*(h-32)/max;
+  for(const n of [0,max/2,max]){
+   stroke(c,23,Y(n),w-12,Y(n),'#40526a69');text(c,n,10,Y(n),10,'#819cb2')
+  }
+  for(const n of [0,24,48,72,96])text(c,n,X(n),h-7,10,'#9ab1c4');
+  c.lineJoin='round';
+  for(let k=0;k<4;k++){
+   c.strokeStyle=colors[k];c.lineWidth=1.75;c.beginPath();
+   for(const f of series)c.lineTo(X(f.t),Y(f.counts[k]));
+   c.stroke()
+  }
+  if(t<frames){c.fillStyle='#04081589';c.fillRect(X(t),0,w-X(t),h-15)}
+  stroke(c,X(t),7,X(t),h-16,'#e4f6ffe0');
+  series[t].counts.forEach((v,i)=>ink(c,X(t),Y(v),3.1,colors[i]))
+ }
+ globalThis.installSelectionPanel=function({analysis,config,downloadCSV,icon}){
+  const standard=Object.keys(GenesisModel.defaults).every(k=>config[k]===GenesisModel.defaults[k]);
+  const cohort=origins(standard?analysis.history[24]:undefined);
+  const initial=cohort.map(o=>label(o.region));
+  const dot=i=>'<i style="background:'+colors[i]+'"></i>';
+  const names=cohort.map((o,i)=>dot(i)+initial[i]);
+  rootMarkup();
+  function rootMarkup(){
+   $('gsPanel').innerHTML=
+    '<div id="gsIntro">从种子 37 的第 24 拍取出四种能连续闭合的回路，每种放入 4 个。材料有限，新的回路能否接续，取决于它实际采到了什么。</div>'+
+    '<div id="gsMenu"><div id="gsModes">'+Object.entries(modes).map(([k,name])=>'<button data-key="'+k+'">'+name+'</button>').join('')+'</div>'+
+     '<button id="gsReset" class="smallbtn">恢复默认</button></div>'+
+    '<div id="gsGrid"><div id="gsView">'+
+     '<canvas id="gsMap" role="img" tabindex="0" aria-label="资源与回路分布，用方向键查看地块"></canvas>'+
+     '<div id="gsKey"><span>蓝点 · 游离材料</span><span>橙色 · 沉积</span><span>白心 · 本次出生有变异</span></div>'+
+     '<div id="gsSpot"></div>'+
+     '<div id="gsPlayer"><button id="gsPlay" aria-label="播放竞争">'+icon('play')+'</button>'+
+     '<button id="gsBack" aria-label="上一轮">'+icon('prev')+'</button>'+
+     '<input id="gsTime" type="range" aria-label="演化轮次" min="0" max="96" value="96">'+
+     '<button id="gsNext" aria-label="下一轮">'+icon('step')+'</button><b id="gsTick"></b>'+
+     '<button class="smallbtn" id="gsReplay">从头回看</button></div></div>'+
+     '<div id="gsLab"><table id="gsTable"><thead><tr><th>谱系</th><th>环长</th><th>新生</th><th>解体</th><th>存活</th></tr></thead>'+
+      '<tbody>'+cohort.map((o,i)=>'<tr><th>'+names[i]+'</th><td>'+o.ring.length+'</td><td></td><td></td><td style="color:'+colors[i]+'"></td></tr>').join('')+'</tbody></table>'+
+     '<canvas id="gsPlot" aria-label="四个谱系的存活数量随时间变化，点击跳转"></canvas>'+
+     '<div id="gsReport"></div><div id="gsMutation"></div>'+
+     '<div id="gsConfig"><label>世界种子<input id="gsSeed" type="number" value="37" min="1" max="9999"></label>'+
+     '<label>每格材料<input id="gsStock" type="number" value="40" min="0" max="96" step="4"></label>'+
+     '<label>供能间隔<select id="gsPeriod"><option value="1">1 微拍</option><option value="2" selected>2 微拍</option><option value="3">3 微拍</option><option value="4">4 微拍</option><option value="0">关供能</option></select></label>'+
+     '<label>变异率 ‰<input id="gsRate" type="number" value="12" min="0" max="100"></label></div>'+
+     '</div></div>'+
+    '<div id="gsRepeat"><div id="gsHeading"><b>重复实验 · 16 个世界</b><span id="gsStatus" role="status"></span>'+
+     '<button id="gsSave" class="smallbtn">导出数据</button></div>'+
+     '<div id="gsMeans"></div><div id="gsVerdict"></div></div>'+
+    '<details id="gsMethod"><summary>怎样区分自然选择和随机波动？</summary>'+
+    '<p>起始轮廓固定取自上一实验的默认原场，世界种子只改变本次落点、材料迁移、争用顺序和信号误差。四种颜色表示祖先，子代沿用祖先的颜色。颜色和存活数都不参与共享环境中的演化决策。</p>'+
+    '<p>每轮有 '+beats+' 个微拍。每节按原回路的转向决定停留时间。取材口每隔 2 个微拍先取本格，再尝试朝向的相邻格。多人争用时顺序随机。能量来自外部，按所选间隔到达。每条回路按自己的节奏读完整圈。</p>'+
+    '<p>这次允许两代同时存在。每搭一节消耗一粒材料和一份能量。完整子环在随机相邻格启动。建成后仍有余能，旧环才可再发一束波，余料退回、余能耗散。传波中断、资源不够或无余能时旧环解体。没有按名次淘汰，也没有指定种群总数。</p>'+
+    '<p>回声决定取材、蓄能、续波或空接点。发射时每节以所设概率随机改接到另外三种状态之一，转向不变。后代仍靠实际活动产生回声。再传数统计变异接点至少一次无新误差地传给下一代，包括空接点。关随机变异后，没采到资源的端口仍可能失去回声。</p>'+
+    '<p>解体产生沉积。每轮每格释放现有沉积的八分之一，向上取整。随后游离材料的五分之一向随机邻格移动，向下取整。立即回收取消沉积等待。分区供给让每个谱系独占一个 8 × 6 的环形区域，总面积与材料相同，落点和边界也随之改变。</p>'+
+    '<p>重复实验从当前种子开始连续取 16 个种子。比较第 96 轮的存活份额，每个未全灭的世界权重相同。对照组在同一世界给四种标签完全相同的初始接线，按世界轮换四种原型。对照用于评估随机位置和繁衍波动。</p>'+
+    '<p>检验统计量是四个平均份额中最大与最小的差。每个世界保留 16 个创始家族的终点人数，随机重排标签 999 次，计算差值至少同样大的比例，加一校正得到 p。分区时标签与位置绑定，只报告份额。结果支持与否只针对这组规则和参数，不判定某次变异一定有利。</p></details>'
+  }
+  const root=$('gsPanel'),map=landscape($('gsMap'),cohort);
+  const inputs=['gsSeed','gsStock','gsPeriod','gsRate'];
+  const cache=new Map();
+  let mode='shared',active,trial,t=frames,selected=null,timer,job,results;
+  function pause(){
+   clearTimeout(timer);timer=0;
+   if(!root.isConnected)return;
+   $('gsPlay').innerHTML=icon('play');$('gsPlay').setAttribute('aria-label','播放竞争')
+  }
+  function redraw(){
+   if(!trial||root.hidden||!root.isConnected)return;
+   map(trial.frames[t],mode,selected);graph($('gsPlot'),trial,t)
+  }
+  const watch=new ResizeObserver(redraw);
+  watch.observe($('gsMap'));watch.observe($('gsPlot'));
+  function dispose(){pause();cancelAnimationFrame(job);watch.disconnect()}
+  function spot(){
+   const f=trial.frames[t],i=selected;
+   if(i===null){
+    $('gsSpot').textContent='游离 '+f.free+'　沉积 '+f.buried+'　环上 '+f.bound+'　携带 '+f.held+'　·　合计 '+trial.total;
+    return
+   }
+   const list=f.agents.filter(a=>a.cell===i);
+   $('gsSpot').textContent='地块 '+(i%W+1)+' × '+(Math.floor(i/W)+1)+'　游离 '+f.land[i]+'　沉积 '+f.sediment[i]+'　'+
+    (list.length?list.map(a=>initial[a.family]+' G'+a.g).join('、'):'无回路')
+  }
+  function display(){
+   const f=trial.frames[t],pop=f.agents.length;
+   $('gsTick').textContent='第 '+t+' 轮';$('gsTime').value=t;
+   $('gsTime').setAttribute('aria-valuetext','第 '+t+' 轮');
+   $('gsBack').disabled=t===0;$('gsNext').disabled=t===frames;
+   for(const [i,tr] of Array.from($('gsTable').tBodies[0].rows).entries()){
+    tr.cells[2].textContent=f.births[i];tr.cells[3].textContent=f.deaths[i];tr.cells[4].textContent=f.counts[i]
+   }
+   const high=Math.max(...f.counts),who=initial.filter((n,k)=>f.counts[k]===high);
+   $('gsReport').textContent=pop?'共 '+pop+' 个回路。'+(who.length===4?'四个谱系数量相同。':who.join('、')+(who.length===1?'占':'各占')+percent(high/pop)+'。'):'四个谱系已全部消失。沉积物仍会回到环境。';
+   $('gsMutation').textContent='变异 '+f.mutations+' 处　再传 '+f.passed+' 处　最远 '+Math.max(0,...f.agents.map(a=>a.g))+' 代';
+   $('gsMap').setAttribute('aria-label','第 '+t+' 轮，存活 '+pop+' 个回路，游离材料 '+f.free+' 粒，用方向键查看各地块');
+   redraw();spot()
+  }
+  function seek(n){pause();t=Math.min(frames,Math.max(0,n));display()}
+  function play(n){
+   seek(n);
+   $('gsPlay').innerHTML=icon('pause');$('gsPlay').setAttribute('aria-label','暂停竞争');
+   function step(){
+    if(!root.isConnected||root.hidden||document.hidden||t===frames){pause();return}
+    t++;display();
+    if(t===frames)pause();else timer=setTimeout(step,155)
+   }
+   timer=setTimeout(step,250)
+  }
+  function report(out){
+   results=out;
+   const {mixed,control}=out,split=mode==='split';
+   const avg=(test,i)=>test?.used?percent(test.means[i]):'—';
+   $('gsStatus').textContent='种子 '+active.seed+' 至 '+(active.seed+repeats-1)+' · 全灭 '+mixed.extinct+' 组';
+   $('gsMeans').innerHTML=names.map((name,i)=>'<div>'+name+'<b style="color:'+colors[i]+'">'+avg(mixed,i)+'</b>'+
+    (split?'':'<span>同构 '+avg(control,i)+'</span>')+'</div>').join('');
+   const note=split?'分区绑定了谱系和位置，不能用随机重排标签来检验。':
+    '标签置换 p = '+(mixed.p??'—')+'，同构对照 p = '+(control.p??'—')+'。'+
+    (mixed.p<.05&&control.p!==null&&control.p>=.05?'不同接线的谱系反复出现份额差异，支持自然选择。':'仅凭这组数据还不能排除随机波动。');
+   $('gsVerdict').textContent=mixed.used?'第 96 轮平均份额，初始各占 25%。'+note:'所有世界都已全灭，没有可比较的终点份额。';
+   $('gsSave').disabled=false
+  }
+  function repeat(){
+   cancelAnimationFrame(job);
+   const key=JSON.stringify(active);
+   if(cache.has(key)){report(cache.get(key));return}
+   results=null;$('gsSave').disabled=true;
+   $('gsMeans').replaceChildren();
+   $('gsVerdict').textContent=mode==='split'?'各谱系独占等大的区域。':'同时运行同构对照，在每个世界里让四种标签使用同一种回路。';
+   const rows=[],neutral=[];
+   const pending=()=>$('gsStatus').textContent='正在复验 '+rows.length+' / '+repeats;
+   pending();
+   let same=false;
+   function step(){
+    if(!root.isConnected)return;
+    const i=rows.length-(same?1:0);
+    const options={...active,seed:active.seed+i,record:false};
+    if(same)neutral.push(run(Array(4).fill(cohort[i%4]),options).families);
+    else rows.push(i?run(cohort,options).families:trial.families);
+    same=mode!=='split'&&!same;
+    pending();
+    if(same||rows.length<repeats){job=requestAnimationFrame(step);return}
+    const {compare}=GenesisSelectionStats;
+    const out={rows,neutral,mixed:compare(rows),control:neutral.length?compare(neutral):null};
+    if(cache.size>=12)cache.delete(cache.keys().next().value);
+    cache.set(key,out);report(out)
+   }
+   job=requestAnimationFrame(step)
+  }
+  function resetTrial(){
+   pause();selected=null;
+   for(const b of $('gsModes').children)b.setAttribute('aria-pressed',b.dataset.key===mode);
+   const [seed,stock,period,rate]=inputs.map(id=>+$(id).value);
+   active={seed,stock,period,mutation:mode==='stable'?0:rate,mode:mode==='stable'?'shared':mode};
+   trial=run(cohort,active);
+   seek(frames);repeat()
+  }
+  function select(k){
+   const input=$('gsRate');
+   if(mode==='stable')input.value=input.dataset.last;
+   input.dataset.last=input.value;input.disabled=k==='stable';
+   if(k==='stable')input.value=0;
+   mode=k;resetTrial()
+  }
+  for(const id of inputs){
+   const input=$(id);
+   input.onchange=()=>{
+    if(!input.value||!input.validity.valid){
+     input.value=({gsSeed:active.seed,gsStock:active.stock,gsPeriod:active.period,gsRate:active.mutation})[id];return
+    }
+    resetTrial()
+   }
+  }
+  $('gsReset').onclick=()=>{
+   mode='shared';inputs.forEach((id,i)=>$(id).value=[37,40,2,12][i]);select('shared')
+  };
+  $('gsModes').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.key)};
+  $('gsPlay').onclick=()=>timer?pause():play(t===frames?0:t);
+  $('gsReplay').onclick=()=>play(0);
+  $('gsBack').onclick=()=>seek(t-1);$('gsNext').onclick=()=>seek(t+1);
+  $('gsTime').oninput=e=>seek(+e.target.value);
+  $('gsPlot').onclick=e=>seek(Math.round((e.offsetX-23)/($('gsPlot').clientWidth-36)*frames));
+  function inspect(i){
+   selected=i;
+   map(trial.frames[t],mode,selected);spot()
+  }
+  $('gsMap').onclick=e=>{
+   const canvas=$('gsMap'),i=Math.floor(e.offsetX/canvas.clientWidth*W)+Math.floor(e.offsetY/canvas.clientHeight*H)*W;
+   inspect(i===selected||i>=W*H?null:i)
+  };
+  $('gsMap').onkeydown=e=>{
+   const dx={ArrowUp:-W,ArrowDown:W,ArrowLeft:-1,ArrowRight:1};
+   if(e.key==='Escape'&&selected!==null){e.preventDefault();inspect(null)}
+   if(Object.hasOwn(dx,e.key)){
+    e.preventDefault();inspect(selected===null?0:(selected+dx[e.key]+W*H)%(W*H))
+   }
+  };
+  $('gsSave').onclick=()=>{
+   if(!results)return;
+   const header=['实验','种子','每格材料','供能间隔','变异率‰','轮次',...initial,'在场','游离','携带','环上','沉积','累计随机变异','至少再传一次','累计获能','耗能','蓄能',
+    ...initial.map(n=>n+'新生'),...initial.map(n=>n+'解体'),...Array.from({length:16},(_,i)=>'家族'+(i+1))];
+   const rows=[header];
+   const key=(tag,i)=>[tag,active.seed+i,active.stock,active.period,active.mutation];
+   for(const f of trial.frames)rows.push([...key(modes[mode],0),f.t,...f.counts,f.agents.length,f.free,f.held,f.bound,f.buried,f.mutations,f.passed,f.energy,f.spent,f.charge,...f.births,...f.deaths,...Array(16).fill('')]);
+   for(const [name,set] of [['重复',results.rows],['同构',results.neutral]]){
+    set.forEach((row,i)=>{
+     const counts=initial.map((n,k)=>sum(row.slice(k*4,k*4+4)));
+     const group=name==='同构'?'同构 · '+initial[i%4]:modes[mode]+' · 重复';
+     rows.push([...key(group,i),frames,...counts,sum(counts),...Array(17).fill(''),...row])
+    })
+   }
+   downloadCSV('Genesis-Selection-'+active.seed+'-'+mode+'.csv',rows)
+  };
+  resetTrial();return {pause,dispose}
+ }
+})();
+
+;
+(function(){
+ 'use strict';
  const {width:W,height:H,limit}=GenesisModel;
  const {section,scan,fork,before,after,overlap}=GenesisTrace;
  const $=id=>document.getElementById(id);
@@ -19906,7 +20514,7 @@ globalThis.installDeception=function(options,trust){
     '<div id="gxWatch"><div id="gwWait" role="status">正在追踪第 0 至 80 拍的亮区…</div></div>',1030);
    const root=$('gxWatch');
    let running=0,pending=0,analysis,event,branch,t,mode='original',start,end;
-   let wide=false,paint,compare,aloneReport,line,copies,relay,loop;
+   let wide=false,paint,compare,aloneReport,line,copies,relay,loop,selection;
    const maskAt=n=>line?line.rows.get(n):event?section(event,n):[];
    const again=()=>root.isConnected&&$('dialog').open&&active===cleanup;
    function stop(){
@@ -19917,7 +20525,7 @@ globalThis.installDeception=function(options,trust){
     // A queued close event may belong to the previous use of this dialog.
     if(active!==cleanup||(e&&$('dialog').open))return;
     stop();cancelAnimationFrame(pending);$('dialog').removeEventListener('close',cleanup);
-    copies?.dispose();relay?.dispose();loop?.dispose();active=null;root.replaceChildren()
+    copies?.dispose();relay?.dispose();loop?.dispose();selection?.dispose();active=null;root.replaceChildren()
    }
    active=cleanup;$('dialog').addEventListener('close',cleanup);
    function compute(step,done){
@@ -19939,8 +20547,8 @@ globalThis.installDeception=function(options,trust){
     const depth=Math.max(0,...events.map(e=>e.depth));
     const choices=events.map((e,i)=>'<option value="'+i+'">事件 '+(i+1)+'　·　第 '+e.t+' 拍　·　连续 '+e.depth+' 次</option>');
     root.innerHTML=
-     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button><button>信息接力</button><button>因果闭环</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
-     '<div id="glPanel" hidden></div><div id="grPanel" hidden></div><div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
+     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button><button>信息接力</button><button>因果闭环</button><button>自然选择</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
+     '<div id="gsPanel" hidden></div><div id="glPanel" hidden></div><div id="grPanel" hidden></div><div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
      '<div id="gwSummary"><div>一分为二 <b>'+splits+'</b> 次</div><div>通过筛选 <b>'+events.length+'</b> 次</div><div>最长连续分裂 <b>'+depth+'</b> 次</div></div>'+
      '<div id="gwGrid"><div id="gwLeft">'+
      '<div id="gwTools"><div id="gwModes" class="segments" role="group" aria-label="干预方式">'+Object.entries(modes).map(([key,label])=>'<button data-trial="'+key+'">'+label+'</button>').join('')+'</div>'+
@@ -19964,8 +20572,9 @@ globalThis.installDeception=function(options,trust){
     if(demo)$('gwJump').textContent='载入这个世界';
     const tabs=$('gwTabs').children;
     function tab(index){
-     stop();copies?.pause();relay?.pause();loop?.pause();
-     $('dialogTitle').innerHTML=icon('eye')+'寻生 · '+['追踪自发分裂','遗传与变异','自我复制','信息接力','因果闭环'][index];
+     stop();copies?.pause();relay?.pause();loop?.pause();selection?.pause();
+     $('dialogTitle').innerHTML=icon('eye')+'寻生 · '+['追踪自发分裂','遗传与变异','自我复制','信息接力','因果闭环','自然选择'][index];
+     $('gsPanel').hidden=index!==5;
      $('glPanel').hidden=index!==4;
      $('grPanel').hidden=index!==3;
      $('gwExperiment').hidden=index!==0;$('gtPanel').hidden=index!==1;$('gpPanel').hidden=index!==2;
@@ -19981,6 +20590,8 @@ globalThis.installDeception=function(options,trust){
       relay=installRelayPanel({analysis,world,config,microscope,downloadCSV,icon});
      if(index===4&&!loop)
       loop=installLoopPanel({analysis,world,config,microscope,downloadCSV,icon});
+     if(index===5&&!selection)
+      selection=installSelectionPanel({analysis,world,config,downloadCSV,icon});
      $('body').scrollTop=0
     }
     for(const [i,b] of Array.from(tabs).entries())b.onclick=()=>tab(i);
@@ -20383,6 +20994,7 @@ globalThis.installGenesis=function(options,atlas){
  $('gxCopy').onclick=()=>trace(2);
  $('gxRelay').onclick=()=>trace(3);
  $('gxLoop').onclick=()=>trace(4);
+ $('gxSelection').onclick=()=>trace(5);
  $('gxMethod').onclick=method;$('gxExplain').onclick=explain;
  for(const [id,fn] of [['Balance',balance],['HistoryLog',log],['Team',team]])$('gx'+id).onclick=()=>{if(!task)fn()};
  const watcher=new ResizeObserver(picture);

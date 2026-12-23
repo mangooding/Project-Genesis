@@ -1,0 +1,114 @@
+#guPanel{font-size:13px;color:#bfd1e5;font-variant-numeric:tabular-nums}
+#guHead,#guPages,#guNav,#guSite,#guTop,#guConfig,#guConfig label,#guBase,.guTools{display:flex;align-items:center;gap:7px}
+#guHead,#guConfig{justify-content:space-between}
+#guHead{margin:11px 0 8px}
+#guPanel button{border:1px solid #2b4257;background:#0c1b29;border-radius:7px;padding:6px 10px;color:#c6d9eb;font-size:12px}
+#guPages button{font-size:12px;padding:7px 10px}
+#guPanel button:enabled:hover{border-color:#8acbb5}
+#guPanel button[aria-pressed=true],#guRight #guFork{background:#10332f;border-color:#408a77;color:var(--accent)}
+#guPanel button:disabled{opacity:.4}
+#guPanel select,#guPanel input[type=number]{color:#d1e5f6;border:1px solid #304e64;background:#071421;border-radius:6px;padding:3px 5px;height:29px;font-size:12px}
+#guNav select{width:115px}
+#guNav button,#guSite button{width:24px;height:24px;background:transparent;padding:0;border:0;flex:none}
+#guNav svg,#guSite svg{width:16px;height:16px}
+#guIntro{line-height:1.7;margin-bottom:9px}
+#guGrid{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(350px,1fr);gap:20px}
+#guLeft,#guRight{min-width:0}
+#guFocus{font-size:13px;color:#e1f1ff;line-height:1.7;margin-bottom:6px}
+#guTrace{height:clamp(255px,32vh,306px);background:radial-gradient(ellipse at center,#112338,#060e1c 80%);box-shadow:inset 0 0 0 1px #263c50}
+#guSite{margin-top:8px}
+#guRange{min-width:0;flex:1;width:100%;accent-color:var(--accent);cursor:ew-resize}
+#guRight h3:not(:first-child){margin-top:18px}
+#guRight h3{font-size:15px;font-weight:600;color:#e1f1ff;line-height:1.6;margin:1px 0 10px}
+#guGrid p,#guMethod p{font-size:12px;line-height:1.75;color:#b5c8dc;margin:9px 0 0}
+.guStats{display:flex;gap:8px;margin:8px 0 11px}
+.guStats div{flex:1;text-align:center;padding:8px 1px;font-size:12px;color:#abc0d7;border:1px solid #294053;background:#0b1a2a;border-radius:8px}
+.guStats strong{display:block;font-size:21px;font-weight:600;line-height:1.4;color:#80efda}
+.guStats div+div strong{color:#c4b7ff}
+#guGrid table{width:100%;border-collapse:collapse;font-size:12px;margin:7px 0}
+#guGrid th,#guGrid td{border-bottom:1px solid #27364a;padding:7px 2px;text-align:right;font-weight:400}
+#guGrid th{color:#9bb4ca}
+#guGrid th:first-child,#guGrid td:first-child{text-align:left}
+#guGrid td:last-child{color:#e2f2ff}
+.guTools{margin-top:12px;flex-wrap:wrap}
+#guBase{border-top:1px solid #263a50;margin-top:12px;padding-top:10px;gap:9px}
+#guConfig{flex:1;font-size:12px}
+#guConfig label{gap:4px;white-space:nowrap}
+#guConfig input,#guConfig select{width:58px}
+#guBase button{padding:5px 7px}
+#guBase #guSave,#guMethod summary{color:var(--accent);cursor:pointer}
+#guMethod{margin-top:8px;font-size:12px}
+@media(max-width:990px){
+ #guConfig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #guConfig label{display:block}
+ #guConfig input,#guConfig select{display:block;margin-top:4px;width:100%}
+ #guGrid{gap:12px}
+ #guPages button{padding-inline:8px}
+}
+@media(max-width:800px){
+ #guGrid{grid-template-columns:minmax(0,1fr)}
+ #guBase,#guHead{flex-wrap:wrap}
+ #guRight{border-top:1px solid #29394a;padding-top:9px}
+ #guConfig{flex-basis:100%}
+ #guTrace{height:clamp(230px,56vw,275px)}
+ #guIntro{font-size:12px}
+ #guPages button{font-size:12px}
+}
+@media(max-width:835px){
+ #guPages,#guNav{width:100%;gap:4px}
+ #guPages button{flex:1;padding:6px 1px}
+ #guNav select{flex:1;min-width:0}
+ #guNav button{border:1px solid #284053;width:34px;height:29px}
+ #guSite{gap:4px}
+ #guConfig{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #guFocus{font-size:12px}
+}
+@media(max-width:380px){
+ #guRight .guTools button{padding-inline:6px}
+ .guStats div{font-size:11px}
+ .guStats strong{font-size:18px}
+}
+#guTop{justify-content:space-between;margin:0 0 7px}
+#guTop #guFocus{margin:0}
+#guCount,#guResult{font-size:12px;white-space:nowrap}
+#guResult{color:var(--accent)}
+#guIndex{width:63px}
+#guTrace{display:block;width:100%;border-radius:10px}
+#guRight .guStats{margin:10px 0}
+#guRight .guStats div{font-size:11px}
+#guMoves td:last-child{color:#9bdccc}
+#guPanel .guTools button{padding-inline:8px}
+#guMethod p{margin:8px 0}
+@media(max-width:990px){
+ #guNav{gap:4px}
+ #guPages button{padding-inline:6px}
+}
+
+@media(max-width:580px){
+ #guPages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #guPages button{grid-column:span 2;padding:6px 1px}
+ #guPages button:nth-child(n+4){grid-column:span 3}
+ #guGrid table td,#guGrid table th{font-size:11px}
+ #guRight .guTools button{padding-inline:5px}
+ #guRight .guTools{gap:5px}
+}
+
+#guSite[hidden]{display:none}
+#guHead{flex-wrap:wrap}
+@media(max-width:380px){
+ #guIndex{width:50px}
+}
+
+
+#guNumber{font-size:12px;white-space:nowrap;color:#ffcd8e}
+#guMoves th,#guMoves td{padding-block:4px}
+#guTrace{cursor:crosshair}
+#guBranch{display:grid;gap:4px}
+.guLane{display:grid;grid-template-columns:32px repeat(var(--n,10),minmax(0,1fr));gap:2px;align-items:center;font-size:11px}
+.guLane i{text-align:center;font-style:normal;padding:5px 0;border-radius:4px;background:#172538;color:#9ab3d1}
+.guLane:not(:first-child) .on{color:#c9baff;background:#2c2450}
+.guLane:nth-child(3) .on{color:#83f8d7;background:#143730}
+.guLane:nth-child(4) .on{color:#ffd799;background:#473628}
+.guLane .absent{color:#708496;background:#111a27}
+#guNav select:disabled{opacity:1;appearance:none;text-align:center}
+@media(max-width:410px){.guLane{font-size:10px;gap:1px;grid-template-columns:24px repeat(var(--n,10),minmax(0,1fr))}}

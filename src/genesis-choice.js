@@ -33,7 +33,12 @@
     const f=tick(k?null:options[j]);
     let power=0;
     for(let i=0;i<ring.length;i++)if(ring[i].port===-1)power+=f.cells[i];
-    return f.total?power/f.total:0
+    if(!f.total)return 0;
+    if(!bridges?.gates)return power/f.total;
+    // Reweight only the readout. No energy is added to the waves.
+    let change=0;
+    for(let i=0;i<ring.length;i++)if(ring[i].port===-1)change+=f.cells[i]*bridges.gates[i];
+    return (power+change)/(f.total+change)
    });
    const common=drive.reduce((a,b)=>a+b,0)/drive.length;
    for(let j=0;j<tracks.length;j++)charge[j]=p.inertia*charge[j]+drive[j]-common;
@@ -82,7 +87,7 @@
    choose(a,t,raw,base,forced){
     if(mode==='passive')return null;
     const {id,ring}=a,record=ancestry.get(id),prior=states.get(id)||null;
-    const options=optionsFor(raw,base),bridges=plastic?.read(a);
+    const options=optionsFor(raw,base),bridges=plastic?.read(a,t);
     if(options.length<2){
      if(forced&&!same(base,forced))throw new RangeError('No competing direction');
      const tick=GenesisInner.field(ring,{...traits(record.code),bridges},prior);
@@ -97,6 +102,7 @@
      d.plain=d.mesh.some(Boolean)?race(record.code,prior,null).decision.winner:d.winner;
      d.after=null;
      if(bridges.compare)bridges.compare(d,t,net=>race(record.code,prior,net).decision.winner);
+     if(bridges.review)bridges.review(d,net=>race(record.code,prior,net).decision);
      bridges.record=d
     }
     if(record.locus>=0){

@@ -11,7 +11,7 @@
  function project(u,v,angle){
   return u*Math.cos(angle)+v*Math.sin(angle)
  }
- function network(n,gain=defaults.gain,strength=defaults.strength,retention=defaults.traceRetention){
+ function network(n,gain=defaults.gain,strength=defaults.strength,retention=defaults.traceRetention,control=null){
   check(gain);
   const net=M.network(n,strength,retention,adapt);
   const zeros=()=>Array(n).fill(0);
@@ -21,7 +21,12 @@
   function adapt(i,x,y,prior,old,base){
    const den=1+x*x+y*y,u=2*x*y/den,v=(x*x-y*y)/den;
    const at=angle=>angle===0?base:retention*prior+(1-retention)*project(u,v,angle);
-   const angle=rule[i],w=at(angle),change=w-prior;
+   const angle=rule[i],original=at(angle);
+   // Optional internal return path. The bounded displacement only
+   // modifies this write. Link thresholds and trace bounds still hold.
+   const signal=control?.signal[i]||0;
+   const w=signal?original+(1-retention)*.72*signal*(1-Math.abs(project(u,v,angle))):original;
+   const change=w-prior;
    // Only the previous write is recomputed for either local control.
    // Both start with the very same pre-write trace, link and displacements.
    fixed[i]=M.connection(old,base);
@@ -31,8 +36,13 @@
    // Signed swept area of two successive (imbalance, trace change) pairs.
    // The update can only affect a later write. No fitness or action labels.
    const area=lastV[i]*change-lastChange[i]*v;
+   const clamp=a=>Math.max(-Math.PI,Math.min(Math.PI,a));
+   if(control){
+    control.passiveMesh[i]=M.connection(old,original);
+    control.passiveRule[i]=clamp(.94*angle+gain*(lastV[i]*(original-prior)-lastChange[i]*v))
+   }
    lastRule[i]=angle;
-   if(!held)rule[i]=Math.max(-Math.PI,Math.min(Math.PI,.94*angle+gain*area));
+   if(!held)rule[i]=clamp(.94*angle+gain*area+.62*signal);
    lastV[i]=v;lastChange[i]=change;
    return w
   }

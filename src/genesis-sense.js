@@ -46,8 +46,10 @@
     (cut!==null&&(!Number.isSafeInteger(cut.id)||cut.id<1||!Number.isInteger(cut.t)||cut.t<1||cut.t>rounds)))
    throw new RangeError('Invalid contact settings');
   const states=new Map(),log=[];
+  const {selector}=opts;
   let ground,sky;
   const coupling={
+   register:selector?.register,
    begin(terrain){
     // Read a simultaneous surface, before any circuit disintegrates.
     ground=terrain.pore.slice();sky=terrain.light
@@ -59,13 +61,17 @@
     const cutHere=cut?.id===id&&cut.t===t;
     const field=wake?.id===id&&wake.t===t?wake.power:null;
     let action=cutHere?route(raw,zero(),[1,1,1,1],memory):route(raw,pore,light,memory,field);
+    const base=action;
     if(redirect?.id===id&&redirect.t===t){
      const next=Array.from(redirect.action);
      if(!next.every((v,d)=>Number.isSafeInteger(v)&&v>=0&&(!v||raw[d]))||sum(next)!==sum(raw))
       throw new RangeError('Redirection must preserve the active ports and pulse budget');
      action=next;redirected=true
     }
+    const choice=selector?.choose(s.a,t,raw,base,action===base?null:action);
+    if(choice)action=choice.action;
     s.contact={t,id,cell,family,raw,pore,light,memory,action};
+    if(selector)s.contact.decision=choice?.decision??null;
     if(opts.recordRing)s.contact.ring=s.a.ring;
     if(apply)steer(s.imports,raw,action)
    },
@@ -80,6 +86,7 @@
      if(opts.recordFree)row.free=flow.map((n,d)=>n-s.harvest[d]);
      row.flow=flow;row.live=o.live;row.birth=o.birth;log.push(row)
     }
+    selector?.settle(s.a,flow,o.live);
     if(!o.live)states.delete(id);
     else if(row||states.has(id))states.set(id,update(states.get(id)||zero(),flow,retention))
    }

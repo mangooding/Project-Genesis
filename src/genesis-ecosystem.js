@@ -90,6 +90,7 @@
   let next=0;
   let agents=initial.frames[0].agents.map(a=>({id:++next,cell:a.cell,family:a.family,root:a.root,
    g:0,ring:cohort[a.family].ring,parent:null,edits:0}));
+  if(coupling?.register)for(const a of agents)coupling.register(a,0);
   const land=new Int32Array(N).fill(stock),silt=new Int32Array(N),total=stock*N+sum(agents.map(a=>a.ring.length));
   const births=four(),deaths=four(),frames=[],observations=[];
   let power=0,dissipated=0,used=0,removed=false;
@@ -179,7 +180,9 @@
     const o=s.result=outcome(s,hardness),a=s.a;
     flux.light+=o.light;
     if(o.birth){
-     fresh.push(makeChild(s,++next,seed,t,mutation));births[a.family]++;used+=s.n
+     const child=makeChild(s,++next,seed,t,mutation);
+     coupling?.register?.(child,t);
+     fresh.push(child);births[a.family]++;used+=s.n
     }
     dissipated+=o.power-(o.birth?s.n:0);
     if(terrain)terrain.disturb(a.cell,s.gathered+o.intake,o.birth?s.n:0);

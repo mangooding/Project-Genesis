@@ -6,7 +6,7 @@
 
  // This is a mechanical degree of freedom on a particular inherited ring.
  // Its intensity is not transferable material or harvestable energy.
- function field(ring,{decay=defaults.decay,twist=defaults.twist}={}){
+ function field(ring,{decay=defaults.decay,twist=defaults.twist}={},initial=null){
   const n=ring.length,count=zero();
   if(n<2||!Number.isFinite(decay)||decay<0||decay>1||
    !Number.isFinite(twist)||twist<0||twist>2)throw new RangeError('Invalid resonator');
@@ -15,7 +15,10 @@
    const turn=(p.dir-ring.at(i-1).dir+5)%4-1;
    return .16*turn+.09*(p.port||0)
   });
-  let a=new Float64Array(n),b=new Float64Array(n);
+  // A fork shares only the read-only starting amplitudes. Each tick
+  // allocates its own outgoing waves before advancing either reference.
+  let a=initial?.a??new Float64Array(n),b=initial?.b??new Float64Array(n);
+  if(a.length!==n||b.length!==n)throw new RangeError('Mismatched wave state');
   return function tick(flow=null){
    const next=new Float64Array(n),back=new Float64Array(n);
    // A passing grain displaces its port. Neither an action label nor the

@@ -3077,7 +3077,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gwViews.compare figcaption{font-size:10px}
 }
 #gxInherit,#gxSelection{color:var(--accent);margin-left:auto}
-#gxEcosystem,#gxHabitat,#gxSense,#gxInner,#gxAgency{color:var(--accent)}
+#gxEcosystem,#gxHabitat,#gxSense,#gxInner,#gxAgency,#gxChoice{color:var(--accent)}
 #gwTabs,#gtFrames{border-radius:8px;padding:2px;background:#0b121c}
 #gwTabs button.on,#gtFrames button.on{color:var(--accent);background:var(--shade)}
 #gtPanel{margin-top:13px;font-size:13px;font-variant-numeric:tabular-nums}
@@ -3222,31 +3222,30 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 @media(max-width:400px){
  #gpMenu select{flex-basis:100%}
 }
-@media(max-width:1024px){
+@media(max-width:1100px){
  #gxHistory .smallbtn{font-size:12px}
  #gxHistory .heading{gap:6px}
  #gxHistoryLog .ico{display:none}
 }
-@media(max-width:590px),(min-width:766px) and (max-width:980px){
- #gxHistory .heading{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.25fr);gap:2px 3px}
- #gxHistory h2{grid-column:1/4}
- #gxHistoryLog{grid-column:4/-1;grid-row:1;justify-self:end}
+@media(max-width:650px),(min-width:766px) and (max-width:1030px){
+ #gxHistory .heading{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(0,1.25fr) minmax(0,1fr));gap:2px 3px}
+ #gxHistory h2{grid-column:1/5}
+ #gxHistoryLog{grid-column:5/-1;grid-row:1;justify-self:end}
  #gxSelection{margin-left:0}
 }
-@media(min-width:766px) and (max-width:840px){
- #gxHistory .smallbtn{font-size:11px}
-}
-@media(max-width:400px){
- #gxHistory{height:235px}
- #gxHistory .heading{grid-template-columns:repeat(3,minmax(0,1fr))}
- #gxHistory h2{grid-column:1/3}
- #gxHistoryLog{grid-column:3}
+@media(max-width:460px),(min-width:766px) and (max-width:940px){
+ #gxHistory{min-height:235px}
+ #gxHistory .heading{grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
+ #gxHistory h2{grid-column:1/7}
+ #gxHistoryLog{grid-column:7/-1}
+ #gxSelection,#gxEcosystem,#gxHabitat,#gxSense{grid-column:span 3}
+ #gxInner,#gxAgency,#gxChoice{grid-column:span 4}
 }
 #gxLoop,#gxRelay,#grEqual,#grMethod summary{color:var(--accent)}
 #gxReport .gxRow{gap:4px}
 #gxReport #gxTry{padding-inline:7px}
 #gwTop{gap:6px 10px}
-#gwTabs button{padding-inline:9px}
+#gwTabs button{padding-inline:8px}
 #grPanel{font-size:13px;font-variant-numeric:tabular-nums}
 #grIntro{color:#bbcedf;margin:10px 0 13px}
 #grGrid{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(291px,1fr);gap:20px}
@@ -3303,12 +3302,12 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #grModes button{padding:7px 9px}
  #grSource{grid-template-columns:78px 1fr}
 }
-@media(max-width:990px){
- #gwTabs{width:100%;margin-bottom:4px;flex-wrap:wrap;gap:2px}
- #gwTabs button{flex:1 0 15%;padding:6px 2px;font-size:12px;white-space:nowrap}
+@media(max-width:1050px){
+ #gwTabs{width:100%;margin-bottom:4px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+ #gwTabs button{padding:6px 2px;font-size:12px;white-space:nowrap}
 }
-@media(max-width:480px){
- #gwTabs button{flex-basis:22%}
+@media(max-width:500px){
+ #gwTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:370px){
  #gwTabs button{font-size:11px}
@@ -3404,7 +3403,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #glSettings{flex-wrap:wrap}
  #glLegend{gap:7px}
 }
-#gxWatch:has(:is(#gsPanel,#gePanel,#ghPanel,#giPanel,#gnPanel,#gjPanel):not([hidden])) #gwTop>span{display:none}
+#gxWatch:has(:is(#gsPanel,#gePanel,#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel):not([hidden])) #gwTop>span{display:none}
 #gsPanel{font-size:13px;color:#b7c9dc;font-variant-numeric:tabular-nums}
 #gsIntro{margin:8px 0;line-height:1.65}
 #gsMenu,#gsModes,#gsPlayer,#gsKey,#gsHeading,#gsMeans>div{display:flex;align-items:center;gap:8px}
@@ -3586,8 +3585,8 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gePlayer #geReplay,#geReset,#geJump,#geBranch{font-size:11px}
  #geBranch button{padding:3px 6px}
 }
-dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel):not([hidden])){max-height:94dvh}
-#body:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel):not([hidden])){padding-block:14px}
+dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel):not([hidden])){max-height:94dvh}
+#body:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel):not([hidden])){padding-block:14px}
 #ghPanel{font-size:13px;color:#bdd2e4;font-variant-numeric:tabular-nums}
 #ghIntro{margin:8px 0;line-height:1.55}
 #ghMenu,#ghPages,#ghBar,#ghLayers,#ghKey,#ghScale,#ghPlayer,#ghBase,#ghCompare,.ghButtons,#ghLinks,#ghClear{display:flex;align-items:center;gap:8px}
@@ -3935,6 +3934,116 @@ dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel):not([hidden])){max-hei
  #gjGrid table td,#gjGrid table th{font-size:11px}
  #gjTop{flex-wrap:wrap;gap:4px}
  #gjPages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+#gcPanel{font-size:13px;color:#bfd1e5;font-variant-numeric:tabular-nums}
+#gcHead,#gcPages,#gcNav,#gcPlayer,#gcTop,#gcConfig,#gcConfig label,#gcBase,.gcTools{display:flex;align-items:center;gap:7px}
+#gcHead,#gcConfig{justify-content:space-between}
+#gcHead{margin:11px 0 8px}
+#gcPanel button{border:1px solid #2b4257;background:#0c1b29;border-radius:7px;padding:6px 10px;color:#c6d9eb;font-size:12px}
+#gcPages button{font-size:12px;padding:7px 10px}
+#gcPanel button:enabled:hover{border-color:#8acbb5}
+#gcPanel button[aria-pressed=true],#gcRight #gcFork,#gcRight #gcFixed{background:#10332f;border-color:#408a77;color:var(--accent)}
+#gcPanel button:disabled{opacity:.4}
+#gcPanel select,#gcPanel input[type=number]{color:#d1e5f6;border:1px solid #304e64;background:#071421;border-radius:6px;padding:3px 5px;height:29px;font-size:12px}
+#gcNav select{width:115px}
+#gcNav button,#gcPlayer button:not([id="gcReplay"]){width:24px;height:24px;background:transparent;padding:0;border:0;flex:none}
+#gcNav svg,#gcPlayer svg{width:16px;height:16px}
+#gcIntro{line-height:1.7;margin-bottom:9px}
+#gcGrid{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(350px,1fr);gap:20px}
+#gcLeft,#gcRight{min-width:0}
+#gcFocus{font-size:13px;color:#e1f1ff;line-height:1.7;margin-bottom:6px}
+#gcTrace{height:clamp(206px,26vh,292px);background:radial-gradient(ellipse at center,#112338,#060e1c 80%);box-shadow:inset 0 0 0 1px #263c50}
+#gcPlayer{margin-top:8px}
+#gcPlayer #gcPlay{border-radius:50%;background:var(--accent);color:#0a1e2a;width:29px;height:29px}
+#gcTime{min-width:0;flex:1;width:100%;accent-color:var(--accent);cursor:ew-resize}
+#gcRight h3:not(:first-child){margin-top:18px}
+#gcRight h3{font-size:15px;font-weight:600;color:#e1f1ff;line-height:1.6;margin:1px 0 10px}
+#gcGrid p,#gcMethod p{font-size:12px;line-height:1.75;color:#b5c8dc;margin:9px 0 0}
+.gcStats{display:flex;gap:8px;margin:8px 0 11px}
+.gcStats div{flex:1;text-align:center;padding:8px 1px;font-size:12px;color:#abc0d7;border:1px solid #294053;background:#0b1a2a;border-radius:8px}
+.gcStats strong{display:block;font-size:21px;font-weight:600;line-height:1.4;color:#80efda}
+.gcStats div+div strong{color:#c4b7ff}
+#gcGrid table{width:100%;border-collapse:collapse;font-size:12px;margin:7px 0}
+#gcGrid th,#gcGrid td{border-bottom:1px solid #27364a;padding:7px 2px;text-align:right;font-weight:400}
+#gcGrid th{color:#9bb4ca}
+#gcGrid th:first-child,#gcGrid td:first-child{text-align:left}
+#gcGrid td:last-child{color:#e2f2ff}
+.gcTools{margin-top:12px;flex-wrap:wrap}
+#gcBase{border-top:1px solid #263a50;margin-top:12px;padding-top:10px;gap:9px}
+#gcConfig{flex:1;font-size:12px}
+#gcConfig label{gap:4px;white-space:nowrap}
+#gcConfig input,#gcConfig select{width:58px}
+#gcBase button{padding:5px 7px}
+#gcBase #gcSave,#gcMethod summary{color:var(--accent);cursor:pointer}
+#gcMethod{margin-top:8px;font-size:12px}
+@media(max-width:990px){
+ #gcConfig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #gcConfig label{display:block}
+ #gcConfig input,#gcConfig select{display:block;margin-top:4px;width:100%}
+ #gcGrid{gap:12px}
+ #gcPages button{padding-inline:8px}
+}
+@media(max-width:800px){
+ #gcGrid{grid-template-columns:minmax(0,1fr)}
+ #gcBase,#gcHead{flex-wrap:wrap}
+ #gcRight{border-top:1px solid #29394a;padding-top:9px}
+ #gcConfig{flex-basis:100%}
+ #gcTrace{height:clamp(199px,48vw,255px)}
+ #gcIntro{font-size:12px}
+ #gcPages button{font-size:12px}
+}
+@media(max-width:835px){
+ #gcPages,#gcNav{width:100%;gap:4px}
+ #gcPages button{flex:1;padding:6px 1px}
+ #gcNav select{flex:1;min-width:0}
+ #gcNav button{border:1px solid #284053;width:34px;height:29px}
+ #gcPlayer{gap:4px}
+ #gcConfig{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #gcFocus{font-size:12px}
+}
+@media(max-width:380px){
+ #gcRight .gcTools button{padding-inline:6px}
+ .gcStats div{font-size:11px}
+ .gcStats strong{font-size:18px}
+}
+#gcTop{justify-content:space-between;margin:0 0 7px}
+#gcTop #gcFocus{margin:0}
+#gcCount,#gcResult{font-size:12px;white-space:nowrap}
+#gcResult{color:var(--accent)}
+#gcIndex{width:63px}
+#gcTrace,#gcGap{display:block;width:100%;border-radius:10px}
+#gcTrace{cursor:ew-resize}
+#gcGap{height:90px;margin-top:8px;background:#081524}
+#gcPlayer #gcReplay{font-size:11px;white-space:nowrap;padding:5px 7px}
+#gcLeads{display:flex;align-items:center;gap:3px;margin:12px 0}
+#gcLeads button{font-size:11px;padding:6px 0;flex:1;min-width:0}
+#gcRight td b{color:#89ecd5}
+#gcRight .gcStats{margin:10px 0}
+#gcRight .gcStats div{font-size:11px}
+#gcMoves td:last-child{color:#9bdccc}
+#gcConfig #gcMode{width:68px}
+#gcPanel .gcTools button{padding-inline:8px}
+#gcMethod p{margin:8px 0}
+@media(max-width:990px){
+ #gcConfig #gcMode{width:100%}
+ #gcNav{gap:4px}
+ #gcPages button{padding-inline:7px}
+}
+@media(max-width:835px){
+ #gcNav{width:100%}
+ #gcNav select{flex:1;min-width:0}
+ #gcPages button{font-size:12px}
+}
+@media(max-width:580px){
+ #gcPages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #gcPages button{grid-column:span 2;padding:6px 1px}
+ #gcPages button:nth-child(n+4){grid-column:span 3}
+ #gcGrid table td,#gcGrid table th{font-size:11px}
+ #gcLeads button{white-space:normal}
+ #gcRight .gcTools button{padding-inline:5px}
+ #gcRight .gcTools{gap:5px}
+ #gcLeads{gap:2px}
 }
 </style>
 </head>
@@ -4898,7 +5007,7 @@ dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel):not([hidden])){max-hei
   <div class="gxRow"><button class="smallbtn" id="gxMethod">法则如何作用<i data-i="right"></i></button><button id="gxBalance" class="smallbtn">总量核对<i data-i="right"></i></button></div>
  </section>
  <section class="panel" id="gxHistory">
-  <div class="heading"><h2><i data-i="chart"></i>结构演化</h2><button class="smallbtn" id="gxSelection" aria-haspopup="dialog">自然选择</button><button class="smallbtn" id="gxEcosystem" aria-haspopup="dialog">生态系统</button><button class="smallbtn" id="gxHabitat" aria-haspopup="dialog">环境记忆</button><button class="smallbtn" id="gxSense" aria-haspopup="dialog">感知与学习</button><button class="smallbtn" id="gxInner" aria-haspopup="dialog">内部世界</button><button class="smallbtn" id="gxAgency" aria-haspopup="dialog">自我与非我</button><button class="smallbtn" id="gxHistoryLog">逐拍记录<i data-i="right"></i></button></div>
+  <div class="heading"><h2><i data-i="chart"></i>结构演化</h2><button class="smallbtn" id="gxSelection" aria-haspopup="dialog">自然选择</button><button class="smallbtn" id="gxEcosystem" aria-haspopup="dialog">生态系统</button><button class="smallbtn" id="gxHabitat" aria-haspopup="dialog">环境记忆</button><button class="smallbtn" id="gxSense" aria-haspopup="dialog">感知与学习</button><button class="smallbtn" id="gxInner" aria-haspopup="dialog">内部世界</button><button class="smallbtn" id="gxAgency" aria-haspopup="dialog">自我与非我</button><button class="smallbtn" id="gxChoice" aria-haspopup="dialog">自主选择</button><button class="smallbtn" id="gxHistoryLog">逐拍记录<i data-i="right"></i></button></div>
   <div id="gxStats"></div>
   <canvas id="gxChart" role="slider" tabindex="0" aria-label="查看历史" aria-valuemin="0" aria-valuemax="80"></canvas>
  </section>
@@ -6734,7 +6843,7 @@ dialog.addEventListener('close',()=>{
 });
 function fromHash(){
  const x=location.hash.slice(1);
- dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay','genesis-loop','genesis-selection','genesis-ecosystem','genesis-habitat','genesis-sense','genesis-inner','genesis-agency'].includes(x)?location.hash:'';
+ dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay','genesis-loop','genesis-selection','genesis-ecosystem','genesis-habitat','genesis-sense','genesis-inner','genesis-agency','genesis-choice'].includes(x)?location.hash:'';
  if(x==='dimensions'){if(!current)switchLab('genesis');atlas.show();return}
  if(x==='genesis-life'){switchLab('genesis');genesis.trace();return}
  if(x==='genesis-copy'){switchLab('genesis');genesis.trace(2,'repeat');return}
@@ -6746,6 +6855,7 @@ function fromHash(){
  if(x==='genesis-sense'){switchLab('genesis');genesis.trace(8);return}
  if(x==='genesis-inner'){switchLab('genesis');genesis.trace(9);return}
  if(x==='genesis-agency'){switchLab('genesis');genesis.trace(10);return}
+ if(x==='genesis-choice'){switchLab('genesis');genesis.trace(11);return}
  if(x==='genesis-traits'||x==='genesis-variation'){
   switchLab('genesis');genesis.trace(1,x==='genesis-variation');return
  }
@@ -19665,6 +19775,7 @@ globalThis.installDeception=function(options,trust){
   let next=0;
   let agents=initial.frames[0].agents.map(a=>({id:++next,cell:a.cell,family:a.family,root:a.root,
    g:0,ring:cohort[a.family].ring,parent:null,edits:0}));
+  if(coupling?.register)for(const a of agents)coupling.register(a,0);
   const land=new Int32Array(N).fill(stock),silt=new Int32Array(N),total=stock*N+sum(agents.map(a=>a.ring.length));
   const births=four(),deaths=four(),frames=[],observations=[];
   let power=0,dissipated=0,used=0,removed=false;
@@ -19754,7 +19865,9 @@ globalThis.installDeception=function(options,trust){
     const o=s.result=outcome(s,hardness),a=s.a;
     flux.light+=o.light;
     if(o.birth){
-     fresh.push(makeChild(s,++next,seed,t,mutation));births[a.family]++;used+=s.n
+     const child=makeChild(s,++next,seed,t,mutation);
+     coupling?.register?.(child,t);
+     fresh.push(child);births[a.family]++;used+=s.n
     }
     dissipated+=o.power-(o.birth?s.n:0);
     if(terrain)terrain.disturb(a.cell,s.gathered+o.intake,o.birth?s.n:0);
@@ -20135,8 +20248,10 @@ globalThis.installDeception=function(options,trust){
     (cut!==null&&(!Number.isSafeInteger(cut.id)||cut.id<1||!Number.isInteger(cut.t)||cut.t<1||cut.t>rounds)))
    throw new RangeError('Invalid contact settings');
   const states=new Map(),log=[];
+  const {selector}=opts;
   let ground,sky;
   const coupling={
+   register:selector?.register,
    begin(terrain){
     // Read a simultaneous surface, before any circuit disintegrates.
     ground=terrain.pore.slice();sky=terrain.light
@@ -20148,13 +20263,17 @@ globalThis.installDeception=function(options,trust){
     const cutHere=cut?.id===id&&cut.t===t;
     const field=wake?.id===id&&wake.t===t?wake.power:null;
     let action=cutHere?route(raw,zero(),[1,1,1,1],memory):route(raw,pore,light,memory,field);
+    const base=action;
     if(redirect?.id===id&&redirect.t===t){
      const next=Array.from(redirect.action);
      if(!next.every((v,d)=>Number.isSafeInteger(v)&&v>=0&&(!v||raw[d]))||sum(next)!==sum(raw))
       throw new RangeError('Redirection must preserve the active ports and pulse budget');
      action=next;redirected=true
     }
+    const choice=selector?.choose(s.a,t,raw,base,action===base?null:action);
+    if(choice)action=choice.action;
     s.contact={t,id,cell,family,raw,pore,light,memory,action};
+    if(selector)s.contact.decision=choice?.decision??null;
     if(opts.recordRing)s.contact.ring=s.a.ring;
     if(apply)steer(s.imports,raw,action)
    },
@@ -20169,6 +20288,7 @@ globalThis.installDeception=function(options,trust){
      if(opts.recordFree)row.free=flow.map((n,d)=>n-s.harvest[d]);
      row.flow=flow;row.live=o.live;row.birth=o.birth;log.push(row)
     }
+    selector?.settle(s.a,flow,o.live);
     if(!o.live)states.delete(id);
     else if(row||states.has(id))states.set(id,update(states.get(id)||zero(),flow,retention))
    }
@@ -20312,7 +20432,7 @@ globalThis.installDeception=function(options,trust){
 
  // This is a mechanical degree of freedom on a particular inherited ring.
  // Its intensity is not transferable material or harvestable energy.
- function field(ring,{decay=defaults.decay,twist=defaults.twist}={}){
+ function field(ring,{decay=defaults.decay,twist=defaults.twist}={},initial=null){
   const n=ring.length,count=zero();
   if(n<2||!Number.isFinite(decay)||decay<0||decay>1||
    !Number.isFinite(twist)||twist<0||twist>2)throw new RangeError('Invalid resonator');
@@ -20321,7 +20441,10 @@ globalThis.installDeception=function(options,trust){
    const turn=(p.dir-ring.at(i-1).dir+5)%4-1;
    return .16*turn+.09*(p.port||0)
   });
-  let a=new Float64Array(n),b=new Float64Array(n);
+  // A fork shares only the read-only starting amplitudes. Each tick
+  // allocates its own outgoing waves before advancing either reference.
+  let a=initial?.a??new Float64Array(n),b=initial?.b??new Float64Array(n);
+  if(a.length!==n||b.length!==n)throw new RangeError('Mismatched wave state');
   return function tick(flow=null){
    const next=new Float64Array(n),back=new Float64Array(n);
    // A passing grain displaces its port. Neither an action label nor the
@@ -20667,6 +20790,245 @@ globalThis.installDeception=function(options,trust){
   return {one,two,frames}
  }
  globalThis.GenesisAgency={defaults,imagine,receive,collect,evaluate,survey,fork,after}
+})();
+
+;
+(function(){
+ 'use strict';
+ const defaults={seed:37,stock:48,haze:2,mutation:12,rounds:120,rate:150,mode:'open'};
+ const origin=[2,2,2],limit=10;
+ const same=(a,b)=>a.every((v,i)=>v===b[i]);
+ function draw(seed,t,cell,key){
+  let v=seed^Math.imul(0x6c8e9cf5,t+1)^Math.imul(0x9e3779b1,cell+1)^Math.imul(0x85ebca6b,key);
+  v=Math.imul(v^v>>>16,0x7feb352d);v=Math.imul(v^v>>>15,0x846ca68b);
+  return (v^v>>>16)>>>0
+ }
+ function traits(code){
+  return {twist:.15+.25*code[0],inertia:.1+.2*code[1],gate:.012*(1+code[2]),decay:.96}
+ }
+ function optionsFor(raw,base){
+  const ports=[0,1,2,3].filter(d=>raw[d]);
+  const options=[];
+  for(let k=0;k<ports.length;k++){
+   const v=[0,0,0,0];
+   ports.forEach((d,i)=>v[d]=base[ports[(i+k)%ports.length]]);
+   if(!options.some(q=>same(q,v)))options.push(v)
+  }
+  return options
+ }
+ // Candidate waves fork the same previous state. Their only coupling is
+ // through a common gate. No stock, fitness, offspring or clock of the
+ // external world is an input to the competition.
+ function compete(ring,prior,options,code,tie,cap=limit){
+  const p=traits(code),tracks=options.map(()=>GenesisInner.field(ring,p,prior));
+  const charge=options.map(()=>0),scores=[],leaders=[];
+  let changes=0,last=-1,timeout=true,top=0,contenders=[];
+  for(let k=0;k<cap;k++){
+   const drive=tracks.map((tick,j)=>{
+    const f=tick(k?null:options[j]);
+    let power=0;
+    for(let i=0;i<ring.length;i++)if(ring[i].port===-1)power+=f.cells[i];
+    return f.total?power/f.total:0
+   });
+   const common=drive.reduce((a,b)=>a+b,0)/drive.length;
+   for(let j=0;j<tracks.length;j++)charge[j]=p.inertia*charge[j]+drive[j]-common;
+   scores.push(charge.slice());
+   top=Math.max(...charge);
+   contenders=[];
+   let runner=-Infinity;
+   for(let j=0;j<charge.length;j++){
+    if(top-charge[j]<=1e-10)contenders.push(j);
+    else if(charge[j]>runner)runner=charge[j]
+   }
+   const lead=contenders.length===1?contenders[0]:-1;
+   leaders.push(lead);
+   if(lead<0)continue;
+   if(last!==-1&&lead!==last)changes++;
+   last=lead;
+   if(top-runner>=p.gate){timeout=false;break}
+  }
+  const winner=contenders[tie%contenders.length];
+  const decision={options,winner,chosen:winner,first:leaders[0],leaders,changes,timeout,
+   tied:contenders.length>1,scores};
+  return {decision,tracks}
+ }
+
+ function run(cohort,settings={}){
+  const opts={...defaults,...settings};
+  const {seed,stock,haze,mutation,rounds,rate,mode,redirect=null}=opts;
+  if(!Number.isInteger(rate)||rate<0||rate>1000||!['open','reset','passive','instant'].includes(mode))
+   throw new RangeError('Invalid choice conditions');
+  const lineage=[],ancestry=new Map(),states=new Map(),pending=new Map();
+  const selector={
+   register(a,born){
+    const parent=ancestry.get(a.parent);
+    const source=parent&&mode!=='reset'?parent.code:origin;
+    const code=source.slice();
+    let locus=-1;
+    if(parent&&draw(seed,born,a.cell,30)%1000<rate){
+     locus=draw(seed,born,a.cell,31)%3;
+     const v=code[locus];
+     code[locus]+=v===0?1:v===4?-1:draw(seed,born,a.cell,32)%2?1:-1
+    }
+    const record={id:a.id,parent:a.parent,g:a.g,family:a.family,born,code,locus};
+    ancestry.set(a.id,record);lineage.push(record)
+   },
+   choose(a,t,raw,base,forced){
+    if(mode==='passive')return null;
+    const {id,ring}=a,record=ancestry.get(id),prior=states.get(id)||null;
+    const options=optionsFor(raw,base),p=traits(record.code);
+    if(options.length<2){
+     if(forced&&!same(base,forced))throw new RangeError('No competing direction');
+     const tick=GenesisInner.field(ring,p,prior);
+     tick(base);pending.set(id,tick);return null
+    }
+    const tie=draw(seed,t,a.cell,33),cap=mode==='instant'?1:limit;
+    const race=(code,state)=>compete(ring,state,options,code,tie,cap);
+    const {decision:d,tracks}=race(record.code,prior);
+    d.blank=prior?race(record.code,null).decision.winner:d.winner;
+    if(record.locus>=0){
+     const before=mode==='reset'?origin:ancestry.get(record.parent).code;
+     d.unmutated=race(before,prior).decision.winner
+    }
+    if(forced){
+     d.chosen=options.findIndex(v=>same(v,forced));
+     if(d.chosen<0)throw new RangeError('Unknown candidate')
+    }
+    pending.set(id,tracks[d.chosen]);
+    return {action:options[d.chosen],decision:d}
+   },
+   settle(a,flow,live){
+    if(mode==='passive')return;
+    const {id,ring}=a;
+    if(live){
+     // Only the executed wave survives. The feedback arrives after the
+     // actual withdrawal; descendants inherit coefficients but no waves.
+     const tick=pending.get(id)||GenesisInner.field(ring,traits(ancestry.get(id).code),states.get(id));
+     states.set(id,tick(flow))
+    }else states.delete(id);
+    pending.delete(id)
+   }
+  };
+  const trial=GenesisSense.run(cohort,{seed,stock,haze,mutation,rounds,redirect,selector,recordFree:true});
+  trial.settings={...trial.settings,rate,mode};
+  delete trial.settings.selector;
+  return {...trial,lineage,ancestry}
+ }
+ globalThis.GenesisChoice={run,defaults,traits,optionsFor,compete,limit}
+})();
+
+;
+(function(){
+ 'use strict';
+ // All comparisons read completed actions. Neither score enters the race.
+ function direction(v){
+  const peak=Math.max(...v),d=v.indexOf(peak);
+  return d===v.lastIndexOf(peak)?d:-1
+ }
+ function summarize({log}){
+  const preference={n:0,repeat:0,expected:0,blank:0},last=new Map();
+  const result={n:0,hesitant:0,reversed:0,timeout:0,internal:0,preference};
+  for(const {id,action,decision:d} of log){
+   if(!d)continue;
+   result.n++;
+   if(d.changes>=2)result.hesitant++;
+   if(d.first>=0&&d.first!==d.winner)result.reversed++;
+   if(d.timeout)result.timeout++;
+   if(d.winner!==d.blank)result.internal++;
+
+   const actual=direction(action),blank=direction(d.options[d.blank]);
+   if(actual<0||blank<0){last.delete(id);continue}
+   // Uniform over eligible allocations, not over compass directions.
+   // Several distinct allocations can favour the same direction.
+   const counts=[0,0,0,0];
+   let n=0;
+   for(const option of d.options){
+    const k=direction(option);
+    if(k>=0){counts[k]++;n++}
+   }
+   const prev=last.get(id);
+   if(prev){
+    preference.n++;
+    if(actual===prev.actual)preference.repeat++;
+    if(blank===prev.blank)preference.blank++;
+    let matches=0;
+    for(let k=0;k<4;k++)matches+=counts[k]*prev.counts[k];
+    preference.expected+=matches/(n*prev.n)
+   }
+   last.set(id,{actual,blank,counts,n})
+  }
+  return result
+ }
+
+ // Existing children and their future branches are not part of the
+ // intervention. Follow new branches independently in each world, even
+ // after a parent dies or the two worlds reuse a number for different births.
+ function survivors(frames,id,start,end){
+  const old=new Set(frames[start-1]?.agents.map(p=>p.id)),line=new Set([id]);
+  for(let t=start;t<=end;t++){
+   for(const p of frames[t].agents){
+    if(!old.has(p.id)&&line.has(p.parent))line.add(p.id)
+   }
+  }
+  return frames[end].agents.filter(p=>line.has(p.id)).length
+ }
+ function compare(trial,alternative,row,horizon=12){
+  const {t:start,id}=row,a=trial.frames,b=alternative.frames;
+  const end=Math.min(start+horizon,a.length-1,b.length-1);
+  if(!Number.isInteger(start)||start<0||!Number.isInteger(horizon)||horizon<0||end<start)
+   throw new RangeError('Invalid comparison window');
+  const requests=({log})=>new Map(log.filter(r=>r.id===id&&r.t>=start&&r.t<=end).map(r=>[r.t,r.action]));
+  const main=requests(trial),other=requests(alternative),steps=[],delta=[0,0,0,0];
+  let alive=true,shared=false,streak=0,recovered=null;
+  for(let t=start;t<=end;t++){
+   let gap=null;
+   if(alive){
+    const x=main.get(t),y=other.get(t);
+    if(t>start&&x&&y)shared=true;
+    gap=0;
+    for(let k=0;k<4;k++){
+     delta[k]+=(x?.[k]??0)-(y?.[k]??0);
+     gap+=Math.abs(delta[k])/2
+    }
+    alive=a[t].agents.some(p=>p.id===id)&&b[t].agents.some(p=>p.id===id)
+   }
+   steps.push({t,gap,both:alive});
+   const initial=steps[0].gap;
+   streak=alive&&initial>0&&2*gap<=initial?streak+1:0;
+   if(recovered===null&&streak>=2&&shared)recovered=t
+  }
+  return {end,base:survivors(a,id,start,end),alt:survivors(b,id,start,end),steps,recovered}
+ }
+ function inspect(trial){
+  const rows=trial.log.filter(r=>r.decision),children=new Map();
+  let mutations=0,passed=0,switched=0,more=0,less=0,tied=0;
+  for(const a of trial.lineage){
+   if(a.parent===null)continue;
+   if(!children.has(a.parent))children.set(a.parent,[]);
+   children.get(a.parent).push(a);
+   if(a.locus>=0)mutations++;
+   else if(trial.settings.mode!=='reset'&&trial.ancestry.get(a.parent).locus>=0)passed++
+  }
+  for(const r of rows){
+   const d=r.decision;
+   if(d.unmutated!=null&&d.unmutated!==d.winner)switched++;
+   if(d.first<0||d.first===d.winner)continue;
+   const take=k=>d.options[k].reduce((s,v,j)=>s+Math.min(v,r.available[j]),0);
+   const delta=take(d.winner)-take(d.first);
+   if(delta>0)more++;else if(delta<0)less++;else tied++
+  }
+  return {...summarize(trial),rows,children,mutations,passed,switched,more,less,tied}
+ }
+ function fork(cohort,trial,row,option,horizon=12){
+  const {id,t,decision:d}=row;
+  if(!Number.isInteger(option)||!d?.options[option]||option===d.chosen||
+     !Number.isInteger(horizon)||horizon<0)throw new RangeError('Invalid alternative');
+  const rounds=Math.min(t+horizon,trial.settings.rounds);
+  const alt=GenesisChoice.run(cohort,{...trial.settings,rounds,redirect:{id,t,action:d.options[option]}});
+  const other=alt.log.find(r=>r.t===t&&r.id===id);
+  return {...compare(trial,alt,row,horizon),other,option}
+ }
+ globalThis.GenesisChoiceStudy={summarize,compare,inspect,fork}
 })();
 
 ;
@@ -23728,6 +24090,314 @@ globalThis.installDeception=function(options,trust){
 ;
 (function(){
  'use strict';
+ const {fit}=ConflictView.stars;
+ const {defaults,run,traits,limit}=GenesisChoice;
+ const {inspect,fork}=GenesisChoiceStudy;
+ const $=id=>document.getElementById(id),sum=a=>a.reduce((m,n)=>m+n,0);
+ const mint='#74eed4',dim='#9bb1ca',palette=[mint,'#ffbb78','#bc9fff','#73baff'];
+ const letter=i=>i<0?'平局':'ABCD'[i];
+ const tag=i=>'<b style="color:'+(palette[i]||dim)+'">'+letter(i)+'</b>';
+ const pct=(n,d)=>d?(100*n/d).toFixed(1)+'%':'—';
+ const val=n=>n.toFixed(3);
+ const title=s=>'<h3>'+s+'</h3>',note=s=>'<p>'+s+'</p>';
+ const btn=(id,s)=>'<button id="'+id+'">'+s+'</button>';
+ const tools=s=>'<div class="gcTools">'+s+'</div>';
+ const table=(head,rows)=>'<table><thead><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+
+  rows.map(a=>'<tr>'+a.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ const stats=(...items)=>'<div class="gcStats">'+items.map(([v,s])=>'<div><strong>'+v+'</strong>'+s+'</div>').join('')+'</div>';
+ const pages={race:'竞争现场',genes:'决策遗传',habit:'偏好与犹豫',plan:'规划与目的',will:'意志检验'};
+ const desc={
+  race:'每个方案从同一份内部状态出发。领先差先达到门槛的方案接管取材，实际流入再改变下一次竞争。',
+  genes:'子代从零振动开始。环段仍会遗传和变异，控制竞争的三个参数也能独立传给后代。',
+  habit:'同一回路会不会反复偏向某个方向？分开统计方向重复、领先换手和到时仍未拉开差距。',
+  plan:'让另一个方案只执行一次。观察后续取材是否补回方向差距，以及哪条新生支系延续得更久。',
+  will:'保留眼前的痕迹、端口残留和候选动作，只清空上轮的内部波。重新竞争，检验这次行动是否改变。'
+ };
+ const altered=r=>r.decision.unmutated!=null&&r.decision.unmutated!==r.decision.winner;
+ const reverse=r=>r.decision.first>=0&&r.decision.first!==r.decision.winner;
+ const wait=r=>r.decision.changes>=2;
+ const depends=r=>r.decision.blank!==r.decision.winner;
+ const filters={all:['全部选择',()=>true],change:['反复换手',wait],late:['首尾不同',reverse],gene:['变异改选',altered],inner:['依赖内波',depends],time:['到时裁决',r=>r.decision.timeout]};
+ function text(c,x,y,s,col=dim,px=11,align='center'){
+  c.fillStyle=col;c.font='500 '+px+'px system-ui, sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillText(s,x,y)
+ }
+ function line(c,x,y,u,v,col,width=1){
+  c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=col;c.lineWidth=width;c.stroke()
+ }
+ function dot(c,x,y,r,color){
+  c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill()
+ }
+ function chart(r,k){
+  const z=fit($('gcTrace'));if(!z)return;
+  const {w,h,c}=z;
+  if(!r){text(c,w/2,h/2,'没有可比的竞争');return}
+  const {leaders,scores,options}=r.decision,n=scores.length;
+  const top=46,base=h-44,mid=(base+top)/2,step=(w-50)/n,X=i=>45+step*(i+.5);
+  const max=Math.max(.01,Math.ceil(Math.max(...scores.flat().map(Math.abs))*100)/100);
+  const Y=v=>mid-v/max*(mid-top);
+  text(c,13,19,'相对激发',dim,11,'left');
+  text(c,w-12,19,'第 '+(k+1)+' / '+n+' 拍  ·  '+(leaders[k]<0?'并列':letter(leaders[k])+' 领先'),palette[leaders[k]]||dim,12,'right');
+  for(let j=-2;j<=2;j++){
+   const y=Y(max*j/2);
+   line(c,43,y,w-7,y,j?'#23354b':'#425973');
+   if(j%2===0)text(c,37,y,j?(max*j/2).toFixed(2):'0',dim,10,'right')
+  }
+  for(let j=0;j<n;j++){
+   const x=X(j),color=palette[leaders[j]]||dim;
+   if(j===k){c.fillStyle=color+'12';c.fillRect(x-step*.44,top-8,step*.88,base-top+15)}
+   line(c,x,top-7,x,base+6,j===k?color+'75':'#1b3145');
+   text(c,x,h-11,j+1,dim,10);
+   if(j<=k)text(c,x,h-27,leaders[j]<0?'=':letter(leaders[j]),color,12)
+  }
+  for(let i=0;i<options.length;i++){
+   const col=palette[i];
+   c.save();c.lineJoin='round';c.shadowColor=col+'98';c.shadowBlur=6;
+   c.beginPath();
+   for(let j=0;j<=k;j++)c.lineTo(X(j),Y(scores[j][i]));
+   c.strokeStyle=col;c.lineWidth=2.3;c.stroke();c.restore();
+   for(let j=0;j<=k;j++){
+    const x=X(j),y=Y(scores[j][i]);
+    if(k===j)dot(c,x,y,10,col+'32');
+    dot(c,x,y,j===k?5:3.6,col);dot(c,x,y,1.65,'#071624')
+   }
+  }
+ }
+ function gapChart(branch){
+  const z=fit($('gcGap'));if(!z)return;
+  const {c,w,h}=z,a=branch.steps;
+  const max=Math.max(1,...a.map(f=>f.gap||0)),X=i=>16+(w-32)*i/Math.max(1,a.length-1),Y=n=>h-21-(h-31)*n/max;
+  const y=Y(a[0].gap/2);
+  c.setLineDash([3,4]);line(c,8,y,w-8,y,'#93795c');c.setLineDash([]);
+  for(const [i,f] of a.entries()){
+   if(f.gap!==null){
+    if(i)line(c,X(i-1),Y(a[i-1].gap),X(i),Y(f.gap),mint,1.8);
+    dot(c,X(i),Y(f.gap),3,f.both?f.t===branch.recovered?'#ffbc73':mint:'#ff8787')
+   }else text(c,X(i),h/2,'—','#5d6f82');
+   if(i%2===0)text(c,X(i),h-8,f.t,dim,10)
+  }
+ }
+ globalThis.installChoicePanel=function({analysis,config,downloadCSV,icon}){
+  const std=Object.keys(GenesisModel.defaults).every(k=>config[k]===GenesisModel.defaults[k]);
+  const cohort=GenesisSelection.origins(std?analysis.history[24]:undefined),root=$('gcPanel');
+  root.innerHTML=
+   '<div id="gcHead"><div id="gcPages">'+Object.entries(pages).map(([k,s])=>'<button data-page="'+k+'">'+s+'</button>').join('')+'</div>'+
+   '<div id="gcNav"><select id="gcFilter" aria-label="筛选竞争记录"></select><button id="gcBack" aria-label="上一例">'+icon('prev')+'</button>'+
+    '<input type="number" min="1" id="gcIndex" aria-label="样本编号"><span id="gcCount"></span><button id="gcMore" aria-label="下一例">'+icon('step')+'</button></div></div>'+
+   '<div id="gcIntro"></div><div id="gcGrid"><div id="gcLeft"><div id="gcTop"><b id="gcFocus"></b><span id="gcResult"></span></div>'+
+    '<canvas id="gcTrace" role="img" aria-label="各方案的逐拍相对激发量，点击定位"></canvas>'+
+    '<div id="gcPlayer"><button id="gcPlay"></button><button id="gcPrev" aria-label="上一拍">'+icon('prev')+'</button>'+
+    '<input id="gcTime" type="range" min="0" value="0" aria-label="竞争回放"><button id="gcNext" aria-label="下一拍">'+icon('step')+'</button>'+
+    btn('gcReplay','从头回放')+'</div><div id="gcMoves"></div></div><div id="gcRight"></div></div>'+
+   '<div id="gcBase"><div id="gcConfig"><label>种子<input id="gcSeed" type="number" min="1" max="9999"></label>'+
+    '<label>每格材料<input id="gcStock" type="number" min="0" max="96"></label>'+
+    '<label>遮光强度<input id="gcHaze" type="number" min="0" max="8" step=".5"></label>'+
+    '<label>决策变异 ‰<input id="gcRate" type="number" min="0" max="1000"></label>'+
+    '<label>子代参数<select id="gcMode"><option value="open">继承</option><option value="reset">重置</option></select></label></div>'+
+    btn('gcReset','恢复默认')+btn('gcSave','导出选择')+'</div>'+
+    '<details id="gcMethod"><summary>谁决定行动？怎样判断偏好、规划和意志？</summary>'+
+    note('沿用四种回路、内部世界和动作副本。先取本格材料。从原有传导分配开始，把剩余请求数沿开放方向循环置换，去重后有 2 至 4 个方案才计作竞争。每个方案的请求总量相同，不能开启新方向。取材先后沿用生态系统的规则。')+
+    note('各方案从同一份上轮振动出发，第一拍接收各自动作副本，随后无新输入。每拍计算取材端口占全环振动强度的比例，减去各方案均值，加上按惯性保留的上拍相对激发。第一与第二名之差达到门槛即执行，最多 10 拍，到时取最高者，并列才按种子打破。只有执行方案的波与真实材料流入延续到下一轮。内部拍不额外消耗世界轮次。')+
+    note('起初三个决策参数相同。子代继承亲代参数，变异时随机一项在五档内移动一档。重置组每次出生都从初始值出发再变异。原有环段自身的变异率仍为 12‰。新生回路不继承亲代振动。默认优先展示曾把变异传给子代、首尾不同且反复换手的样本，统计覆盖全部记录。')+
+    note('方向偏好按同一个体的相邻两次竞争计算，最多请求方向并列会中断。按各次候选等概率算出重复次数期望。换手忽略平局，至少两次换手是犹豫的行为指标。清空上轮波与还原变异都是固定当前状态的单次对照。')+
+    note('规划只在首拍有唯一领先且最终改选时比较邻格当时可取的游离材料。强制替换则真正重跑世界，只换一次执行方案，继续演化最多 12 轮。只计该回路和从干预轮起由它新建的支系，排除旧子代及其后代。')+
+    note('方向差距为两条路径上该个体从干预轮起累计请求的四向差值绝对值之和的一半。后续至少一轮双方都有请求且连续两轮存活、差距减半，才记录回落。哪条路径更好只供观察，回路没有看到库存、奖励或后代数。导出中的方向顺序为东、南、西、北。')+'</details>';
+  const right=$('gcRight'),fields={seed:'gcSeed',stock:'gcStock',haze:'gcHaze',rate:'gcRate',mode:'gcMode'};
+  let opts,trial,report,page='race',rows,row,k=0,timer=0,branch=null,control=null;
+  const draw=()=>{
+   if(!root.isConnected||root.hidden)return;
+   chart(row,k);
+   if(branch&&$('gcGap'))gapChart(branch)
+  };
+  const observer=new ResizeObserver(draw);observer.observe($('gcTrace'));
+  function pause(){
+   clearTimeout(timer);timer=0;
+   if(!root.isConnected)return;
+   $('gcPlay').innerHTML=icon('play');$('gcPlay').setAttribute('aria-label','播放竞争')
+  }
+  function dispose(){pause();observer.disconnect()}
+  function race(){
+   const d=row.decision,p=traits(trial.ancestry.get(row.id).code);
+   const scores=d.scores[k].slice().sort((a,b)=>b-a),last=k+1===d.leaders.length;
+   const over=last?(d.timeout?(d.tied?'到时并列，按种子打破平局':'到时仍未达门槛，取最高值'):'领先差达到门槛'):'竞争还在继续';
+   return title('哪一个方案接管行动？')+
+    stats([val(scores[0]-scores[1]),'当前领先差'],[val(p.gate),'执行门槛'])+
+    '<div id="gcLeads">'+d.leaders.map((a,i)=>'<button data-beat="'+i+'" aria-label="定位第 '+(i+1)+' 拍" aria-pressed="'+(i===k)+'">'+(i<=k?tag(a):'·')+'</button>').join('')+'</div>'+
+    note('依次显示每拍的领先者。'+over+'。')+
+    (last?note('执行 '+tag(d.chosen)+'，向邻格发出 '+sum(row.action)+' 束请求。实际获得 '+sum(row.free)+' 粒游离材料，加上回路间转移共 '+sum(row.flow)+' 粒。'+(row.birth?'本轮成功繁衍。':row.live?'本轮存活。':'本轮解体。')):'')+
+    title('全场 · '+trial.settings.rounds+' 轮')+
+    stats([report.n,'实际竞争'],[report.reversed,'最终改选'],[report.timeout,'到时裁决'])+
+    tools(btn('gcTurn','看反复换手')+btn('gcGoGene','追踪参数遗传'))
+  }
+  function genes(){
+   const a=trial.ancestry.get(row.id),parent=trial.ancestry.get(a.parent),kids=report.children.get(a.id)||[],child=kids.find(x=>x.locus<0)||kids[0];
+   const d=row.decision,labels=['非线性','惯性','门槛'];
+   const entries=[parent,a,child].filter(Boolean).map(x=>{
+    const p=traits(x.code);
+    return ['#'+x.id,x.g,...[p.twist.toFixed(2),p.inertia.toFixed(1),val(p.gate)].map((v,i)=>x.locus===i?'<b>'+v+'</b>':v)]
+   });
+   return title('亲代、当前个体与一名子代')+
+    table(['回路','代数',...labels],entries)+
+    note((a.locus>=0?'#'+a.id+' 出生时，'+labels[a.locus]+'变动一档。固定本轮起始振动，单独撤销这次变异，胜者为 '+tag(d.unmutated)+'，实际是 '+tag(d.winner)+'。':'#'+a.id+' 出生时没有决策参数变异。')+
+     (child?opts.mode==='reset'?'子代先重置为初始值。':child.locus<0?'#'+child.id+' 完整继承了三个参数。':'#'+child.id+' 也发生了变异。':'未观察到子代。'))+
+    stats([report.mutations,'变异出生'],[report.passed,'变异亲代原样传下'],[report.switched,'局部改选次数'])+
+    note('变异出生按个体计，局部改选按竞争次数计。高亮表示出生时发生变化的参数。')+
+    tools(btn('gcMutant','定位变异改选')+btn('gcControl',opts.mode==='reset'?'对照正常遗传':'对照不传参数'))+
+    (control?note('第 '+opts.rounds+' 轮，当前世界存活 '+trial.frames.at(-1).agents.length+' 个，切换传递方式后存活 '+control+' 个。单个世界的终点不足以判断哪种机制更有利。'):'')
+  }
+  function habit(){
+   const p=report.preference,d=row.decision;
+   return title('最多请求的方向会重复吗？')+
+    table(['相邻选择 · '+p.n+' 对','重复次数','比例'],[['实际执行',p.repeat,pct(p.repeat,p.n)],
+     ['等概率期望',p.expected.toFixed(1),pct(p.expected,p.n)],['清空上轮波',p.blank,pct(p.blank,p.n)]])+
+    note('每次只比较同一个体的开放方向。方向偏向也可能来自端口布局、过去的形变和当地环境。')+
+    title('是犹豫，还是来回振荡？')+
+    stats([report.hesitant,'至少两次换手'],[report.reversed,'首拍与最终不同'])+
+    note('本例领先者换了 '+d.changes+' 次。换手是可观测的波动，不能据此推断内心感受。')+
+    tools(btn('gcTurn','看反复换手')+btn('gcTimeout','看到时裁决'))
+  }
+  function plan(){
+   const d=row.decision;
+   let html=title('多演化几拍，结果更好吗？')+
+    stats([report.more,'游离材料更多'],[report.tied,'一样多'],[report.less,'更少'])+
+    note('全场 '+report.reversed+' 次首拍有唯一领先且最终改选。收益按当时实际可取的游离材料计算，未参与竞争。')+
+    '<div class="gcTools"><select id="gcOther" aria-label="强制执行的方案">'+d.options.map((a,i)=>i===d.chosen?'':'<option value="'+i+'">强制执行 '+letter(i)+(i===d.first?' · 首拍领先':'')+'</option>').join('')+'</select>'+
+    btn('gcFork','重跑分支')+btn('gcFixed','固定样本')+'</div>';
+   if(!branch)return html+note('固定样本取第 24 轮起首次首尾不同的选择，强制执行首拍领先者一次。观察接下来 12 轮的方向差距与存活支系。');
+   const b=branch;
+   return html+table(['第 '+b.end+' 轮','实际 '+letter(d.chosen),'强制 '+letter(b.option)],[
+    ['当时游离材料',sum(row.free),sum(b.other.free)],['自身与新支系存活',b.base,b.alt]])+
+    '<canvas id="gcGap" role="img" aria-label="两个分支累计请求方向差距"></canvas>'+
+    note('累计方向差距从 '+b.steps[0].gap+' 束起，虚线为一半。'+(b.recovered?'第 '+b.recovered+' 轮确认差距连续两轮减半。':'未确认持续回落。')+
+     (b.steps.some(x=>!x.both)?'分支有个体死亡后停止比较。':'')+'偏差缩小可能来自环境反馈，无法单凭它确认目标。')
+  }
+  function will(){
+   const d=row.decision,actual=d.options[d.winner],other=d.options[d.blank];
+   return title('相同环境下，内部状态能改变行动吗？')+
+    table(['当前接触','胜者','东','南','西','北'],[['原状态',tag(d.winner),...actual],['清空上轮波',tag(d.blank),...other]])+
+    note('当前个体的端口形变和决策参数相同。'+(depends(row)?'只抹去上轮波，胜出的请求分配就改变了。':'这一轮，两种状态下胜出的行动相同。'))+
+    stats([report.internal,'全场改选'],[pct(report.internal,report.n),'占全部竞争'])+
+    note('这能检验内部状态对行动的因果作用。所有选择仍受传播、门槛和并列规则约束，实验无法判定主观意愿。')+
+    tools(btn('gcInternal','找依赖内波的行动')+btn('gcDoBlank','执行清空后的方案'))
+  }
+  function refresh(){
+   const d=row.decision,atEnd=k===d.leaders.length-1;
+   $('gcTime').value=k;
+   $('gcResult').textContent=atEnd?'执行 '+letter(d.chosen):'演化中';
+   $('gcMoves').innerHTML=table(['方案','东','南','西','北','相对激发'],d.options.map((v,i)=>[
+    tag(i)+(atEnd&&d.chosen===i?' ✓':''),...v,val(d.scores[k][i])]));
+   if(page==='race')right.innerHTML=race();
+   draw()
+  }
+  function show(){
+   pause();$('gcIntro').textContent=desc[page];
+   for(const el of $('gcPages').children)el.setAttribute('aria-pressed',el.dataset.page===page);
+   for(const id of ['gcSave','gcFilter','gcBack','gcMore','gcIndex','gcPlay','gcPrev','gcNext','gcTime','gcReplay'])$(id).disabled=!row;
+   if(!row){
+    $('gcFocus').textContent='没有发生多方案竞争';$('gcResult').textContent='';
+    $('gcCount').textContent='/ 0';$('gcIndex').value='';$('gcMoves').innerHTML='';
+    right.innerHTML=title('没有可比方案')+note('需要至少两个开放方向，且有两种以上不同分配。试试调整材料量或遮光强度。');draw();return
+   }
+   const d=row.decision,a=trial.ancestry.get(row.id);
+   $('gcIndex').max=rows.length;$('gcIndex').value=rows.indexOf(row)+1;$('gcCount').textContent='/ '+rows.length;
+   $('gcFocus').textContent='#'+row.id+' · 第 '+a.g+' 代 · 第 '+row.t+' 轮';
+   $('gcTime').max=d.leaders.length-1;k=d.leaders.length-1;
+   right.innerHTML=({race,genes,habit,plan,will})[page]();
+   if(page==='genes')$('gcMutant').disabled=!report.switched;
+   if(page==='will'){
+    $('gcInternal').disabled=!report.internal;$('gcDoBlank').disabled=!depends(row)
+   }
+   if($('gcTurn'))$('gcTurn').disabled=!report.hesitant;
+   if($('gcTimeout'))$('gcTimeout').disabled=!report.timeout;
+   if(page==='plan'){
+    $('gcFixed').disabled=!fixed();
+    if(branch||reverse(row))$('gcOther').value=branch?.option??d.first
+   }
+   refresh()
+  }
+  const fixed=()=>report.rows.find(v=>v.t>=24&&v.t<54&&reverse(v));
+  function load(r){row=r;branch=null;show()}
+  function filter(key,r){
+   if(!$('gcFilter').querySelector('[value="'+key+'"]:enabled'))return;
+   $('gcFilter').value=key;rows=report.rows.filter(filters[key][1]);load(r||rows[0])
+  }
+  function compute(settings){
+   pause();control=null;opts=settings;
+   for(const [key,id] of Object.entries(fields))$(id).value=opts[key];
+   trial=run(cohort,opts);report=inspect(trial);
+   $('gcFilter').innerHTML=Object.entries(filters).map(([key,[label,fn]])=>'<option value="'+key+'" '+(report.rows.some(fn)?'':'disabled')+'>'+label+'</option>').join('');
+   if(!report.n){rows=[];load(null);return}
+   const featured=report.rows.find(v=>altered(v)&&wait(v)&&reverse(v)&&!v.decision.timeout&&
+    opts.mode!=='reset'&&report.children.get(v.id)?.some(c=>c.locus<0));
+   filter('all',featured||report.rows.find(v=>wait(v)&&reverse(v))||report.rows[0])
+  }
+  function rerun(v,i){
+   pause();page='plan';
+   if(v!==row){$('gcFilter').value='all';rows=report.rows;row=v}
+   branch=fork(cohort,trial,v,i);show()
+  }
+  function seek(i){pause();k=Math.min(row.decision.leaders.length-1,Math.max(0,i));refresh()}
+  function play(i){
+   clearTimeout(timer);k=i;refresh();
+   if(k===row.decision.leaders.length-1)return pause();
+   $('gcPlay').innerHTML=icon('pause');$('gcPlay').setAttribute('aria-label','暂停竞争');
+   timer=setTimeout(()=>play(k+1),590)
+  }
+  $('gcPages').onclick=e=>{const b=e.target.closest('[data-page]');if(b){page=b.dataset.page;show()}};
+  $('gcFilter').onchange=e=>filter(e.target.value);
+  $('gcIndex').onchange=e=>{
+   if(e.target.validity.valid&&e.target.value)load(rows[+e.target.value-1]);
+   else e.target.value=rows.indexOf(row)+1
+  };
+  $('gcBack').onclick=()=>load(rows[(rows.indexOf(row)-1+rows.length)%rows.length]);
+  $('gcMore').onclick=()=>load(rows[(rows.indexOf(row)+1)%rows.length]);
+  $('gcTime').oninput=e=>seek(+e.target.value);
+  $('gcPrev').onclick=()=>seek(k-1);$('gcNext').onclick=()=>seek(k+1);
+  $('gcReplay').onclick=()=>play(0);
+  $('gcPlay').onclick=()=>timer?pause():play((k+1)%row.decision.leaders.length);
+  $('gcTrace').onclick=e=>{
+   if(!row)return;
+   const rect=e.currentTarget.getBoundingClientRect();
+   seek(Math.floor((e.clientX-rect.left-45)*row.decision.leaders.length/(rect.width-50)))
+  };
+  right.onclick=e=>{
+   const b=e.target.closest('button');if(!b)return;
+   const id=b.id;
+   if(b.dataset.beat!==undefined)seek(+b.dataset.beat);
+   if(id==='gcGoGene'){page='genes';show()}
+   const key={gcTurn:'change',gcTimeout:'time',gcMutant:'gene',gcInternal:'inner'}[id];
+   if(key)filter(key);
+   if(id==='gcFork')rerun(row,+$('gcOther').value);
+   if(id==='gcFixed'){const v=fixed();rerun(v,v.decision.first)}
+   if(id==='gcDoBlank')rerun(row,row.decision.blank);
+   if(id==='gcControl'){
+    if(control===null)control=run(cohort,{...opts,mode:opts.mode==='open'?'reset':'open'}).frames.at(-1).agents.length;
+    show()
+   }
+  };
+  for(const [key,id] of Object.entries(fields))$(id).onchange=e=>{
+   const b=e.target;if(!b.value||!b.validity.valid){b.value=opts[key];return}
+   compute({...opts,[key]:key==='mode'?b.value:+b.value})
+  };
+  $('gcReset').onclick=()=>{page='race';compute(defaults)};
+  $('gcSave').onclick=()=>{
+   const data=[['种子','每格材料','遮光强度','决策变异千分率','子代参数','轮次','个体','亲代','代数','出生轮','非线性','惯性','门槛','变异位点','候选分配 东南西北','逐拍领先者','逐拍相对激发','领先换手','到时裁决','到时并列','执行','清空上轮波','撤销变异','实际分配','游离材料','实际流入合计','存活','繁衍','强制方案','终点轮次','实际支系','对照支系','方向差距','回落确认']];
+   for(const r of report.rows){
+    const a=trial.ancestry.get(r.id),p=traits(a.code),d=r.decision,b=r===row?branch:null;
+    data.push([opts.seed,opts.stock,opts.haze,opts.rate,opts.mode,r.t,r.id,a.parent,a.g,a.born,p.twist,p.inertia,p.gate,
+     ['无','非线性','惯性','门槛'][a.locus+1],d.options.map(v=>v.join('/')).join(' | '),d.leaders.map(letter).join(' '),
+     d.scores.map(v=>v.join('/')).join(' | '),d.changes,+d.timeout,+d.tied,letter(d.chosen),letter(d.blank),
+     d.unmutated==null?null:letter(d.unmutated),r.action.join('/'),sum(r.free),sum(r.flow),+r.live,+r.birth,
+     b?letter(b.option):null,b?.end,b?.base,b?.alt,b?.steps.map(v=>v.gap??'—').join('/'),b?.recovered])
+   }
+   downloadCSV('Genesis-Choice-'+opts.seed+'.csv',data)
+  };
+  compute(defaults);return {pause,dispose}
+ }
+})();
+
+;
+(function(){
+ 'use strict';
  const {width:W,height:H,limit}=GenesisModel;
  const {section,scan,fork,before,after,overlap}=GenesisTrace;
  const $=id=>document.getElementById(id);
@@ -23795,7 +24465,7 @@ globalThis.installDeception=function(options,trust){
     '<div id="gxWatch"><div id="gwWait" role="status">正在追踪第 0 至 80 拍的亮区…</div></div>',1030);
    const root=$('gxWatch');
    let running=0,pending=0,analysis,event,branch,t,mode='original',start,end;
-   let wide=false,paint,compare,aloneReport,line,copies,relay,loop,selection,ecosystem,habitat,sense,inner,agency;
+   let wide=false,paint,compare,aloneReport,line,copies,relay,loop,selection,ecosystem,habitat,sense,inner,agency,choice;
    const maskAt=n=>line?line.rows.get(n):event?section(event,n):[];
    const again=()=>root.isConnected&&$('dialog').open&&active===cleanup;
    function stop(){
@@ -23806,7 +24476,7 @@ globalThis.installDeception=function(options,trust){
     // A queued close event may belong to the previous use of this dialog.
     if(active!==cleanup||(e&&$('dialog').open))return;
     stop();cancelAnimationFrame(pending);$('dialog').removeEventListener('close',cleanup);
-    copies?.dispose();relay?.dispose();loop?.dispose();selection?.dispose();ecosystem?.dispose();habitat?.dispose();sense?.dispose();inner?.dispose();agency?.dispose();active=null;root.replaceChildren()
+    copies?.dispose();relay?.dispose();loop?.dispose();selection?.dispose();ecosystem?.dispose();habitat?.dispose();sense?.dispose();inner?.dispose();agency?.dispose();choice?.dispose();active=null;root.replaceChildren()
    }
    active=cleanup;$('dialog').addEventListener('close',cleanup);
    function compute(step,done){
@@ -23828,8 +24498,8 @@ globalThis.installDeception=function(options,trust){
     const depth=Math.max(0,...events.map(e=>e.depth));
     const choices=events.map((e,i)=>'<option value="'+i+'">事件 '+(i+1)+'　·　第 '+e.t+' 拍　·　连续 '+e.depth+' 次</option>');
     root.innerHTML=
-     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button><button>信息接力</button><button>因果闭环</button><button>自然选择</button><button>生态系统</button><button>环境记忆</button><button>感知与学习</button><button>内部世界</button><button>自我与非我</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
-     '<div id="gjPanel" hidden></div><div id="gnPanel" hidden></div><div id="giPanel" hidden></div><div id="ghPanel" hidden></div><div id="gePanel" hidden></div><div id="gsPanel" hidden></div><div id="glPanel" hidden></div><div id="grPanel" hidden></div><div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
+     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button><button>信息接力</button><button>因果闭环</button><button>自然选择</button><button>生态系统</button><button>环境记忆</button><button>感知与学习</button><button>内部世界</button><button>自我与非我</button><button>自主选择</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
+     '<div id="gcPanel" hidden></div><div id="gjPanel" hidden></div><div id="gnPanel" hidden></div><div id="giPanel" hidden></div><div id="ghPanel" hidden></div><div id="gePanel" hidden></div><div id="gsPanel" hidden></div><div id="glPanel" hidden></div><div id="grPanel" hidden></div><div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
      '<div id="gwSummary"><div>一分为二 <b>'+splits+'</b> 次</div><div>通过筛选 <b>'+events.length+'</b> 次</div><div>最长连续分裂 <b>'+depth+'</b> 次</div></div>'+
      '<div id="gwGrid"><div id="gwLeft">'+
      '<div id="gwTools"><div id="gwModes" class="segments" role="group" aria-label="干预方式">'+Object.entries(modes).map(([key,label])=>'<button data-trial="'+key+'">'+label+'</button>').join('')+'</div>'+
@@ -23853,8 +24523,9 @@ globalThis.installDeception=function(options,trust){
     if(demo)$('gwJump').textContent='载入这个世界';
     const tabs=$('gwTabs').children;
     function tab(index){
-     stop();copies?.pause();relay?.pause();loop?.pause();selection?.pause();ecosystem?.pause();habitat?.pause();sense?.pause();inner?.pause();agency?.pause();
+     stop();copies?.pause();relay?.pause();loop?.pause();selection?.pause();ecosystem?.pause();habitat?.pause();sense?.pause();inner?.pause();agency?.pause();choice?.pause();
      $('dialogTitle').innerHTML=icon('eye')+'寻生 · '+(index===0?'追踪自发分裂':tabs[index].textContent);
+     $('gcPanel').hidden=index!==11;
      $('gjPanel').hidden=index!==10;
      $('gnPanel').hidden=index!==9;
      $('giPanel').hidden=index!==8;
@@ -23888,6 +24559,8 @@ globalThis.installDeception=function(options,trust){
       inner=installInnerPanel({analysis,config,downloadCSV,icon});
      if(index===10&&!agency)
       agency=installAgencyPanel({analysis,config,downloadCSV,icon});
+     if(index===11&&!choice)
+      choice=installChoicePanel({analysis,config,downloadCSV,icon});
      $('body').scrollTop=0
     }
     for(const [i,b] of Array.from(tabs).entries())b.onclick=()=>tab(i);
@@ -24296,6 +24969,7 @@ globalThis.installGenesis=function(options,atlas){
  $('gxSense').onclick=()=>trace(8);
  $('gxInner').onclick=()=>trace(9);
  $('gxAgency').onclick=()=>trace(10);
+ $('gxChoice').onclick=()=>trace(11);
  $('gxMethod').onclick=method;$('gxExplain').onclick=explain;
  for(const [id,fn] of [['Balance',balance],['HistoryLog',log],['Team',team]])$('gx'+id).onclick=()=>{if(!task)fn()};
  const watcher=new ResizeObserver(picture);

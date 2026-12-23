@@ -1,0 +1,109 @@
+#gcPanel{font-size:13px;color:#bfd1e5;font-variant-numeric:tabular-nums}
+#gcHead,#gcPages,#gcNav,#gcPlayer,#gcTop,#gcConfig,#gcConfig label,#gcBase,.gcTools{display:flex;align-items:center;gap:7px}
+#gcHead,#gcConfig{justify-content:space-between}
+#gcHead{margin:11px 0 8px}
+#gcPanel button{border:1px solid #2b4257;background:#0c1b29;border-radius:7px;padding:6px 10px;color:#c6d9eb;font-size:12px}
+#gcPages button{font-size:12px;padding:7px 10px}
+#gcPanel button:enabled:hover{border-color:#8acbb5}
+#gcPanel button[aria-pressed=true],#gcRight #gcFork,#gcRight #gcFixed{background:#10332f;border-color:#408a77;color:var(--accent)}
+#gcPanel button:disabled{opacity:.4}
+#gcPanel select,#gcPanel input[type=number]{color:#d1e5f6;border:1px solid #304e64;background:#071421;border-radius:6px;padding:3px 5px;height:29px;font-size:12px}
+#gcNav select{width:115px}
+#gcNav button,#gcPlayer button:not([id="gcReplay"]){width:24px;height:24px;background:transparent;padding:0;border:0;flex:none}
+#gcNav svg,#gcPlayer svg{width:16px;height:16px}
+#gcIntro{line-height:1.7;margin-bottom:9px}
+#gcGrid{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(350px,1fr);gap:20px}
+#gcLeft,#gcRight{min-width:0}
+#gcFocus{font-size:13px;color:#e1f1ff;line-height:1.7;margin-bottom:6px}
+#gcTrace{height:clamp(206px,26vh,292px);background:radial-gradient(ellipse at center,#112338,#060e1c 80%);box-shadow:inset 0 0 0 1px #263c50}
+#gcPlayer{margin-top:8px}
+#gcPlayer #gcPlay{border-radius:50%;background:var(--accent);color:#0a1e2a;width:29px;height:29px}
+#gcTime{min-width:0;flex:1;width:100%;accent-color:var(--accent);cursor:ew-resize}
+#gcRight h3:not(:first-child){margin-top:18px}
+#gcRight h3{font-size:15px;font-weight:600;color:#e1f1ff;line-height:1.6;margin:1px 0 10px}
+#gcGrid p,#gcMethod p{font-size:12px;line-height:1.75;color:#b5c8dc;margin:9px 0 0}
+.gcStats{display:flex;gap:8px;margin:8px 0 11px}
+.gcStats div{flex:1;text-align:center;padding:8px 1px;font-size:12px;color:#abc0d7;border:1px solid #294053;background:#0b1a2a;border-radius:8px}
+.gcStats strong{display:block;font-size:21px;font-weight:600;line-height:1.4;color:#80efda}
+.gcStats div+div strong{color:#c4b7ff}
+#gcGrid table{width:100%;border-collapse:collapse;font-size:12px;margin:7px 0}
+#gcGrid th,#gcGrid td{border-bottom:1px solid #27364a;padding:7px 2px;text-align:right;font-weight:400}
+#gcGrid th{color:#9bb4ca}
+#gcGrid th:first-child,#gcGrid td:first-child{text-align:left}
+#gcGrid td:last-child{color:#e2f2ff}
+.gcTools{margin-top:12px;flex-wrap:wrap}
+#gcBase{border-top:1px solid #263a50;margin-top:12px;padding-top:10px;gap:9px}
+#gcConfig{flex:1;font-size:12px}
+#gcConfig label{gap:4px;white-space:nowrap}
+#gcConfig input,#gcConfig select{width:58px}
+#gcBase button{padding:5px 7px}
+#gcBase #gcSave,#gcMethod summary{color:var(--accent);cursor:pointer}
+#gcMethod{margin-top:8px;font-size:12px}
+@media(max-width:990px){
+ #gcConfig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #gcConfig label{display:block}
+ #gcConfig input,#gcConfig select{display:block;margin-top:4px;width:100%}
+ #gcGrid{gap:12px}
+ #gcPages button{padding-inline:8px}
+}
+@media(max-width:800px){
+ #gcGrid{grid-template-columns:minmax(0,1fr)}
+ #gcBase,#gcHead{flex-wrap:wrap}
+ #gcRight{border-top:1px solid #29394a;padding-top:9px}
+ #gcConfig{flex-basis:100%}
+ #gcTrace{height:clamp(199px,48vw,255px)}
+ #gcIntro{font-size:12px}
+ #gcPages button{font-size:12px}
+}
+@media(max-width:835px){
+ #gcPages,#gcNav{width:100%;gap:4px}
+ #gcPages button{flex:1;padding:6px 1px}
+ #gcNav select{flex:1;min-width:0}
+ #gcNav button{border:1px solid #284053;width:34px;height:29px}
+ #gcPlayer{gap:4px}
+ #gcConfig{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #gcFocus{font-size:12px}
+}
+@media(max-width:380px){
+ #gcRight .gcTools button{padding-inline:6px}
+ .gcStats div{font-size:11px}
+ .gcStats strong{font-size:18px}
+}
+#gcTop{justify-content:space-between;margin:0 0 7px}
+#gcTop #gcFocus{margin:0}
+#gcCount,#gcResult{font-size:12px;white-space:nowrap}
+#gcResult{color:var(--accent)}
+#gcIndex{width:63px}
+#gcTrace,#gcGap{display:block;width:100%;border-radius:10px}
+#gcTrace{cursor:ew-resize}
+#gcGap{height:90px;margin-top:8px;background:#081524}
+#gcPlayer #gcReplay{font-size:11px;white-space:nowrap;padding:5px 7px}
+#gcLeads{display:flex;align-items:center;gap:3px;margin:12px 0}
+#gcLeads button{font-size:11px;padding:6px 0;flex:1;min-width:0}
+#gcRight td b{color:#89ecd5}
+#gcRight .gcStats{margin:10px 0}
+#gcRight .gcStats div{font-size:11px}
+#gcMoves td:last-child{color:#9bdccc}
+#gcConfig #gcMode{width:68px}
+#gcPanel .gcTools button{padding-inline:8px}
+#gcMethod p{margin:8px 0}
+@media(max-width:990px){
+ #gcConfig #gcMode{width:100%}
+ #gcNav{gap:4px}
+ #gcPages button{padding-inline:7px}
+}
+@media(max-width:835px){
+ #gcNav{width:100%}
+ #gcNav select{flex:1;min-width:0}
+ #gcPages button{font-size:12px}
+}
+@media(max-width:580px){
+ #gcPages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #gcPages button{grid-column:span 2;padding:6px 1px}
+ #gcPages button:nth-child(n+4){grid-column:span 3}
+ #gcGrid table td,#gcGrid table th{font-size:11px}
+ #gcLeads button{white-space:normal}
+ #gcRight .gcTools button{padding-inline:5px}
+ #gcRight .gcTools{gap:5px}
+ #gcLeads{gap:2px}
+}

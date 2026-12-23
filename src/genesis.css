@@ -190,7 +190,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gwViews.compare figcaption{font-size:10px}
 }
 #gxInherit,#gxSelection{color:var(--accent);margin-left:auto}
-#gxEcosystem,#gxHabitat,#gxSense,#gxInner,#gxAgency{color:var(--accent)}
+#gxEcosystem,#gxHabitat,#gxSense,#gxInner,#gxAgency,#gxChoice{color:var(--accent)}
 #gwTabs,#gtFrames{border-radius:8px;padding:2px;background:#0b121c}
 #gwTabs button.on,#gtFrames button.on{color:var(--accent);background:var(--shade)}
 #gtPanel{margin-top:13px;font-size:13px;font-variant-numeric:tabular-nums}
@@ -335,31 +335,30 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 @media(max-width:400px){
  #gpMenu select{flex-basis:100%}
 }
-@media(max-width:1024px){
+@media(max-width:1100px){
  #gxHistory .smallbtn{font-size:12px}
  #gxHistory .heading{gap:6px}
  #gxHistoryLog .ico{display:none}
 }
-@media(max-width:590px),(min-width:766px) and (max-width:980px){
- #gxHistory .heading{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.25fr);gap:2px 3px}
- #gxHistory h2{grid-column:1/4}
- #gxHistoryLog{grid-column:4/-1;grid-row:1;justify-self:end}
+@media(max-width:650px),(min-width:766px) and (max-width:1030px){
+ #gxHistory .heading{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(0,1.25fr) minmax(0,1fr));gap:2px 3px}
+ #gxHistory h2{grid-column:1/5}
+ #gxHistoryLog{grid-column:5/-1;grid-row:1;justify-self:end}
  #gxSelection{margin-left:0}
 }
-@media(min-width:766px) and (max-width:840px){
- #gxHistory .smallbtn{font-size:11px}
-}
-@media(max-width:400px){
- #gxHistory{height:235px}
- #gxHistory .heading{grid-template-columns:repeat(3,minmax(0,1fr))}
- #gxHistory h2{grid-column:1/3}
- #gxHistoryLog{grid-column:3}
+@media(max-width:460px),(min-width:766px) and (max-width:940px){
+ #gxHistory{min-height:235px}
+ #gxHistory .heading{grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
+ #gxHistory h2{grid-column:1/7}
+ #gxHistoryLog{grid-column:7/-1}
+ #gxSelection,#gxEcosystem,#gxHabitat,#gxSense{grid-column:span 3}
+ #gxInner,#gxAgency,#gxChoice{grid-column:span 4}
 }
 #gxLoop,#gxRelay,#grEqual,#grMethod summary{color:var(--accent)}
 #gxReport .gxRow{gap:4px}
 #gxReport #gxTry{padding-inline:7px}
 #gwTop{gap:6px 10px}
-#gwTabs button{padding-inline:9px}
+#gwTabs button{padding-inline:8px}
 #grPanel{font-size:13px;font-variant-numeric:tabular-nums}
 #grIntro{color:#bbcedf;margin:10px 0 13px}
 #grGrid{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(291px,1fr);gap:20px}
@@ -416,12 +415,12 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #grModes button{padding:7px 9px}
  #grSource{grid-template-columns:78px 1fr}
 }
-@media(max-width:990px){
- #gwTabs{width:100%;margin-bottom:4px;flex-wrap:wrap;gap:2px}
- #gwTabs button{flex:1 0 15%;padding:6px 2px;font-size:12px;white-space:nowrap}
+@media(max-width:1050px){
+ #gwTabs{width:100%;margin-bottom:4px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+ #gwTabs button{padding:6px 2px;font-size:12px;white-space:nowrap}
 }
-@media(max-width:480px){
- #gwTabs button{flex-basis:22%}
+@media(max-width:500px){
+ #gwTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:370px){
  #gwTabs button{font-size:11px}
@@ -517,7 +516,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #glSettings{flex-wrap:wrap}
  #glLegend{gap:7px}
 }
-#gxWatch:has(:is(#gsPanel,#gePanel,#ghPanel,#giPanel,#gnPanel,#gjPanel):not([hidden])) #gwTop>span{display:none}
+#gxWatch:has(:is(#gsPanel,#gePanel,#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel):not([hidden])) #gwTop>span{display:none}
 #gsPanel{font-size:13px;color:#b7c9dc;font-variant-numeric:tabular-nums}
 #gsIntro{margin:8px 0;line-height:1.65}
 #gsMenu,#gsModes,#gsPlayer,#gsKey,#gsHeading,#gsMeans>div{display:flex;align-items:center;gap:8px}
@@ -699,8 +698,8 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gePlayer #geReplay,#geReset,#geJump,#geBranch{font-size:11px}
  #geBranch button{padding:3px 6px}
 }
-dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel):not([hidden])){max-height:94dvh}
-#body:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel):not([hidden])){padding-block:14px}
+dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel):not([hidden])){max-height:94dvh}
+#body:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel):not([hidden])){padding-block:14px}
 #ghPanel{font-size:13px;color:#bdd2e4;font-variant-numeric:tabular-nums}
 #ghIntro{margin:8px 0;line-height:1.55}
 #ghMenu,#ghPages,#ghBar,#ghLayers,#ghKey,#ghScale,#ghPlayer,#ghBase,#ghCompare,.ghButtons,#ghLinks,#ghClear{display:flex;align-items:center;gap:8px}

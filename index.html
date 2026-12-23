@@ -3225,6 +3225,88 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gpMenu select{flex-basis:100%}
  #gwTabs button{padding-inline:3px;font-size:11px}
 }
+#gxRelay,#grEqual,#grMethod summary{color:var(--accent)}
+#gxReport .gxRow{gap:4px}
+#gxTrack .ico{display:none}
+#gwTop{gap:6px 10px}
+#gwTabs button{padding-inline:9px}
+#grPanel{font-size:13px;font-variant-numeric:tabular-nums}
+#grIntro{color:#bbcedf;margin:10px 0 13px}
+#grGrid{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(291px,1fr);gap:20px}
+#grLeft,#grRight{min-width:0}
+#grStage{position:relative;height:clamp(260px,39vh,440px);background:#050b17;overflow:hidden;border-radius:11px;border:1px solid #2c3d54}
+#grField{width:100%;height:100%;display:block}
+#grBusy{position:absolute;inset:0;display:grid;place-items:center;color:var(--accent);background:#060e1b}
+#grFacts,#grPlayer,#grMarks,#grShortcuts,#grBottom,#grWhen,#grSource label{display:flex;align-items:center;gap:8px}
+#grFacts,#grShortcuts,#grBottom{justify-content:space-between}
+#grFacts{margin:8px 0;color:#a9c3de;font-size:12px;min-height:22px}
+#grPhase{color:var(--accent);font-weight:600}
+#grPlayer button{flex:none}
+#grPlayer svg{width:17px;height:17px}
+#grTime{width:100%;min-width:0;accent-color:var(--accent);cursor:ew-resize}
+#grPlay{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#092128}
+#grBack,#grForward{padding:4px;opacity:.88}
+#grPlayer button:disabled{opacity:.35}
+#grMarks{margin:10px 0 8px;flex-wrap:wrap;gap:5px}
+#grMarks button{background:#101c2a;border:1px solid #2c4156;color:#b6c7db;border-radius:6px;padding:4px 8px;flex:1;min-width:43px;font-size:12px}
+#grNote,#grCompare,#grBottom{font-size:12px;line-height:1.7;color:#a8bacf}
+#grNote{min-height:2.5em;color:#bed1e4}
+#grSource{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:10px;background:#0c1725;border:1px solid #2c4156;border-radius:10px}
+#grSourceMap{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:6px;background:#050c16}
+#grSource>div{display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+#grPanel input[type=number],#grPanel select{border-radius:6px;padding:5px;background:#09121d;border:1px solid #314358;color:#d8e7f9;font-size:13px}
+#grPanel select{width:100%}
+#grPanel input[type=number]{width:55px;text-align:center;padding:4px}
+#grSource label,#grWhen{color:#afc2d7}
+#grShortcuts{margin:5px 0}
+#grReset{margin-left:auto}
+#grModes{display:grid;gap:5px}
+#grModes button{justify-content:space-between;border:1px solid #2b3d50;background:#0c1623;color:#c3d3e8;padding:8px 12px;line-height:1.45;border-radius:8px}
+#grModes b{color:#b6ccdf;font-weight:500}
+#grModes button[aria-pressed=true],#grMarks button[aria-pressed=true]{color:var(--accent);background:#102e2d;border-color:#397366}
+#grModes button[aria-pressed=true] b{color:var(--accent)}
+#grModes button:hover,#grMarks button:hover{border-color:#488e82}
+#grWhen{margin:11px 0 7px;font-size:12px}
+#grPanel[aria-busy] #grPlayer,#grPanel[aria-busy] #grModes{pointer-events:none;opacity:.45}
+#grBottom{border-top:1px solid var(--line);padding-top:9px;margin:10px 0 4px}
+#grMethod summary{cursor:pointer}
+#grMethod p{margin-top:8px}
+@media(max-width:950px){
+ #gwTabs{width:100%;margin-bottom:4px}
+ #gwTabs button{flex:1}
+ #grGrid{gap:12px}
+}
+@media(max-width:780px){
+ #grGrid{grid-template-columns:1fr}
+ #grStage{height:clamp(230px,65vw,370px)}
+ #grNote{min-height:0}
+ #grModes{grid-template-columns:1fr 1fr}
+ #grModes button:first-child{grid-column:1/-1}
+ #grModes button{padding:7px 9px}
+ #grSource{grid-template-columns:78px 1fr}
+}
+@media(max-width:530px){
+ #gwTabs{gap:2px}
+ #gwTabs button{padding:5px 2px;font-size:12px}
+ #grIntro,#grMethod{font-size:12px}
+ #grModes{grid-template-columns:1fr}
+ #grModes button{font-size:12px}
+ #grPlayer{gap:4px}
+ #grFacts{font-size:11px;gap:3px}
+ #grMarks button{padding:3px;font-size:11px}
+ #grBottom{flex-wrap:wrap}
+ #grSave{margin-left:auto}
+ #gxReport .gxRow button{font-size:12px}
+ #gxReport .gxRow .ico{display:none}
+ #gxReport #gxTry{padding-inline:5px}
+}
+@media(max-width:380px){
+ #gwTabs button{font-size:10px}
+ #grFacts{font-size:10px}
+ #gxReport .gxRow button{font-size:11px}
+ #grMarks{gap:3px}
+ #grPlayer #grRestart{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -4194,7 +4276,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  <section class="panel" id="gxReport">
   <div class="heading"><h2><i data-i="eye"></i>涌现检验</h2><button class="smallbtn" id="gxInherit" aria-haspopup="dialog">遗传与变异</button><button class="smallbtn" id="gxTeam">研究团队<i data-i="right"></i></button></div>
   <div><h3 id="gxFinding"></h3><p id="gxDetail"></p></div>
-   <div class="gxRow"><button class="smallbtn" id="gxExplain">指标说明<i data-i="right"></i></button><button class="smallbtn" id="gxTrack">追踪分裂<i data-i="right"></i></button><button id="gxTry">查看打散对照</button></div>
+   <div class="gxRow"><button class="smallbtn" id="gxExplain">指标说明<i data-i="right"></i></button><button class="smallbtn" id="gxTrack">追踪分裂<i data-i="right"></i></button><button class="smallbtn" id="gxRelay">信息接力</button><button id="gxTry">查看打散对照</button></div>
  </section>
 </main>
 <main id="daoLab" hidden>
@@ -6023,10 +6105,11 @@ dialog.addEventListener('close',()=>{
 });
 function fromHash(){
  const x=location.hash.slice(1);
- dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy'].includes(x)?location.hash:'';
+ dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay'].includes(x)?location.hash:'';
  if(x==='dimensions'){if(!current)switchLab('genesis');atlas.show();return}
  if(x==='genesis-life'){switchLab('genesis');genesis.trace();return}
  if(x==='genesis-copy'){switchLab('genesis');genesis.trace(2,'repeat');return}
+ if(x==='genesis-relay'){switchLab('genesis');genesis.trace(3);return}
  if(x==='genesis-traits'||x==='genesis-variation'){
   switchLab('genesis');genesis.trace(1,x==='genesis-variation');return
  }
@@ -18378,6 +18461,124 @@ globalThis.installDeception=function(options,trust){
 ;
 (function(){
  'use strict';
+ // Finite observation of an open lattice. The widest possible input spans
+ // 144 sites; even 64 steps of propagation cannot reach the packed boundary.
+ const {width:W,height:H}=GenesisModel;
+ const stride=1024,mid=stride/2,limit=64;
+ const pack=(x,y)=>(y+mid)*stride+x+mid;
+ const x=i=>i%stride-mid,y=i=>Math.floor(i/stride)-mid;
+ const near=[-1,1,-stride,stride,-stride-1,-stride+1,stride-1,stride+1];
+ const modes=['free','isolate','cut','shuffle','scatter'];
+ function source(node,wrap=true){
+  const {cells}=node;
+  function origin(size,axis){
+   if(!wrap)return 0;
+   const used=new Uint8Array(size);
+   for(const i of cells)used[axis(i)]=1;
+   return Math.max(0,used.indexOf(0))
+  }
+  const ox=origin(W,i=>i%W),oy=origin(H,i=>Math.floor(i/W));
+  const raw=Array.from(cells,i=>[(i%W-ox+W)%W,(Math.floor(i/W)-oy+H)%H]);
+  const ax=raw.map(v=>v[0]),ay=raw.map(v=>v[1]);
+  const cx=Math.floor((Math.min(...ax)+Math.max(...ax))/2),cy=Math.floor((Math.min(...ay)+Math.max(...ay))/2);
+  return Int32Array.from(raw,([a,b])=>pack(a-cx,b-cy)).sort()
+ }
+ const flip=(set,i)=>{if(!set.delete(i))set.add(i)};
+ // Each occupied site with a neighbour excites four edges. The two ends
+ // of a shared edge cancel. Even ids point east, odd ids point south.
+ function emit(sites){
+  const bound=new Set(sites),edges=new Set();
+  for(const i of bound){
+   if(!near.some(d=>bound.has(i+d)))continue;
+   flip(edges,2*i);flip(edges,2*(i-1));
+   flip(edges,2*i+1);flip(edges,2*(i-stride)+1)
+  }
+  return Int32Array.from(edges)
+ }
+ // This is the entire reconstruction rule. No template, clock, coordinates
+ // of the original body, or past field are available to the receiving layer.
+ function land(edges){
+  const out=new Set();
+  for(const e of edges){
+   const i=e>>1;
+   flip(out,i);flip(out,i+(e%2?stride:1))
+  }
+  return Int32Array.from(out)
+ }
+ function shuffle(edges,seed){
+  if(!edges.length)return edges;
+  // Reassign the same number of pulses without replacement, within the
+  // bounding box. Energy can change on landing as incident pulses cancel.
+  let l=Infinity,r=-Infinity,u=Infinity,b=-Infinity;
+  for(const e of edges){
+   const i=e>>1;
+   l=Math.min(l,x(i));r=Math.max(r,x(i));u=Math.min(u,y(i));b=Math.max(b,y(i))
+  }
+  const choices=[];
+  for(let j=u;j<=b;j++)for(let i=l;i<=r;i++)choices.push(2*pack(i,j),2*pack(i,j)+1);
+  let state=seed>>>0;
+  for(let i=0;i<edges.length;i++){
+   state=(Math.imul(state,1664525)+1013904223)>>>0;
+   const k=i+Math.floor((choices.length-i)*state/4294967296);
+   [choices[i],choices[k]]=[choices[k],choices[i]]
+  }
+  return Int32Array.from(choices.slice(0,edges.length))
+ }
+ // The observer accepts only isolated, eight-connected components identical
+ // up to translation and with no occupied site in common with the parent.
+ function detect(sites,parent){
+  if(sites.length<parent.length)return [];
+  const todo=new Set(sites),old=new Set(parent),copies=[];
+  const first=parent[0];
+  for(const root of todo){
+   const part=[root];todo.delete(root);
+   for(let j=0;j<part.length;j++)for(const d of near){
+    const v=part[j]+d;
+    if(todo.delete(v))part.push(v)
+   }
+   if(part.length!==parent.length||part.some(i=>old.has(i)))continue;
+   const group=Int32Array.from(part).sort(),offset=group[0]-first;
+   if(group.every((v,j)=>v-parent[j]===offset))copies.push(group)
+  }
+  // Report in spatial order. In the isolation trial the rightmost is kept.
+  return copies.sort((a,b)=>x(b[0])-x(a[0])||y(a[0])-y(b[0]))
+ }
+ function run(input,{mode='free',steps=limit,interrupt=0,seed=37}={}){
+  if(!modes.includes(mode)||!Number.isInteger(steps)||steps<1||steps>limit||
+   !Number.isInteger(interrupt)||interrupt<0||interrupt>=steps)throw new RangeError('Invalid relay settings');
+  if(!input.length||new Set(input).size!==input.length||
+   !input.every(i=>Number.isInteger(i)&&Math.abs(x(i))<400&&Math.abs(y(i))<400))
+   throw new RangeError('Invalid initial sites');
+  let sites=Int32Array.from(input).sort();
+  if(mode==='scatter'){
+   const side=Math.ceil(Math.sqrt(sites.length));
+   sites=sites.map((_,i)=>pack(2*(i%side)-side,2*Math.floor(i/side)-side))
+  }
+  let parent=sites;
+  const frames=[],hits=[];
+  for(let t=0;t<=steps;t++){
+   const copies=t?detect(sites,parent):[],multiple=copies.length>=2;
+   if(multiple)hits.push(t);
+   const kept=mode==='isolate'&&multiple?copies[0]:null;
+   if(kept)parent=kept;
+   let edges=t<steps?emit(kept||sites):new Int32Array();
+   const sent=edges.length;
+   if(t===interrupt){
+    if(mode==='cut')edges=new Int32Array();
+    if(mode==='shuffle')edges=shuffle(edges,seed)
+   }
+   frames.push({t,sites,edges,sent,copies,kept});
+   // Sites are now gone. Frames are a read-only log for replay.
+   if(t<steps)sites=land(edges)
+  }
+  return {mode,frames,hits,interrupt}
+ }
+ globalThis.GenesisRelay={pack,x,y,source,emit,land,run,detect,limit}
+})();
+
+;
+(function(){
+ 'use strict';
  const {width:W,height:H,limit}=GenesisModel;
  const {fit,ink,glow,text,sky,random}=ConflictView.stars;
  const mint='#89f0d5',gold='#ffc481',muted='#99adc7';
@@ -18818,6 +19019,283 @@ globalThis.installDeception=function(options,trust){
 ;
 (function(){
  'use strict';
+ const {x,y,source,run,limit}=GenesisRelay;
+ const {fit,sky,text}=ConflictView.stars;
+ const $=id=>document.getElementById(id);
+ const modes={isolate:'只留一支',free:'自由传播',cut:'截断信号',shuffle:'等量打散',scatter:'拆散亮格'};
+ const signalMode=k=>k==='cut'||k==='shuffle';
+ const num=n=>String(n).padStart(2,'0');
+ function rect(list,edge=false){
+  let l=Infinity,r=-Infinity,u=Infinity,b=-Infinity;
+  for(const n of list){
+   const i=edge?n>>1:n,px=x(i)+(edge&&n%2===0 ? .5:0),py=y(i)+(edge&&n%2===1 ? .5:0);
+   l=Math.min(l,px);r=Math.max(r,px);u=Math.min(u,py);b=Math.max(b,py)
+  }
+  return {cx:(l+r)/2,cy:(u+b)/2,w:r-l+1,h:b-u+1}
+ }
+ function lamp(color){
+  const s=document.createElement('canvas');s.width=s.height=96;
+  const c=s.getContext('2d'),g=c.createRadialGradient(48,48,0,48,48,48);
+  g.addColorStop(0,color+'65');g.addColorStop(.4,color+'20');g.addColorStop(1,color+'00');
+  c.fillStyle=g;c.fillRect(0,0,96,96);return s
+ }
+ function scope(canvas){
+  let bg,key;
+  const gold='#ffad51',blue='#68cbff',mint='#54efcf';
+  const lamps=[gold,mint,blue].map(lamp);
+  return (frame,signal)=>{
+   const size=fit(canvas);if(!size)return;
+   const {c,w,h,d}=size,stamp=[w,h,d].join('/');
+   if(key!==stamp){bg=sky(w,h,d);key=stamp}
+   c.drawImage(bg,0,0,w,h);
+   const list=signal?frame.edges:frame.sites;
+   if(!list.length){
+    text(c,signal?'没有在途信号':'没有亮格',w/2,h/2,15,'#b1c7d8');return
+   }
+   const box=rect(list,signal),z=Math.min(20,(w-28)/(box.w+4),(h-28)/(box.h+4));
+   const cx=w/2-box.cx*z,cy=h/2-box.cy*z;
+   const marks=signal?[]:frame.copies,matched=new Set();
+   for(const group of marks)for(const i of group)matched.add(i);
+   if(z>5){
+    c.fillStyle='#94b1d914';
+    for(let i=cx%z;i<w;i+=z)for(let j=cy%z;j<h;j+=z)c.fillRect(i-.6,j-.6,1.2,1.2)
+   }
+   c.globalCompositeOperation='lighter';
+   for(const n of list){
+    const i=signal?n>>1:n,k=signal?2:matched.has(i)?1:0;
+    const a=cx+x(i)*z+(signal&&n%2===0?z/2:0),b=cy+y(i)*z+(signal&&n%2?z/2:0);
+    const radius=Math.max(2.2,z*1.65);
+    if(list.length<3400)c.drawImage(lamps[k],a-radius,b-radius,radius*2,radius*2)
+   }
+   c.globalCompositeOperation='source-over';
+   for(const n of list){
+    const i=signal?n>>1:n,a=cx+x(i)*z,b=cy+y(i)*z;
+    if(signal){
+     const p=Math.max(1,z*.2),q=Math.max(1,z*.8);
+     c.fillStyle='#88dcff';
+     if(n%2)c.fillRect(a-q/2,b+z/2-p/2,q,p);
+     else c.fillRect(a+z/2-p/2,b-q/2,p,q)
+    }else{
+     const exact=matched.has(i),p=Math.max(1,z*.84);
+     c.fillStyle=exact?mint:gold;
+     c.fillRect(a-p/2,b-p/2,p,p);
+     if(z>4){c.fillStyle=exact?'#c1fff1':'#ffe5b0';c.fillRect(a-.23*z,b-.22*z,.46*z,.44*z)}
+    }
+   }
+   if(frame.kept&&!signal&&frame.t<limit){
+    const r=rect(frame.kept),left=cx+(r.cx-r.w/2)*z-5,top=cy+(r.cy-r.h/2)*z-5;
+    c.lineWidth=1.5;c.strokeStyle='#fff6c9';
+    c.strokeRect(left,top,r.w*z+10,r.h*z+10)
+   }
+  }
+ }
+ globalThis.installRelayPanel=function({analysis,world,config,microscope,downloadCSV,icon}){
+  const root=$('grPanel'),frames=world.frames;
+  let beat=24,nodes,initial,choice,tests={},mode='isolate',tick=0,job,timer,interrupt=0;
+  root.innerHTML=
+   '<div id="grIntro">从原场取一团亮格，放入新的波动介质。每半步旧体完全熄灭，只剩格子之间的信号。</div>'+
+   '<div id="grGrid"><div id="grLeft">'+
+    '<div id="grStage"><canvas id="grField" role="img" aria-label="局部发射与重建"></canvas>'+
+    '<div id="grBusy" role="status">正在推演…</div></div>'+
+    '<div id="grFacts"><span id="grPhase"></span><span id="grAmount"></span></div>'+
+    '<div id="grPlayer"><button id="grPlay" aria-label="播放接力">'+icon('play')+'</button><button id="grBack" aria-label="上半步">'+icon('prev')+'</button>'+
+     '<input id="grTime" type="range" aria-label="步数，含半步" min="0" max="'+limit*2+'" value="0">'+
+     '<button id="grForward" aria-label="下半步">'+icon('step')+'</button><button class="smallbtn" id="grRestart">从头回看</button></div>'+
+    '<div id="grMarks"></div><div id="grNote"></div>'+
+   '</div><div id="grRight">'+
+    '<div id="grSource"><canvas id="grSourceMap" aria-label="原场中的取样轮廓"></canvas><div>'+
+     '<label>原场第 <input id="grBeat" type="number" min="0" max="80" value="24" aria-label="取样拍号"> 拍</label>'+
+     '<select id="grPick" aria-label="选择取样亮区"></select></div></div>'+
+    '<div id="grShortcuts"><button id="grEqual" class="smallbtn"></button><button id="grReset" class="smallbtn">恢复取样</button></div>'+
+    '<div id="grModes">'+Object.entries(modes).map(([k,label])=>'<button data-relay="'+k+'"><span>'+label+'</span><b>…</b></button>').join('')+'</div>'+
+    '<label id="grWhen">截断或打散发生在第 <input id="grInterrupt" type="number" value="0" min="0" max="63" aria-label="干预步号"> 步发射后</label>'+
+    '<div id="grCompare"></div></div></div>'+
+   '<div id="grBottom"><span>本实验新增了局部波动规则。重现的是亮格排列，未复制原场的亮度、暗质或全部动力学。</span><button id="grSave" class="smallbtn">导出 CSV</button></div>'+
+   '<details id="grMethod"><summary>信息怎样传递？怎样检验下一代？</summary>'+
+    '<p>取样范围为原场这一拍符合面积、紧致度和周转条件的亮区，按扫描顺序编号。只读取亮格位置，跨边界的亮区先展开。默认展示种子 37、回流 36‰、额外耗散 62‰ 下第 24 拍的第 4 区。这是选出的成功样本，可以换区复验。</p>'+
+    '<p>新介质是一片均匀的方格，每格都可就地提供新的发光材料。亮格周围八格中有同伴时，才会向上下左右四条边发出脉冲。同一条边上的两束脉冲相消。</p>'+
+    '<p>半步时亮格全部消失，信号由格子之间的边承载。下一步，只要某格四条边上的脉冲数为奇数，该格便会点亮，随后全部边信号清空。没有预设接收站，接收过程不读取原图、位置清单、代次或计时器。</p>'+
+    '<p>观察者逐步检查八邻域连通块。只有全部格子与参照形态平移后完全一致，且与参照占地没有重叠，才计为一份。出现至少两份记一次重现。允许平移，不允许缩放、旋转或额外连接。画面自动居中和缩放。</p>'+
+    '<p>自由传播不干预，始终与最初的亮团比较。只留一支是人为隔离检验，每次重现后只让最右一份继续发射，舍弃其他亮格。新的一轮与刚刚留下的那份比较。隔离只删除格子，不移动、不补画任何格子。最后一步只计数。</p>'+
+    '<p>截断和打散都基于自由传播。截断抹去指定半步的全部信号。等量打散在信号所在矩形内重新分配边，条数不变。拆散亮格则在起点把相同数量的格子隔开放置，让它们都失去相邻同伴。</p>'+
+    '<p>奇偶相消容易产生周期性重现。结果同时依赖形态、介质规则和就地供给，不等同于信息脱离一切物质，也不能证明原有十道已自行产生这种机制。</p></details>';
+  const draw=scope($('grField'));
+  function pause(){
+   clearTimeout(timer);timer=0;
+   if(!root.isConnected)return;
+   $('grPlay').innerHTML=icon('play');$('grPlay').setAttribute('aria-label','播放接力')
+  }
+  function dispose(){pause();cancelAnimationFrame(job);observer.disconnect()}
+  function redraw(){
+   const frame=tests[mode]?.frames[Math.floor(tick/2)];
+   if(frame&&!root.hidden)draw(frame,tick%2)
+  }
+  const observer=new ResizeObserver(redraw);
+  observer.observe($('grField'));
+  function display(){
+   const test=tests[mode];if(!test)return;
+   const f=test.frames[Math.floor(tick/2)],signal=tick%2,cut=signalMode(mode)&&f.t===interrupt;
+   $('grTime').value=tick;$('grTime').setAttribute('aria-valuetext',tick/2+' 步');
+   $('grPhase').textContent='第 '+tick/2+' 步 · '+(signal?'信号在途':tick?'本地重建':'起始形态');
+   $('grAmount').textContent=signal?'亮格 0　脉冲 '+f.edges.length:'亮格 '+f.sites.length+'　同形 '+f.copies.length+' 份';
+   $('grBack').disabled=!tick;$('grForward').disabled=tick===limit*2;
+   for(const b of $('grMarks').children)b.setAttribute('aria-pressed',+b.dataset.tick===tick);
+   let note;
+   if(signal){
+    note=cut?(mode==='cut'?'刚擦除了 '+f.sent+' 条脉冲，接收处没有信号。':'重新排列了 '+f.sent+' 条脉冲，信号总数不变。'):
+     f.edges.length?'蓝线是此刻唯一的信息载体。下一步只读取这些边上的脉冲。':'没有信号抵达，下一步不会形成亮格。'
+   }else if(f.copies.length>=2){
+    const i=test.hits.indexOf(f.t)+1;
+    note=(mode==='isolate'?'第 '+i+' 轮接力':'第 '+i+' 次重现')+'，出现 '+f.copies.length+' 份完整轮廓，每份 '+initial.length+' 格。'+
+     (f.kept&&f.t<limit?'白框内的一份将单独发射。':f.t===limit?'观察到此结束。':'所有亮格继续参与演化。')
+   }else if(!f.sites.length)note='所有亮格已熄灭，没有新载体出现。';
+   else if(mode==='scatter'&&!tick)note='亮格总数不变，相邻的格子已经分开。';
+   else note='橙色为亮格，青色为与参照完全同形的新载体。出现两份才计一次重现。';
+   $('grNote').textContent=note;
+   $('grField').setAttribute('aria-label',[$('grPhase').textContent,$('grAmount').textContent,note].join('，'));
+   redraw()
+  }
+  function seek(t){pause();tick=Math.min(limit*2,Math.max(0,t));display()}
+  function play(t){
+   if(!tests[mode])return;
+   seek(t);
+   $('grPlay').innerHTML=icon('pause');$('grPlay').setAttribute('aria-label','暂停接力');
+   function step(){
+    if(!root.isConnected||root.hidden||document.hidden||tick===limit*2){pause();return}
+    tick++;display();
+    const hit=!(tick%2)&&tests[mode].frames[tick/2].copies.length>=2;
+    if(tick<limit*2)timer=setTimeout(step,hit?850:155);else pause()
+   }
+   timer=setTimeout(step,250)
+  }
+  function highlights(){
+   const {hits}=tests[mode],marks=[[0,'起点'],[1,'离体']];
+   if(signalMode(mode)&&interrupt)marks.push([2*interrupt+1,'干预']);
+   for(const n of hits)marks.push([n*2,n+' 步']);
+   if(hits.at(-1)!==limit)marks.push([limit*2,'终点']);
+   marks.sort((a,b)=>a[0]-b[0]);
+   $('grMarks').innerHTML=marks.map(([t,label])=>'<button data-tick="'+t+'">'+label+'</button>').join('')
+  }
+  function select(k){
+   if(!tests[k])return;
+   mode=k;
+   for(const b of $('grModes').children)b.setAttribute('aria-pressed',b.dataset.relay===mode);
+   highlights();
+   const first=tests[k].hits[0];
+   seek(signalMode(k)?2*interrupt+1:k==='scatter'?0:first?2*first:limit*2)
+  }
+  function stats(){
+   $('grPlayer').inert=!tests[mode];
+   let ready=true;
+   for(const b of $('grModes').children){
+    const k=b.dataset.relay,test=tests[k];
+    b.disabled=!test;ready=ready&&!!test;
+    const count=test?.hits.filter(t=>!signalMode(k)||t>interrupt).length;
+    b.querySelector('b').textContent=!test?'…':k==='isolate'?count+' 轮':signalMode(k)?'干预后 '+count+' 次':count+' 次重现'
+   }
+   $('grSave').disabled=!ready;
+   $('grCompare').textContent=!ready?'正在计算各组对照…':
+    '共 '+limit+' 步。自由传播在第 '+interrupt+' 步发射后还有 '+tests.free.hits.filter(t=>t>interrupt).length+' 次重现，截断和打散后分别有 '+tests.cut.hits.filter(t=>t>interrupt).length+' 次、'+tests.shuffle.hits.filter(t=>t>interrupt).length+' 次。'
+  }
+  function compute(keys,opening){
+   pause();cancelAnimationFrame(job);
+   const wanted=keys.filter(k=>!tests[k]);
+   const lock=!tests[opening];
+   if(lock){
+    $('grBusy').textContent='正在推演…';$('grBusy').hidden=false;
+    $('grPanel').setAttribute('aria-busy','true');
+    $('grNote').textContent='';$('grMarks').replaceChildren();
+    $('grPhase').textContent='重新推演';$('grAmount').textContent='';
+    const canvas=$('grField');canvas.width=canvas.width
+   }
+   stats();
+   function step(){
+    if(!root.isConnected)return;
+    const k=wanted.shift();
+    if(!k)return;
+    tests[k]=run(initial,{mode:k,seed:config.seed,interrupt});
+    if(k===opening){
+     $('grPanel').removeAttribute('aria-busy');$('grBusy').hidden=true;select(k)
+    }
+    stats();
+    if(wanted.length)job=requestAnimationFrame(step)
+   }
+   job=requestAnimationFrame(step)
+  }
+  function choose(index){
+   choice=index;$('grPick').value=index;
+   const node=nodes[index];initial=source(node,world.wrap);
+   const pic=$('grSourceMap'),cell=node.cells[0],w=GenesisModel.width,h=GenesisModel.height;
+   const ox=cell%w,oy=Math.floor(cell/w);
+   const box=rect(initial),size=Math.min(h,Math.max(box.w,box.h)+7);
+   // Anchor the preview to the source, including across periodic seams.
+   const delta=(v,n)=>world.wrap?(v+1.5*n)%n-n/2:v;
+   let l=0,r=0,u=0,b=0;
+   for(const i of node.cells){
+    const a=delta(i%w-ox,w),v=delta(Math.floor(i/w)-oy,h);
+    l=Math.min(l,a);r=Math.max(r,a);u=Math.min(u,v);b=Math.max(b,v)
+   }
+   const edge=(v,n)=>world.wrap?v:Math.max(0,Math.min(n-size,v));
+   microscope(pic,{w:size,h:size,x:edge(ox+Math.round((l+r-size)/2),w),y:edge(oy+Math.round((u+b-size)/2),h)},world.wrap)(frames[beat],[node],false);
+   const other=nodes.findIndex((p,i)=>i!==index&&p.area===node.area);
+   $('grEqual').hidden=other<0;
+   $('grEqual').textContent='换同面积的第 '+num(other+1)+' 区';
+   $('grEqual').onclick=()=>choose(other);
+   tests={};mode='isolate';compute(Object.keys(modes),mode)
+  }
+  function sample(n){
+   pause();cancelAnimationFrame(job);tests={};
+   beat=n;$('grBeat').value=n;
+   nodes=analysis.history[n].filter(u=>u.live);
+   $('grPick').innerHTML=nodes.length?nodes.map((u,i)=>'<option value="'+i+'">第 '+num(i+1)+' 区 · '+u.area+' 格</option>').join(''):'<option>无可用亮区</option>';
+   $('grPick').disabled=!nodes.length;
+   if(nodes.length){choose(n===24&&nodes[3]?.area===71?3:0);return}
+   $('grEqual').hidden=true;$('grBusy').hidden=false;
+   $('grBusy').textContent='这一拍没有符合条件的亮区';
+   $('grPanel').setAttribute('aria-busy','true');
+   for(const id of ['grSourceMap','grField'])$(id).width=$(id).width;
+   for(const id of ['grPhase','grAmount','grMarks','grNote'])$(id).replaceChildren();
+   stats();$('grCompare').textContent='请切换取样拍号，或回到原场调整法则。'
+  }
+  $('grBeat').onchange=e=>{
+   if(e.target.value&&e.target.validity.valid)sample(+e.target.value);else e.target.value=beat
+  };
+  $('grPick').onchange=e=>choose(+e.target.value);
+  $('grReset').onclick=()=>{interrupt=0;$('grInterrupt').value=0;sample(24)};
+  $('grInterrupt').onchange=e=>{
+   if(!e.target.value||!e.target.validity.valid){e.target.value=interrupt;return}
+   interrupt=+e.target.value;
+   if(!nodes.length)return;
+   delete tests.cut;delete tests.shuffle;
+   compute([mode,...Object.keys(modes).filter(k=>k!==mode)],mode)
+  };
+  $('grModes').onclick=e=>{
+   const b=e.target.closest('button');if(b&&!b.disabled)select(b.dataset.relay)
+  };
+  $('grMarks').onclick=e=>{if(e.target.dataset.tick)seek(+e.target.dataset.tick)};
+  $('grTime').oninput=e=>seek(+e.target.value);
+  $('grBack').onclick=()=>seek(tick-1);$('grForward').onclick=()=>seek(tick+1);
+  $('grPlay').onclick=()=>timer?pause():play(tick===limit*2?0:tick);
+  $('grRestart').onclick=()=>play(0);
+  $('grSave').onclick=()=>{
+   const off=Dao.order.filter(k=>!config[k]).map(k=>Dao.models[k].title).join('、');
+   const rows=[['种子','回流‰','额外耗散‰','关闭法则','原场拍号','亮区','原团面积','组别','干预步','步','已结合亮格','完整同形份数','是否重现','单独保留格数','原脉冲数','实际在途脉冲数','在途亮格','同形体首格坐标']];
+   for(const [key,label] of Object.entries(modes))for(const f of tests[key].frames){
+    const more=f.t<limit;
+    rows.push([config.seed,config.feed,config.fade,off,beat,choice+1,initial.length,label,signalMode(key)?interrupt:'',f.t,f.sites.length,
+     f.copies.length,+(f.copies.length>=2),more?f.kept?.length:'',more?f.sent:'',more?f.edges.length:'',more?0:'',
+     f.copies.map(g=>'('+x(g[0])+','+y(g[0])+')').join(' ')])
+   }
+   downloadCSV('Genesis-Relay-'+config.seed+'-'+beat+'-'+(choice+1)+'.csv',rows)
+  };
+  sample(24);
+  return {pause,dispose}
+ }
+})();
+
+;
+(function(){
+ 'use strict';
  const {width:W,height:H,limit}=GenesisModel;
  const {section,scan,fork,before,after,overlap}=GenesisTrace;
  const $=id=>document.getElementById(id);
@@ -18885,7 +19363,7 @@ globalThis.installDeception=function(options,trust){
     '<div id="gxWatch"><div id="gwWait" role="status">正在追踪第 0 至 80 拍的亮区…</div></div>',1030);
    const root=$('gxWatch');
    let running=0,pending=0,analysis,event,branch,t,mode='original',start,end;
-   let wide=false,paint,compare,aloneReport,line,copies;
+   let wide=false,paint,compare,aloneReport,line,copies,relay;
    const maskAt=n=>line?line.rows.get(n):event?section(event,n):[];
    const again=()=>root.isConnected&&$('dialog').open&&active===cleanup;
    function stop(){
@@ -18896,7 +19374,7 @@ globalThis.installDeception=function(options,trust){
     // A queued close event may belong to the previous use of this dialog.
     if(active!==cleanup||(e&&$('dialog').open))return;
     stop();cancelAnimationFrame(pending);$('dialog').removeEventListener('close',cleanup);
-    copies?.dispose();active=null;root.replaceChildren()
+    copies?.dispose();relay?.dispose();active=null;root.replaceChildren()
    }
    active=cleanup;$('dialog').addEventListener('close',cleanup);
    function compute(step,done){
@@ -18918,8 +19396,8 @@ globalThis.installDeception=function(options,trust){
     const depth=Math.max(0,...events.map(e=>e.depth));
     const choices=events.map((e,i)=>'<option value="'+i+'">事件 '+(i+1)+'　·　第 '+e.t+' 拍　·　连续 '+e.depth+' 次</option>');
     root.innerHTML=
-     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
-     '<div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
+     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button><button>信息接力</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
+     '<div id="grPanel" hidden></div><div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
      '<div id="gwSummary"><div>一分为二 <b>'+splits+'</b> 次</div><div>通过筛选 <b>'+events.length+'</b> 次</div><div>最长连续分裂 <b>'+depth+'</b> 次</div></div>'+
      '<div id="gwGrid"><div id="gwLeft">'+
      '<div id="gwTools"><div id="gwModes" class="segments" role="group" aria-label="干预方式">'+Object.entries(modes).map(([key,label])=>'<button data-trial="'+key+'">'+label+'</button>').join('')+'</div>'+
@@ -18943,8 +19421,9 @@ globalThis.installDeception=function(options,trust){
     if(demo)$('gwJump').textContent='载入这个世界';
     const tabs=$('gwTabs').children;
     function tab(index){
-     stop();copies?.pause();
-     $('dialogTitle').innerHTML=icon('eye')+'寻生 · '+['追踪自发分裂','遗传与变异','自我复制'][index];
+     stop();copies?.pause();relay?.pause();
+     $('dialogTitle').innerHTML=icon('eye')+'寻生 · '+['追踪自发分裂','遗传与变异','自我复制','信息接力'][index];
+     $('grPanel').hidden=index!==3;
      $('gwExperiment').hidden=index!==0;$('gtPanel').hidden=index!==1;$('gpPanel').hidden=index!==2;
      for(const [i,b] of Array.from(tabs).entries()){
       b.classList.toggle('on',i===index);b.setAttribute('aria-pressed',i===index)
@@ -18954,6 +19433,8 @@ globalThis.installDeception=function(options,trust){
       installTraitPanel({events,world,config,microscope,downloadCSV,demo,toggleSample:()=>visit(1,!demo),replay});
      if(index===2&&!copies)
       copies=installCopyPanel({analysis,world,config,microscope,downloadCSV,demo,visit,replay,icon});
+     if(index===3&&!relay)
+      relay=installRelayPanel({analysis,world,config,microscope,downloadCSV,icon});
      $('body').scrollTop=0
     }
     for(const [i,b] of Array.from(tabs).entries())b.onclick=()=>tab(i);
@@ -19354,6 +19835,7 @@ globalThis.installGenesis=function(options,atlas){
  $('gxLife').onclick=$('gxTrack').onclick=()=>trace();
  $('gxInherit').onclick=()=>trace(1);
  $('gxCopy').onclick=()=>trace(2);
+ $('gxRelay').onclick=()=>trace(3);
  $('gxMethod').onclick=method;$('gxExplain').onclick=explain;
  for(const [id,fn] of [['Balance',balance],['HistoryLog',log],['Team',team]])$('gx'+id).onclick=()=>{if(!task)fn()};
  const watcher=new ResizeObserver(picture);

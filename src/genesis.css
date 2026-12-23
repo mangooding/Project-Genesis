@@ -338,3 +338,85 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gpMenu select{flex-basis:100%}
  #gwTabs button{padding-inline:3px;font-size:11px}
 }
+#gxRelay,#grEqual,#grMethod summary{color:var(--accent)}
+#gxReport .gxRow{gap:4px}
+#gxTrack .ico{display:none}
+#gwTop{gap:6px 10px}
+#gwTabs button{padding-inline:9px}
+#grPanel{font-size:13px;font-variant-numeric:tabular-nums}
+#grIntro{color:#bbcedf;margin:10px 0 13px}
+#grGrid{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(291px,1fr);gap:20px}
+#grLeft,#grRight{min-width:0}
+#grStage{position:relative;height:clamp(260px,39vh,440px);background:#050b17;overflow:hidden;border-radius:11px;border:1px solid #2c3d54}
+#grField{width:100%;height:100%;display:block}
+#grBusy{position:absolute;inset:0;display:grid;place-items:center;color:var(--accent);background:#060e1b}
+#grFacts,#grPlayer,#grMarks,#grShortcuts,#grBottom,#grWhen,#grSource label{display:flex;align-items:center;gap:8px}
+#grFacts,#grShortcuts,#grBottom{justify-content:space-between}
+#grFacts{margin:8px 0;color:#a9c3de;font-size:12px;min-height:22px}
+#grPhase{color:var(--accent);font-weight:600}
+#grPlayer button{flex:none}
+#grPlayer svg{width:17px;height:17px}
+#grTime{width:100%;min-width:0;accent-color:var(--accent);cursor:ew-resize}
+#grPlay{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#092128}
+#grBack,#grForward{padding:4px;opacity:.88}
+#grPlayer button:disabled{opacity:.35}
+#grMarks{margin:10px 0 8px;flex-wrap:wrap;gap:5px}
+#grMarks button{background:#101c2a;border:1px solid #2c4156;color:#b6c7db;border-radius:6px;padding:4px 8px;flex:1;min-width:43px;font-size:12px}
+#grNote,#grCompare,#grBottom{font-size:12px;line-height:1.7;color:#a8bacf}
+#grNote{min-height:2.5em;color:#bed1e4}
+#grSource{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:10px;background:#0c1725;border:1px solid #2c4156;border-radius:10px}
+#grSourceMap{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:6px;background:#050c16}
+#grSource>div{display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+#grPanel input[type=number],#grPanel select{border-radius:6px;padding:5px;background:#09121d;border:1px solid #314358;color:#d8e7f9;font-size:13px}
+#grPanel select{width:100%}
+#grPanel input[type=number]{width:55px;text-align:center;padding:4px}
+#grSource label,#grWhen{color:#afc2d7}
+#grShortcuts{margin:5px 0}
+#grReset{margin-left:auto}
+#grModes{display:grid;gap:5px}
+#grModes button{justify-content:space-between;border:1px solid #2b3d50;background:#0c1623;color:#c3d3e8;padding:8px 12px;line-height:1.45;border-radius:8px}
+#grModes b{color:#b6ccdf;font-weight:500}
+#grModes button[aria-pressed=true],#grMarks button[aria-pressed=true]{color:var(--accent);background:#102e2d;border-color:#397366}
+#grModes button[aria-pressed=true] b{color:var(--accent)}
+#grModes button:hover,#grMarks button:hover{border-color:#488e82}
+#grWhen{margin:11px 0 7px;font-size:12px}
+#grPanel[aria-busy] #grPlayer,#grPanel[aria-busy] #grModes{pointer-events:none;opacity:.45}
+#grBottom{border-top:1px solid var(--line);padding-top:9px;margin:10px 0 4px}
+#grMethod summary{cursor:pointer}
+#grMethod p{margin-top:8px}
+@media(max-width:950px){
+ #gwTabs{width:100%;margin-bottom:4px}
+ #gwTabs button{flex:1}
+ #grGrid{gap:12px}
+}
+@media(max-width:780px){
+ #grGrid{grid-template-columns:1fr}
+ #grStage{height:clamp(230px,65vw,370px)}
+ #grNote{min-height:0}
+ #grModes{grid-template-columns:1fr 1fr}
+ #grModes button:first-child{grid-column:1/-1}
+ #grModes button{padding:7px 9px}
+ #grSource{grid-template-columns:78px 1fr}
+}
+@media(max-width:530px){
+ #gwTabs{gap:2px}
+ #gwTabs button{padding:5px 2px;font-size:12px}
+ #grIntro,#grMethod{font-size:12px}
+ #grModes{grid-template-columns:1fr}
+ #grModes button{font-size:12px}
+ #grPlayer{gap:4px}
+ #grFacts{font-size:11px;gap:3px}
+ #grMarks button{padding:3px;font-size:11px}
+ #grBottom{flex-wrap:wrap}
+ #grSave{margin-left:auto}
+ #gxReport .gxRow button{font-size:12px}
+ #gxReport .gxRow .ico{display:none}
+ #gxReport #gxTry{padding-inline:5px}
+}
+@media(max-width:380px){
+ #gwTabs button{font-size:10px}
+ #grFacts{font-size:10px}
+ #gxReport .gxRow button{font-size:11px}
+ #grMarks{gap:3px}
+ #grPlayer #grRestart{font-size:11px}
+}

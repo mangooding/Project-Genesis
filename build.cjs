@@ -29,7 +29,8 @@ const html = read('main.html')
     'deception-model.js','deception-view.js','deception-ui.js',
     'dao-model.js','dao-geometry.js','dao-dynamics.js','dao-logic.js',
     'atlas.js','dao-ui.js','genesis-metrics.js','genesis-model.js','genesis-trace.js','genesis-shape.js','genesis-traits.js',
-    'genesis-mask.js','genesis-copy.js','genesis-view.js','genesis-traits-ui.js','genesis-copy-ui.js','genesis-watch.js','genesis-ui.js',
+    'genesis-mask.js','genesis-copy.js','genesis-relay.js','genesis-view.js','genesis-traits-ui.js','genesis-copy-ui.js',
+    'genesis-relay-ui.js','genesis-watch.js','genesis-ui.js',
     'ui.js','preview.js'].map(read).join('\n;\n'));
 const target = path.join(__dirname, 'index.html');
 

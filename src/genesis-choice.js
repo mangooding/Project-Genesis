@@ -96,6 +96,7 @@
      d.mesh=bridges.links.slice();
      d.plain=d.mesh.some(Boolean)?race(record.code,prior,null).decision.winner:d.winner;
      d.after=null;
+     if(bridges.compare)bridges.compare(d,t,net=>race(record.code,prior,net).decision.winner);
      bridges.record=d
     }
     if(record.locus>=0){

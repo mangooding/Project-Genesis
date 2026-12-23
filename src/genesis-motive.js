@@ -7,17 +7,21 @@
    throw new RangeError('Invalid rewiring conditions')
  }
  const span=n=>Math.min(5,Math.floor(n/2));
- function network(n,strength=defaults.strength,retention=defaults.traceRetention){
+ function connection(old,w){
+  if(old&&old*w>=.06)return old;
+  return Math.abs(w)>=.12?Math.sign(w):0
+ }
+ function network(n,strength=defaults.strength,retention=defaults.traceRetention,adapt=null){
   check(strength,retention);
   if(!Number.isInteger(n)||n<2)throw new RangeError('Invalid ring length');
   const links=Array(n).fill(0),trace=new Float64Array(n);
   const skip=span(n),c=Math.cos(strength),s=Math.sin(strength);
   // Each forward slot and each backward slot belong to exactly one
   // possible pair. Open bridges therefore conserve squared amplitude.
-  function mix(next,back){
+  function mix(next,back,mask=links){
    for(let i=0;i<n;i++){
-    if(!links[i])continue;
-    const j=(i+skip)%n,u=next[i],v=back[j],q=links[i]*s;
+    if(!mask[i])continue;
+    const j=(i+skip)%n,u=next[i],v=back[j],q=mask[i]*s;
     next[i]=u*c-v*q;back[j]=v*c+u*q
    }
   }
@@ -27,10 +31,10 @@
    let formed=0,lost=0;
    if(strength)for(let i=0;i<n;i++){
     const j=(i+skip)%n,x=a[i]+b[i],y=a[j]+b[j];
-    const w=trace[i]=retention*trace[i]+(1-retention)*2*x*y/(1+x*x+y*y);
-    const old=links[i];
-    if(old&&old*w<.06){links[i]=0;lost++}
-    if(!links[i]&&Math.abs(w)>=.12){links[i]=Math.sign(w);formed++}
+    const old=links[i],prior=trace[i],base=retention*prior+(1-retention)*2*x*y/(1+x*x+y*y);
+    const w=trace[i]=adapt?adapt(i,x,y,prior,old,base):base;
+    links[i]=connection(old,w);
+    if(old!==links[i]){if(old)lost++;if(links[i])formed++}
    }
    return {formed,lost}
   }
@@ -94,5 +98,5 @@
   }
   return null
  }
- globalThis.GenesisMotive={run,defaults,network,span,inspect,fork,restored}
+ globalThis.GenesisMotive={run,defaults,network,span,connection,inspect,fork,restored}
 })();

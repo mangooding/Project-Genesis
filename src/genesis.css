@@ -190,6 +190,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gwViews.compare figcaption{font-size:10px}
 }
 #gxInherit,#gxSelection{color:var(--accent);margin-left:auto}
+#gxEcosystem{color:var(--accent)}
 #gwTabs,#gtFrames{border-radius:8px;padding:2px;background:#0b121c}
 #gwTabs button.on,#gtFrames button.on{color:var(--accent);background:var(--shade)}
 #gtPanel{margin-top:13px;font-size:13px;font-variant-numeric:tabular-nums}
@@ -336,6 +337,8 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 @media(max-width:400px){
  #gpMenu select{flex-basis:100%}
  #gxHistory .smallbtn{font-size:12px}
+ #gxHistory .heading{gap:6px}
+ #gxHistoryLog .ico{display:none}
 }
 #gxLoop,#gxRelay,#grEqual,#grMethod summary{color:var(--accent)}
 #gxReport .gxRow{gap:4px}
@@ -400,9 +403,14 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #grModes button{padding:7px 9px}
  #grSource{grid-template-columns:78px 1fr}
 }
+@media(max-width:640px){
+ #gwTabs{flex-wrap:wrap;gap:2px}
+ #gwTabs button{flex:1 0 22%;padding:6px 2px;font-size:12px}
+}
+@media(max-width:370px){
+ #gwTabs button{font-size:11px}
+}
 @media(max-width:530px){
- #gwTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
- #gwTabs button{padding:6px 2px;font-size:12px}
  #grIntro,#grMethod{font-size:12px}
  #grModes{grid-template-columns:1fr}
  #grModes button{font-size:12px}
@@ -493,7 +501,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #glSettings{flex-wrap:wrap}
  #glLegend{gap:7px}
 }
-#gxWatch:has(#gsPanel:not([hidden])) #gwTop>span{display:none}
+#gxWatch:has(:is(#gsPanel,#gePanel):not([hidden])) #gwTop>span{display:none}
 #gsPanel{font-size:13px;color:#b7c9dc;font-variant-numeric:tabular-nums}
 #gsIntro{margin:8px 0;line-height:1.65}
 #gsMenu,#gsModes,#gsPlayer,#gsKey,#gsHeading,#gsMeans>div{display:flex;align-items:center;gap:8px}
@@ -578,4 +586,101 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gsMeans>div{display:flex}
  #gsMeans span{margin-left:auto}
  #gsReset,#gsPlayer #gsReplay{font-size:11px}
+}
+#gxWatch:has(#gePanel:not([hidden])) #gwTop>span{display:none}
+#gePanel{color:#bed1e3;font-size:13px;font-variant-numeric:tabular-nums}
+#geIntro{margin:9px 0;line-height:1.65}
+#geHead,#geModes,#gePlayer,#geStudy,#geTitle,#geNav,#geBranch,#geCounts,#geKey,#geHistory{display:flex;align-items:center;gap:8px}
+#geHead,#geTitle,#geCounts,#geKey{justify-content:space-between}
+#geHead{margin:4px 0 12px}
+#geModes,#geHistory{gap:5px}
+#geModes button,#geKinds button,#geBranch button,#geHistory button{padding:6px 10px;border-radius:7px;background:#0a1725;border:1px solid #2f4358;color:#bad0e3}
+#gePanel button[aria-pressed=true]{background:#10322f;color:var(--accent);border-color:#478476}
+#gePanel button:hover:enabled{border-color:#4c9b91}
+#gePanel button:disabled{opacity:.48}
+#geGrid{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(355px,1fr);gap:20px}
+#geLeft,#geLab{min-width:0}
+#geCounts,#geTitle{height:25px;margin-bottom:6px}
+#geTitle b{color:#e0eaf6;font-size:14px}
+#geTitle label{cursor:pointer;display:flex;align-items:center;gap:5px;font-size:12px}
+#geTitle input{accent-color:var(--accent)}
+#geCounts i,#geCase i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+#geCounts b{margin-left:4px}
+#geMap,#geFlow{display:block;width:100%;border-radius:10px;background:#07101d;border:1px solid #273e56}
+#geMap{height:clamp(264px,35vh,385px);cursor:crosshair}
+#geFlow{height:94px}
+#geKey,#geSpot,#geBalance,#geCase,#geReason,#geBranch,#geChange,#geMethod,#geResult,#geNav{line-height:1.65;font-size:12px}
+#geKey{margin:5px 0 1px;color:#91d3ed}
+#geKey span:nth-child(2){color:#efa977}
+#geKey span:nth-child(3){color:#ebd698}
+#geKey span:last-child{color:#fc9b80}
+#geSpot{min-height:21px;color:#aac2d6}
+#gePlayer{margin:6px 0 9px}
+#gePlayer svg,#geNav svg{width:16px;height:16px}
+#gePlay{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#092128}
+#geTime{flex:1;min-width:0;width:100%;accent-color:var(--accent);cursor:ew-resize}
+#geTick{color:var(--accent);font-size:12px;min-width:51px;text-align:center}
+#gePlayer button,#geReset{flex:none}
+#geConfig,#geKinds{display:grid;gap:7px}
+#geConfig{grid-template-columns:repeat(5,minmax(0,1fr))}
+#geConfig label{font-size:12px}
+#geConfig select,#geConfig input{width:100%;color:#d3e7fa;background:#081421;border:1px solid #314459;border-radius:6px;padding:4px 6px;font-size:12px;display:block;min-width:0;height:28px;margin-top:4px}
+#geKinds{grid-template-columns:repeat(2,1fr)}
+#geKinds button{display:flex;justify-content:space-between;align-items:center}
+#geKinds b{font-weight:500}
+#geNav{gap:6px;margin:6px 0}
+#geNav button:not(.smallbtn){width:24px;height:24px}
+#geJump{margin-left:auto}
+#geCase table{width:100%;border-collapse:collapse;margin:6px 0}
+#geCase th,#geCase td{text-align:right;padding:3px 0;border-bottom:1px solid #243449}
+#geCase th{color:#a5b7cc;font-weight:400}
+#geCase tr>:first-child{text-align:left}
+#geCase td:last-child{color:#ffe1ae}
+#geReason{margin-top:6px;color:#c8d6e6}
+#geHistory{margin:6px 0;flex-wrap:wrap}
+#geHistory button,#geBranch button{padding:4px 8px}
+#geBranch{margin-top:7px;flex-wrap:wrap}
+#geBranch span{margin-right:auto}
+#geChange{color:#f3d5a1;margin-top:5px}
+#geBottom{border-top:1px solid var(--line);margin-top:12px;padding-top:7px}
+#geStudy{flex-wrap:wrap;gap:3px 14px}
+#geBalance{margin-right:auto}
+#geRepeat,#geMethod summary{color:var(--accent);cursor:pointer}
+#geResult:not(:empty),#geMethod p{margin-top:6px}
+#geExamples{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#geExamples button{flex:1 1 204px;padding:6px;color:var(--accent);background:#0b1c29;border:1px solid #284555;border-radius:6px}
+#geMethod{margin-top:5px}
+@media(max-width:920px){
+ #geGrid{gap:12px;grid-template-columns:minmax(0,1fr) minmax(332px,1fr)}
+ #geKey,#geCounts,#geSpot{font-size:11px}
+ #geConfig label{font-size:11px}
+}
+@media(max-width:790px){
+ #geGrid{grid-template-columns:1fr}
+ #geLab{border-top:1px solid var(--line);padding-top:8px}
+ #geMap{height:clamp(218px,63vw,387px)}
+ #geFlow{height:103px}
+}
+@media(max-width:570px){
+ #geIntro,#geKinds button{font-size:12px}
+ #geHead{align-items:flex-start}
+ #geModes{flex:1;display:grid;grid-template-columns:1fr 1fr}
+ #geModes button{font-size:12px;padding:5px 2px}
+ #geCounts,#gePlayer,#geKey,#geNav,#geBranch{gap:3px}
+ #geKey{font-size:10px}
+ #geCounts b{margin-left:1px}
+ #geCounts i,#geCase i{margin-right:3px;width:6px;height:6px}
+ #geConfig{gap:4px}
+ #geConfig select,#geConfig input{padding:3px}
+ #geSpot,#geCase,#geNav{font-size:11px}
+ #geBalance{width:100%}
+}
+@media(max-width:380px){
+ #geCounts,#geKey,#geCase,#geNav{font-size:10px}
+ #geCounts span{white-space:nowrap}
+ #geKey{flex-wrap:wrap}
+ #geConfig{grid-template-columns:repeat(3,1fr)}
+ #geNav button:not(.smallbtn){width:17px}
+ #gePlayer #geReplay,#geReset,#geJump,#geBranch{font-size:11px}
+ #geBranch button{padding:3px 6px}
 }

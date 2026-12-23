@@ -3077,6 +3077,83 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gwSteps button{padding-inline:1px}
  #gwViews.compare figcaption{font-size:10px}
 }
+#gxInherit{color:var(--accent);margin-left:auto}
+#gwTabs,#gtFrames{border-radius:8px;padding:2px;background:#0b121c}
+#gwTabs button.on,#gtFrames button.on{color:var(--accent);background:var(--shade)}
+#gtPanel{margin-top:13px;font-size:13px;font-variant-numeric:tabular-nums}
+#gtCounts,#gtMenu,#gtImages,#gtFindings{display:grid;gap:10px}
+#gtCounts{grid-template-columns:repeat(4,1fr);gap:0;padding:10px 0;text-align:center;border:1px solid #27434b;border-radius:10px;background:linear-gradient(110deg,#122c32,#112030);color:#afc6d7}
+#gtCounts div+div{border-left:1px solid #284451}
+#gtCounts b,#gtScores b{font:600 20px var(--mono);color:var(--accent);margin-left:6px}
+#gtCounts div:last-child b{color:#ffd28b}
+#gtMenu{grid-template-columns:minmax(225px,1.5fr) minmax(165px,1fr) minmax(118px,.8fr) auto;margin:12px 0}
+#gtMenu select,#gtSample{min-width:0;width:100%;border-radius:7px;padding:7px 9px;border:1px solid #314159;background:#0c1522}
+#gtMenu select:disabled{color:#8fa0b2;opacity:1}
+#gtSample{background:var(--shade);color:var(--accent);border-color:#326452}
+#gtImages{grid-template-columns:repeat(3,minmax(0,1fr))}
+#gtImages figure{margin:0;border:1px solid #293b49;border-radius:10px;background:#0b131e;overflow:hidden;display:flex;flex-direction:column}
+#gtImages figcaption,#gtImages figure div{display:flex;align-items:center;padding:5px 12px;color:#a8bbd1;justify-content:space-between}
+#gtImages b{font-weight:500;color:#e7edf7}
+#gtImages figure:nth-child(2) b{color:var(--accent)}
+#gtImages figure:nth-child(3) b{color:#ffd28b}
+#gtImages canvas{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;display:block;background:#030812}
+#gtImages figure div{font-size:12px;justify-content:center;text-align:center}
+#gtImages .gtMissing{flex:1;background:radial-gradient(ellipse,#112034,#090f1a)}
+#gtTools,#gtFoot,#gtScores{display:flex;align-items:center;gap:12px}
+#gtTools{margin:10px 0;flex-wrap:wrap;gap:6px 12px}
+#gtTools span,#gtFoot span{font-size:12px;color:#96a8c1;line-height:1.65}
+#gtTools span{margin-right:auto}
+#gtTools button{color:#b5cbd8;font-size:12px}
+#gtTools .on,#gtTools button:hover,#gtFoot button,#gtMethod summary{color:var(--accent)}
+#gtFrames button{padding:3px 10px}
+#gtFindings{grid-template-columns:1.75fr minmax(268px,1fr)}
+#gtFindings>div,#gtEmpty{padding:10px 15px;border-radius:8px;background:#0a131e;border-left:2px solid #417d79}
+#gtFindings #gtTest{border-color:#617aab}
+#gtFindings h3{font-size:14px;line-height:1.55;color:#daf7ed;margin:0 0 3px}
+#gtFindings p{font-size:13px;line-height:1.65}
+#gtScores{gap:8px;color:#a0b0c4}
+#gtScores b{font-size:17px;margin:0 10px 0 0}
+#gtScores b:last-child{color:#d0bdff}
+#gtFoot{justify-content:space-between;margin:10px 0 4px}
+#gtMethod summary{cursor:pointer}
+#gtMethod p{margin-top:7px}
+@media(max-width:820px){
+ #gtMenu{grid-template-columns:1.35fr 1fr}
+ #gtCounts b{font-size:16px}
+ #gtFindings{grid-template-columns:1fr}
+ #gtImages figcaption{font-size:12px;padding:5px 7px}
+ #gtImages figure div{font-size:11px;padding:5px 1px}
+}
+@media(max-width:600px){
+ #gwTabs{width:100%;margin-bottom:5px}
+ #gwTabs button{flex:1;font-size:12px;padding:4px}
+ #gtCounts{padding:6px 0;font-size:11px}
+ #gtCounts b{display:block;margin:3px 0 0}
+ #gtMenu,#gtImages,#gtFindings{gap:6px}
+ #gtMenu{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin:9px 0}
+ #gtMenu select,#gtSample{padding:6px 3px;font-size:12px}
+ #gtImages figcaption{padding:4px;flex-direction:column;font-size:11px;line-height:1.55}
+ #gtImages figure{border-radius:6px}
+ #gtImages figure div{font-size:10px;white-space:normal;line-height:1.5;overflow-wrap:anywhere}
+ #gtTools{margin:7px 0;gap:3px 8px}
+ #gtTools span{order:4;width:100%;font-size:11px}
+ #gtFrames button{padding:3px 7px}
+ #gtFindings>div{padding:8px 10px}
+ #gtFoot{flex-wrap:wrap;gap:3px}
+ #gtFindings p,#gtFoot span{font-size:12px}
+ #gtFoot button{margin-left:auto}
+ #gtMethod{font-size:12px}
+}
+@media(max-width:400px){
+ #gxInherit,#gxTeam{font-size:12px}
+ #gxTeam svg{display:none}
+ #gtMenu select,#gtSample{font-size:11px}
+ #gtMenu{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+ #gtMenu #gtPick{grid-column:1/-1}
+ #gtMenu #gtSample{grid-column:1/-1}
+ #gtCounts{font-size:10px}
+ #gtFrames button{padding-inline:4px}
+}
 </style>
 </head>
 <body>
@@ -4043,7 +4120,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
   <canvas id="gxChart" role="slider" tabindex="0" aria-label="查看历史" aria-valuemin="0" aria-valuemax="80"></canvas>
  </section>
  <section class="panel" id="gxReport">
-  <div class="heading"><h2><i data-i="eye"></i>涌现检验</h2><button class="smallbtn" id="gxTeam">研究团队<i data-i="right"></i></button></div>
+  <div class="heading"><h2><i data-i="eye"></i>涌现检验</h2><button class="smallbtn" id="gxInherit" aria-haspopup="dialog">遗传与变异</button><button class="smallbtn" id="gxTeam">研究团队<i data-i="right"></i></button></div>
   <div><h3 id="gxFinding"></h3><p id="gxDetail"></p></div>
    <div class="gxRow"><button class="smallbtn" id="gxExplain">指标说明<i data-i="right"></i></button><button class="smallbtn" id="gxTrack">追踪分裂<i data-i="right"></i></button><button id="gxTry">查看打散对照</button></div>
  </section>
@@ -5866,13 +5943,20 @@ function switchLab(name){
   if(w)experiment();else protonUI()
  }
 }
+let dialogHash='';
 dialog.addEventListener('close',()=>{
- if(location.hash==='#dimensions'||location.hash==='#genesis-life')history.replaceState(null,'','#'+current)
+ if(dialog.open)return;
+ if(dialogHash&&dialogHash===location.hash)history.replaceState(null,'','#'+current);
+ dialogHash=''
 });
 function fromHash(){
  const x=location.hash.slice(1);
+ dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation'].includes(x)?location.hash:'';
  if(x==='dimensions'){if(!current)switchLab('genesis');atlas.show();return}
  if(x==='genesis-life'){switchLab('genesis');genesis.trace();return}
+ if(x==='genesis-traits'||x==='genesis-variation'){
+  switchLab('genesis');genesis.trace(true,x==='genesis-variation');return
+ }
  if(dialog.open&&$('gxWatch'))close();
  if(dialog.open&&$('dimTable'))close();
  switchLab(WorldAtlas.find(x)?x:'genesis')
@@ -17912,6 +17996,128 @@ globalThis.installDeception=function(options,trust){
 ;
 (function(){
  'use strict';
+ const {width:W,height:H}=GenesisModel;
+
+ // On a torus each connected region projects to a single interval on each
+ // axis. Cut through an unused coordinate to put the whole interval together.
+ function cut(used){
+  return Math.max(0,used.indexOf(0))
+ }
+ function measure({cells,area,light},wrap=true){
+  if(!cells.length||cells.length!==area)throw new RangeError('Invalid region area');
+  let x0=0,y0=0;
+  if(wrap){
+   const cols=new Uint8Array(W),rows=new Uint8Array(H);
+   for(const i of cells){cols[i%W]=1;rows[Math.floor(i/W)]=1}
+   x0=cut(cols);y0=cut(rows)
+  }
+  let sx=0,sy=0,xx=0,yy=0,xy=0;
+  for(const i of cells){
+   const x=(i%W-x0+W)%W,y=(Math.floor(i/W)-y0+H)%H;
+   sx+=x;sy+=y;xx+=x*x;yy+=y*y;xy+=x*y
+  }
+  // The common covariance divisor cancels. Integer sums avoid round-off
+  // differences when the same shape moves to another part of the field.
+  xx=area*xx-sx*sx;yy=area*yy-sy*sy;xy=area*xy-sx*sy;
+  const total=xx+yy;
+  return {a:total?(xx-yy)/total:0,b:total?2*xy/total:0,brightness:light/area}
+ }
+ function average(values){
+  if(!values.length)throw new RangeError('Expected at least one measurement');
+  let a=0,b=0,brightness=0;
+  for(const v of values){a+=v.a;b+=v.b;brightness+=v.brightness}
+  const n=values.length;
+  return {a:a/n,b:b/n,brightness:brightness/n}
+ }
+ const distance=(v,w)=>Math.hypot(v.a-w.a,v.b-w.b)/2;
+ globalThis.GenesisShape={measure,average,distance}
+})();
+
+;
+(function(){
+ 'use strict';
+ const {measure,average,distance}=GenesisShape;
+ const close=.12,far=.20,stable=.10,lag=4;
+ const mean=list=>list.length?list.reduce((a,b)=>a+b,0)/list.length:null;
+ function sample(nodes,wrap){
+  const values=nodes.map(node=>measure(node,wrap)),center=average(values);
+  return {nodes,values,center,stable:values.every(v=>distance(v,center)<=stable)}
+ }
+ function compare(parent,child){
+  const distances=child.values.map(v=>distance(v,parent.center));
+  const steady=parent.stable&&child.stable;
+  const similar=steady&&distances.every(d=>d<=close);
+  const variant=steady&&distances.every(d=>d>=far);
+  return {gap:distance(parent.center,child.center),similar,variant,steady}
+ }
+ function overlap(first,second){
+  const original=new Set(first.nodes[1].cells),cells=second.nodes[1].cells;
+  let hit=0;
+  for(const i of cells)if(original.has(i))hit++;
+  return {hit,area:cells.length}
+ }
+ function classify(events,wrap=true){
+  // Measure the three frames on either side, leaving a gap around the split.
+  const families=events.map((e,id)=>({
+   id,event:e,t:e.t,parent:sample(e.parents.slice(-4,-1),wrap),
+   branches:[e.left,e.right].map(path=>({path,...sample(path.slice(2,5),wrap)}))
+  }));
+  const byEvent=new Map(families.map(f=>[f.event,f]));
+  const parentOf=new Map();
+  for(const e of events)for(const child of e.children)parentOf.set(child,e);
+  for(const family of families){
+   let root=family.event;
+   while(parentOf.has(root))root=parentOf.get(root);
+   family.root=root;
+   for(const b of family.branches){
+    Object.assign(b,compare(family.parent,b));
+    b.next=byEvent.get(family.event.children.find(e=>e.parents[0]===b.path[0]));
+    b.echo=[];b.retained=false;b.passed=false;b.matches=[];
+    if(!b.next)continue;
+    b.positions=b.next.branches.map(g=>overlap(b,g));
+    if(!b.variant)continue;
+    // Keep transient changes distinct from sustained changes seen a split later.
+    const holds=v=>distance(v,b.center)<=close&&distance(v,family.parent.center)>=far;
+    b.retained=b.path.slice(2).every(n=>holds(measure(n,wrap)));
+    b.matches=b.next.branches.map((g,j)=>({
+     echo:g.stable&&g.values.every(holds),gap:distance(b.center,g.center),...b.positions[j]
+    }));
+    b.echo=b.matches.map(m=>m.echo);
+    b.passed=b.retained&&b.echo.some(Boolean)
+   }
+  }
+  // Compare all eligible false matches, weighting each observed branch equally.
+  const all=[],paired=[];
+  for(const family of families){
+   family.controls=families.filter(f=>f.root!==family.root&&Math.abs(f.t-family.t)<=lag);
+   family.controls.sort((a,b)=>Math.abs(a.t-family.t)-Math.abs(b.t-family.t)||a.id-b.id);
+   for(const b of family.branches){
+    all.push(b);
+    b.control=mean(family.controls.map(f=>distance(f.parent.center,b.center)));
+    if(b.control!==null)paired.push(b)
+   }
+  }
+  // A second control asks how often a different family at the same stage
+  // would also have matched the new shape. These are not independent trials.
+  for(const {parent,branches} of families)for(const b of branches){
+   if(!b.matches.length)continue;
+   const others=b.next.controls.flatMap(f=>f.branches);
+   b.alternatives=others.length;
+   b.hits=others.filter(g=>g.stable&&g.values.every(v=>
+    distance(v,b.center)<=close&&distance(v,parent.center)>=far)).length
+  }
+  const variants=all.filter(b=>b.variant);
+  return {families,total:all.length,similar:all.filter(b=>b.similar).length,
+   variants:variants.length,followed:variants.filter(b=>b.next).length,
+   echoes:variants.filter(b=>b.echo.some(Boolean)).length,passed:variants.filter(b=>b.passed).length,
+   paired:paired.length,actual:mean(paired.map(b=>b.gap)),control:mean(paired.map(b=>b.control))}
+ }
+ globalThis.GenesisTraits={classify,compare,close,far,stable,lag}
+})();
+
+;
+(function(){
+ 'use strict';
  const {width:W,height:H,limit}=GenesisModel;
  const {fit,ink,glow,text,sky,random}=ConflictView.stars;
  const mint='#89f0d5',gold='#ffc481',muted='#99adc7';
@@ -18039,6 +18245,144 @@ globalThis.installDeception=function(options,trust){
 ;
 (function(){
  'use strict';
+ const $=id=>document.getElementById(id);
+ const {width:W,height:H}=GenesisModel;
+ const {distance}=GenesisShape;
+ const fmt=n=>n==null?'—':n.toFixed(3),name=i=>i?'乙':'甲';
+ const gapText=(x,y)=>fmt(distance(x.center,y.center));
+ const kind=b=>b.passed?'跨次延续':b.echo.some(Boolean)?'间断重现':b.variant?'稳定改变':b.similar?'形态相近':b.steady?'中间状态':'未稳定';
+ // Clip directly from the measured field, using the same scale for all three images.
+ function crop(node,wrap){
+  const anchor=node.cells[0],x=anchor%W,y=Math.floor(anchor/W);
+  const delta=(v,size)=>wrap?(v+1.5*size)%size-size/2:v;
+  let l=0,r=0,u=0,d=0;
+  for(const i of node.cells){
+   const a=delta(i%W-x,W),b=delta(Math.floor(i/W)-y,H);
+   l=Math.min(l,a);r=Math.max(r,a);u=Math.min(u,b);d=Math.max(d,b)
+  }
+  return {x:x+(l+r)/2,y:y+(u+d)/2,h:Math.max(19,d-u+10,Math.ceil((r-l+10)*2/3))}
+ }
+ function traitsText({a,b}){
+  const q=Math.hypot(a,b),angle=Math.round(Math.atan2(b,a)*90/Math.PI);
+  return '细长 '+q.toFixed(2)+'　'+(q<.08?'近圆':(angle+180)%180+'°')
+ }
+ globalThis.installTraitPanel=function({events,world,config,microscope,downloadCSV,demo,toggleSample,replay}){
+  const r=GenesisTraits.classify(events,world.wrap),root=$('gtPanel');
+  const pairs=r.families.flatMap(f=>f.branches.map((b,i)=>({f,b,i})));
+  let pair,stamp=1;
+  const stats=[['全部子支',r.total],['稳定改变',r.variants],['改变后再分裂',r.followed],['跨次延续',r.passed]];
+  const option=({f,b,i},j)=>'<option value="'+j+'">第 '+f.t+' 拍 · 事件 '+(f.id+1)+' · '+name(i)+'支　'+kind(b)+'</option>';
+  const fig=(k,title)=>'<figure><figcaption><b>'+title+'</b><span id="gtTime'+k+'"></span></figcaption><canvas id="gtImage'+k+'" aria-label="'+title+'的亮区"></canvas><div id="gtValue'+k+'"></div></figure>';
+  root.innerHTML=
+   '<div id="gtCounts">'+stats.map(([label,n])=>'<div>'+label+' <b>'+n+'</b></div>').join('')+'</div>'+
+   '<div id="gtMenu"><select id="gtPick" aria-label="选择实际分裂分支">'+pairs.map(option).join('')+'</select>'+
+   '<select id="gtPeer" aria-label="更换前身作对照"></select>'+
+   '<select id="gtNext" aria-label="选择再次分裂后的分支"></select>'+
+   '<button id="gtSample">'+(demo?'回到当前世界':'查看分枝样本 · 65‰')+'</button></div>'+
+   '<div id="gtEmpty" hidden>这次推演没有通过筛选的分裂事件，无法比较前后形态。可以更换种子，或打开分枝样本。</div>'+
+   '<div id="gtResults">'+
+    '<div id="gtImages">'+fig(0,'前身')+fig(1,'分支')+fig(2,'再分裂后')+'</div>'+
+    '<div id="gtTools"><div id="gtFrames" class="segments" role="group" aria-label="切换三拍取样图"><button>首拍</button><button>中拍</button><button>末拍</button></div><span>轮廓标出观测范围 · 三图同尺度</span>'+
+     '<button id="gtReplay" class="smallbtn"></button><button id="gtLater" class="smallbtn"></button></div>'+
+    '<div id="gtFindings"><div><h3 id="gtHeadline"></h3><p id="gtDetail"></p></div><div id="gtTest"></div></div>'+
+   '</div>'+
+   '<div id="gtFoot"><span>这里追踪形态的延续。位置、环境和分裂时的几何变化都能产生相似性，尚不能据此确认遗传。</span><button id="gtSave" class="smallbtn">导出对照 CSV</button></div>'+
+   '<details id="gtMethod"><summary>取样、判据与对照</summary>'+
+   '<p>只读创世网格，没有向下一支写入形态或注入随机变异。采用「追踪分裂」中通过筛选的事件，每次记录甲乙两支。再次分裂须沿未中断的同一分支追到下一次合格事件。默认先显示跨次延续的记录，依次回退到间断重现、改变后再分裂、任一分支。</p>'+
+   '<p>在分裂前第 4、3、2 拍和分裂后第 2、3、4 拍各取三张快照。再分裂后也取第 2、3、4 拍。图下读数对应当前快照，比较使用三拍平均。角度从画面右方顺时针起算，半圈等价。近圆时不标方向。</p>'+
+   '<p>按格子位置的协方差计算形态向量 (xx−yy, 2xy) / (xx+yy)。向量长度表示细长程度，越接近 1 越细长。两个向量的欧氏距离除以 2 得到形态距离，0 最相近，1 最远。它忽略位置、大小和亮度，形状不同也可能得到近似读数。</p>'+
+   '<p>连续三拍各自与均值的距离都不超过 0.10 记为稳定。前身和分支均稳定，分支每一拍与前身均值的距离都至少 0.20 记为稳定改变，都不超过 0.12 记为相近。这些是本实验选用的观察阈值。</p>'+
+   '<p>改变后，从首个取样拍直至再次分裂前，形态须始终距分支均值不超过 0.12、距前身均值至少 0.20。若再分裂后至少一支稳定且三拍都满足同样要求，记为跨次延续。若中途偏离后重现，只记为间断重现。尚未观察到再分裂的分支不会被算作传递失败。两支各自的距离、重叠和判定都会写入 CSV。</p>'+
+   '<p>错配前身取同世界内分裂时刻相差不超过 4 拍、且追踪链起点不同的全部事件。先对每支的所有错配取平均，再对有对照的子支等权平均。换前身预览只改变第一幅图和局部比较，全场统计沿用真实追踪链。</p>'+
+   '<p>对再次分裂的稳定改变，另将同时段其他链的子支代入末端，检验它们能否满足末端条件。位置重叠用两组中拍比较。这些分支可能共享环境，次数不能直接解释为遗传概率。</p></details>';
+  $('gtSample').onclick=toggleSample;
+  if(!pairs.length){
+   for(const id of ['gtPick','gtPeer','gtNext','gtResults','gtSave'])$(id).hidden=true;
+   $('gtEmpty').hidden=false;return
+  }
+  const summary=r.paired?
+   '<h3>全场对照 · '+r.paired+' / '+r.total+' 支可比较</h3><p>平均形态距离，越小越相似</p><div id="gtScores">实际 <b>'+fmt(r.actual)+'</b>错配 <b>'+fmt(r.control)+'</b></div>':
+   '<h3>全场对照</h3><p>没有时间相近且来自其他追踪链的事件，无法估计错配距离。</p>';
+  $('gtTest').innerHTML=summary;
+  function draw(){
+   const {f,b,i}=pair,peer=+$('gtPeer').value,ref=peer<0?f:r.families[peer];
+   const k=+$('gtNext').value,g=b.next?.branches[k],m=b.matches[k];
+   const samples=[ref.parent,b,g];
+   const bounds=samples.map(s=>s&&crop(s.nodes[stamp],world.wrap));
+   const h=Math.min(H,Math.max(...bounds.map(z=>z?.h||0))),w=Math.floor(1.5*h);
+   samples.forEach((s,j)=>{
+    const canvas=$('gtImage'+j),desc=$('gtValue'+j),date=$('gtTime'+j);
+    canvas.hidden=!s;desc.classList.toggle('gtMissing',!s);
+    if(!s){desc.textContent='到第 '+GenesisModel.limit+' 拍未追到再次分裂';date.textContent='';return}
+    const node=s.nodes[stamp],box=bounds[j];
+    let x=Math.round(box.x-w/2),y=Math.round(box.y-h/2);
+    if(!world.wrap){x=Math.max(0,Math.min(W-w,x));y=Math.max(0,Math.min(H-h,y))}
+    microscope(canvas,{x,y,w,h},world.wrap)(world.frames[node.t],[node],false);
+    date.textContent='第 '+node.t+' 拍';
+    desc.textContent=traitsText(s.values[stamp])
+   });
+   for(const [j,button] of Array.from($('gtFrames').children).entries()){
+    button.classList.toggle('on',stamp===j);button.setAttribute('aria-pressed',stamp===j)
+   }
+   const stage='事件 '+(f.id+1)+' · '+name(i)+'支';
+   let headline=stage+'　'+kind(b);
+   let detail='前身与分支的形态距离为 '+gapText(ref.parent,b)+'。';
+   if(peer>=0){
+    headline='错配预览 · 改用事件 '+(ref.id+1)+' 的前身';
+    detail+='实际前身的距离为 '+fmt(b.gap)+'。后两幅图仍来自'+stage+'。'
+   }else if(g){
+    detail+='再分裂后，'+name(k)+'支与上一次分支的形态距离为 '+gapText(b,g)+'。';
+    if(m){
+     const kept=b.matches.flatMap((v,j)=>v.echo?[name(j)]:[]);
+     detail+=(kept.length===2?'两支都':kept.length?'仅'+kept[0]+'支':'两支都未')+'呈现新形态。中拍有 '+m.hit+' / '+m.area+' 格重叠。';
+     if(b.alternatives)detail+='其他链的 '+b.alternatives+' 支中有 '+b.hits+' 支符合末端条件。';
+     else detail+='末端没有可用错配。'
+    }
+   }else detail+='目前只能比较一次分裂，无法检验新形态能否延续。';
+   $('gtHeadline').textContent=headline;$('gtDetail').textContent=detail;
+   $('gtReplay').textContent='回看第 '+f.t+' 拍';
+   $('gtLater').hidden=!g;if(g)$('gtLater').textContent='回看第 '+b.next.t+' 拍'
+  }
+  function select(index){
+   pair=pairs[index];$('gtPick').value=index;
+   const {f,b}=pair;
+   $('gtPeer').innerHTML='<option value="-1">'+(f.controls.length?'实际前身 · 换成错配':'实际前身 · 无错配')+'</option>'+
+    f.controls.map(c=>'<option value="'+c.id+'">错配 · 事件 '+(c.id+1)+' · 第 '+c.t+' 拍</option>').join('');
+   $('gtPeer').disabled=!f.controls.length;
+   $('gtNext').innerHTML=b.next?[0,1].map(i=>'<option value="'+i+'">再分裂 · '+name(i)+'支</option>').join(''):'<option value="0">未再分裂</option>';
+   $('gtNext').disabled=!b.next;
+   $('gtNext').value=b.echo[1]&&!b.echo[0]?'1':'0';
+   draw()
+  }
+  $('gtPick').onchange=e=>select(+e.target.value);
+  $('gtPeer').onchange=$('gtNext').onchange=draw;
+  for(const [i,b] of Array.from($('gtFrames').children).entries())b.onclick=()=>{stamp=i;draw()};
+  $('gtReplay').onclick=()=>replay(pair.f.event);
+  $('gtLater').onclick=()=>replay(pair.b.next.event);
+  $('gtSave').onclick=()=>{
+   const off=Dao.order.filter(k=>!config[k]).map(k=>Dao.models[k].title).join('、');
+   const cols=['甲支','乙支'].flatMap(label=>['形态距离','中拍重叠格','中拍面积','符合末端条件'].map(k=>'再分裂后'+label+k));
+   const rows=[['种子','回流‰','额外耗散‰','关闭法则','事件','分裂拍','分支','前身a','前身b','分支a','分支b','实际距离','错配事件','错配平均距离','稳定改变','分类','再次分裂拍',...cols,'末端错配符合','末端错配总数','全程延续']];
+   for(const {f,b,i} of pairs){
+    const p=f.parent.center,q=b.center;
+    const base=[config.seed,config.feed,config.fade,off,f.id+1,f.t,name(i),p.a,p.b,q.a,q.b,b.gap,f.controls.map(c=>c.id+1).join('、'),b.control,+b.variant,kind(b),b.next?.t];
+    const next=[0,1].flatMap(j=>{
+     if(!b.next)return ['','','',''];
+     const m=b.matches[j],g=b.next.branches[j];
+     return [distance(b.center,g.center),b.positions[j].hit,b.positions[j].area,m?+m.echo:'']
+    });
+    rows.push([...base,...next,b.hits,b.alternatives,b.variant&&b.next?+b.passed:''])
+   }
+   downloadCSV('Genesis-Traits-'+config.seed+'-'+config.fade+'.csv',rows)
+  };
+  const initial=pairs.find(p=>p.b.passed)||pairs.find(p=>p.b.echo.some(Boolean))||pairs.find(p=>p.b.variant&&p.b.next)||pairs[0];
+  select(pairs.indexOf(initial))
+ }
+})();
+
+;
+(function(){
+ 'use strict';
  const {width:W,height:H,limit}=GenesisModel;
  const {section,scan,fork,before,after,overlap}=GenesisTrace;
  const $=id=>document.getElementById(id);
@@ -18098,7 +18442,7 @@ globalThis.installDeception=function(options,trust){
 
  globalThis.installGenesisWatch=function({open,close,icon,downloadCSV}){
   let active;
-  function show(config,world,refresh,jump){
+  function show(config,world,refresh,jump,traits,demo,toggleSample){
    if(active)active();
    const off=Dao.order.filter(k=>!config[k]).map(k=>Dao.models[k].title);
    const settings='种子 '+config.seed+'　回流 '+config.feed+'‰　额外耗散 '+config.fade+'‰';
@@ -18113,8 +18457,9 @@ globalThis.installDeception=function(options,trust){
     clearTimeout(running);running=0;
     if($('gwPlay')){$('gwPlay').innerHTML=icon('play');$('gwPlay').setAttribute('aria-label','播放记录')}
    }
-   function cleanup(){
-    if(active!==cleanup)return;
+   function cleanup(e){
+    // A queued close event may belong to the previous use of this dialog.
+    if(active!==cleanup||(e&&$('dialog').open))return;
     stop();cancelAnimationFrame(pending);$('dialog').removeEventListener('close',cleanup);
     active=null;root.replaceChildren()
    }
@@ -18138,7 +18483,8 @@ globalThis.installDeception=function(options,trust){
     const depth=Math.max(0,...events.map(e=>e.depth));
     const choices=events.map((e,i)=>'<option value="'+i+'">事件 '+(i+1)+'　·　第 '+e.t+' 拍　·　连续 '+e.depth+' 次</option>');
     root.innerHTML=
-     '<div id="gwTop"><span>原场 · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
+     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button></div><span>'+(demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
+     '<div id="gtPanel" hidden></div><div id="gwExperiment">'+
      '<div id="gwSummary"><div>一分为二 <b>'+splits+'</b> 次</div><div>通过筛选 <b>'+events.length+'</b> 次</div><div>最长连续分裂 <b>'+depth+'</b> 次</div></div>'+
      '<div id="gwGrid"><div id="gwLeft">'+
      '<div id="gwTools"><div id="gwModes" class="segments" role="group" aria-label="干预方式">'+Object.entries(modes).map(([key,label])=>'<button data-trial="'+key+'">'+label+'</button>').join('')+'</div>'+
@@ -18158,7 +18504,24 @@ globalThis.installDeception=function(options,trust){
      '<p>通过筛选还要求分开前连续 4 拍、分开起两支各连续 5 拍，每拍保持独立，面积在 12 到 345 格之间，紧致度 4π × 面积 / 周长² 至少为 0.18。连续跟踪时须一对一衔接，重叠不少于双方各自面积的一半。</p>'+
      '<p>周转倍数用当拍末亮区内累计转化量与耗散量的较小值除以此刻区内总亮度，逐拍须达到 0.5。边界是亮度等值线。周转描述格子里的流量，不能证明存在膜或个体代谢。</p>'+
      '<p>连续次数取从一条分支能追到的最长分裂链，遇到合并或断档就停止。形状分开也可能来自亮度跌破阈值，筛选没有检验遗传信息。</p>'+
-     '<p>干预发生在分开前 4 拍。擦去一半按局部横坐标从左到右取整团格数的一半，移除整团清零其光，虚线标记原场位置。仅留这团会清空其余光，保留全场暗质。移走的光在守恒开启时进入储池，否则计入离场。全场反馈也会跟着改变。</p></details>';
+     '<p>干预发生在分开前 4 拍。擦去一半按局部横坐标从左到右取整团格数的一半，移除整团清零其光，虚线标记原场位置。仅留这团会清空其余光，保留全场暗质。移走的光在守恒开启时进入储池，否则计入离场。全场反馈也会跟着改变。</p></details></div>';
+    if(demo)$('gwJump').textContent='载入这个世界';
+    const tabs=$('gwTabs').children;
+    function tab(isTraits){
+     stop();
+     $('dialogTitle').innerHTML=icon('eye')+(isTraits?'寻生 · 遗传与变异':'寻生 · 追踪自发分裂');
+     $('gwExperiment').hidden=isTraits;$('gtPanel').hidden=!isTraits;
+     for(const [i,b] of Array.from(tabs).entries()){
+      b.classList.toggle('on',i===+isTraits);b.setAttribute('aria-pressed',i===+isTraits)
+     }
+     if(isTraits&&!$('gtPanel').children.length){
+      installTraitPanel({events,world,config,microscope,downloadCSV,demo,toggleSample,
+       replay(item){tab(false);choose(item);play(start)}
+      })
+     }
+     $('body').scrollTop=0
+    }
+    tabs[0].onclick=()=>tab(false);tabs[1].onclick=()=>tab(true);
     $('gwPick').hidden=!events.length;$('gwTools').hidden=!events.length;
     $('gwPick').onchange=e=>choose(events[+e.target.value]);
     $('gwModes').onclick=e=>{if(e.target.dataset.trial)run(e.target.dataset.trial)};
@@ -18169,7 +18532,7 @@ globalThis.installDeception=function(options,trust){
     $('gwReplay').onclick=()=>play(start);
     $('gwJump').onclick=()=>{stop();close();jump(t)};
     $('gwSave').onclick=save;
-    choose(events.find(e=>e.depth===depth))
+    choose(events.find(e=>e.depth===depth));tab(traits)
    }
    function choose(item){
     event=item;wide=false;
@@ -18544,12 +18907,17 @@ globalThis.installGenesis=function(options,atlas){
  for(const id of ['Feed','Fade'])$('gx'+id).oninput=e=>reset({...config,[id.toLowerCase()]:+e.target.value});
  $('gxReset').onclick=()=>sample(defaults.fade,24);
  $('gxSamples').onclick=samples;$('gxZoom').onclick=()=>zoom(!full);
- function trace(){
+ function trace(traits=false,demo=false){
   playback(false);
   if(full)zoom(false);
-  watch.show(config,world,()=>picture(),n=>{switchMode('field');seek(n)})
+  const c=demo?{...defaults,fade:65}:config;
+  watch.show(c,demo?start(c):world,()=>picture(),n=>{
+   if(demo)sample(c.fade,n);
+   else{switchMode('field');seek(n)}
+  },traits,demo,()=>trace(true,!demo))
  }
- $('gxLife').onclick=$('gxTrack').onclick=trace;
+ $('gxLife').onclick=$('gxTrack').onclick=()=>trace();
+ $('gxInherit').onclick=()=>trace(true);
  $('gxMethod').onclick=method;$('gxExplain').onclick=explain;
  for(const [id,fn] of [['Balance',balance],['HistoryLog',log],['Team',team]])$('gx'+id).onclick=()=>{if(!task)fn()};
  const watcher=new ResizeObserver(picture);

@@ -190,3 +190,80 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gwSteps button{padding-inline:1px}
  #gwViews.compare figcaption{font-size:10px}
 }
+#gxInherit{color:var(--accent);margin-left:auto}
+#gwTabs,#gtFrames{border-radius:8px;padding:2px;background:#0b121c}
+#gwTabs button.on,#gtFrames button.on{color:var(--accent);background:var(--shade)}
+#gtPanel{margin-top:13px;font-size:13px;font-variant-numeric:tabular-nums}
+#gtCounts,#gtMenu,#gtImages,#gtFindings{display:grid;gap:10px}
+#gtCounts{grid-template-columns:repeat(4,1fr);gap:0;padding:10px 0;text-align:center;border:1px solid #27434b;border-radius:10px;background:linear-gradient(110deg,#122c32,#112030);color:#afc6d7}
+#gtCounts div+div{border-left:1px solid #284451}
+#gtCounts b,#gtScores b{font:600 20px var(--mono);color:var(--accent);margin-left:6px}
+#gtCounts div:last-child b{color:#ffd28b}
+#gtMenu{grid-template-columns:minmax(225px,1.5fr) minmax(165px,1fr) minmax(118px,.8fr) auto;margin:12px 0}
+#gtMenu select,#gtSample{min-width:0;width:100%;border-radius:7px;padding:7px 9px;border:1px solid #314159;background:#0c1522}
+#gtMenu select:disabled{color:#8fa0b2;opacity:1}
+#gtSample{background:var(--shade);color:var(--accent);border-color:#326452}
+#gtImages{grid-template-columns:repeat(3,minmax(0,1fr))}
+#gtImages figure{margin:0;border:1px solid #293b49;border-radius:10px;background:#0b131e;overflow:hidden;display:flex;flex-direction:column}
+#gtImages figcaption,#gtImages figure div{display:flex;align-items:center;padding:5px 12px;color:#a8bbd1;justify-content:space-between}
+#gtImages b{font-weight:500;color:#e7edf7}
+#gtImages figure:nth-child(2) b{color:var(--accent)}
+#gtImages figure:nth-child(3) b{color:#ffd28b}
+#gtImages canvas{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;display:block;background:#030812}
+#gtImages figure div{font-size:12px;justify-content:center;text-align:center}
+#gtImages .gtMissing{flex:1;background:radial-gradient(ellipse,#112034,#090f1a)}
+#gtTools,#gtFoot,#gtScores{display:flex;align-items:center;gap:12px}
+#gtTools{margin:10px 0;flex-wrap:wrap;gap:6px 12px}
+#gtTools span,#gtFoot span{font-size:12px;color:#96a8c1;line-height:1.65}
+#gtTools span{margin-right:auto}
+#gtTools button{color:#b5cbd8;font-size:12px}
+#gtTools .on,#gtTools button:hover,#gtFoot button,#gtMethod summary{color:var(--accent)}
+#gtFrames button{padding:3px 10px}
+#gtFindings{grid-template-columns:1.75fr minmax(268px,1fr)}
+#gtFindings>div,#gtEmpty{padding:10px 15px;border-radius:8px;background:#0a131e;border-left:2px solid #417d79}
+#gtFindings #gtTest{border-color:#617aab}
+#gtFindings h3{font-size:14px;line-height:1.55;color:#daf7ed;margin:0 0 3px}
+#gtFindings p{font-size:13px;line-height:1.65}
+#gtScores{gap:8px;color:#a0b0c4}
+#gtScores b{font-size:17px;margin:0 10px 0 0}
+#gtScores b:last-child{color:#d0bdff}
+#gtFoot{justify-content:space-between;margin:10px 0 4px}
+#gtMethod summary{cursor:pointer}
+#gtMethod p{margin-top:7px}
+@media(max-width:820px){
+ #gtMenu{grid-template-columns:1.35fr 1fr}
+ #gtCounts b{font-size:16px}
+ #gtFindings{grid-template-columns:1fr}
+ #gtImages figcaption{font-size:12px;padding:5px 7px}
+ #gtImages figure div{font-size:11px;padding:5px 1px}
+}
+@media(max-width:600px){
+ #gwTabs{width:100%;margin-bottom:5px}
+ #gwTabs button{flex:1;font-size:12px;padding:4px}
+ #gtCounts{padding:6px 0;font-size:11px}
+ #gtCounts b{display:block;margin:3px 0 0}
+ #gtMenu,#gtImages,#gtFindings{gap:6px}
+ #gtMenu{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);margin:9px 0}
+ #gtMenu select,#gtSample{padding:6px 3px;font-size:12px}
+ #gtImages figcaption{padding:4px;flex-direction:column;font-size:11px;line-height:1.55}
+ #gtImages figure{border-radius:6px}
+ #gtImages figure div{font-size:10px;white-space:normal;line-height:1.5;overflow-wrap:anywhere}
+ #gtTools{margin:7px 0;gap:3px 8px}
+ #gtTools span{order:4;width:100%;font-size:11px}
+ #gtFrames button{padding:3px 7px}
+ #gtFindings>div{padding:8px 10px}
+ #gtFoot{flex-wrap:wrap;gap:3px}
+ #gtFindings p,#gtFoot span{font-size:12px}
+ #gtFoot button{margin-left:auto}
+ #gtMethod{font-size:12px}
+}
+@media(max-width:400px){
+ #gxInherit,#gxTeam{font-size:12px}
+ #gxTeam svg{display:none}
+ #gtMenu select,#gtSample{font-size:11px}
+ #gtMenu{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+ #gtMenu #gtPick{grid-column:1/-1}
+ #gtMenu #gtSample{grid-column:1/-1}
+ #gtCounts{font-size:10px}
+ #gtFrames button{padding-inline:4px}
+}

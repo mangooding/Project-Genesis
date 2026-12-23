@@ -367,13 +367,20 @@ function switchLab(name){
   if(w)experiment();else protonUI()
  }
 }
+let dialogHash='';
 dialog.addEventListener('close',()=>{
- if(location.hash==='#dimensions'||location.hash==='#genesis-life')history.replaceState(null,'','#'+current)
+ if(dialog.open)return;
+ if(dialogHash&&dialogHash===location.hash)history.replaceState(null,'','#'+current);
+ dialogHash=''
 });
 function fromHash(){
  const x=location.hash.slice(1);
+ dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation'].includes(x)?location.hash:'';
  if(x==='dimensions'){if(!current)switchLab('genesis');atlas.show();return}
  if(x==='genesis-life'){switchLab('genesis');genesis.trace();return}
+ if(x==='genesis-traits'||x==='genesis-variation'){
+  switchLab('genesis');genesis.trace(true,x==='genesis-variation');return
+ }
  if(dialog.open&&$('gxWatch'))close();
  if(dialog.open&&$('dimTable'))close();
  switchLab(WorldAtlas.find(x)?x:'genesis')

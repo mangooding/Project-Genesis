@@ -59,7 +59,7 @@
 
  globalThis.installGenesisWatch=function({open,close,icon,downloadCSV}){
   let active;
-  function show(config,world,refresh,jump){
+  function show(config,world,refresh,jump,traits,demo,toggleSample){
    if(active)active();
    const off=Dao.order.filter(k=>!config[k]).map(k=>Dao.models[k].title);
    const settings='种子 '+config.seed+'　回流 '+config.feed+'‰　额外耗散 '+config.fade+'‰';
@@ -74,8 +74,9 @@
     clearTimeout(running);running=0;
     if($('gwPlay')){$('gwPlay').innerHTML=icon('play');$('gwPlay').setAttribute('aria-label','播放记录')}
    }
-   function cleanup(){
-    if(active!==cleanup)return;
+   function cleanup(e){
+    // A queued close event may belong to the previous use of this dialog.
+    if(active!==cleanup||(e&&$('dialog').open))return;
     stop();cancelAnimationFrame(pending);$('dialog').removeEventListener('close',cleanup);
     active=null;root.replaceChildren()
    }
@@ -99,7 +100,8 @@
     const depth=Math.max(0,...events.map(e=>e.depth));
     const choices=events.map((e,i)=>'<option value="'+i+'">事件 '+(i+1)+'　·　第 '+e.t+' 拍　·　连续 '+e.depth+' 次</option>');
     root.innerHTML=
-     '<div id="gwTop"><span>原场 · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
+     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button></div><span>'+(demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
+     '<div id="gtPanel" hidden></div><div id="gwExperiment">'+
      '<div id="gwSummary"><div>一分为二 <b>'+splits+'</b> 次</div><div>通过筛选 <b>'+events.length+'</b> 次</div><div>最长连续分裂 <b>'+depth+'</b> 次</div></div>'+
      '<div id="gwGrid"><div id="gwLeft">'+
      '<div id="gwTools"><div id="gwModes" class="segments" role="group" aria-label="干预方式">'+Object.entries(modes).map(([key,label])=>'<button data-trial="'+key+'">'+label+'</button>').join('')+'</div>'+
@@ -119,7 +121,24 @@
      '<p>通过筛选还要求分开前连续 4 拍、分开起两支各连续 5 拍，每拍保持独立，面积在 12 到 345 格之间，紧致度 4π × 面积 / 周长² 至少为 0.18。连续跟踪时须一对一衔接，重叠不少于双方各自面积的一半。</p>'+
      '<p>周转倍数用当拍末亮区内累计转化量与耗散量的较小值除以此刻区内总亮度，逐拍须达到 0.5。边界是亮度等值线。周转描述格子里的流量，不能证明存在膜或个体代谢。</p>'+
      '<p>连续次数取从一条分支能追到的最长分裂链，遇到合并或断档就停止。形状分开也可能来自亮度跌破阈值，筛选没有检验遗传信息。</p>'+
-     '<p>干预发生在分开前 4 拍。擦去一半按局部横坐标从左到右取整团格数的一半，移除整团清零其光，虚线标记原场位置。仅留这团会清空其余光，保留全场暗质。移走的光在守恒开启时进入储池，否则计入离场。全场反馈也会跟着改变。</p></details>';
+     '<p>干预发生在分开前 4 拍。擦去一半按局部横坐标从左到右取整团格数的一半，移除整团清零其光，虚线标记原场位置。仅留这团会清空其余光，保留全场暗质。移走的光在守恒开启时进入储池，否则计入离场。全场反馈也会跟着改变。</p></details></div>';
+    if(demo)$('gwJump').textContent='载入这个世界';
+    const tabs=$('gwTabs').children;
+    function tab(isTraits){
+     stop();
+     $('dialogTitle').innerHTML=icon('eye')+(isTraits?'寻生 · 遗传与变异':'寻生 · 追踪自发分裂');
+     $('gwExperiment').hidden=isTraits;$('gtPanel').hidden=!isTraits;
+     for(const [i,b] of Array.from(tabs).entries()){
+      b.classList.toggle('on',i===+isTraits);b.setAttribute('aria-pressed',i===+isTraits)
+     }
+     if(isTraits&&!$('gtPanel').children.length){
+      installTraitPanel({events,world,config,microscope,downloadCSV,demo,toggleSample,
+       replay(item){tab(false);choose(item);play(start)}
+      })
+     }
+     $('body').scrollTop=0
+    }
+    tabs[0].onclick=()=>tab(false);tabs[1].onclick=()=>tab(true);
     $('gwPick').hidden=!events.length;$('gwTools').hidden=!events.length;
     $('gwPick').onchange=e=>choose(events[+e.target.value]);
     $('gwModes').onclick=e=>{if(e.target.dataset.trial)run(e.target.dataset.trial)};
@@ -130,7 +149,7 @@
     $('gwReplay').onclick=()=>play(start);
     $('gwJump').onclick=()=>{stop();close();jump(t)};
     $('gwSave').onclick=save;
-    choose(events.find(e=>e.depth===depth))
+    choose(events.find(e=>e.depth===depth));tab(traits)
    }
    function choose(item){
     event=item;wide=false;

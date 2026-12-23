@@ -1,0 +1,89 @@
+#gjPanel{font-size:13px;color:#bfd1e5;font-variant-numeric:tabular-nums}
+#gjHead,#gjPages,#gjSelect,#gjPlayer,#gjTop,#gjConfig,#gjConfig label,#gjBase,.gjTools{display:flex;align-items:center;gap:7px}
+#gjHead,#gjConfig{justify-content:space-between}
+#gjHead{margin:11px 0 8px}
+#gjPanel button{border:1px solid #2b4257;background:#0c1b29;border-radius:7px;padding:6px 10px;color:#c6d9eb;font-size:12px}
+#gjPages button{font-size:13px;padding:7px 13px}
+#gjPanel button:enabled:hover{border-color:#8acbb5}
+#gjPanel button[aria-pressed=true],#gjRight #gjBranch,#gjRight #gjShow{background:#10332f;border-color:#408a77;color:var(--accent)}
+#gjPanel button:disabled{opacity:.4}
+#gjPanel select,#gjPanel input[type=number]{color:#d1e5f6;border:1px solid #304e64;background:#071421;border-radius:6px;padding:3px 5px;height:29px;font-size:12px}
+#gjSelect select{width:148px}
+#gjSelect button,#gjPlayer button{width:24px;height:24px;background:transparent;padding:0;border:0;flex:none}
+#gjSelect svg,#gjPlayer svg{width:16px;height:16px}
+#gjIntro{line-height:1.7;margin-bottom:9px}
+#gjGrid{display:grid;grid-template-columns:minmax(0,1.41fr) minmax(350px,1fr);gap:20px}
+#gjLeft,#gjRight{min-width:0}
+#gjFocus{font-size:13px;color:#e1f1ff;line-height:1.7;margin-bottom:6px}
+#gjView{height:clamp(278px,34vh,348px);background:radial-gradient(ellipse at center,#112338,#060e1c 80%);box-shadow:inset 0 0 0 1px #263c50}
+#gjPlayer{margin-top:8px}
+#gjPlayer #gjPlay{border-radius:50%;background:var(--accent);color:#0a1e2a;width:29px;height:29px}
+#gjTime{min-width:0;flex:1;width:100%;accent-color:var(--accent);cursor:ew-resize}
+#gjRight h3:not(:first-child){margin-top:18px}
+#gjRight h3{font-size:15px;font-weight:600;color:#e1f1ff;line-height:1.6;margin:1px 0 10px}
+#gjGrid p,#gjMethod p{font-size:12px;line-height:1.75;color:#b5c8dc;margin:9px 0 0}
+.gjStats{display:flex;gap:8px;margin:8px 0 11px}
+.gjStats div{flex:1;text-align:center;padding:8px 1px;font-size:12px;color:#abc0d7;border:1px solid #294053;background:#0b1a2a;border-radius:8px}
+.gjStats strong{display:block;font-size:21px;font-weight:600;line-height:1.4;color:#80efda}
+.gjStats div+div strong{color:#c4b7ff}
+#gjGrid table{width:100%;border-collapse:collapse;font-size:12px;margin:7px 0}
+#gjGrid th,#gjGrid td{border-bottom:1px solid #27364a;padding:7px 2px;text-align:right;font-weight:400}
+#gjGrid th{color:#9bb4ca}
+#gjGrid th:first-child,#gjGrid td:first-child{text-align:left}
+#gjGrid td:last-child{color:#e2f2ff}
+.gjTools{margin-top:12px;flex-wrap:wrap}
+#gjBase{border-top:1px solid #263a50;margin-top:12px;padding-top:10px;gap:9px}
+#gjConfig{flex:1;font-size:12px}
+#gjConfig label{gap:4px;white-space:nowrap}
+#gjConfig input,#gjConfig select{width:58px}
+#gjBase button{padding:5px 7px}
+#gjBase #gjSave,#gjMethod summary{color:var(--accent);cursor:pointer}
+#gjMethod{margin-top:8px;font-size:12px}
+@media(max-width:990px){
+ #gjConfig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #gjConfig label{display:block}
+ #gjConfig input,#gjConfig select{display:block;margin-top:4px;width:100%}
+ #gjGrid{gap:12px}
+ #gjPages button{padding-inline:8px}
+}
+@media(max-width:800px){
+ #gjGrid{grid-template-columns:minmax(0,1fr)}
+ #gjBase,#gjHead{flex-wrap:wrap}
+ #gjRight{border-top:1px solid #29394a;padding-top:9px}
+ #gjConfig{flex-basis:100%}
+ #gjView{height:clamp(242px,64vw,320px)}
+ #gjIntro{font-size:12px}
+ #gjPages button{font-size:12px}
+}
+@media(max-width:695px){
+ #gjPages,#gjSelect{width:100%;gap:4px}
+ #gjPages button{flex:1;padding:6px 1px}
+ #gjSelect select{flex:1;min-width:0}
+ #gjSelect button{border:1px solid #284053;width:34px;height:29px}
+ #gjPlayer{gap:4px}
+ #gjConfig{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #gjFocus{font-size:12px}
+}
+@media(max-width:380px){
+ #gjRight .gjTools button{padding-inline:6px}
+ .gjStats div{font-size:11px}
+ .gjStats strong{font-size:18px}
+}
+#gjTop{justify-content:space-between;margin-bottom:7px}
+#gjTop #gjFocus{margin:0}
+#gjTop select{width:106px}
+#gjDetail{font-size:12px;line-height:1.55;color:#aac6db}
+#gjDetail .gjTools{justify-content:center}
+#gjDetail table td:first-child{color:var(--accent)}
+#gjDetail table tr:last-child td:first-child{color:#ffbe7b}
+#gjPlayer b{color:#76dfc7;font-size:12px;min-width:50px}
+#gjView{display:block;width:100%;border-radius:12px}
+#gjRight .gjStats{margin:13px 0}
+#gjRight #gjA,#gjRight #gjB{flex:1;color:var(--accent);background:#11312e;border-color:#37615b}
+#gjRight #gjB{color:#ffcb99;background:#30231a;border-color:#774d30}
+@media(max-width:520px){
+ #gjDetail .gjTools button{padding-inline:5px}
+ #gjGrid table td,#gjGrid table th{font-size:11px}
+ #gjTop{flex-wrap:wrap;gap:4px}
+ #gjPages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}

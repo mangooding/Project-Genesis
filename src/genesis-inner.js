@@ -50,7 +50,7 @@
 
  function collect(cohort,opts={}){
   const {seed,stock,haze}={...defaults,...opts};
-  const trial=GenesisSense.run(cohort,{seed,stock,haze,recordRing:true});
+  const trial=GenesisSense.run(cohort,{seed,stock,haze,recordRing:true,recordFree:!!opts.recordFree});
   const born=new Map(),contacts=new Map(),lives=[];
   for(const r of trial.log){
    if(!contacts.has(r.id))contacts.set(r.id,new Map());

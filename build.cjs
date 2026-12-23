@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const read = name => fs.readFileSync(path.join(__dirname, 'src', name), 'utf8').replace(/\r\n/g, '\n');
 const html = read('main.html')
-  .replace('/*css*/', () => ['style.css','experiments.css','micro.css','paradox.css','imaginary.css','projection.css','memory.css','possibility.css','relation.css','awareness.css','laws.css','will.css','meaning.css','existence.css','identity.css','boundary.css','emergence.css','life.css','evolution.css','symbiosis.css','conflict.css','trust.css','deception.css','realms.css','dao.css','genesis.css','genesis-sense.css','genesis-inner.css'].map(read).join('\n'))
+  .replace('/*css*/', () => ['style.css','experiments.css','micro.css','paradox.css','imaginary.css','projection.css','memory.css','possibility.css','relation.css','awareness.css','laws.css','will.css','meaning.css','existence.css','identity.css','boundary.css','emergence.css','life.css','evolution.css','symbiosis.css','conflict.css','trust.css','deception.css','realms.css','dao.css','genesis.css','genesis-sense.css','genesis-inner.css','genesis-agency.css'].map(read).join('\n'))
   .replace('/*scripts*/', () => ['engine.js', 'pairs.js', 'cosmos.js', 'parallel-ui.js',
     'micro-engine.js','micro-analysis.js','micro-view.js','micro-ui.js',
     'paradox-model.js','paradox-observers.js','paradox-view.js','paradox-ui.js',
@@ -30,9 +30,9 @@ const html = read('main.html')
     'dao-model.js','dao-geometry.js','dao-dynamics.js','dao-logic.js',
     'atlas.js','dao-ui.js','genesis-metrics.js','genesis-model.js','genesis-trace.js','genesis-shape.js','genesis-traits.js',
     'genesis-mask.js','genesis-copy.js','genesis-relay.js','genesis-loop.js','genesis-selection.js','genesis-selection-stats.js','genesis-ecosystem.js',
-    'genesis-habitat-events.js','genesis-habitat.js','genesis-sense.js','genesis-sense-study.js','genesis-inner.js','genesis-inner-study.js',
+    'genesis-habitat-events.js','genesis-habitat.js','genesis-sense.js','genesis-sense-study.js','genesis-inner.js','genesis-inner-study.js','genesis-agency.js',
     'genesis-view.js','genesis-traits-ui.js','genesis-copy-ui.js','genesis-relay-ui.js','genesis-loop-ui.js',
-    'genesis-selection-ui.js','genesis-ecosystem-ui.js','genesis-habitat-ui.js','genesis-sense-ui.js','genesis-inner-ui.js','genesis-watch.js','genesis-ui.js',
+    'genesis-selection-ui.js','genesis-ecosystem-ui.js','genesis-habitat-ui.js','genesis-sense-ui.js','genesis-inner-ui.js','genesis-agency-ui.js','genesis-watch.js','genesis-ui.js',
     'ui.js','preview.js'].map(read).join('\n;\n'));
 const target = path.join(__dirname, 'index.html');
 

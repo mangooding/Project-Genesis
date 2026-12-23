@@ -33,7 +33,12 @@
 
  function run(cohort,options={}){
   const opts={...defaults,...options};
-  const {retention,apply,cut=null,rounds,wake=null}=opts;
+  const {retention,apply,cut=null,rounds,wake=null,redirect=null}=opts;
+  if(redirect!==null&&(!apply||!Number.isSafeInteger(redirect.id)||redirect.id<1||
+   !Number.isInteger(redirect.t)||redirect.t<1||redirect.t>rounds||
+   !Array.isArray(redirect.action)||redirect.action.length!==4))
+   throw new RangeError('Invalid redirection');
+  let redirected=false;
   if(wake!==null&&(!Number.isSafeInteger(wake.id)||wake.id<1||!Number.isInteger(wake.t)||wake.t<1||
    wake.t>rounds||!Array.isArray(wake.power)||wake.power.length!==4||
    !wake.power.every(n=>Number.isFinite(n)&&n>=0)))throw new RangeError('Invalid re-entry');
@@ -53,7 +58,13 @@
     const pore=links.map(i=>ground[i]),light=links.map(i=>sky[i]);
     const cutHere=cut?.id===id&&cut.t===t;
     const field=wake?.id===id&&wake.t===t?wake.power:null;
-    const action=cutHere?route(raw,zero(),[1,1,1,1],memory):route(raw,pore,light,memory,field);
+    let action=cutHere?route(raw,zero(),[1,1,1,1],memory):route(raw,pore,light,memory,field);
+    if(redirect?.id===id&&redirect.t===t){
+     const next=Array.from(redirect.action);
+     if(!next.every((v,d)=>Number.isSafeInteger(v)&&v>=0&&(!v||raw[d]))||sum(next)!==sum(raw))
+      throw new RangeError('Redirection must preserve the active ports and pulse budget');
+     action=next;redirected=true
+    }
     s.contact={t,id,cell,family,raw,pore,light,memory,action};
     if(opts.recordRing)s.contact.ring=s.a.ring;
     if(apply)steer(s.imports,raw,action)
@@ -66,6 +77,7 @@
     if(row){
      flow=s.harvest.slice();
      for(const r of s.imports)if(r.paid)flow[r.dir]++;
+     if(opts.recordFree)row.free=flow.map((n,d)=>n-s.harvest[d]);
      row.flow=flow;row.live=o.live;row.birth=o.birth;log.push(row)
     }
     if(!o.live)states.delete(id);
@@ -73,6 +85,7 @@
    }
   };
   const trial=GenesisHabitat.run(cohort,{...opts,record:true,coupling});
+  if(redirect&&!redirected)throw new RangeError('No contact at that time');
   return {...trial,log,settings:opts}
  }
  globalThis.GenesisSense={run,route,update,defaults}

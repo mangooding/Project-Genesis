@@ -1,0 +1,144 @@
+#gvPanel{font-size:13px;color:#bfd1e5;font-variant-numeric:tabular-nums}
+#gvHead,#gvPages,#gvNav,#gvSite,#gvTop,#gvConfig,#gvConfig label,#gvBase,.gvTools{display:flex;align-items:center;gap:7px}
+#gvHead,#gvConfig{justify-content:space-between}
+#gvHead{margin:11px 0 8px}
+#gvPanel button{border:1px solid #2b4257;background:#0c1b29;border-radius:7px;padding:6px 10px;color:#c6d9eb;font-size:12px}
+#gvPages button{font-size:12px;padding:7px 8px}
+#gvPanel button:enabled:hover{border-color:#8acbb5}
+#gvPanel button[aria-pressed=true],#gvRight #gvFork{background:#10332f;border-color:#408a77;color:var(--accent)}
+#gvPanel button:disabled{opacity:.4}
+#gvPanel select,#gvPanel input[type=number]{color:#d1e5f6;border:1px solid #304e64;background:#071421;border-radius:6px;padding:3px 5px;height:29px;font-size:12px}
+#gvNav select{width:115px}
+#gvNav button,#gvSite button{width:24px;height:24px;background:transparent;padding:0;border:0;flex:none}
+#gvNav svg,#gvSite svg{width:16px;height:16px}
+#gvIntro{line-height:1.7;margin-bottom:9px}
+#gvGrid{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(350px,1fr);gap:20px}
+#gvLeft,#gvRight{min-width:0}
+#gvFocus{font-size:13px;color:#e1f1ff;line-height:1.7;margin-bottom:6px}
+#gvTrace{height:clamp(248px,31vh,308px);background:radial-gradient(ellipse at center,#112338,#060e1c 80%);box-shadow:inset 0 0 0 1px #263c50}
+#gvSite{margin-top:8px}
+#gvRange{min-width:0;flex:1;width:100%;accent-color:var(--accent);cursor:ew-resize}
+#gvRight h3:not(:first-child){margin-top:18px}
+#gvRight h3{font-size:15px;font-weight:600;color:#e1f1ff;line-height:1.6;margin:1px 0 10px}
+#gvGrid p,#gvMethod p{font-size:12px;line-height:1.75;color:#b5c8dc;margin:9px 0 0}
+.gvStats{display:flex;gap:8px;margin:8px 0 11px}
+.gvStats div{flex:1;text-align:center;padding:8px 1px;font-size:12px;color:#abc0d7;border:1px solid #294053;background:#0b1a2a;border-radius:8px}
+.gvStats strong{display:block;font-size:21px;font-weight:600;line-height:1.4;color:#80efda}
+.gvStats div+div strong{color:#c4b7ff}
+#gvGrid table{width:100%;border-collapse:collapse;font-size:12px;margin:7px 0}
+#gvGrid th,#gvGrid td{border-bottom:1px solid #27364a;padding:7px 2px;text-align:right;font-weight:400}
+#gvGrid th{color:#9bb4ca}
+#gvGrid th:first-child,#gvGrid td:first-child{text-align:left}
+#gvGrid td:last-child{color:#e2f2ff}
+.gvTools{margin-top:12px;flex-wrap:wrap}
+#gvBase{border-top:1px solid #263a50;margin-top:12px;padding-top:10px;gap:9px}
+#gvConfig{flex:1;font-size:12px}
+#gvConfig label{gap:4px;white-space:nowrap}
+#gvConfig input,#gvConfig select{width:58px}
+#gvBase button{padding:5px 7px}
+#gvBase #gvSave,#gvMethod summary{color:var(--accent);cursor:pointer}
+#gvMethod{margin-top:8px;font-size:12px}
+@media(max-width:990px){
+ #gvConfig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #gvConfig label{display:block}
+ #gvConfig input,#gvConfig select{display:block;margin-top:4px;width:100%}
+ #gvGrid{gap:12px}
+ #gvPages button{padding-inline:8px}
+}
+@media(max-width:800px){
+ #gvGrid{grid-template-columns:minmax(0,1fr)}
+ #gvBase,#gvHead{flex-wrap:wrap}
+ #gvRight{border-top:1px solid #29394a;padding-top:9px}
+ #gvConfig{flex-basis:100%}
+ #gvTrace{height:clamp(234px,68vw,327px)}
+ #gvIntro{font-size:12px}
+ #gvPages button{font-size:12px}
+}
+@media(max-width:835px){
+ #gvPages,#gvNav{width:100%;gap:4px}
+ #gvPages button{flex:1;padding:6px 1px}
+ #gvNav select{flex:1;min-width:0}
+ #gvNav button{border:1px solid #284053;width:34px;height:29px}
+ #gvSite{gap:4px}
+ #gvConfig{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #gvFocus{font-size:12px}
+}
+@media(max-width:380px){
+ #gvRight .gvTools button{padding-inline:6px}
+ .gvStats div{font-size:11px}
+ .gvStats strong{font-size:18px}
+}
+#gvTop{justify-content:space-between;margin:0 0 7px}
+#gvTop #gvFocus{margin:0}
+#gvCount,#gvResult{font-size:12px;white-space:nowrap}
+#gvResult{color:var(--accent)}
+#gvIndex{width:63px}
+#gvTrace{display:block;width:100%;border-radius:10px}
+#gvRight .gvStats{margin:10px 0}
+#gvRight .gvStats div{font-size:11px}
+#gvMoves td:last-child{color:#9bdccc}
+#gvPanel .gvTools button{padding-inline:8px}
+#gvMethod p{margin:8px 0}
+@media(max-width:990px){
+ #gvNav{gap:4px}
+ #gvPages button{padding-inline:6px}
+}
+
+@media(max-width:580px){
+ #gvPages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #gvPages button{grid-column:span 2;padding:6px 1px}
+
+ #gvGrid table td,#gvGrid table th{font-size:11px}
+ #gvRight .gvTools button{padding-inline:5px}
+ #gvRight .gvTools{gap:5px}
+}
+
+#gvSite[hidden]{display:none}
+#gvHead{flex-wrap:wrap}
+@media(max-width:380px){
+ #gvIndex{width:50px}
+}
+
+#gvNumber{font-size:12px;white-space:nowrap;color:#ffcd8e}
+#gvMoves th,#gvMoves td{padding-block:4px}
+#gvTrace{cursor:crosshair}
+#gvBranch{display:grid;gap:4px}
+.gvLane{display:grid;grid-template-columns:46px repeat(var(--n,10),minmax(0,1fr));gap:2px;align-items:center;font-size:11px}
+.gvLane i{text-align:center;font-style:normal;padding:5px 0;border-radius:4px;background:#172538;color:#9ab3d1}
+.gvLane:not(:first-child) .on{color:#c9baff;background:#2c2450}
+.gvLane:nth-child(3) .on{color:#83f8d7;background:#143730}
+.gvLane:nth-child(4) .on{color:#ffd799;background:#473628}
+.gvLane .absent{color:#708496;background:#111a27}
+#gvNav select:disabled{opacity:1;appearance:none;text-align:center}
+@media(max-width:410px){.gvLane{font-size:10px;gap:1px;grid-template-columns:40px repeat(var(--n,10),minmax(0,1fr))}}
+
+#gvSite #gvPlay{color:var(--accent);font-size:14px;border-radius:50%;background:#10332f;border:1px solid #347162}
+#gvRight .gvStats strong{font-size:18px}
+#gvGrid #gvMoves table{margin-block:8px 0}
+@media(max-width:720px){
+ #gvPages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #gvPages button{grid-column:auto;padding:6px 1px}
+ #gvSite{gap:3px}
+}
+
+
+#gvHistory{display:grid;gap:5px;border-left:1px solid #40566d;padding-left:12px;margin:7px}
+#gvHistory button{position:relative;text-align:left;line-height:1.4}
+#gvHistory button:before{content:"";width:7px;height:7px;background:#9bb5ce;border-radius:50%;position:absolute;left:-17px;top:calc(50% - 3.5px)}
+#gvHistory button:first-child:before{background:#ffc074}
+#gvHistory button:last-child:before{background:#75efd5}
+#gvHistory b{display:inline-block;width:73px;color:#a5c6e1;font-weight:500}
+#gvHistory button:first-child b{color:#ffc074}
+#gvHistory button:last-child b{color:#75efd5}
+#gvRight .gvLinks{gap:5px;margin:0 0 11px}
+#gvRight .gvLinks button{padding:4px 6px}
+#gvPanel #gvRun{background:#10332f;border-color:#408a77;color:var(--accent)}
+#gvRight td button{padding:3px 7px;font-size:11px}
+.gvGlyph{letter-spacing:3px;font:600 13px monospace}
+@media(max-width:720px){
+ #gvPages{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #gvPages button{grid-column:span 2}
+ #gvPages button:nth-child(n+4){grid-column:span 3}
+ #gvSite{gap:2px}
+ #gvRight td button{padding:3px}
+}

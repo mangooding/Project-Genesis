@@ -3222,27 +3222,25 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 @media(max-width:400px){
  #gpMenu select{flex-basis:100%}
 }
-@media(max-width:1420px){
+@media(max-width:1520px){
  #gxHistory .smallbtn{font-size:12px}
  #gxHistory .heading{gap:6px}
  #gxHistoryLog .ico{display:none}
 }
-@media(max-width:1290px){
- #gxHistory .heading{display:grid;grid-template-columns:repeat(11,auto);gap:2px 3px}
- #gxHistory h2{grid-column:1/6}
- #gxHistoryLog{grid-column:6/-1;grid-row:1;justify-self:end}
+@media(max-width:1370px){
+ #gxHistory .heading{display:grid;grid-template-columns:repeat(12,auto);gap:2px 3px}
+ #gxHistory h2{grid-column:1/7}
+ #gxHistoryLog{grid-column:7/-1;grid-row:1;justify-self:end}
  #gxSelection{margin-left:0}
 }
-@media(max-width:1080px){
- #gxHistory .heading{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:1120px){
+ #gxHistory .heading{grid-template-columns:repeat(8,auto);gap:2px}
  #gxHistory h2{grid-column:1/3}
- #gxHistoryLog{grid-column:7}
 }
-@media(max-width:510px),(min-width:766px) and (max-width:940px){
- #gxHistory{min-height:235px}
- #gxHistory .heading{grid-template-columns:repeat(5,auto);gap:2px}
- #gxHistoryLog{grid-column:5}
- #gxOther{grid-column:4/6}
+@media(max-width:580px),(min-width:766px) and (max-width:940px){
+ #gxHistory{min-height:263px}
+ #gxHistory .heading{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #gxHistoryLog{grid-column:3/-1}
 }
 @media(max-width:360px){
  #gxHistory .smallbtn{font-size:11px}
@@ -3252,7 +3250,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 #gxReport #gxTry{padding-inline:7px}
 #gwTop{gap:6px 10px}
 #gwTabs{width:100%;flex-wrap:wrap;gap:2px}
-#gwTabs button{flex:1 0 auto;padding-inline:3px;font-size:12px;white-space:nowrap}
+#gwTabs button{flex:1 0 10.25%;padding:4px;font-size:12px;white-space:nowrap}
 #grPanel{font-size:13px;font-variant-numeric:tabular-nums}
 #grIntro{color:#bbcedf;margin:10px 0 13px}
 #grGrid{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(291px,1fr);gap:20px}
@@ -3309,15 +3307,19 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #grModes button{padding:7px 9px}
  #grSource{grid-template-columns:78px 1fr}
 }
-@media(max-width:1100px){
- #gwTabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-bottom:4px}
- #gwTabs button{padding:6px 2px}
+@media(max-width:700px){
+ #gwTabs button{flex-basis:15%;padding:5px 2px}
 }
-@media(max-width:650px){
- #gwTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:500px){
+ #gwTabs button{flex-basis:18%}
+ #gwTabs button:nth-child(n+6){flex-basis:22%}
 }
 @media(max-width:410px){
  #gwTabs button{font-size:11px;padding-inline:1px}
+}
+@media(max-width:340px){
+ #gwTabs button{flex-basis:22%}
+ #gwTabs button:nth-child(n+9){flex-basis:28%}
 }
 @media(max-width:530px){
  #grIntro,#grMethod{font-size:12px}
@@ -3410,7 +3412,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #glSettings{flex-wrap:wrap}
  #glLegend{gap:7px}
 }
-#gxWatch:has(:is(#gsPanel,#gePanel,#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel):not([hidden])) #gwTop>span{display:none}
+#gxWatch:has(:is(#gsPanel,#gePanel,#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel):not([hidden])) #gwTop>span{display:none}
 #gsPanel{font-size:13px;color:#b7c9dc;font-variant-numeric:tabular-nums}
 #gsIntro{margin:8px 0;line-height:1.65}
 #gsMenu,#gsModes,#gsPlayer,#gsKey,#gsHeading,#gsMeans>div{display:flex;align-items:center;gap:8px}
@@ -3592,8 +3594,8 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gePlayer #geReplay,#geReset,#geJump,#geBranch{font-size:11px}
  #geBranch button{padding:3px 6px}
 }
-dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel):not([hidden])){max-height:94dvh}
-#body:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel):not([hidden])){padding-block:14px}
+dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel):not([hidden])){max-height:94dvh}
+#body:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel):not([hidden])){padding-block:14px}
 #ghPanel{font-size:13px;color:#bdd2e4;font-variant-numeric:tabular-nums}
 #ghIntro{margin:8px 0;line-height:1.55}
 #ghMenu,#ghPages,#ghBar,#ghLayers,#ghKey,#ghScale,#ghPlayer,#ghBase,#ghCompare,.ghButtons,#ghLinks,#ghClear{display:flex;align-items:center;gap:8px}
@@ -4525,6 +4527,151 @@ dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPa
  #gyPages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
  #gyPages button{grid-column:auto;padding:6px 1px}
  #gySite{gap:3px}
+}
+
+#gvPanel{font-size:13px;color:#bfd1e5;font-variant-numeric:tabular-nums}
+#gvHead,#gvPages,#gvNav,#gvSite,#gvTop,#gvConfig,#gvConfig label,#gvBase,.gvTools{display:flex;align-items:center;gap:7px}
+#gvHead,#gvConfig{justify-content:space-between}
+#gvHead{margin:11px 0 8px}
+#gvPanel button{border:1px solid #2b4257;background:#0c1b29;border-radius:7px;padding:6px 10px;color:#c6d9eb;font-size:12px}
+#gvPages button{font-size:12px;padding:7px 8px}
+#gvPanel button:enabled:hover{border-color:#8acbb5}
+#gvPanel button[aria-pressed=true],#gvRight #gvFork{background:#10332f;border-color:#408a77;color:var(--accent)}
+#gvPanel button:disabled{opacity:.4}
+#gvPanel select,#gvPanel input[type=number]{color:#d1e5f6;border:1px solid #304e64;background:#071421;border-radius:6px;padding:3px 5px;height:29px;font-size:12px}
+#gvNav select{width:115px}
+#gvNav button,#gvSite button{width:24px;height:24px;background:transparent;padding:0;border:0;flex:none}
+#gvNav svg,#gvSite svg{width:16px;height:16px}
+#gvIntro{line-height:1.7;margin-bottom:9px}
+#gvGrid{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(350px,1fr);gap:20px}
+#gvLeft,#gvRight{min-width:0}
+#gvFocus{font-size:13px;color:#e1f1ff;line-height:1.7;margin-bottom:6px}
+#gvTrace{height:clamp(248px,31vh,308px);background:radial-gradient(ellipse at center,#112338,#060e1c 80%);box-shadow:inset 0 0 0 1px #263c50}
+#gvSite{margin-top:8px}
+#gvRange{min-width:0;flex:1;width:100%;accent-color:var(--accent);cursor:ew-resize}
+#gvRight h3:not(:first-child){margin-top:18px}
+#gvRight h3{font-size:15px;font-weight:600;color:#e1f1ff;line-height:1.6;margin:1px 0 10px}
+#gvGrid p,#gvMethod p{font-size:12px;line-height:1.75;color:#b5c8dc;margin:9px 0 0}
+.gvStats{display:flex;gap:8px;margin:8px 0 11px}
+.gvStats div{flex:1;text-align:center;padding:8px 1px;font-size:12px;color:#abc0d7;border:1px solid #294053;background:#0b1a2a;border-radius:8px}
+.gvStats strong{display:block;font-size:21px;font-weight:600;line-height:1.4;color:#80efda}
+.gvStats div+div strong{color:#c4b7ff}
+#gvGrid table{width:100%;border-collapse:collapse;font-size:12px;margin:7px 0}
+#gvGrid th,#gvGrid td{border-bottom:1px solid #27364a;padding:7px 2px;text-align:right;font-weight:400}
+#gvGrid th{color:#9bb4ca}
+#gvGrid th:first-child,#gvGrid td:first-child{text-align:left}
+#gvGrid td:last-child{color:#e2f2ff}
+.gvTools{margin-top:12px;flex-wrap:wrap}
+#gvBase{border-top:1px solid #263a50;margin-top:12px;padding-top:10px;gap:9px}
+#gvConfig{flex:1;font-size:12px}
+#gvConfig label{gap:4px;white-space:nowrap}
+#gvConfig input,#gvConfig select{width:58px}
+#gvBase button{padding:5px 7px}
+#gvBase #gvSave,#gvMethod summary{color:var(--accent);cursor:pointer}
+#gvMethod{margin-top:8px;font-size:12px}
+@media(max-width:990px){
+ #gvConfig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #gvConfig label{display:block}
+ #gvConfig input,#gvConfig select{display:block;margin-top:4px;width:100%}
+ #gvGrid{gap:12px}
+ #gvPages button{padding-inline:8px}
+}
+@media(max-width:800px){
+ #gvGrid{grid-template-columns:minmax(0,1fr)}
+ #gvBase,#gvHead{flex-wrap:wrap}
+ #gvRight{border-top:1px solid #29394a;padding-top:9px}
+ #gvConfig{flex-basis:100%}
+ #gvTrace{height:clamp(234px,68vw,327px)}
+ #gvIntro{font-size:12px}
+ #gvPages button{font-size:12px}
+}
+@media(max-width:835px){
+ #gvPages,#gvNav{width:100%;gap:4px}
+ #gvPages button{flex:1;padding:6px 1px}
+ #gvNav select{flex:1;min-width:0}
+ #gvNav button{border:1px solid #284053;width:34px;height:29px}
+ #gvSite{gap:4px}
+ #gvConfig{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #gvFocus{font-size:12px}
+}
+@media(max-width:380px){
+ #gvRight .gvTools button{padding-inline:6px}
+ .gvStats div{font-size:11px}
+ .gvStats strong{font-size:18px}
+}
+#gvTop{justify-content:space-between;margin:0 0 7px}
+#gvTop #gvFocus{margin:0}
+#gvCount,#gvResult{font-size:12px;white-space:nowrap}
+#gvResult{color:var(--accent)}
+#gvIndex{width:63px}
+#gvTrace{display:block;width:100%;border-radius:10px}
+#gvRight .gvStats{margin:10px 0}
+#gvRight .gvStats div{font-size:11px}
+#gvMoves td:last-child{color:#9bdccc}
+#gvPanel .gvTools button{padding-inline:8px}
+#gvMethod p{margin:8px 0}
+@media(max-width:990px){
+ #gvNav{gap:4px}
+ #gvPages button{padding-inline:6px}
+}
+
+@media(max-width:580px){
+ #gvPages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #gvPages button{grid-column:span 2;padding:6px 1px}
+
+ #gvGrid table td,#gvGrid table th{font-size:11px}
+ #gvRight .gvTools button{padding-inline:5px}
+ #gvRight .gvTools{gap:5px}
+}
+
+#gvSite[hidden]{display:none}
+#gvHead{flex-wrap:wrap}
+@media(max-width:380px){
+ #gvIndex{width:50px}
+}
+
+#gvNumber{font-size:12px;white-space:nowrap;color:#ffcd8e}
+#gvMoves th,#gvMoves td{padding-block:4px}
+#gvTrace{cursor:crosshair}
+#gvBranch{display:grid;gap:4px}
+.gvLane{display:grid;grid-template-columns:46px repeat(var(--n,10),minmax(0,1fr));gap:2px;align-items:center;font-size:11px}
+.gvLane i{text-align:center;font-style:normal;padding:5px 0;border-radius:4px;background:#172538;color:#9ab3d1}
+.gvLane:not(:first-child) .on{color:#c9baff;background:#2c2450}
+.gvLane:nth-child(3) .on{color:#83f8d7;background:#143730}
+.gvLane:nth-child(4) .on{color:#ffd799;background:#473628}
+.gvLane .absent{color:#708496;background:#111a27}
+#gvNav select:disabled{opacity:1;appearance:none;text-align:center}
+@media(max-width:410px){.gvLane{font-size:10px;gap:1px;grid-template-columns:40px repeat(var(--n,10),minmax(0,1fr))}}
+
+#gvSite #gvPlay{color:var(--accent);font-size:14px;border-radius:50%;background:#10332f;border:1px solid #347162}
+#gvRight .gvStats strong{font-size:18px}
+#gvGrid #gvMoves table{margin-block:8px 0}
+@media(max-width:720px){
+ #gvPages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #gvPages button{grid-column:auto;padding:6px 1px}
+ #gvSite{gap:3px}
+}
+
+
+#gvHistory{display:grid;gap:5px;border-left:1px solid #40566d;padding-left:12px;margin:7px}
+#gvHistory button{position:relative;text-align:left;line-height:1.4}
+#gvHistory button:before{content:"";width:7px;height:7px;background:#9bb5ce;border-radius:50%;position:absolute;left:-17px;top:calc(50% - 3.5px)}
+#gvHistory button:first-child:before{background:#ffc074}
+#gvHistory button:last-child:before{background:#75efd5}
+#gvHistory b{display:inline-block;width:73px;color:#a5c6e1;font-weight:500}
+#gvHistory button:first-child b{color:#ffc074}
+#gvHistory button:last-child b{color:#75efd5}
+#gvRight .gvLinks{gap:5px;margin:0 0 11px}
+#gvRight .gvLinks button{padding:4px 6px}
+#gvPanel #gvRun{background:#10332f;border-color:#408a77;color:var(--accent)}
+#gvRight td button{padding:3px 7px;font-size:11px}
+.gvGlyph{letter-spacing:3px;font:600 13px monospace}
+@media(max-width:720px){
+ #gvPages{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #gvPages button{grid-column:span 2}
+ #gvPages button:nth-child(n+4){grid-column:span 3}
+ #gvSite{gap:2px}
+ #gvRight td button{padding:3px}
 }
 </style>
 </head>
@@ -5488,7 +5635,7 @@ dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPa
   <div class="gxRow"><button class="smallbtn" id="gxMethod">法则如何作用<i data-i="right"></i></button><button id="gxBalance" class="smallbtn">总量核对<i data-i="right"></i></button></div>
  </section>
  <section class="panel" id="gxHistory">
-  <div class="heading"><h2><i data-i="chart"></i>结构演化</h2><button class="smallbtn" id="gxSelection" aria-haspopup="dialog">自然选择</button><button class="smallbtn" id="gxEcosystem" aria-haspopup="dialog">生态系统</button><button class="smallbtn" id="gxHabitat" aria-haspopup="dialog">环境记忆</button><button class="smallbtn" id="gxSense" aria-haspopup="dialog">感知与学习</button><button class="smallbtn" id="gxInner" aria-haspopup="dialog">内部世界</button><button class="smallbtn" id="gxAgency" aria-haspopup="dialog">自我与非我</button><button class="smallbtn" id="gxChoice" aria-haspopup="dialog">自主选择</button><button class="smallbtn" id="gxMotive" aria-haspopup="dialog">内生目标</button><button class="smallbtn" id="gxMeta" aria-haspopup="dialog">自改法则</button><button class="smallbtn" id="gxSubject" aria-haspopup="dialog">主体涌现</button><button class="smallbtn" id="gxOther" aria-haspopup="dialog">彼此与群体</button><button class="smallbtn" id="gxHistoryLog">逐拍记录<i data-i="right"></i></button></div>
+  <div class="heading"><h2><i data-i="chart"></i>结构演化</h2><button class="smallbtn" id="gxSelection" aria-haspopup="dialog">自然选择</button><button class="smallbtn" id="gxEcosystem" aria-haspopup="dialog">生态系统</button><button class="smallbtn" id="gxHabitat" aria-haspopup="dialog">环境记忆</button><button class="smallbtn" id="gxSense" aria-haspopup="dialog">感知与学习</button><button class="smallbtn" id="gxInner" aria-haspopup="dialog">内部世界</button><button class="smallbtn" id="gxAgency" aria-haspopup="dialog">自我与非我</button><button class="smallbtn" id="gxChoice" aria-haspopup="dialog">自主选择</button><button class="smallbtn" id="gxMotive" aria-haspopup="dialog">内生目标</button><button class="smallbtn" id="gxMeta" aria-haspopup="dialog">自改法则</button><button class="smallbtn" id="gxSubject" aria-haspopup="dialog">主体涌现</button><button class="smallbtn" id="gxOther" aria-haspopup="dialog">彼此与群体</button><button class="smallbtn" id="gxCulture" aria-haspopup="dialog">跨代文明</button><button class="smallbtn" id="gxHistoryLog">逐拍记录<i data-i="right"></i></button></div>
   <div id="gxStats"></div>
   <canvas id="gxChart" role="slider" tabindex="0" aria-label="查看历史" aria-valuemin="0" aria-valuemax="80"></canvas>
  </section>
@@ -7324,7 +7471,7 @@ dialog.addEventListener('close',()=>{
 });
 function fromHash(){
  const x=location.hash.slice(1);
- dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay','genesis-loop','genesis-selection','genesis-ecosystem','genesis-habitat','genesis-sense','genesis-inner','genesis-agency','genesis-choice','genesis-motive','genesis-meta','genesis-subject','genesis-other'].includes(x)?location.hash:'';
+ dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay','genesis-loop','genesis-selection','genesis-ecosystem','genesis-habitat','genesis-sense','genesis-inner','genesis-agency','genesis-choice','genesis-motive','genesis-meta','genesis-subject','genesis-other','genesis-culture'].includes(x)?location.hash:'';
  if(x==='dimensions'){if(!current)switchLab('genesis');atlas.show();return}
  if(x==='genesis-life'){switchLab('genesis');genesis.trace();return}
  if(x==='genesis-copy'){switchLab('genesis');genesis.trace(2,'repeat');return}
@@ -7341,6 +7488,7 @@ function fromHash(){
  if(x==='genesis-meta'){switchLab('genesis');genesis.trace(13);return}
  if(x==='genesis-subject'){switchLab('genesis');genesis.trace(14);return}
  if(x==='genesis-other'){switchLab('genesis');genesis.trace(15);return}
+ if(x==='genesis-culture'){switchLab('genesis');genesis.trace(16);return}
  if(x==='genesis-traits'||x==='genesis-variation'){
   switchLab('genesis');genesis.trace(1,x==='genesis-variation');return
  }
@@ -22286,7 +22434,7 @@ globalThis.installDeception=function(options,trust){
   const path=project(w,x);
   return {value,history,w,x,error,baseError,prediction:path[0],path}
  }
- function run(cohort,options={}){
+ function run(cohort,options={},archive=null){
   const {coupling,intervention=null,...opts}={...defaults,...options};
   if(!Number.isFinite(coupling)||coupling<0||coupling>1.5||opts.swap||
      (intervention&&(!Number.isInteger(intervention.t)||!['cut','pulse'].includes(intervention.kind)||
@@ -22295,11 +22443,12 @@ globalThis.installDeception=function(options,trust){
   const edges=[],voices=[],ports=new Map();
   let t,incoming,outgoing=new Map(),applied=false;
   const medium={
-   begin(round){t=round;incoming=outgoing;outgoing=new Map()},
+   begin(round){t=round;incoming=outgoing;outgoing=new Map();archive?.begin(t)},
    drop(id){ports.delete(id)},
    contact(a){
     const {id,cell,ring,family}=a;
     const filters=ports.get(id)||vectors(),neighbors=GenesisEcosystem.neighbors(cell);
+    const trace=archive?.contact(a,neighbors);
     const readings=vectors(),current=[],raw=[0,0,0,0],total=[0,0,0,0];
     for(let dir=0;dir<4;dir++){
      const source=incoming.get(neighbors[dir]);
@@ -22331,21 +22480,29 @@ globalThis.installDeception=function(options,trust){
     return {
      receive(base){
       original=base;
-      if(!current.length)return base;
-      const field=drive(base,total),state=mean(field);
+      const local=current.length?drive(base,total):base;
+      const field=trace?trace.receive(local):local;
+      if(!current.length)return field;
+      const state=mean(field);
       withRaw=drive(base,raw);withEcho=drive(base,raw.map(v=>v*2));without=vectors();
       for(const e of current){
-       const silent=without[e.dir]=field.map((v,i)=>ring[i].dir===e.dir?base[i]:v);
-       e.before=mean(silent);e.after=state
+       const silent=without[e.dir]=local.map((v,i)=>ring[i].dir===e.dir?base[i]:v);
+       e.before=mean(trace?trace.overlay(silent):silent);e.after=state
       }
       return field
      },
      review(d,replay){
-      const rerun=h=>coupling&&h&&h.some((v,i)=>v!==d.field[i])?replay(h):d.winner;
+      const rerun=h=>{
+       if(!coupling||!h)return d.winner;
+       const field=trace?trace.overlay(h):h;
+       return field.some((v,i)=>v!==d.field[i])?replay(field):d.winner
+      };
+      trace?.review(d,replay);
       d.quiet=rerun(original);d.raw=rerun(withRaw);d.echo=rerun(withEcho);
       d.muted=readings.map(e=>e?rerun(without[e.dir]):d.winner)
      },
      emit(field,contest,d){
+      trace?.write(field,contest,d);
       const state=mean(field);
       const signal=Math.tanh(2.1*state+1.45*mean(contest));
       // Broadcast a single projection. The rest of this record is for
@@ -22500,6 +22657,265 @@ globalThis.installDeception=function(options,trust){
   return {forecast,resonance:edges.slice(),reliable,unreliable,language:decode(voices),collective:pool(forecast)}
  }
  globalThis.GenesisOtherStudy={survey}
+})();
+
+;
+(function(){
+ 'use strict';
+ const O=GenesisOther;
+ const defaults={...O.defaults,access:.9,duration:24};
+ const zero=()=>[0,0,0,0],differs=(a,b)=>a.some((v,i)=>v!==b[i]);
+ const size=GenesisSelection.width*GenesisSelection.height;
+ // Both fields come from the executed life. No letter, action, social role
+ // or measure of success is passed to the surface.
+ function inscribe(ring,field,contest,read){
+  const v=zero(),count=zero();
+  ring.forEach((site,i)=>{
+   const k=site.dir;
+   v[k]+=field[i]+.8*contest[i];count[k]++
+  });
+  const wave=v.map((x,k)=>x/Math.max(1,count[k]));
+  return wave.map((x,k)=>Math.tanh(1.25*x-.72*wave[(k+2)%4]+
+   .54*read[k]+.17*(read[(k+3)%4]-read[(k+1)%4])))
+ }
+ function run(cohort,options={}){
+  const {access,duration,intervention=null,...opts}={...defaults,...options};
+  if(!Number.isFinite(access)||access<0||access>1.5||
+     !Number.isInteger(duration)||duration<1||duration>120||opts.swap)
+   throw new RangeError('Invalid surface settings');
+  if(intervention){
+   const {kind,mark,t,reader,ink}=intervention;
+   if(!['hide','replace'].includes(kind)||!Number.isInteger(mark)||mark<1||
+     !Number.isInteger(t)||t<1||(kind==='hide'&&!Number.isInteger(reader))||
+     (kind==='replace'&&(!Array.isArray(ink)||ink.length!==4||
+      Array.from(ink).some(x=>!Number.isFinite(x)||Math.abs(x)>1))))
+    throw new RangeError('Invalid archive intervention')
+  }
+  const marks=[],archive=[Array(size).fill(null)];
+  let t,visible,pending,applied=false;
+  const surface={
+   begin(round){
+    t=round;
+    // All receivers read a snapshot. Even an earlier settlement in this
+    // sweep can only leave a new version for the following sweep.
+    visible=archive[t-1].map(id=>id&&t-marks[id-1].t<=duration?id:null);
+    pending=visible.slice();archive.push(pending)
+   },
+   contact(a,neighbors){
+    const sources=[];
+    for(let dir=-1;dir<4;dir++){
+     const id=visible[dir<0?a.cell:neighbors[dir]];
+     if(!id)continue;
+     const m=marks[id-1];
+     let ink=m.ink;
+     if(intervention?.t===t&&intervention.mark===id){
+      if(intervention.kind==='replace'){ink=intervention.ink;applied=true}
+      else if(intervention.reader===a.id){applied=true;continue}
+     }
+     if(!ink.some(Boolean))continue;
+     const fade=2**(-(t-m.t-1)/duration);
+     // Own cell: all four imprints. At a boundary the facing component
+     // dominates, with weaker leakage into its two transverse directions.
+     const value=ink.map((_,k)=>access*fade*(dir<0?.74*ink[k]:
+      k===dir?ink[(dir+2)%4]:(k+2)%4===dir?0:.22*ink[k]));
+     sources.push({mark:id,dir,value})
+    }
+    function combine(skip,omit){
+     const v=zero();
+     for(const s of sources)if(s!==skip&&!omit?.(marks[s.mark-1]))
+      for(let j=0;j<4;j++)v[j]+=s.value[j];
+     return v
+    }
+    const read=combine(null);
+    let original;
+    const overlay=(base,v=read)=>base.map((x,i)=>{
+     const input=Math.tanh(v[a.ring[i].dir]);
+     return input?(x+input)/(1+input*x):x
+    });
+    return {
+     overlay,
+     receive(base){original=base;return overlay(base)},
+     review(d,replay){
+      const select=h=>differs(h,d.field)?replay(h):d.winner;
+      d.unread=select(original);
+      d.reads=sources.map(s=>({mark:s.mark,dir:s.dir,
+       muted:sources.length===1?d.unread:select(overlay(original,combine(s)))}));
+      // Ownership and dates exist only in the observer's counterfactuals.
+      const hide=omit=>{
+       const removed=d.reads.filter(s=>omit(marks[s.mark-1]));
+       if(!removed.length)return d.winner;
+       if(removed.length===sources.length)return d.unread;
+       if(removed.length===1)return removed[0].muted;
+       return select(overlay(original,combine(null,omit)))
+      };
+      d.alone=hide(m=>m.author!==a.id);
+      d.fresh=hide(m=>m.author!==a.id&&m.t<t-1)
+     },
+     write(field,contest,d){
+      const ink=inscribe(a.ring,field,contest,read);
+      const parents=sources.filter(s=>s.value.some(Boolean)).map(s=>s.mark);
+      const id=marks.length+1;
+      const m={id,t,cell:a.cell,author:a.id,family:a.family,ink,parents,
+       previous:visible[a.cell],action:d?d.options[d.chosen]:null};
+      marks.push(m);pending[a.cell]=id;
+      if(d)d.written=id
+     }
+    }
+   }
+  };
+  const trial=O.run(cohort,opts,surface);
+  if(intervention&&!applied)throw new RangeError('No such surface reading');
+  Object.assign(trial.settings,{access,duration,intervention});
+  return {...trial,marks,archive}
+ }
+ function inspect(trial){
+  const study=GenesisCultureStudy.survey(trial);
+  const {reads,legacy}=study;
+  const changed=reads.filter(e=>e.changed);
+  const shifts=legacy.filter(e=>e.changed);
+  const unrelated=legacy.filter(e=>!e.ancestor);
+  const probes=[24,72].map(t=>legacy.find(e=>e.r.t>=t&&e.r.t<t+30&&
+   e.r.t+8<=trial.settings.rounds)).filter(Boolean);
+  const combined=[],revised=[];
+  for(const m of trial.marks){
+   const authors=new Set(m.parents.map(id=>trial.marks[id-1].author));
+   authors.delete(m.author);
+   if(authors.size>=2)combined.push(m);
+   if(m.previous&&m.parents.includes(m.previous)&&trial.marks[m.previous-1].author!==m.author&&
+     differs(m.ink,trial.marks[m.previous-1].ink))revised.push(m)
+  }
+  // A link needs both a non-overlapping lifetime and the actual next inscription.
+  const paths=new Map();
+  let chain=[];
+  for(const e of legacy){
+   const child=trial.marks[e.r.decision.written-1];
+   if(!child?.parents.includes(e.m.id))continue;
+   const seq=[...(paths.get(e.m.id)||[]),e];
+   if(seq.length>(paths.get(child.id)?.length||0))paths.set(child.id,seq);
+   if(seq.length>chain.length)chain=seq
+  }
+  return {...study,changed,shifts,unrelated,probes,combined,revised,chain}
+ }
+ function fork(cohort,trial,e,horizon=8){
+  if(!Number.isInteger(horizon)||horizon<0||trial.settings.intervention||
+     !e?.r?.decision||!e.m||!trial.log.includes(e.r)||trial.marks[e.m.id-1]!==e.m||
+     !e.r.decision.reads.some(x=>x.mark===e.m.id))throw new RangeError('Invalid reading');
+  const {id:reader,t}=e.r,end=Math.min(t+horizon,trial.settings.rounds);
+  const alt=run(cohort,{...trial.settings,rounds:end,
+   intervention:{kind:'hide',reader,t,mark:e.m.id}});
+  const contacts=w=>new Map(w.log.filter(x=>x.id===reader&&x.t>=t&&x.t<=end).map(r=>[r.t,r]));
+  const base=contacts(trial),branch=contacts(alt),other=branch.get(t),steps=[];
+  const alive=(w,k)=>w.frames[k].agents.some(p=>p.id===reader);
+  for(let k=t;k<=end;k++){
+   const a=base.get(k),b=branch.get(k);
+   steps.push({t:k,changed:a&&b?differs(a.action,b.action):null,
+    baseAlive:alive(trial,k),altAlive:alive(alt,k)})
+  }
+  // Remove material and live-signal confounds. Only expose the alternate
+  // inscription for one sweep in the original, otherwise untouched world.
+  const main=trial.marks[e.r.decision.written-1],modified=alt.marks[other.decision.written-1];
+  let relay=null;
+  if(main&&modified&&end>t){
+   const candidates=trial.log.filter(r=>r.t===t+1&&r.id!==reader&&r.id!==e.m.author&&
+    r.decision?.reads.some(x=>x.mark===main.id));
+   if(candidates.length){
+    const substitute=run(cohort,{...trial.settings,rounds:t+1,
+     intervention:{kind:'replace',t:t+1,mark:main.id,ink:modified.ink}});
+    const recipients=candidates.map(r=>{
+     const next=substitute.log.find(x=>x.t===t+1&&x.id===r.id);
+     return {r,other:next,changed:differs(r.action,next.action)}
+    });
+    relay={main,modified,recipients}
+   }
+  }
+  return {end,other,steps,relay}
+ }
+ globalThis.GenesisCulture={defaults,run,inspect,fork,inscribe}
+})();
+
+;
+(function(){
+ 'use strict';
+ // The observer assigns this code only after the run. Negative ink in
+ // every direction is a valid 0000 pattern, distinct from a blank record.
+ const glyph=ink=>Array.from(ink,x=>x>0?'1':'0').join('');
+ const counts=()=>({EW:0,NS:0});
+ function majority({EW,NS}){
+  if(EW+NS<6||EW===NS)return null;
+  return EW>NS?'EW':'NS'
+ }
+
+ function decode(marks){
+  const groups=new Map(),held=[],decoded=[];
+  for(const m of marks.values()){
+   if(!m.action||m.t<1)continue;
+   const ew=m.action[0]+m.action[2],ns=m.action[1]+m.action[3];
+   if(ew===ns)continue;
+   const truth=ew>ns?'EW':'NS',code=glyph(m.ink);
+   if(m.t>60){held.push({m,code,truth});continue}
+   if(!groups.has(m.family))groups.set(m.family,{all:counts(),codes:new Map()});
+   const {all,codes}=groups.get(m.family);
+   if(!codes.has(code))codes.set(code,counts());
+   all[truth]++;codes.get(code)[truth]++
+  }
+  for(const {m,code,truth} of held){
+   const group=groups.get(m.family);
+   if(!group?.codes.has(code))continue;
+   const guess=majority(group.codes.get(code)),base=majority(group.all);
+   if(guess&&base)decoded.push({m,code,guess,base,truth})
+  }
+  return decoded
+ }
+
+ function disappearances(frames){
+  const lost=new Map();
+  let previous=new Set();
+  for(const f of frames){
+   const live=new Set(f.agents.map(a=>a.id));
+   for(const id of previous)if(!live.has(id)&&!lost.has(id))lost.set(id,f.t);
+   previous=live
+  }
+  return lost
+ }
+
+ function survey({marks,log,ancestry,frames}){
+  const records=new Map(),lost=disappearances(frames),ancestors=new Map();
+  const reads=[],legacy=[],benefit=[];
+  for(const m of marks){
+   if(!records.has(m.id)&&m.ink.some(x=>x!==0))records.set(m.id,m)
+  }
+  function lineage(id){
+   if(!ancestors.has(id)){
+    const parents=new Set();
+    for(let p=ancestry.get(id)?.parent;p!=null&&!parents.has(p);p=ancestry.get(p)?.parent)parents.add(p);
+    ancestors.set(id,parents)
+   }
+   return ancestors.get(id)
+  }
+  for(const r of log){
+   const d=r.decision;
+   if(!d)continue;
+   const born=ancestry.get(r.id)?.born;
+   const start=reads.length;
+   for(const {mark,dir,muted} of d.reads){
+    const m=records.get(mark);
+    if(!m||m.author===r.id||m.t>=r.t)continue;
+    const death=lost.get(m.author)??null;
+    const event={m,r,dir,muted,death,born,ancestor:lineage(r.id).has(m.author),changed:muted!==d.winner};
+    reads.push(event);
+    if(death!==null&&death<born)legacy.push(event)
+   }
+   // Individual masks count exposures. The full mask yields only one
+   // material comparison per competition, even with several authors.
+   if(reads.length===start||r.t<1||r.t>120)continue;
+   const free=a=>a.reduce((s,k,i)=>s+Math.min(k,r.available[i]),0);
+   const delta=free(r.action)-free(d.options[d.alone??d.unread]);
+   const oldDelta=free(r.action)-free(d.options[d.fresh??d.winner]);
+   benefit.push({r,delta,oldDelta,period:Math.floor((r.t-1)/40)})
+  }
+  return {decoded:decode(records),reads,legacy,benefit}
+ }
+ globalThis.GenesisCultureStudy={survey,glyph}
 })();
 
 ;
@@ -27117,6 +27533,344 @@ globalThis.installDeception=function(options,trust){
 ;
 (function(){
  'use strict';
+ const {fit}=ConflictView.stars;
+ const V=GenesisCulture,{glyph}=GenesisCultureStudy,$=id=>document.getElementById(id);
+ const mint='#75efd5',violet='#ba9eff',gold='#ffc074',dim='#96aec6';
+ const dir='东南西北',letter=i=>i<0?'并列':'ABCD'[i];
+
+
+ const pages={
+  trace:['前人遗迹','金框标出记录位置，青圈标出读者。生命先读取，再写入。点时间轴上的「读取记录」可回看读取前一轮末的地表。'],
+  edit:['改写与组合','每格只容纳一个版本。生命可读取脚下和邻格的痕迹，结合自身内波重新写入。点选来源，沿时间倒查。'],
+  code:['符号与文字','观察者把四个方向的正负分成 16 种纹样。只用前 60 轮学习，再看这些纹样能否透露后来作者的行动。'],
+  relay:['跨代传授','只对这个读者遮住一份旧记录一次。再把它改写的版本单独带回原世界，检验影响能否传给第三个生命。'],
+  wisdom:['知识积累','把同一次竞争重放三遍，分别保留所有记录、只保留自己的记录、再加入他人上一轮的记录。比较当下能取得多少材料。']
+ };
+ const btn=(id,s)=>'<button id="'+id+'">'+s+'</button>';
+ const head=s=>'<h3>'+s+'</h3>',note=s=>'<p>'+s+'</p>';
+ const tools=s=>'<div class="gvTools">'+s+'</div>';
+ const stats=(...pairs)=>'<div class="gvStats">'+pairs.map(([v,s])=>'<div><strong>'+v+'</strong>'+s+'</div>').join('')+'</div>';
+ const table=(header,rows)=>'<table><thead><tr>'+header.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+
+  rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ const sum=v=>v.reduce((a,b)=>a+b,0);
+ const fmt=x=>x==null?'—':(x>0?'+':'')+x.toFixed(3);
+
+ const {width:W,height:H}=GenesisSelection;
+ const pct=(v,n)=>n?(100*v/n).toFixed(1)+'%':'—';
+
+ const axis=k=>k==='NS'?'南北':'东西';
+ const signed=x=>x>0?'+'+x:String(x);
+ const take=(r,i)=>sum(r.decision.options[i].map((v,d)=>Math.min(v,r.available[d])));
+ const average=(a,k)=>a.length?signed(Number((sum(a.map(x=>x[k]))/a.length).toFixed(3))):'—';
+ const polar=(x,y,r,a)=>[x+r*Math.cos(a),y+r*Math.sin(a)];
+ function drawRecord(trial,m,r,t){
+  const z=fit($('gvTrace'));if(!z)return;
+  const {w,h,c}=z;
+  function text(x,y,s,col=dim,size=11,align='center'){
+   c.font='500 '+size+'px system-ui,sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;c.fillText(s,x,y)
+  }
+  function dot(x,y,r,col){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()}
+  function circle(x,y,r,col,width=1){
+   c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.strokeStyle=col;c.lineWidth=width;c.stroke()
+  }
+  function line(a,b,col,width=1){
+   c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=col;c.lineWidth=width;c.stroke()
+  }
+  if(!m){text(w/2,h/2,'没有符合条件的版本');return}
+  const wide=w>=458,section=wide?w*.39:0;
+  const scale=Math.min((w-section-20)/W,(h-58)/H),x0=section+(w-section-W*scale)/2,y0=(h-H*scale)/2;
+  const pos=i=>[x0+(i%W+.5)*scale,y0+(Math.floor(i/W)+.5)*scale];
+  function stamp(x,y,R,ink,detail=false){
+   for(let k=0;k<4;k++){
+    const v=ink[k],angle=k*Math.PI/2,col=v>=0?mint:violet;
+    const length=R*(.27+.73*Math.abs(v)),tilt=Math.sign(v)*.27;
+    const base=polar(x,y,R*.09,angle),tip=polar(x,y,length,angle);
+    c.beginPath();c.moveTo(...base);
+    c.quadraticCurveTo(...polar(x,y,length*.65,angle+tilt+.39),...tip);
+    c.quadraticCurveTo(...polar(x,y,length*.65,angle+tilt-.39),...base);
+    c.fillStyle=col+(detail?'57':'cc');c.fill();
+    if(detail){
+     c.save();c.shadowBlur=6;c.shadowColor=col;c.strokeStyle=col;c.lineWidth=1.35;c.stroke();c.restore();
+     line(base,tip,col+'a8');circle(...tip,2.1,col);
+     text(...polar(x,y,R+12,angle),dir[k],dim)
+    }
+   }
+   dot(x,y,detail?4:1,detail?gold:'#d5e6fb')
+  }
+  if(wide){
+   const x=section/2,y=h/2,R=Math.min(x-29,y-53);
+   for(const v of [.32,.61,1])circle(x,y,v*R,'#30475d');
+   for(let i=0;i<40;i++){
+    const a=i*Math.PI/20;
+    line(polar(x,y,R*.95,a),polar(x,y,R,a),'#66819b',.8)
+   }
+   text(x,22,'记录 '+m.id+'  ·  第 '+m.t+' 轮',gold,12);
+   stamp(x,y,R,m.ink,true);text(x,h-23,glyph(m.ink).split('').join('   '),'#cfc2ff',15);
+   line([section,16],[section,h-16],'#29394c')
+  }
+  const snapshot=trial.archive[t],agents=trial.frames[t].agents;
+  const active=snapshot[m.cell]===m.id;
+  const occupied=new Set(agents.map(a=>a.cell));
+  text(section+(w-section)/2,15,'第 '+t+' 轮末  ·  '+snapshot.filter(Boolean).length+' 份记录',dim,12);
+  for(let i=0;i<snapshot.length;i++){
+   const [x,y]=pos(i),half=scale*.45,entry=trial.marks[snapshot[i]-1];
+   c.fillStyle=occupied.has(i)?'#254258':'#102131';c.fillRect(x-half,y-half,half*2,half*2);
+   if(entry){
+    c.save();c.globalAlpha=2**(-(t-entry.t)/trial.settings.duration);
+    stamp(x,y,half*.99,entry.ink);c.restore()
+   }else dot(x,y,1,'#2a4558')
+  }
+  const author=agents.some(a=>a.id===m.author),reader=r&&agents.some(a=>a.id===r.id);
+  const [x,y]=pos(m.cell);
+  c.strokeStyle=active?gold:'#96784b';c.lineWidth=2;
+  c.strokeRect(x-scale*.49,y-scale*.49,scale*.98,scale*.98);
+  if(reader)circle(...pos(r.cell),scale*.34,mint,2);
+  const life=(id,present)=>present?'在场':t<trial.ancestry.get(id).born?'尚未出生':'已消失';
+  text(section+(w-section)/2,h-14,'作者'+life(m.author,author)+'  ·  '+(r?'读者'+life(r.id,reader)+'  ·  ':'')+
+   (active?'此版仍在':t<m.t?'尚未写入':'此版已消失'),active?gold:dim,11);
+  return {x0,y0,scale}
+ }
+ globalThis.installCulturePanel=function({analysis,config,downloadCSV,icon}){
+  const std=Object.keys(GenesisModel.defaults).every(k=>config[k]===GenesisModel.defaults[k]);
+  const cohort=GenesisSelection.origins(std?analysis.history[24]:undefined),root=$('gvPanel');
+  const fields={seed:['种子',1,9999,1],stock:['每格材料',0,96,1],haze:['遮光强度',0,8,.5],
+   access:['读写强度',0,1.5,.05],duration:['留存轮数',1,120,1]};
+  root.innerHTML='<div id="gvHead"><div id="gvPages">'+Object.entries(pages).map(([k,[s]])=>
+   '<button data-page="'+k+'">'+s+'</button>').join('')+'</div>'+
+   '<div id="gvNav"><select id="gvFilter" aria-label="记录范围"></select><button id="gvBack" aria-label="上一例">'+icon('prev')+'</button>'+
+   '<input type="number" min="1" id="gvIndex" aria-label="样本编号"><span id="gvCount"></span><button id="gvMore" aria-label="下一例">'+icon('step')+'</button></div></div>'+
+   '<div id="gvIntro"></div><div id="gvGrid"><div id="gvLeft"><div id="gvTop"><b id="gvFocus"></b><span id="gvResult"></span></div>'+
+   '<canvas id="gvTrace" role="img" aria-label="记录纹样和随时间变化的地表痕迹"></canvas>'+
+   '<div id="gvSite"><button id="gvPlay" aria-label="回放时间轴">▶</button><button id="gvPrev" aria-label="上一轮">'+icon('prev')+'</button><span id="gvNumber"></span>'+
+   '<input type="range" id="gvRange" min="1" aria-label="地表历史"><button id="gvNext" aria-label="下一轮">'+icon('step')+'</button></div>'+
+   '<div id="gvMoves"></div></div><div id="gvRight"></div></div>'+
+   '<div id="gvBase"><div id="gvConfig">'+Object.entries(fields).map(([k,[name,min,max,step]])=>
+   '<label>'+name+'<input id="gv-'+k+'" type="number" min="'+min+'" max="'+max+'" step="'+step+'"></label>').join('')+'</div>'+
+   btn('gvReset','恢复默认')+btn('gvSave','导出记录')+'</div>'+
+
+
+
+   '<details id="gvMethod"><summary>记录怎样写入？何时可以说经验得到了积累？</summary>'+
+   note('世界有 16 × 12 格，每格同时只保留一个四向印记。存续者在结算后，将各方向的混合内波和竞争残留与旧读数一起写回脚下。新版本下一轮才可读。空地上的记录随时间衰减，到期失效，被覆盖的版本只留在观察档案。')+
+   note('个体读取脚下和四邻的数值，不能获知作者、年代、血缘或纹样名称。作者和读者的生存期严格错开才算跨代，作者消失轮必须小于读者出生轮。各次遮蔽都从相同的原有内波、规则、地表和候选出发。读写强度为零时，行动恢复到「彼此与群体」。')+
+   note('纹样由观察者依东、南、西、北将正值记 1，其余记 0。前 60 轮按起源组和纹样统计请求主轴，与只看起源组的多数对照。各组至少六次且有唯一多数，空记录、无竞争和轴向平局不计。后 60 轮只检验，不再更新。')+
+   note('学习检验只统计读到他人非空记录的竞争，每次只算一次。可取量按当时各方向的请求与邻格游离材料较小值求和。正差值说明读到后本次可多取材料，不代表长期生存优势。没有人为奖励或教学指令。')+
+   note('跨代传授只遮住一次。随后让两侧自主演化，后续差异可经环境传递。第二项检验回到原世界，仅将读者当轮写出的新版本替换成分支版本一轮。固定窗口分别取第 24 至 53、72 至 101 轮首次严格跨代读取，不按后果挑选。')+
+   note('金色方框指向所选版本的位置。亮底为当时有生命的格子，青、紫刻纹表示正、负值。可点选地图上的记录追溯来源。保存和改写痕迹是给定能力，符号意义、传授与文明是否形成仍要看对照结果。')+'</details>';
+  const right=$('gvRight'),filter=$('gvFilter');
+  let trial,opts,report,branch,list=[],page='trace',index=0,item,m,r,t,geo,timer=null;
+  let stack=[],events,versions;
+  const draw=()=>{geo=drawRecord(trial,m,r,t)};
+  const observer=new ResizeObserver(draw);observer.observe($('gvTrace'));
+  function pause(){clearInterval(timer);timer=null;$('gvPlay').textContent='▶'}
+  function dispose(){pause();observer.disconnect()}
+  const record=id=>trial.marks[id-1];
+  const link=id=>'<button data-mark="'+id+'">'+id+' · #'+record(id).author+'</button>';
+  const glyphCell=v=>'<span class="gvGlyph">'+[...glyph(v.ink)].map(k=>'<b style="color:'+(k==='1'?mint:violet)+'">'+k+'</b>').join('')+'</span>';
+  function trace(e){
+   const d=r.decision,apart=e.death!=null&&e.death<e.born;
+   const history=[[m.t,'#'+m.author+' 写下记录 '+m.id],[e.born,'#'+r.id+' 诞生'],[r.t,'#'+r.id+' 读取记录']];
+   if(e.death!=null&&e.death<=r.t)history.push([e.death,'#'+m.author+' 消失']);
+   history.sort((a,b)=>a[0]-b[0]);
+   const chain=filter.value==='chain';
+   return head(chain?'跨代读写 · 第 '+(index+1)+' / '+list.length+' 段':apart?'他们从未同时活着':'两条生命的交会')+
+    (chain?'<div class="gvTools gvLinks">'+list.map((step,i)=>'<button data-step="'+i+'" aria-pressed="'+(index===i)+'">#'+step.m.author+' → #'+step.r.id+'</button>').join('')+'</div>':'')+
+    '<div id="gvHistory">'+history.map(([k,s])=>'<button data-t="'+(k===r.t?Math.max(0,k-1):k)+'"><b>第 '+k+' 轮</b>'+s+'</button>').join('')+'</div>'+
+    note(e.ancestor?'作者是读者的祖先。':'作者不在读者的直系祖先链上。')+
+    stats([letter(d.winner),'实际选择'],[letter(e.muted),'仅遮此版'],[letter(d.unread),'全部遮蔽'])+
+    tools(btn('gvRun','只遮这一次 · 追踪后果')+btn('gvOrigin','查看来源')+
+     (!chain&&report.chain.length?btn('gvChain','最长读写链') : ''))+
+    (chain?note('#'+r.id+' 把记录 '+m.id+' 的读数融入记录 '+d.written+'。每段的作者都在读者出生前消失。读写相继，含义是否延续仍未知。'):
+     note('本场 '+report.legacy.length+' 次严格跨代读取，'+report.shifts.length+' 次因遮蔽单份记录而改选。默认定位第一例改选，统计包含没有改选的记录。'))
+  }
+  function edit(v){
+   const parents=v.parents.map(record),authors=new Set(parents.map(x=>x.author));
+   authors.delete(v.author);
+   const next=versions.get(v.id)||[];
+   return head('记录 '+v.id+' · 第 '+v.t+' 轮写入')+
+    stats([parents.length,'读入旧版'],[authors.size,'其他作者'],[next.length,'后续写入引用'])+
+    (v.previous?note('此格上一版由 #'+record(v.previous).author+' 留下。'):'')+
+    (parents.length?table(['来源 · 作者','写入轮','纹样'],parents.map(x=>[link(x.id),x.t,glyphCell(x)])):note('没有非零旧读数参与这次写入。'))+
+    (next.length?tools(next.slice(0,3).map(x=>'<button data-mark="'+x.id+'">去往 '+x.id+'</button>').join('')):'')+
+    tools((stack.length?btn('gvReturn','返回上一步'):'')+(events.get(v.id)?.length?btn('gvReaders','谁读过它？'):''))+
+    note('本场 '+report.combined.length+' 份记录合并了至少两名其他作者的输入，'+report.revised.length+' 次在原处改写了另一作者的记录。引用只表示数值参与写入。')
+  }
+  function code(s){
+   const a=report.decoded;
+   const hits=k=>a.filter(x=>x[k]===x.truth).length;
+   return head('纹样 '+glyph(m.ink)+' · 作者 #'+m.author)+
+    table(['行动',...dir],[['请求束数',...m.action]])+
+    table(['观察端解码','预测','实际'],[['起源组与纹样',s.guess],['只看起源组',s.base]].map(([n,v])=>[n,axis(v),axis(s.truth)]))+
+    head('后 60 轮 · '+a.length+' 次可比写入')+
+    stats([pct(hits('guess'),a.length),'读纹样'],[pct(hits('base'),a.length),'不读纹样'])+
+    note('连续数值由观察者归为十六类。反复出现相似纹样，并不说明读写双方已约定相同的含义。')+tools(btn('gvOrigin','追溯此版'))
+  }
+  function relay(e){
+   const b=branch;
+   let s=head('作者 #'+m.author+' → 读者 #'+r.id)+
+    note('第 '+r.t+' 轮只向读者遮住记录 '+m.id+'，当轮其余信息不变。'+(filter.value==='probes'?'当前样本来自固定窗口。':'这是自由选样。'));
+   if(!b)return s+tools(btn('gvFork','遮住一轮 · 追踪读者'));
+   const lane=(title,f)=>'<div class="gvLane"><span>'+title+'</span>'+b.steps.map(x=>{
+    const v=f(x);
+    return '<i class="'+(v==null?'absent':v?'on':'')+'">'+(v==null?'·':typeof v==='boolean'?(v?'异':'同'):v)+'</i>'
+   }).join('')+'</div>';
+   s+='<div id="gvBranch" style="--n:'+b.steps.length+'">'+lane('轮次',x=>x.t)+lane('行动',x=>x.changed)+'</div>'+
+    note('圆点表示缺少可比请求。到第 '+b.end+' 轮，原世界的读者'+(b.steps.at(-1).baseAlive?'仍在':'已消失')+'，另一侧'+(b.steps.at(-1).altAlive?'仍在。':'已消失。'))+
+    head('新版本能继续影响第三方吗？');
+   if(!b.relay)return s+note('没有两侧都写出的版本，或原世界下一轮没有第三方据此参与竞争。');
+   const {main,modified,recipients}=b.relay;
+   const changed=recipients.filter(x=>x.changed);
+   const affected=recipients.filter(x=>x.r.decision.field.some((v,k)=>Math.abs(v-x.other.decision.field[k])>1e-10));
+   return s+table(['读者写入',...dir],[['原版',...main.ink.map(fmt)],['分支版',...modified.ink.map(fmt)]])+
+    note('第 '+(r.t+1)+' 轮回到原世界，只替换 #'+r.id+' 的这份新记录。'+recipients.length+' 名第三方中，'+affected.length+' 名内波发生变化，'+changed.length+' 名最终改选。')+
+    tools(link(main.id)+recipients.map(x=>'<button data-reader="'+x.r.id+'">查看 #'+x.r.id+'</button>').join(''))
+  }
+  function wisdom(s){
+   const d=r.decision;
+   return head('这次经验有用吗？')+
+    table(['可读范围','胜者','可取量'],[['所有记录',d.winner],['自己与他人最新一轮',d.fresh],['只留自己',d.alone]].map(([k,i])=>[k,letter(i),take(r,i)]))+
+    note('差值按可取的游离材料计算。全部他人记录贡献 '+signed(s.delta)+' 粒，其中早于上一轮的旧记录贡献 '+signed(s.oldDelta)+' 粒。')+
+    head('每次竞争平均多取多少粒？')+
+    table(['轮次','竞争数','他人记录','其中旧版'],[0,1,2].map(i=>{
+     const a=report.benefit.filter(v=>v.period===i);
+     return [(i*40+1)+'–'+(i+1)*40,a.length,average(a,'delta'),average(a,'oldDelta')]
+    }))+
+    note('分段只统计读过他人记录的竞争。群体组成和资源也在变化。单次收益或某一段的上升无法证明智慧持续积累。')
+  }
+  function seek(k){
+   t=Math.max(+$('gvRange').min,Math.min(+$('gvRange').max,k));
+   $('gvRange').value=t;$('gvNumber').textContent='第 '+t+' 轮';
+   $('gvPrev').disabled=t===+$('gvRange').min;$('gvNext').disabled=t===+$('gvRange').max;
+   $('gvTrace').setAttribute('aria-label','第 '+t+' 轮的地表，选中记录 '+m.id+'，纹样 '+glyph(m.ink));
+   draw()
+  }
+  function show(){
+   item=list[index];
+   r=item?.r||null;
+   m=item?.m||(page==='edit'?item:page==='wisdom'&&r?eventsByRow.get(r)?.m:null);
+   $('gvIndex').value=list.length?index+1:'';$('gvIndex').max=Math.max(1,list.length);
+   $('gvCount').textContent='/ '+list.length;$('gvIndex').disabled=!item;
+   $('gvBack').disabled=index===0;$('gvMore').disabled=index+1>=list.length;
+   $('gvSite').hidden=!item;
+   if(!item){
+    $('gvFocus').textContent='没有符合条件的记录';$('gvMoves').innerHTML=$('gvResult').textContent='';
+    right.innerHTML=note('本场没有此类样本。可以更换筛选范围、延长留存或恢复默认。');draw();return
+   }
+   $('gvFocus').textContent='记录 '+m.id+'  ·  #'+m.author+(r?' → #'+r.id:'');
+   $('gvResult').textContent=r?'第 '+r.t+' 轮读取':'第 '+m.t+' 轮写入';
+   $('gvRange').min=0;$('gvRange').max=opts.rounds;
+   seek(r?r.t-1:m.t);
+   $('gvMoves').innerHTML=table(['记录纹样',...dir],[[glyphCell(m),...m.ink.map(fmt)]]);
+   right.innerHTML={trace,edit,code,relay,wisdom}[page](item)
+  }
+  function select(i){
+   pause();index=Math.min(Math.max(0,i),Math.max(0,list.length-1));branch=null;show()
+  }
+  function pick(k,focus){
+   filter.value=k;list=report[k];select(focus?list.indexOf(focus):0)
+  }
+  function visit(k,scope,focus){
+   page=k;
+   for(const b of $('gvPages').children)b.setAttribute('aria-pressed',b.dataset.page===page);
+   $('gvIntro').textContent=pages[page][1];
+   const groups={trace:{legacy:'跨代读取',shifts:'跨代改选',unrelated:'非直系跨代',chain:'最长读写链',reads:'他人记录'},
+    edit:{combined:'多源组合',revised:'跨作者改写',marks:'全部写入'},code:{decoded:'后半场检验'},
+    relay:{probes:'固定窗口',legacy:'跨代读取',reads:'自由选样'},wisdom:{benefit:'全部可比',gains:'多取材料',losses:'少取材料'}}[page];
+   filter.innerHTML=Object.entries(groups).map(([key,s])=>'<option value="'+key+'">'+s+'</option>').join('');
+   filter.disabled=filter.children.length===1;
+   pick(scope||filter.value,focus||(page==='trace'?report.shifts[0]:null))
+  }
+  let eventsByRow;
+  function compute(values){
+   opts={...values};stack=[];
+   for(const k in fields)$('gv-'+k).value=opts[k];
+   trial=V.run(cohort,opts);report=V.inspect(trial);
+   report.marks=trial.marks;
+   report.gains=report.benefit.filter(x=>x.delta>0);
+   report.losses=report.benefit.filter(x=>x.delta<0);
+   events=new Map();versions=new Map();eventsByRow=new Map();
+   for(const e of report.reads){
+    if(!events.has(e.m.id))events.set(e.m.id,[]);
+    events.get(e.m.id).push(e);
+    if(!eventsByRow.has(e.r))eventsByRow.set(e.r,e)
+   }
+   for(const v of trial.marks)for(const id of v.parents){
+    if(!versions.has(id))versions.set(id,[]);
+    versions.get(id).push(v)
+   }
+   visit(page)
+  }
+  $('gvPages').onclick=e=>{if(e.target.dataset.page){stack=[];visit(e.target.dataset.page)}};
+  filter.onchange=()=>{stack=[];pick(filter.value)};
+  $('gvIndex').onchange=e=>select(Math.trunc(+e.target.value)-1);
+  $('gvBack').onclick=()=>select(index-1);$('gvMore').onclick=()=>select(index+1);
+  $('gvPrev').onclick=()=>{pause();seek(t-1)};$('gvNext').onclick=()=>{pause();seek(t+1)};
+  $('gvRange').oninput=e=>{pause();seek(+e.target.value)};
+  $('gvPlay').onclick=()=>{
+   if(timer){pause();return}
+   const end=r?r.t-1:Math.min(opts.rounds,m.t+opts.duration);
+   if(t>=end||t<m.t)seek(Math.max(0,m.t-1));
+   $('gvPlay').textContent='Ⅱ';
+   timer=setInterval(()=>{seek(t+1);if(t>=end)pause()},570)
+  };
+  function open(id){
+   if(!id)return;
+   stack.push({page,scope:filter.value,item,t,branch});
+   visit('edit','marks',record(id))
+  }
+  $('gvTrace').onclick=e=>{
+   if(!geo)return;
+   const rect=e.currentTarget.getBoundingClientRect(),{x0,y0,scale}=geo;
+   const x=Math.floor((e.clientX-rect.left-x0)/scale),y=Math.floor((e.clientY-rect.top-y0)/scale);
+   if(x>=0&&x<W&&y>=0&&y<H)open(trial.archive[t][x+W*y])
+  };
+  right.onclick=e=>{
+   const b=e.target.closest('button');if(!b)return;
+   pause();
+   if(b.dataset.t!==undefined)seek(+b.dataset.t);
+   if(b.dataset.step!==undefined)select(+b.dataset.step);
+   if(b.id==='gvChain'){stack=[];pick('chain')}
+   if(b.dataset.mark)open(+b.dataset.mark);
+   if(b.id==='gvOrigin')open(m.id);
+   if(b.id==='gvReturn'){
+    const saved=stack.pop();visit(saved.page,saved.scope,saved.item);
+    if(saved.branch){branch=saved.branch;show()}
+    seek(saved.t)
+   }
+   if(b.id==='gvReaders')visit('trace','reads',events.get(m.id)[0]);
+   if(b.id==='gvRun')visit('relay',report.legacy.includes(item)?'legacy':'reads',item);
+   if(b.id==='gvRun'||b.id==='gvFork'){branch=V.fork(cohort,trial,item);show()}
+   if(b.dataset.reader){
+    const event=events.get(branch.relay.main.id).find(x=>x.r.id===+b.dataset.reader&&x.r.t===r.t+1);
+    if(event)visit('trace','reads',event)
+   }
+  };
+  for(const k in fields)$('gv-'+k).onchange=e=>{
+   const b=e.target;if(!b.value||!b.validity.valid){b.value=opts[k];return}
+   compute({...opts,[k]:+b.value})
+  };
+  $('gvReset').onclick=()=>{page='trace';compute(V.defaults)};
+  $('gvSave').onclick=()=>{
+   const data=[['种子','每格材料','遮光','读写强度','留存轮数','版本','位置','作者','写入轮','起源组','东','南','西','北','观察码','上版','输入版本','读取者','读取轮','作者消失','读者出生','直系祖先','严格跨代','实际','遮此版','只留自己','保留近期','后续写出','分支行动差','传播检验改选者']];
+   for(const v of trial.marks){
+    for(const e of events.get(v.id)||[null]){
+     const x=e?.r,d=x?.decision,b=e===item?branch:null;
+     data.push([opts.seed,opts.stock,opts.haze,opts.access,opts.duration,v.id,v.cell,v.author,v.t,v.family,
+      ...v.ink,'码 '+glyph(v.ink),v.previous,v.parents.join('/'),x?.id,x?.t,e?.death,e?.born,e?+e.ancestor:null,
+      e?+(e.death!=null&&e.death<e.born):null,d?letter(d.winner):null,d?letter(e.muted):null,d?letter(d.alone):null,
+      d?letter(d.fresh):null,d?.written,b?.steps.map(s=>s.changed==null?'—':+s.changed).join('/'),
+      b?.relay?.recipients.filter(x=>x.changed).map(x=>x.r.id).join('/')])
+    }
+   }
+   downloadCSV('Genesis-Culture-'+opts.seed+'.csv',data)
+  };
+  compute(V.defaults);return {pause,dispose}
+ }
+})();
+
+;
+(function(){
+ 'use strict';
  const {width:W,height:H,limit}=GenesisModel;
  const {section,scan,fork,before,after,overlap}=GenesisTrace;
  const $=id=>document.getElementById(id);
@@ -27184,7 +27938,7 @@ globalThis.installDeception=function(options,trust){
     '<div id="gxWatch"><div id="gwWait" role="status">正在追踪第 0 至 80 拍的亮区…</div></div>',1030);
    const root=$('gxWatch');
    let running=0,pending=0,analysis,event,branch,t,mode='original',start,end;
-   let wide=false,paint,compare,aloneReport,line,copies,relay,loop,selection,ecosystem,habitat,sense,inner,agency,choice,motive,meta,subject,other;
+   let wide=false,paint,compare,aloneReport,line,copies,relay,loop,selection,ecosystem,habitat,sense,inner,agency,choice,motive,meta,subject,other,culture;
    const maskAt=n=>line?line.rows.get(n):event?section(event,n):[];
    const again=()=>root.isConnected&&$('dialog').open&&active===cleanup;
    function stop(){
@@ -27195,7 +27949,7 @@ globalThis.installDeception=function(options,trust){
     // A queued close event may belong to the previous use of this dialog.
     if(active!==cleanup||(e&&$('dialog').open))return;
     stop();cancelAnimationFrame(pending);$('dialog').removeEventListener('close',cleanup);
-    copies?.dispose();relay?.dispose();loop?.dispose();selection?.dispose();ecosystem?.dispose();habitat?.dispose();sense?.dispose();inner?.dispose();agency?.dispose();choice?.dispose();motive?.dispose();meta?.dispose();subject?.dispose();other?.dispose();active=null;root.replaceChildren()
+    copies?.dispose();relay?.dispose();loop?.dispose();selection?.dispose();ecosystem?.dispose();habitat?.dispose();sense?.dispose();inner?.dispose();agency?.dispose();choice?.dispose();motive?.dispose();meta?.dispose();subject?.dispose();other?.dispose();culture?.dispose();active=null;root.replaceChildren()
    }
    active=cleanup;$('dialog').addEventListener('close',cleanup);
    function compute(step,done){
@@ -27217,8 +27971,8 @@ globalThis.installDeception=function(options,trust){
     const depth=Math.max(0,...events.map(e=>e.depth));
     const choices=events.map((e,i)=>'<option value="'+i+'">事件 '+(i+1)+'　·　第 '+e.t+' 拍　·　连续 '+e.depth+' 次</option>');
     root.innerHTML=
-     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button><button>信息接力</button><button>因果闭环</button><button>自然选择</button><button>生态系统</button><button>环境记忆</button><button>感知与学习</button><button>内部世界</button><button>自我与非我</button><button>自主选择</button><button>内生目标</button><button>自改法则</button><button>主体涌现</button><button>彼此与群体</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
-     '<div id="gyPanel" hidden></div><div id="guPanel" hidden></div><div id="gzPanel" hidden></div><div id="gmPanel" hidden></div><div id="gcPanel" hidden></div><div id="gjPanel" hidden></div><div id="gnPanel" hidden></div><div id="giPanel" hidden></div><div id="ghPanel" hidden></div><div id="gePanel" hidden></div><div id="gsPanel" hidden></div><div id="glPanel" hidden></div><div id="grPanel" hidden></div><div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
+     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button><button>信息接力</button><button>因果闭环</button><button>自然选择</button><button>生态系统</button><button>环境记忆</button><button>感知与学习</button><button>内部世界</button><button>自我与非我</button><button>自主选择</button><button>内生目标</button><button>自改法则</button><button>主体涌现</button><button>彼此与群体</button><button>跨代文明</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
+     '<div id="gvPanel" hidden></div><div id="gyPanel" hidden></div><div id="guPanel" hidden></div><div id="gzPanel" hidden></div><div id="gmPanel" hidden></div><div id="gcPanel" hidden></div><div id="gjPanel" hidden></div><div id="gnPanel" hidden></div><div id="giPanel" hidden></div><div id="ghPanel" hidden></div><div id="gePanel" hidden></div><div id="gsPanel" hidden></div><div id="glPanel" hidden></div><div id="grPanel" hidden></div><div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
      '<div id="gwSummary"><div>一分为二 <b>'+splits+'</b> 次</div><div>通过筛选 <b>'+events.length+'</b> 次</div><div>最长连续分裂 <b>'+depth+'</b> 次</div></div>'+
      '<div id="gwGrid"><div id="gwLeft">'+
      '<div id="gwTools"><div id="gwModes" class="segments" role="group" aria-label="干预方式">'+Object.entries(modes).map(([key,label])=>'<button data-trial="'+key+'">'+label+'</button>').join('')+'</div>'+
@@ -27242,8 +27996,9 @@ globalThis.installDeception=function(options,trust){
     if(demo)$('gwJump').textContent='载入这个世界';
     const tabs=$('gwTabs').children;
     function tab(index){
-     stop();copies?.pause();relay?.pause();loop?.pause();selection?.pause();ecosystem?.pause();habitat?.pause();sense?.pause();inner?.pause();agency?.pause();choice?.pause();motive?.pause();meta?.pause();subject?.pause();other?.pause();
+     stop();copies?.pause();relay?.pause();loop?.pause();selection?.pause();ecosystem?.pause();habitat?.pause();sense?.pause();inner?.pause();agency?.pause();choice?.pause();motive?.pause();meta?.pause();subject?.pause();other?.pause();culture?.pause();
      $('dialogTitle').innerHTML=icon('eye')+'寻生 · '+(index===0?'追踪自发分裂':tabs[index].textContent);
+     $('gvPanel').hidden=index!==16;
      $('gyPanel').hidden=index!==15;
      $('guPanel').hidden=index!==14;
      $('gzPanel').hidden=index!==13;
@@ -27292,6 +28047,8 @@ globalThis.installDeception=function(options,trust){
       subject=installSubjectPanel({analysis,config,downloadCSV,icon});
      if(index===15&&!other)
       other=installOtherPanel({analysis,config,downloadCSV,icon});
+     if(index===16&&!culture)
+      culture=installCulturePanel({analysis,config,downloadCSV,icon});
      $('body').scrollTop=0
     }
     for(const [i,b] of Array.from(tabs).entries())b.onclick=()=>tab(i);
@@ -27705,6 +28462,7 @@ globalThis.installGenesis=function(options,atlas){
  $('gxMeta').onclick=()=>trace(13);
  $('gxSubject').onclick=()=>trace(14);
  $('gxOther').onclick=()=>trace(15);
+ $('gxCulture').onclick=()=>trace(16);
  $('gxMethod').onclick=method;$('gxExplain').onclick=explain;
  for(const [id,fn] of [['Balance',balance],['HistoryLog',log],['Team',team]])$('gx'+id).onclick=()=>{if(!task)fn()};
  const watcher=new ResizeObserver(picture);

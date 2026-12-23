@@ -34,7 +34,7 @@
   const path=project(w,x);
   return {value,history,w,x,error,baseError,prediction:path[0],path}
  }
- function run(cohort,options={}){
+ function run(cohort,options={},archive=null){
   const {coupling,intervention=null,...opts}={...defaults,...options};
   if(!Number.isFinite(coupling)||coupling<0||coupling>1.5||opts.swap||
      (intervention&&(!Number.isInteger(intervention.t)||!['cut','pulse'].includes(intervention.kind)||
@@ -43,11 +43,12 @@
   const edges=[],voices=[],ports=new Map();
   let t,incoming,outgoing=new Map(),applied=false;
   const medium={
-   begin(round){t=round;incoming=outgoing;outgoing=new Map()},
+   begin(round){t=round;incoming=outgoing;outgoing=new Map();archive?.begin(t)},
    drop(id){ports.delete(id)},
    contact(a){
     const {id,cell,ring,family}=a;
     const filters=ports.get(id)||vectors(),neighbors=GenesisEcosystem.neighbors(cell);
+    const trace=archive?.contact(a,neighbors);
     const readings=vectors(),current=[],raw=[0,0,0,0],total=[0,0,0,0];
     for(let dir=0;dir<4;dir++){
      const source=incoming.get(neighbors[dir]);
@@ -79,21 +80,29 @@
     return {
      receive(base){
       original=base;
-      if(!current.length)return base;
-      const field=drive(base,total),state=mean(field);
+      const local=current.length?drive(base,total):base;
+      const field=trace?trace.receive(local):local;
+      if(!current.length)return field;
+      const state=mean(field);
       withRaw=drive(base,raw);withEcho=drive(base,raw.map(v=>v*2));without=vectors();
       for(const e of current){
-       const silent=without[e.dir]=field.map((v,i)=>ring[i].dir===e.dir?base[i]:v);
-       e.before=mean(silent);e.after=state
+       const silent=without[e.dir]=local.map((v,i)=>ring[i].dir===e.dir?base[i]:v);
+       e.before=mean(trace?trace.overlay(silent):silent);e.after=state
       }
       return field
      },
      review(d,replay){
-      const rerun=h=>coupling&&h&&h.some((v,i)=>v!==d.field[i])?replay(h):d.winner;
+      const rerun=h=>{
+       if(!coupling||!h)return d.winner;
+       const field=trace?trace.overlay(h):h;
+       return field.some((v,i)=>v!==d.field[i])?replay(field):d.winner
+      };
+      trace?.review(d,replay);
       d.quiet=rerun(original);d.raw=rerun(withRaw);d.echo=rerun(withEcho);
       d.muted=readings.map(e=>e?rerun(without[e.dir]):d.winner)
      },
      emit(field,contest,d){
+      trace?.write(field,contest,d);
       const state=mean(field);
       const signal=Math.tanh(2.1*state+1.45*mean(contest));
       // Broadcast a single projection. The rest of this record is for

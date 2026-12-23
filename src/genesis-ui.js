@@ -17,6 +17,7 @@ globalThis.installGenesis=function(options,atlas){
   transcendence:['展开纵向','最初只沿行扩散。任一格的亮度达到 0.48 后，从下一步起增加纵向扩散。关闭后始终只沿行扩散。']
  };
  const draw=GenesisView.scene($('gxField'),probe),chart=GenesisView.chart($('gxChart'),seek);
+ const watch=installGenesisWatch(options);
  const dec=n=>n.toFixed(3),pct=n=>(100*n/N).toFixed(1)+'%';
  let config=defaults,mode='field',key='recursion',t=24,target=t,world,twin,mixed;
  let visible=false,full=false,playing=false,task=0,timer=0;
@@ -156,7 +157,8 @@ globalThis.installGenesis=function(options,atlas){
   modal('创世 · 万象初生','guide','<div class="noticebox">十条大道同时作用于同一片场。世界从空场开始，形状由每格的扩散、转化和耗散逐步形成。</div>'+
    '<h3>从哪一拍看起</h3><p>首页停在第 24 拍。点「从零推演」回到生成之前。点亮区可以读数，拖动进度条或点击曲线可以回看和向前推演。</p>'+
    '<h3>结构从哪里来</h3><p>「打散」只重排此刻的亮度。「双界」让同一种子从零开始，只翻转选中的一条法则。切换视图会保留原场。</p>'+
-   '<h3>改写世界</h3><p>点法则可开关它。改变种子或速率会重新推演到当前拍。世界样本提供三组可复现的起点。导出会计算完整的 0 至 80 拍。</p>'+
+   '<h3>寻找生命迹象</h3><p>点「寻生」追踪分裂，再擦掉部分或全部亮区，观察后续演化。追踪器只读取世界的变化。</p>'+
+   '<h3>改写世界</h3><p>点法则可开关它。改变种子或速率会重新推演到当前拍。世界样本提供可复现的起点。导出会计算完整的 0 至 80 拍。</p>'+
    '<p>这是一个虚构的反应扩散模型。空间聚集本身无法证明出现了生命、意志或意识。</p>')
  }
  function method(){
@@ -212,7 +214,7 @@ globalThis.installGenesis=function(options,atlas){
  }
  function samples(){
   modal('世界样本','paths','<p>种子 37，十道全开，回流速率 36‰。选取样本会重置参数并重新推演。</p><div id="gxChoices">'+
-   [['初生',62,24],['长脉',60,80],['群岛',64,80]].map(([name,fade,n])=>'<button data-fade="'+fade+'" data-beat="'+n+'"><b>'+name+'</b>额外耗散 '+fade+'‰　·　第 '+n+' 拍'+icon('right')+'</button>').join('')+'</div>');
+   [['初生',62,24],['长脉',60,80],['群岛',64,80],['分枝',65,80]].map(([name,fade,n])=>'<button data-fade="'+fade+'" data-beat="'+n+'"><b>'+name+'</b>额外耗散 '+fade+'‰　·　第 '+n+' 拍'+icon('right')+'</button>').join('')+'</div>');
   $('gxChoices').onclick=e=>{const b=e.target.closest('button');if(b){close();sample(+b.dataset.fade,+b.dataset.beat)}}
  }
  $('gxLaws').innerHTML=order.map(k=>'<button data-law="'+k+'" title="'+rules[k][1]+'"><i></i><b>'+title(k)+'</b><small>'+rules[k][0]+'</small></button>').join('');
@@ -240,6 +242,12 @@ globalThis.installGenesis=function(options,atlas){
  for(const id of ['Feed','Fade'])$('gx'+id).oninput=e=>reset({...config,[id.toLowerCase()]:+e.target.value});
  $('gxReset').onclick=()=>sample(defaults.fade,24);
  $('gxSamples').onclick=samples;$('gxZoom').onclick=()=>zoom(!full);
+ function trace(){
+  playback(false);
+  if(full)zoom(false);
+  watch.show(config,world,()=>picture(),n=>{switchMode('field');seek(n)})
+ }
+ $('gxLife').onclick=$('gxTrack').onclick=trace;
  $('gxMethod').onclick=method;$('gxExplain').onclick=explain;
  for(const [id,fn] of [['Balance',balance],['HistoryLog',log],['Team',team]])$('gx'+id).onclick=()=>{if(!task)fn()};
  const watcher=new ResizeObserver(picture);
@@ -256,5 +264,5 @@ globalThis.installGenesis=function(options,atlas){
   if(!on){cancelAnimationFrame(task);task=0;playback(false);zoom(false);return}
   controls();request(target)
  }
- return {activate,help,save}
+ return {activate,help,save,trace}
 };

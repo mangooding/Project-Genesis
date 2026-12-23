@@ -25,7 +25,7 @@
   return cache
  }
 
- function measure(values,w,h,wrap=true){
+ function measure(values,w,h,wrap=true,visit){
   const n=w*h;
   if(!Number.isInteger(w)||w<1||!Number.isInteger(h)||h<1||values.length!==n)
    throw new RangeError('Field dimensions must match the brightness array');
@@ -54,7 +54,10 @@
      if(marked[j]){marked[j]=0;queue[size++]=j}
     }
    }
-   if(size>=minSize){count++;largest=Math.max(largest,size)}
+   if(size>=minSize){
+    count++;largest=Math.max(largest,size);
+    if(visit)visit(queue.slice(0,size))
+   }
   }
   // Global Moran's I with unit edge weights. Flat fields have no contrast.
   const coherence=offset[n]&&variance>Number.EPSILON*n?n*cross/(offset[n]*variance):0;
@@ -72,5 +75,5 @@
   return out
  }
 
- globalThis.GenesisMetrics={measure,shuffle}
+ globalThis.GenesisMetrics={measure,shuffle,threshold}
 })();

@@ -25,6 +25,7 @@
   const c=settings(options),[left,right,up,down]=edges[+c.infinity];
   const field=()=>new Float64Array(N);
   let u=field(),v=field(),nextU=field(),nextV=field();
+  const converted=field(),dissipated=field();
   let t=0,reserve=0,lost=0,mass=0,sumU=0,sumV=0,peak=0,opened=0,step=0;
   const feed=c.feed/1000,remote=c.nonlocality ? .0015:0;
   function birth(){
@@ -58,6 +59,7 @@
     const light=y+.08*dy+remote*(v[other]-y);
     const fire=c.recursion?Math.min(dark*.55,dark*light*light):0;
     const spent=fade*light;
+    converted[i]+=fire;dissipated[i]+=spent;
     const d=dark-fire+turn*(1-dark),z=light+fire-spent;
     nextU[i]=d;nextV[i]=z;a+=d;b+=z;removed+=spent;
     if(z>high)high=z
@@ -70,16 +72,35 @@
   function snapshot(){
    const light=new Float32Array(v),dark=new Float32Array(u);
    return {t,light,dark,step,opened,mass,sumU,sumV,reserve,lost,
+    converted:new Float32Array(converted),spent:new Float32Array(dissipated),
     error:Math.abs(sumU+sumV+reserve+lost-mass),
     ...GenesisMetrics.measure(light,width,height,c.infinity)}
   }
   function advance(){
    if(t>=limit)throw new RangeError('End of run');
    if(++t===1)birth();
-   else if(mass)for(let j=0;j<steps;j++)evolve();
+   else if(mass){
+    converted.fill(0);dissipated.fill(0);
+    for(let j=0;j<steps;j++)evolve()
+   }
    return snapshot()
   }
-  return {snapshot,advance}
+  function erase(indices){
+   if(!(Array.isArray(indices)||ArrayBuffer.isView(indices))||!indices.length||indices.length>N)
+    throw new RangeError('Expected a nonempty array of cell indices');
+   const cells=new Set(indices);
+   if(cells.size!==indices.length)throw new RangeError('Duplicate cell index');
+   for(const i of cells)if(!Number.isInteger(i)||i<0||i>=N)throw new RangeError('Invalid cell index');
+   // An intervention between beats never contributes to the measured reaction flux.
+   let removed=0;
+   for(const i of cells){removed+=v[i];v[i]=0}
+   if(c.conservation)reserve+=removed;
+   else lost+=removed;
+   sumV=0;peak=0;
+   for(const y of v){sumV+=y;if(y>peak)peak=y}
+   return snapshot()
+  }
+  return {snapshot,advance,erase}
  }
  globalThis.GenesisModel={width,height,limit,steps,defaults,settings,create}
 })();

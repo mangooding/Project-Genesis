@@ -28,7 +28,7 @@ const html = read('main.html')
     'trust-model.js','trust-view.js','trust-ui.js',
     'deception-model.js','deception-view.js','deception-ui.js',
     'dao-model.js','dao-geometry.js','dao-dynamics.js','dao-logic.js',
-    'atlas.js','dao-ui.js','genesis-metrics.js','genesis-model.js','genesis-view.js','genesis-ui.js',
+    'atlas.js','dao-ui.js','genesis-metrics.js','genesis-model.js','genesis-trace.js','genesis-view.js','genesis-watch.js','genesis-ui.js',
     'ui.js','preview.js'].map(read).join('\n;\n'));
 const target = path.join(__dirname, 'index.html');
 

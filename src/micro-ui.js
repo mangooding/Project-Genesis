@@ -368,11 +368,13 @@ function switchLab(name){
  }
 }
 dialog.addEventListener('close',()=>{
- if(location.hash==='#dimensions')history.replaceState(null,'','#'+current)
+ if(location.hash==='#dimensions'||location.hash==='#genesis-life')history.replaceState(null,'','#'+current)
 });
 function fromHash(){
  const x=location.hash.slice(1);
  if(x==='dimensions'){if(!current)switchLab('genesis');atlas.show();return}
+ if(x==='genesis-life'){switchLab('genesis');genesis.trace();return}
+ if(dialog.open&&$('gxWatch'))close();
  if(dialog.open&&$('dimTable'))close();
  switchLab(WorldAtlas.find(x)?x:'genesis')
 }

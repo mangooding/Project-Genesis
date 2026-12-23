@@ -15,7 +15,7 @@
   const a=stops[k-1],b=stops[k],r=(l-a[0])/(b[0]-a[0]);
   return a.slice(1).map((v,j)=>v+r*(b[j+1]-v))
  });
- function surface(scale){
+ function surface(scale,W=GenesisModel.width,H=GenesisModel.height){
   const img=document.createElement('canvas'),w=img.width=W*scale,h=img.height=H*scale;
   const c=img.getContext('2d'),data=c.createImageData(w,h),buf=data.data;
   const samples=new Float32Array(w*h),r=random(9001),dust=new Uint8Array(w*h);
@@ -121,5 +121,5 @@
    c.fillStyle='#d0e0fc9c';c.fillRect(x(t),3,1,bottom-2)
   }
  }
- globalThis.GenesisView={scene,chart}
+ globalThis.GenesisView={scene,chart,surface}
 })();

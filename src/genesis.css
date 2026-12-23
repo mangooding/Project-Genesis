@@ -103,3 +103,90 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gxCounter{font-size:11px}
  #gxCompare{width:82px}
 }
+#gxLife{font-size:13px;gap:6px;color:#9cf1d9;border:1px solid #336959;border-radius:15px;padding:4px 11px;background:#102c29;margin-left:6px}
+#gxLife .ico{width:15px;height:15px}
+#gxLife:hover,#gwChildren button:hover{background:#1c423e}
+#gxTrack,#gwLinks button:hover,#gwWide,#gwChildren button,#gwMethod summary{color:var(--accent)}
+#gxWatch{--accent:#8aefd4;--shade:#163731;--gwedge:#293b49}
+#gwWait{text-align:center;padding:22px;color:var(--accent)}
+#gwTop,#gwPlayer,#gwLinks,#gwSteps,#gwTools{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#gwTop{color:#abbcd1;font-size:13px;flex-wrap:wrap;gap:3px 15px}
+#gwSummary{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:linear-gradient(105deg,#102b31,#112332);border:1px solid #274248;border-radius:10px;padding:9px 0;margin:11px 0 16px;color:#c2d3e4;font-size:13px}
+#gwSummary div+div{border-left:1px solid #2b4651}
+#gwSummary b{font:600 21px var(--mono);color:var(--accent);margin-inline:6px}
+#gwGrid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(288px,1fr);gap:24px;margin-bottom:14px}
+#gwLeft,#gwRight{min-width:0}
+#gwTools{margin-bottom:10px}
+#gwModes{background:#0b121d;border-radius:8px;padding:2px}
+#gwModes button{font-size:13px;padding:4px 13px}
+#gwModes button.on{background:var(--shade);color:var(--accent)}
+#gwViews{position:relative;display:flex;gap:7px;align-items:center;background:#030812;min-height:170px;border-radius:11px;overflow:hidden;border:1px solid var(--gwedge)}
+#gwViews figure{position:relative;flex:1;min-width:0;margin:0}
+#gwViews canvas{width:100%;aspect-ratio:3/2;display:block;object-fit:contain;max-height:clamp(245px,39vh,390px)}
+#gwViews figcaption{position:absolute;bottom:9px;left:10px;border-radius:5px;background:#060c17de;padding:2px 8px;font-size:12px;color:#b1f9e1}
+#gwViews figure+figure figcaption{color:#ffca8b}
+#gwBusy{display:grid;position:absolute;inset:0;place-items:center;background:#060c17d9;color:var(--accent)}
+#gxWatch[aria-busy] :is(#gwSteps,#gwPlayer,#gwReadout,#gwStory,#gwChildren,#gwLinks,#gwWide){opacity:.3;pointer-events:none}
+#gwPlayer{margin:10px 0 7px;gap:12px}
+#gwPlay{background:var(--accent);border-radius:50%;color:#0b2230;width:31px;height:31px;flex:none}
+#gwPlay .ico{width:17px;height:17px}
+#gwBeat{font:600 13px var(--mono);white-space:nowrap;color:var(--accent)}
+#gwTime{width:100%;min-width:0;margin:0;accent-color:var(--accent);cursor:ew-resize}
+#gwSteps button{font-size:12px;color:#aab8cc;background:#0d1522;border:1px solid #29374b;flex:1;padding:4px;border-radius:6px}
+#gwSteps [aria-pressed=true]{color:var(--accent);border-color:#38665e;background:#122729}
+#gwRight{display:flex;flex-direction:column;gap:11px}
+#gwPick{width:100%;background:#0c1420;border:1px solid #334457;padding:7px 9px;border-radius:8px;color:#d7e7f8;font-size:14px}
+#gwStory h3{font-size:16px;margin:0 0 5px}
+#gwStory p,#gwReadout{font-size:13px}
+#gwReadout{background:#0a131e;border-left:2px solid #457b78;border-radius:2px 7px 7px 2px;padding:9px 13px;color:#aabad2;font-variant-numeric:tabular-nums}
+#gwReadout b{color:#97ead6}
+#gwChildren button{width:100%;justify-content:space-between;padding:7px 12px;background:var(--shade);border:1px solid #29524d;font-size:13px;border-radius:7px}
+#gwChildren button+button{margin-top:4px}
+#gwChildren:empty{display:none}
+#gwChain{padding:7px;border:1px solid #367d70;border-radius:7px;color:#071617;background:var(--accent);font-size:13px;font-weight:600}
+#gwChain:hover{filter:brightness(1.1)}
+#gwChain svg{width:15px;height:15px}
+#gwSteps{flex-wrap:wrap}
+#gwSteps button{min-width:64px}
+#gwLinks{margin-top:auto}
+#gwMethod{font-size:13px;margin-top:6px}
+#gwMethod summary{cursor:pointer;user-select:none}
+#gwMethod p{margin-top:6px}
+@media(max-width:850px){
+ #gwGrid{grid-template-columns:1fr;gap:15px}
+ #gwModes button{padding-inline:9px}
+ #gwRight{gap:8px}
+ #gwViews canvas{max-height:32vh}
+}
+@media(max-width:540px){
+ #gxLife{margin-left:0;padding:4px 7px;font-size:12px}
+ #gxLife .ico{display:none}
+ #gxModes button{padding:5px}
+ #gwModes button{font-size:12px;padding:4px 6px}
+ #gwTools,#gwPlayer{gap:5px}
+ #gwViews{min-height:100px;gap:3px}
+ #gwViews.compare canvas{margin-bottom:23px}
+ #gwViews.compare figcaption{left:1px;bottom:0;font-size:11px;padding:1px 3px;background:none}
+ #gwSummary{font-size:11px;padding:6px 0;margin:7px 0 10px}
+ #gwSummary b{font-size:15px;margin-inline:2px}
+ #gwTop,#gxWatch .smallbtn{font-size:12px}
+ #gwTop{gap:0 9px}
+ #gwSteps button,#gwBeat{font-size:11px}
+ #gwReadout,#gwStory p{font-size:12px}
+ #gwPick{font-size:13px}
+}
+@media(max-width:380px){
+ #gxStage h2 .ico{display:none}
+ #gxModes{gap:0}
+ #gxModes button{padding-inline:4px}
+ #gxReport .smallbtn{font-size:12px}
+ #gxTrack .ico{display:none}
+ #gxTry{padding-inline:7px}
+ #gwSummary{font-size:10px}
+ #gwSummary b{font-size:13px}
+ #gwModes{gap:0}
+ #gwModes button{padding-inline:4px}
+ #gwSteps{gap:3px}
+ #gwSteps button{padding-inline:1px}
+ #gwViews.compare figcaption{font-size:10px}
+}

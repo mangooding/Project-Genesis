@@ -16,9 +16,9 @@
  }
  // Each round is one local sweep. The earlier experiment timed every
  // microbeat separately. Here all sites settle their exchanges together.
- function read(a,t,ambient,seed,radiance){
+ function read(a,t,ambient,seed,radiance,transmission=1){
   const requests=[],echo=[],light=four();
-  let wave=1,clock=draw(seed,t,a.cell,0)%2,charge=0;
+  let wave=1,clock=draw(seed,t,a.cell,0)%2,charge=0,incident=0;
   for(const [k,s] of a.ring.entries()){
    if(s.port===0)wave=reach;
    if(!wave)return null;
@@ -27,7 +27,8 @@
    for(let j=0;j<duration;j++){
     clock++;
     if(s.port===-1&&clock%2===0)requests.push({k,dir:s.dir});
-    if(s.port===1&&ambient&&clock%ambient===0){
+    if(s.port===1&&ambient&&clock%ambient===0&&
+       Math.round(++incident*transmission)>charge){
      echo[k]=2;
      charge++;
      if(Math.floor(charge*radiance)>Math.floor((charge-1)*radiance))light[s.dir]++
@@ -53,13 +54,15 @@
   }
   return {id,cell:s.site,family:a.family,root:a.root,ring,g:a.g+1,parent:a.id,edits}
  }
- function weather(land,silt,t,seed){
+ function weather(land,silt,t,seed,terrain){
   const change=new Int32Array(N);
   for(let i=0;i<N;i++){
-   const release=Math.ceil(silt[i]/4);
+   const to=neighbors[i][draw(seed,t,i,1)%4];
+   const release=Math.ceil(silt[i]*(terrain?terrain.release[i]:.25));
    land[i]+=release;silt[i]-=release;
-   const flow=Math.floor(land[i]/5);
-   change[i]-=flow;change[neighbors[i][draw(seed,t,i,1)%4]]+=flow
+   const rate=terrain?terrain.retention[to]/terrain.retention[i]:1;
+   const flow=Math.min(land[i],Math.floor(land[i]*rate/5));
+   change[i]-=flow;change[to]+=flow
   }
   for(let i=0;i<N;i++)land[i]+=change[i]
  }
@@ -75,7 +78,7 @@
   const birth=live&&s.site>=0&&mass>=s.n&&power>=s.n;
   return {pressure,light,intake,out,mass,power,live,birth,broken}
  }
- function run(cohort,{seed=37,stock=40,ambient=2,hardness=10,mutation=12,rounds=72,mode='open',record=true,radiance=3/8,remove=null}={}){
+ function run(cohort,{seed=37,stock=40,ambient=2,hardness=10,mutation=12,rounds=72,mode='open',record=true,radiance=3/8,remove=null,terrain=null}={}){
   const valid=(n,l,h)=>Number.isInteger(n)&&n>=l&&n<=h;
   if(cohort.length!==4||cohort.some(o=>!o.ring.length)||!valid(seed,1,0xffffffff)||
    !valid(stock,0,96)||!valid(ambient,0,4)||!valid(hardness,1,80)||!valid(rounds,1,180)||
@@ -96,6 +99,7 @@
    const view=agents.map(({ring,...a})=>{counts[a.family]++;return a});
    frames.push({t,agents:view,counts,births:births.slice(),deaths:deaths.slice(),power,dissipated,used,
     land:land.slice(),silt:silt.slice(),free:sum(land),buried:sum(silt),bound:sum(agents.map(a=>a.ring.length)),...flux})
+   if(terrain)terrain.log(frames.at(-1))
   }
   snap(0,{light:0,loose:0,shell:0,breaks:0});
   for(let t=1;t<=rounds;t++){
@@ -106,16 +110,19 @@
     if(i<0)throw new RangeError('Absent circuit');
     retire(agents.splice(i,1)[0]);removed=true
    }
-   weather(land,silt,t,seed);
+   if(terrain)terrain.advance(t,neighbors);
+   weather(land,silt,t,seed,terrain);
+   if(terrain)terrain.supply(land);
    const cells=Array(N).fill(null),sites=[],occupied=new Set(agents.map(a=>a.cell)),fresh=[];
    const flux={light:0,loose:0,shell:0,breaks:0};
-   function retire(a){
-    deaths[a.family]++;silt[a.cell]+=a.ring.length
+   function retire(a,detached=0){
+    deaths[a.family]++;silt[a.cell]+=a.ring.length;
+    if(terrain)terrain.imprint(a,t,a.ring.length-detached)
    }
    // All occupants first draw from their own patch. Positions for possible
    // new circuits are reserved before outcomes, identical in local replays.
    for(const a of agents){
-    const s=read(a,t,ambient,seed,radiance);
+    const s=read(a,t,ambient,seed,radiance,terrain?.light[a.cell]);
     if(!s){retire(a);continue}
     sites.push(s);cells[a.cell]=s;power+=s.charge;
     const count=Math.min(land[a.cell],s.requests.length);
@@ -170,7 +177,8 @@
      fresh.push(makeChild(s,++next,seed,t,mutation));births[a.family]++;used+=s.n
     }
     dissipated+=o.power-(o.birth?s.n:0);
-    if(o.live)fresh.push(a);else retire(a);
+    if(terrain)terrain.disturb(a.cell,s.gathered+o.intake,o.birth?s.n:0);
+    if(o.live)fresh.push(a);else retire(a,o.broken?o.out:0);
     silt[a.cell]+=o.mass-(o.birth?s.n:0)-(o.broken?o.out:0)
    }
    for(const s of sites)for(let d=0;d<2;d++){

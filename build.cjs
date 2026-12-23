@@ -30,8 +30,9 @@ const html = read('main.html')
     'dao-model.js','dao-geometry.js','dao-dynamics.js','dao-logic.js',
     'atlas.js','dao-ui.js','genesis-metrics.js','genesis-model.js','genesis-trace.js','genesis-shape.js','genesis-traits.js',
     'genesis-mask.js','genesis-copy.js','genesis-relay.js','genesis-loop.js','genesis-selection.js','genesis-selection-stats.js','genesis-ecosystem.js',
+    'genesis-habitat-events.js','genesis-habitat.js',
     'genesis-view.js','genesis-traits-ui.js','genesis-copy-ui.js','genesis-relay-ui.js','genesis-loop-ui.js',
-    'genesis-selection-ui.js','genesis-ecosystem-ui.js','genesis-watch.js','genesis-ui.js',
+    'genesis-selection-ui.js','genesis-ecosystem-ui.js','genesis-habitat-ui.js','genesis-watch.js','genesis-ui.js',
     'ui.js','preview.js'].map(read).join('\n;\n'));
 const target = path.join(__dirname, 'index.html');
 

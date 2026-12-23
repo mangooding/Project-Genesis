@@ -6,7 +6,7 @@
 
  // This is a mechanical degree of freedom on a particular inherited ring.
  // Its intensity is not transferable material or harvestable energy.
- function field(ring,{decay=defaults.decay,twist=defaults.twist}={},initial=null){
+ function field(ring,{decay=defaults.decay,twist=defaults.twist,bridges=null}={},initial=null){
   const n=ring.length,count=zero();
   if(n<2||!Number.isFinite(decay)||decay<0||decay>1||
    !Number.isFinite(twist)||twist<0||twist>2)throw new RangeError('Invalid resonator');
@@ -34,6 +34,7 @@
     next[(i+1)%n]=(u*c-v*s)*decay;
     back[(i+n-1)%n]=(u*s+v*c)*decay
    }
+   if(bridges)bridges.mix(next,back);
    a=next;b=back;
    const power=zero(),cells=new Float64Array(n);
    for(let i=0;i<n;i++){

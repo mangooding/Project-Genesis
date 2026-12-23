@@ -24,8 +24,8 @@
  // Candidate waves fork the same previous state. Their only coupling is
  // through a common gate. No stock, fitness, offspring or clock of the
  // external world is an input to the competition.
- function compete(ring,prior,options,code,tie,cap=limit){
-  const p=traits(code),tracks=options.map(()=>GenesisInner.field(ring,p,prior));
+ function compete(ring,prior,options,code,tie,cap=limit,bridges=null){
+  const p={...traits(code),bridges},tracks=options.map(()=>GenesisInner.field(ring,p,prior));
   const charge=options.map(()=>0),scores=[],leaders=[];
   let changes=0,last=-1,timeout=true,top=0,contenders=[];
   for(let k=0;k<cap;k++){
@@ -64,6 +64,7 @@
   if(!Number.isInteger(rate)||rate<0||rate>1000||!['open','reset','passive','instant'].includes(mode))
    throw new RangeError('Invalid choice conditions');
   const lineage=[],ancestry=new Map(),states=new Map(),pending=new Map();
+  const {plastic}=opts;
   const selector={
    register(a,born){
     const parent=ancestry.get(a.parent);
@@ -81,16 +82,22 @@
    choose(a,t,raw,base,forced){
     if(mode==='passive')return null;
     const {id,ring}=a,record=ancestry.get(id),prior=states.get(id)||null;
-    const options=optionsFor(raw,base),p=traits(record.code);
+    const options=optionsFor(raw,base),bridges=plastic?.read(a);
     if(options.length<2){
      if(forced&&!same(base,forced))throw new RangeError('No competing direction');
-     const tick=GenesisInner.field(ring,p,prior);
+     const tick=GenesisInner.field(ring,{...traits(record.code),bridges},prior);
      tick(base);pending.set(id,tick);return null
     }
     const tie=draw(seed,t,a.cell,33),cap=mode==='instant'?1:limit;
-    const race=(code,state)=>compete(ring,state,options,code,tie,cap);
+    const race=(code,state,net=bridges)=>compete(ring,state,options,code,tie,cap,net);
     const {decision:d,tracks}=race(record.code,prior);
     d.blank=prior?race(record.code,null).decision.winner:d.winner;
+    if(bridges){
+     d.mesh=bridges.links.slice();
+     d.plain=d.mesh.some(Boolean)?race(record.code,prior,null).decision.winner:d.winner;
+     d.after=null;
+     bridges.record=d
+    }
     if(record.locus>=0){
      const before=mode==='reset'?origin:ancestry.get(record.parent).code;
      d.unmutated=race(before,prior).decision.winner
@@ -108,9 +115,15 @@
     if(live){
      // Only the executed wave survives. The feedback arrives after the
      // actual withdrawal; descendants inherit coefficients but no waves.
-     const tick=pending.get(id)||GenesisInner.field(ring,traits(ancestry.get(id).code),states.get(id));
-     states.set(id,tick(flow))
-    }else states.delete(id);
+     const tick=pending.get(id)||GenesisInner.field(ring,
+      {...traits(ancestry.get(id).code),bridges:plastic?.read(a)},states.get(id));
+     const f=tick(flow);
+     states.set(id,f);
+     plastic?.write(a,f)
+    }else{
+     states.delete(id);
+     plastic?.drop(id)
+    }
     pending.delete(id)
    }
   };

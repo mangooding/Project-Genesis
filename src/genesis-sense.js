@@ -11,10 +11,11 @@
 
  // A finite pulse train is divided among the original active directions.
  // Integer apportionment conserves its length. A closed port stays closed.
- function route(raw,pore,light,memory){
+ function route(raw,pore,light,memory,inner=null){
   const n=sum(raw);
   if(!n)return zero();
-  const weights=raw.map((k,d)=>k*(1+3*pore[d]/(1+pore[d]))*(.25+.75*light[d])*(1+3*memory[d]));
+  const weights=raw.map((k,d)=>k*(1+3*pore[d]/(1+pore[d]))*(.25+.75*light[d])*(1+3*memory[d])*
+    (inner?1+inner[d]/(1+inner[d]):1));
   const total=sum(weights),quota=weights.map(v=>v*n/total),counts=quota.map(Math.floor);
   const order=[0,1,2,3].sort((a,b)=>(quota[b]-counts[b])-(quota[a]-counts[a])||raw[b]-raw[a]);
   for(let i=0,left=n-sum(counts);i<left;i++)counts[order[i]]++;
@@ -32,7 +33,10 @@
 
  function run(cohort,options={}){
   const opts={...defaults,...options};
-  const {retention,apply,cut=null,rounds}=opts;
+  const {retention,apply,cut=null,rounds,wake=null}=opts;
+  if(wake!==null&&(!Number.isSafeInteger(wake.id)||wake.id<1||!Number.isInteger(wake.t)||wake.t<1||
+   wake.t>rounds||!Array.isArray(wake.power)||wake.power.length!==4||
+   !wake.power.every(n=>Number.isFinite(n)&&n>=0)))throw new RangeError('Invalid re-entry');
   if(!Number.isFinite(retention)||retention<0||retention>=1||typeof apply!=='boolean'||
     (cut!==null&&(!Number.isSafeInteger(cut.id)||cut.id<1||!Number.isInteger(cut.t)||cut.t<1||cut.t>rounds)))
    throw new RangeError('Invalid contact settings');
@@ -48,8 +52,10 @@
     for(const r of s.imports)raw[r.dir]++;
     const pore=links.map(i=>ground[i]),light=links.map(i=>sky[i]);
     const cutHere=cut?.id===id&&cut.t===t;
-    const action=cutHere?route(raw,zero(),[1,1,1,1],memory):route(raw,pore,light,memory);
+    const field=wake?.id===id&&wake.t===t?wake.power:null;
+    const action=cutHere?route(raw,zero(),[1,1,1,1],memory):route(raw,pore,light,memory,field);
     s.contact={t,id,cell,family,raw,pore,light,memory,action};
+    if(opts.recordRing)s.contact.ring=s.a.ring;
     if(apply)steer(s.imports,raw,action)
    },
    // Inventory is visible to the observer only after the pulse is set.

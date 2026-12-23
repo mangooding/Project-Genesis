@@ -42,9 +42,10 @@
   const control={signal:zeros(n),passiveMesh:zeros(n),passiveRule:zeros(n)};
   const net=Z.network(n,gain,strength,traceRetention,control);
   const pattern=ring.map(p=>p.dir+'/'+p.port).join('|');
-  let memory=zeros(n),contest=zeros(n),lens=zeros(n),packet,field;
+  let memory=zeros(n),contest=zeros(n),lens=zeros(n),packet,field,external;
   const gates=h=>feedback?h.map(v=>.94*feedback*v):null;
-  function prepare(input){
+  function prepare(input,contact){
+   external=contact;
    packet={structure:net.links.slice(),contest,law:net.rule.map(v=>Math.tanh(v))};
    if(input){
     for(const key of channels){
@@ -55,16 +56,21 @@
     }
    }
    field=mix(memory,packet,null,0,lens);
+   if(external)field=external.receive(field);
    control.signal=field.map(x=>x*feedback);
    circuit.gates=gates(field)
   }
   function review(d,replay){
    const run=h=>replay({mix:net.mix,gates:h?gates(h):null});
-   const silent=feedback?run(null):d;
    d.pattern=pattern;d.packet=packet;d.memory=memory;d.field=field;
    d.rule=net.rule.slice();d.nextRule=null;d.passiveRule=null;d.passiveMesh=null;
-   d.silent=silent.winner;d.silentFirst=silent.first;d.silentScores=silent.scores;
    d.lens=lens;d.nextLens=null;
+   if(external){
+    external.review(d,h=>feedback?run(h).winner:d.winner);
+    return
+   }
+   const silent=feedback?run(null):d;
+   d.silent=silent.winner;d.silentFirst=silent.first;d.silentScores=silent.scores;
    d.neutral=feedback&&lens.some(Boolean)?run(mix(memory,packet)).winner:d.winner;
    d.rotated=feedback?run(mix(memory,packet,null,Math.floor(n/3),lens)).winner:d.winner;
    d.without=channels.map(k=>feedback&&packet[k].some(Boolean)?run(mix(memory,packet,k,0,lens)).winner:d.winner)
@@ -83,12 +89,13 @@
     d.passiveMesh=control.passiveMesh.slice();d.passiveRule=control.passiveRule.slice()
    }
    memory=field;contest=pressure(ring,d);circuit.record=null;
+   external?.emit(field,contest,d);
    return edits
   }
   const circuit={mix:net.mix,links:net.links,prepare,review,write};
   return circuit
  }
- function run(cohort,options={}){
+ function run(cohort,options={},medium=null){
   const opts={...defaults,...options};
   const {feedback,gain,strength,traceRetention,swap=null,mode,...settings}=opts;
   if(mode!=='open'||!Number.isFinite(feedback)||feedback<0||feedback>1||
@@ -100,19 +107,20 @@
   const nets=new Map(),edits={formed:0,lost:0};
   const applied=new Set();
   const plastic={
+   begin:medium?.begin,
    read(a,t){
     if(!nets.has(a.id))nets.set(a.id,network(a.ring,opts));
     const net=nets.get(a.id);
     const input=swap&&swap.t===t?swap.inputs[a.id]:null;
     if(input)applied.add(a.id);
-    net.prepare(input);
+    net.prepare(input,medium?.contact(a));
     return net
    },
    write(a,f){
     const {formed,lost}=nets.get(a.id).write(f);
     edits.formed+=formed;edits.lost+=lost
    },
-   drop:id=>nets.delete(id)
+   drop:id=>{nets.delete(id);medium?.drop(id)}
   };
   const trial=GenesisChoice.run(cohort,{...settings,mode,plastic});
   if(swap&&applied.size!==2)throw new RangeError('Both readings must be delivered');

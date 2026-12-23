@@ -114,7 +114,7 @@
    if(terrain)terrain.advance(t,neighbors);
    weather(land,silt,t,seed,terrain);
    if(terrain)terrain.supply(land);
-   if(coupling)coupling.begin(terrain);
+   if(coupling)coupling.begin(terrain,t);
    const cells=Array(N).fill(null),sites=[],occupied=new Set(agents.map(a=>a.cell)),fresh=[];
    const flux={light:0,loose:0,shell:0,breaks:0};
    function retire(a,detached=0){
@@ -242,5 +242,5 @@
   }
   return {predation,parasitism,cooperation,symbiosis}
  }
- globalThis.GenesisEcosystem={run,classify}
+ globalThis.GenesisEcosystem={run,classify,neighbors:cell=>neighbors[cell].slice()}
 })();

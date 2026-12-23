@@ -375,7 +375,7 @@ dialog.addEventListener('close',()=>{
 });
 function fromHash(){
  const x=location.hash.slice(1);
- dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay','genesis-loop','genesis-selection','genesis-ecosystem','genesis-habitat','genesis-sense','genesis-inner','genesis-agency','genesis-choice','genesis-motive','genesis-meta','genesis-subject'].includes(x)?location.hash:'';
+ dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay','genesis-loop','genesis-selection','genesis-ecosystem','genesis-habitat','genesis-sense','genesis-inner','genesis-agency','genesis-choice','genesis-motive','genesis-meta','genesis-subject','genesis-other'].includes(x)?location.hash:'';
  if(x==='dimensions'){if(!current)switchLab('genesis');atlas.show();return}
  if(x==='genesis-life'){switchLab('genesis');genesis.trace();return}
  if(x==='genesis-copy'){switchLab('genesis');genesis.trace(2,'repeat');return}
@@ -391,6 +391,7 @@ function fromHash(){
  if(x==='genesis-motive'){switchLab('genesis');genesis.trace(12);return}
  if(x==='genesis-meta'){switchLab('genesis');genesis.trace(13);return}
  if(x==='genesis-subject'){switchLab('genesis');genesis.trace(14);return}
+ if(x==='genesis-other'){switchLab('genesis');genesis.trace(15);return}
  if(x==='genesis-traits'||x==='genesis-variation'){
   switchLab('genesis');genesis.trace(1,x==='genesis-variation');return
  }

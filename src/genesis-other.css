@@ -1,0 +1,123 @@
+#gyPanel{font-size:13px;color:#bfd1e5;font-variant-numeric:tabular-nums}
+#gyHead,#gyPages,#gyNav,#gySite,#gyTop,#gyConfig,#gyConfig label,#gyBase,.gyTools{display:flex;align-items:center;gap:7px}
+#gyHead,#gyConfig{justify-content:space-between}
+#gyHead{margin:11px 0 8px}
+#gyPanel button{border:1px solid #2b4257;background:#0c1b29;border-radius:7px;padding:6px 10px;color:#c6d9eb;font-size:12px}
+#gyPages button{font-size:12px;padding:7px 8px}
+#gyPanel button:enabled:hover{border-color:#8acbb5}
+#gyPanel button[aria-pressed=true],#gyRight #gyFork{background:#10332f;border-color:#408a77;color:var(--accent)}
+#gyPanel button:disabled{opacity:.4}
+#gyPanel select,#gyPanel input[type=number]{color:#d1e5f6;border:1px solid #304e64;background:#071421;border-radius:6px;padding:3px 5px;height:29px;font-size:12px}
+#gyNav select{width:115px}
+#gyNav button,#gySite button{width:24px;height:24px;background:transparent;padding:0;border:0;flex:none}
+#gyNav svg,#gySite svg{width:16px;height:16px}
+#gyIntro{line-height:1.7;margin-bottom:9px}
+#gyGrid{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(350px,1fr);gap:20px}
+#gyLeft,#gyRight{min-width:0}
+#gyFocus{font-size:13px;color:#e1f1ff;line-height:1.7;margin-bottom:6px}
+#gyTrace{height:clamp(294px,38vh,376px);background:radial-gradient(ellipse at center,#112338,#060e1c 80%);box-shadow:inset 0 0 0 1px #263c50}
+#gySite{margin-top:8px}
+#gyRange{min-width:0;flex:1;width:100%;accent-color:var(--accent);cursor:ew-resize}
+#gyRight h3:not(:first-child){margin-top:18px}
+#gyRight h3{font-size:15px;font-weight:600;color:#e1f1ff;line-height:1.6;margin:1px 0 10px}
+#gyGrid p,#gyMethod p{font-size:12px;line-height:1.75;color:#b5c8dc;margin:9px 0 0}
+.gyStats{display:flex;gap:8px;margin:8px 0 11px}
+.gyStats div{flex:1;text-align:center;padding:8px 1px;font-size:12px;color:#abc0d7;border:1px solid #294053;background:#0b1a2a;border-radius:8px}
+.gyStats strong{display:block;font-size:21px;font-weight:600;line-height:1.4;color:#80efda}
+.gyStats div+div strong{color:#c4b7ff}
+#gyGrid table{width:100%;border-collapse:collapse;font-size:12px;margin:7px 0}
+#gyGrid th,#gyGrid td{border-bottom:1px solid #27364a;padding:7px 2px;text-align:right;font-weight:400}
+#gyGrid th{color:#9bb4ca}
+#gyGrid th:first-child,#gyGrid td:first-child{text-align:left}
+#gyGrid td:last-child{color:#e2f2ff}
+.gyTools{margin-top:12px;flex-wrap:wrap}
+#gyBase{border-top:1px solid #263a50;margin-top:12px;padding-top:10px;gap:9px}
+#gyConfig{flex:1;font-size:12px}
+#gyConfig label{gap:4px;white-space:nowrap}
+#gyConfig input,#gyConfig select{width:58px}
+#gyBase button{padding:5px 7px}
+#gyBase #gySave,#gyMethod summary{color:var(--accent);cursor:pointer}
+#gyMethod{margin-top:8px;font-size:12px}
+@media(max-width:990px){
+ #gyConfig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #gyConfig label{display:block}
+ #gyConfig input,#gyConfig select{display:block;margin-top:4px;width:100%}
+ #gyGrid{gap:12px}
+ #gyPages button{padding-inline:8px}
+}
+@media(max-width:800px){
+ #gyGrid{grid-template-columns:minmax(0,1fr)}
+ #gyBase,#gyHead{flex-wrap:wrap}
+ #gyRight{border-top:1px solid #29394a;padding-top:9px}
+ #gyConfig{flex-basis:100%}
+ #gyTrace{height:clamp(234px,68vw,327px)}
+ #gyIntro{font-size:12px}
+ #gyPages button{font-size:12px}
+}
+@media(max-width:835px){
+ #gyPages,#gyNav{width:100%;gap:4px}
+ #gyPages button{flex:1;padding:6px 1px}
+ #gyNav select{flex:1;min-width:0}
+ #gyNav button{border:1px solid #284053;width:34px;height:29px}
+ #gySite{gap:4px}
+ #gyConfig{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #gyFocus{font-size:12px}
+}
+@media(max-width:380px){
+ #gyRight .gyTools button{padding-inline:6px}
+ .gyStats div{font-size:11px}
+ .gyStats strong{font-size:18px}
+}
+#gyTop{justify-content:space-between;margin:0 0 7px}
+#gyTop #gyFocus{margin:0}
+#gyCount,#gyResult{font-size:12px;white-space:nowrap}
+#gyResult{color:var(--accent)}
+#gyIndex{width:63px}
+#gyTrace{display:block;width:100%;border-radius:10px}
+#gyRight .gyStats{margin:10px 0}
+#gyRight .gyStats div{font-size:11px}
+#gyMoves td:last-child{color:#9bdccc}
+#gyPanel .gyTools button{padding-inline:8px}
+#gyMethod p{margin:8px 0}
+@media(max-width:990px){
+ #gyNav{gap:4px}
+ #gyPages button{padding-inline:6px}
+}
+
+@media(max-width:580px){
+ #gyPages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #gyPages button{grid-column:span 2;padding:6px 1px}
+
+ #gyGrid table td,#gyGrid table th{font-size:11px}
+ #gyRight .gyTools button{padding-inline:5px}
+ #gyRight .gyTools{gap:5px}
+}
+
+#gySite[hidden]{display:none}
+#gyHead{flex-wrap:wrap}
+@media(max-width:380px){
+ #gyIndex{width:50px}
+}
+
+#gyNumber{font-size:12px;white-space:nowrap;color:#ffcd8e}
+#gyMoves th,#gyMoves td{padding-block:4px}
+#gyTrace{cursor:crosshair}
+#gyBranch{display:grid;gap:4px}
+.gyLane{display:grid;grid-template-columns:46px repeat(var(--n,10),minmax(0,1fr));gap:2px;align-items:center;font-size:11px}
+.gyLane i{text-align:center;font-style:normal;padding:5px 0;border-radius:4px;background:#172538;color:#9ab3d1}
+.gyLane:not(:first-child) .on{color:#c9baff;background:#2c2450}
+.gyLane:nth-child(3) .on{color:#83f8d7;background:#143730}
+.gyLane:nth-child(4) .on{color:#ffd799;background:#473628}
+.gyLane .absent{color:#708496;background:#111a27}
+#gyNav select:disabled{opacity:1;appearance:none;text-align:center}
+@media(max-width:410px){.gyLane{font-size:10px;gap:1px;grid-template-columns:40px repeat(var(--n,10),minmax(0,1fr))}}
+
+#gySite #gyPlay{color:var(--accent);font-size:14px;border-radius:50%;background:#10332f;border:1px solid #347162}
+#gyPanel #gyDemo{color:#ffcd8e}
+#gyRight .gyStats strong{font-size:18px}
+#gyGrid #gyMoves table{margin-block:8px 0}
+@media(max-width:720px){
+ #gyPages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #gyPages button{grid-column:auto;padding:6px 1px}
+ #gySite{gap:3px}
+}

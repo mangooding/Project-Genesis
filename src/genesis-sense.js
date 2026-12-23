@@ -50,7 +50,8 @@
   let ground,sky;
   const coupling={
    register:selector?.register,
-   begin(terrain){
+   begin(terrain,t){
+    selector?.begin?.(t);
     // Read a simultaneous surface, before any circuit disintegrates.
     ground=terrain.pore.slice();sky=terrain.light
    },

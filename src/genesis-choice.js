@@ -71,6 +71,7 @@
   const lineage=[],ancestry=new Map(),states=new Map(),pending=new Map();
   const {plastic}=opts;
   const selector={
+   begin:plastic?.begin,
    register(a,born){
     const parent=ancestry.get(a.parent);
     const source=parent&&mode!=='reset'?parent.code:origin;

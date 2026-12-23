@@ -3077,7 +3077,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gwViews.compare figcaption{font-size:10px}
 }
 #gxInherit,#gxSelection{color:var(--accent);margin-left:auto}
-#gxEcosystem,#gxHabitat,#gxSense,#gxInner,#gxAgency,#gxChoice,#gxMotive,#gxMeta,#gxSubject{color:var(--accent)}
+#gxHistory button[aria-haspopup]{color:var(--accent)}
 #gwTabs,#gtFrames{border-radius:8px;padding:2px;background:#0b121c}
 #gwTabs button.on,#gtFrames button.on{color:var(--accent);background:var(--shade)}
 #gtPanel{margin-top:13px;font-size:13px;font-variant-numeric:tabular-nums}
@@ -3222,32 +3222,37 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 @media(max-width:400px){
  #gpMenu select{flex-basis:100%}
 }
-@media(max-width:1300px){
+@media(max-width:1420px){
  #gxHistory .smallbtn{font-size:12px}
  #gxHistory .heading{gap:6px}
  #gxHistoryLog .ico{display:none}
 }
-@media(max-width:1200px){
- #gxHistory .heading{display:grid;grid-template-columns:repeat(10,auto);gap:2px 3px}
+@media(max-width:1290px){
+ #gxHistory .heading{display:grid;grid-template-columns:repeat(11,auto);gap:2px 3px}
  #gxHistory h2{grid-column:1/6}
  #gxHistoryLog{grid-column:6/-1;grid-row:1;justify-self:end}
  #gxSelection{margin-left:0}
 }
-@media(max-width:620px),(min-width:766px) and (max-width:940px){
+@media(max-width:1080px){
+ #gxHistory .heading{grid-template-columns:repeat(7,minmax(0,1fr))}
+ #gxHistory h2{grid-column:1/3}
+ #gxHistoryLog{grid-column:7}
+}
+@media(max-width:510px),(min-width:766px) and (max-width:940px){
  #gxHistory{min-height:235px}
  #gxHistory .heading{grid-template-columns:repeat(5,auto);gap:2px}
- #gxHistory h2{grid-column:1/4}
- #gxHistoryLog{grid-column:4/-1}
+ #gxHistoryLog{grid-column:5}
+ #gxOther{grid-column:4/6}
 }
-@media(max-width:360px),(min-width:941px) and (max-width:1010px){
+@media(max-width:360px){
  #gxHistory .smallbtn{font-size:11px}
- #gxHistory .heading{column-gap:2px}
 }
 #gxLoop,#gxRelay,#grEqual,#grMethod summary{color:var(--accent)}
 #gxReport .gxRow{gap:4px}
 #gxReport #gxTry{padding-inline:7px}
 #gwTop{gap:6px 10px}
-#gwTabs button{padding-inline:5px;font-size:12px}
+#gwTabs{width:100%;flex-wrap:wrap;gap:2px}
+#gwTabs button{flex:1 0 auto;padding-inline:3px;font-size:12px;white-space:nowrap}
 #grPanel{font-size:13px;font-variant-numeric:tabular-nums}
 #grIntro{color:#bbcedf;margin:10px 0 13px}
 #grGrid{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(291px,1fr);gap:20px}
@@ -3305,17 +3310,14 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #grSource{grid-template-columns:78px 1fr}
 }
 @media(max-width:1100px){
- #gwTabs{width:100%;margin-bottom:4px;flex-wrap:wrap;gap:2px}
- #gwTabs button{flex:1 0 11.5%;padding:6px 2px;white-space:nowrap}
+ #gwTabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-bottom:4px}
+ #gwTabs button{padding:6px 2px}
 }
-@media(max-width:580px){
- #gwTabs button{flex-basis:18%}
+@media(max-width:650px){
+ #gwTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:410px){
  #gwTabs button{font-size:11px;padding-inline:1px}
-}
-@media(max-width:350px){
- #gwTabs button{flex-basis:22%}
 }
 @media(max-width:530px){
  #grIntro,#grMethod{font-size:12px}
@@ -3408,7 +3410,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #glSettings{flex-wrap:wrap}
  #glLegend{gap:7px}
 }
-#gxWatch:has(:is(#gsPanel,#gePanel,#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel):not([hidden])) #gwTop>span{display:none}
+#gxWatch:has(:is(#gsPanel,#gePanel,#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel):not([hidden])) #gwTop>span{display:none}
 #gsPanel{font-size:13px;color:#b7c9dc;font-variant-numeric:tabular-nums}
 #gsIntro{margin:8px 0;line-height:1.65}
 #gsMenu,#gsModes,#gsPlayer,#gsKey,#gsHeading,#gsMeans>div{display:flex;align-items:center;gap:8px}
@@ -3590,8 +3592,8 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gePlayer #geReplay,#geReset,#geJump,#geBranch{font-size:11px}
  #geBranch button{padding:3px 6px}
 }
-dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel):not([hidden])){max-height:94dvh}
-#body:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel):not([hidden])){padding-block:14px}
+dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel):not([hidden])){max-height:94dvh}
+#body:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel):not([hidden])){padding-block:14px}
 #ghPanel{font-size:13px;color:#bdd2e4;font-variant-numeric:tabular-nums}
 #ghIntro{margin:8px 0;line-height:1.55}
 #ghMenu,#ghPages,#ghBar,#ghLayers,#ghKey,#ghScale,#ghPlayer,#ghBase,#ghCompare,.ghButtons,#ghLinks,#ghClear{display:flex;align-items:center;gap:8px}
@@ -4400,6 +4402,130 @@ dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPa
 .guLane .absent{color:#708496;background:#111a27}
 #guNav select:disabled{opacity:1;appearance:none;text-align:center}
 @media(max-width:410px){.guLane{font-size:10px;gap:1px;grid-template-columns:24px repeat(var(--n,10),minmax(0,1fr))}}
+
+#gyPanel{font-size:13px;color:#bfd1e5;font-variant-numeric:tabular-nums}
+#gyHead,#gyPages,#gyNav,#gySite,#gyTop,#gyConfig,#gyConfig label,#gyBase,.gyTools{display:flex;align-items:center;gap:7px}
+#gyHead,#gyConfig{justify-content:space-between}
+#gyHead{margin:11px 0 8px}
+#gyPanel button{border:1px solid #2b4257;background:#0c1b29;border-radius:7px;padding:6px 10px;color:#c6d9eb;font-size:12px}
+#gyPages button{font-size:12px;padding:7px 8px}
+#gyPanel button:enabled:hover{border-color:#8acbb5}
+#gyPanel button[aria-pressed=true],#gyRight #gyFork{background:#10332f;border-color:#408a77;color:var(--accent)}
+#gyPanel button:disabled{opacity:.4}
+#gyPanel select,#gyPanel input[type=number]{color:#d1e5f6;border:1px solid #304e64;background:#071421;border-radius:6px;padding:3px 5px;height:29px;font-size:12px}
+#gyNav select{width:115px}
+#gyNav button,#gySite button{width:24px;height:24px;background:transparent;padding:0;border:0;flex:none}
+#gyNav svg,#gySite svg{width:16px;height:16px}
+#gyIntro{line-height:1.7;margin-bottom:9px}
+#gyGrid{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(350px,1fr);gap:20px}
+#gyLeft,#gyRight{min-width:0}
+#gyFocus{font-size:13px;color:#e1f1ff;line-height:1.7;margin-bottom:6px}
+#gyTrace{height:clamp(294px,38vh,376px);background:radial-gradient(ellipse at center,#112338,#060e1c 80%);box-shadow:inset 0 0 0 1px #263c50}
+#gySite{margin-top:8px}
+#gyRange{min-width:0;flex:1;width:100%;accent-color:var(--accent);cursor:ew-resize}
+#gyRight h3:not(:first-child){margin-top:18px}
+#gyRight h3{font-size:15px;font-weight:600;color:#e1f1ff;line-height:1.6;margin:1px 0 10px}
+#gyGrid p,#gyMethod p{font-size:12px;line-height:1.75;color:#b5c8dc;margin:9px 0 0}
+.gyStats{display:flex;gap:8px;margin:8px 0 11px}
+.gyStats div{flex:1;text-align:center;padding:8px 1px;font-size:12px;color:#abc0d7;border:1px solid #294053;background:#0b1a2a;border-radius:8px}
+.gyStats strong{display:block;font-size:21px;font-weight:600;line-height:1.4;color:#80efda}
+.gyStats div+div strong{color:#c4b7ff}
+#gyGrid table{width:100%;border-collapse:collapse;font-size:12px;margin:7px 0}
+#gyGrid th,#gyGrid td{border-bottom:1px solid #27364a;padding:7px 2px;text-align:right;font-weight:400}
+#gyGrid th{color:#9bb4ca}
+#gyGrid th:first-child,#gyGrid td:first-child{text-align:left}
+#gyGrid td:last-child{color:#e2f2ff}
+.gyTools{margin-top:12px;flex-wrap:wrap}
+#gyBase{border-top:1px solid #263a50;margin-top:12px;padding-top:10px;gap:9px}
+#gyConfig{flex:1;font-size:12px}
+#gyConfig label{gap:4px;white-space:nowrap}
+#gyConfig input,#gyConfig select{width:58px}
+#gyBase button{padding:5px 7px}
+#gyBase #gySave,#gyMethod summary{color:var(--accent);cursor:pointer}
+#gyMethod{margin-top:8px;font-size:12px}
+@media(max-width:990px){
+ #gyConfig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #gyConfig label{display:block}
+ #gyConfig input,#gyConfig select{display:block;margin-top:4px;width:100%}
+ #gyGrid{gap:12px}
+ #gyPages button{padding-inline:8px}
+}
+@media(max-width:800px){
+ #gyGrid{grid-template-columns:minmax(0,1fr)}
+ #gyBase,#gyHead{flex-wrap:wrap}
+ #gyRight{border-top:1px solid #29394a;padding-top:9px}
+ #gyConfig{flex-basis:100%}
+ #gyTrace{height:clamp(234px,68vw,327px)}
+ #gyIntro{font-size:12px}
+ #gyPages button{font-size:12px}
+}
+@media(max-width:835px){
+ #gyPages,#gyNav{width:100%;gap:4px}
+ #gyPages button{flex:1;padding:6px 1px}
+ #gyNav select{flex:1;min-width:0}
+ #gyNav button{border:1px solid #284053;width:34px;height:29px}
+ #gySite{gap:4px}
+ #gyConfig{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #gyFocus{font-size:12px}
+}
+@media(max-width:380px){
+ #gyRight .gyTools button{padding-inline:6px}
+ .gyStats div{font-size:11px}
+ .gyStats strong{font-size:18px}
+}
+#gyTop{justify-content:space-between;margin:0 0 7px}
+#gyTop #gyFocus{margin:0}
+#gyCount,#gyResult{font-size:12px;white-space:nowrap}
+#gyResult{color:var(--accent)}
+#gyIndex{width:63px}
+#gyTrace{display:block;width:100%;border-radius:10px}
+#gyRight .gyStats{margin:10px 0}
+#gyRight .gyStats div{font-size:11px}
+#gyMoves td:last-child{color:#9bdccc}
+#gyPanel .gyTools button{padding-inline:8px}
+#gyMethod p{margin:8px 0}
+@media(max-width:990px){
+ #gyNav{gap:4px}
+ #gyPages button{padding-inline:6px}
+}
+
+@media(max-width:580px){
+ #gyPages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ #gyPages button{grid-column:span 2;padding:6px 1px}
+
+ #gyGrid table td,#gyGrid table th{font-size:11px}
+ #gyRight .gyTools button{padding-inline:5px}
+ #gyRight .gyTools{gap:5px}
+}
+
+#gySite[hidden]{display:none}
+#gyHead{flex-wrap:wrap}
+@media(max-width:380px){
+ #gyIndex{width:50px}
+}
+
+#gyNumber{font-size:12px;white-space:nowrap;color:#ffcd8e}
+#gyMoves th,#gyMoves td{padding-block:4px}
+#gyTrace{cursor:crosshair}
+#gyBranch{display:grid;gap:4px}
+.gyLane{display:grid;grid-template-columns:46px repeat(var(--n,10),minmax(0,1fr));gap:2px;align-items:center;font-size:11px}
+.gyLane i{text-align:center;font-style:normal;padding:5px 0;border-radius:4px;background:#172538;color:#9ab3d1}
+.gyLane:not(:first-child) .on{color:#c9baff;background:#2c2450}
+.gyLane:nth-child(3) .on{color:#83f8d7;background:#143730}
+.gyLane:nth-child(4) .on{color:#ffd799;background:#473628}
+.gyLane .absent{color:#708496;background:#111a27}
+#gyNav select:disabled{opacity:1;appearance:none;text-align:center}
+@media(max-width:410px){.gyLane{font-size:10px;gap:1px;grid-template-columns:40px repeat(var(--n,10),minmax(0,1fr))}}
+
+#gySite #gyPlay{color:var(--accent);font-size:14px;border-radius:50%;background:#10332f;border:1px solid #347162}
+#gyPanel #gyDemo{color:#ffcd8e}
+#gyRight .gyStats strong{font-size:18px}
+#gyGrid #gyMoves table{margin-block:8px 0}
+@media(max-width:720px){
+ #gyPages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #gyPages button{grid-column:auto;padding:6px 1px}
+ #gySite{gap:3px}
+}
 </style>
 </head>
 <body>
@@ -5362,7 +5488,7 @@ dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPa
   <div class="gxRow"><button class="smallbtn" id="gxMethod">法则如何作用<i data-i="right"></i></button><button id="gxBalance" class="smallbtn">总量核对<i data-i="right"></i></button></div>
  </section>
  <section class="panel" id="gxHistory">
-  <div class="heading"><h2><i data-i="chart"></i>结构演化</h2><button class="smallbtn" id="gxSelection" aria-haspopup="dialog">自然选择</button><button class="smallbtn" id="gxEcosystem" aria-haspopup="dialog">生态系统</button><button class="smallbtn" id="gxHabitat" aria-haspopup="dialog">环境记忆</button><button class="smallbtn" id="gxSense" aria-haspopup="dialog">感知与学习</button><button class="smallbtn" id="gxInner" aria-haspopup="dialog">内部世界</button><button class="smallbtn" id="gxAgency" aria-haspopup="dialog">自我与非我</button><button class="smallbtn" id="gxChoice" aria-haspopup="dialog">自主选择</button><button class="smallbtn" id="gxMotive" aria-haspopup="dialog">内生目标</button><button class="smallbtn" id="gxMeta" aria-haspopup="dialog">自改法则</button><button class="smallbtn" id="gxSubject" aria-haspopup="dialog">主体涌现</button><button class="smallbtn" id="gxHistoryLog">逐拍记录<i data-i="right"></i></button></div>
+  <div class="heading"><h2><i data-i="chart"></i>结构演化</h2><button class="smallbtn" id="gxSelection" aria-haspopup="dialog">自然选择</button><button class="smallbtn" id="gxEcosystem" aria-haspopup="dialog">生态系统</button><button class="smallbtn" id="gxHabitat" aria-haspopup="dialog">环境记忆</button><button class="smallbtn" id="gxSense" aria-haspopup="dialog">感知与学习</button><button class="smallbtn" id="gxInner" aria-haspopup="dialog">内部世界</button><button class="smallbtn" id="gxAgency" aria-haspopup="dialog">自我与非我</button><button class="smallbtn" id="gxChoice" aria-haspopup="dialog">自主选择</button><button class="smallbtn" id="gxMotive" aria-haspopup="dialog">内生目标</button><button class="smallbtn" id="gxMeta" aria-haspopup="dialog">自改法则</button><button class="smallbtn" id="gxSubject" aria-haspopup="dialog">主体涌现</button><button class="smallbtn" id="gxOther" aria-haspopup="dialog">彼此与群体</button><button class="smallbtn" id="gxHistoryLog">逐拍记录<i data-i="right"></i></button></div>
   <div id="gxStats"></div>
   <canvas id="gxChart" role="slider" tabindex="0" aria-label="查看历史" aria-valuemin="0" aria-valuemax="80"></canvas>
  </section>
@@ -7198,7 +7324,7 @@ dialog.addEventListener('close',()=>{
 });
 function fromHash(){
  const x=location.hash.slice(1);
- dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay','genesis-loop','genesis-selection','genesis-ecosystem','genesis-habitat','genesis-sense','genesis-inner','genesis-agency','genesis-choice','genesis-motive','genesis-meta','genesis-subject'].includes(x)?location.hash:'';
+ dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay','genesis-loop','genesis-selection','genesis-ecosystem','genesis-habitat','genesis-sense','genesis-inner','genesis-agency','genesis-choice','genesis-motive','genesis-meta','genesis-subject','genesis-other'].includes(x)?location.hash:'';
  if(x==='dimensions'){if(!current)switchLab('genesis');atlas.show();return}
  if(x==='genesis-life'){switchLab('genesis');genesis.trace();return}
  if(x==='genesis-copy'){switchLab('genesis');genesis.trace(2,'repeat');return}
@@ -7214,6 +7340,7 @@ function fromHash(){
  if(x==='genesis-motive'){switchLab('genesis');genesis.trace(12);return}
  if(x==='genesis-meta'){switchLab('genesis');genesis.trace(13);return}
  if(x==='genesis-subject'){switchLab('genesis');genesis.trace(14);return}
+ if(x==='genesis-other'){switchLab('genesis');genesis.trace(15);return}
  if(x==='genesis-traits'||x==='genesis-variation'){
   switchLab('genesis');genesis.trace(1,x==='genesis-variation');return
  }
@@ -20157,7 +20284,7 @@ globalThis.installDeception=function(options,trust){
    if(terrain)terrain.advance(t,neighbors);
    weather(land,silt,t,seed,terrain);
    if(terrain)terrain.supply(land);
-   if(coupling)coupling.begin(terrain);
+   if(coupling)coupling.begin(terrain,t);
    const cells=Array(N).fill(null),sites=[],occupied=new Set(agents.map(a=>a.cell)),fresh=[];
    const flux={light:0,loose:0,shell:0,breaks:0};
    function retire(a,detached=0){
@@ -20285,7 +20412,7 @@ globalThis.installDeception=function(options,trust){
   }
   return {predation,parasitism,cooperation,symbiosis}
  }
- globalThis.GenesisEcosystem={run,classify}
+ globalThis.GenesisEcosystem={run,classify,neighbors:cell=>neighbors[cell].slice()}
 })();
 
 ;
@@ -20610,7 +20737,8 @@ globalThis.installDeception=function(options,trust){
   let ground,sky;
   const coupling={
    register:selector?.register,
-   begin(terrain){
+   begin(terrain,t){
+    selector?.begin?.(t);
     // Read a simultaneous surface, before any circuit disintegrates.
     ground=terrain.pore.slice();sky=terrain.light
    },
@@ -21225,6 +21353,7 @@ globalThis.installDeception=function(options,trust){
   const lineage=[],ancestry=new Map(),states=new Map(),pending=new Map();
   const {plastic}=opts;
   const selector={
+   begin:plastic?.begin,
    register(a,born){
     const parent=ancestry.get(a.parent);
     const source=parent&&mode!=='reset'?parent.code:origin;
@@ -21920,9 +22049,10 @@ globalThis.installDeception=function(options,trust){
   const control={signal:zeros(n),passiveMesh:zeros(n),passiveRule:zeros(n)};
   const net=Z.network(n,gain,strength,traceRetention,control);
   const pattern=ring.map(p=>p.dir+'/'+p.port).join('|');
-  let memory=zeros(n),contest=zeros(n),lens=zeros(n),packet,field;
+  let memory=zeros(n),contest=zeros(n),lens=zeros(n),packet,field,external;
   const gates=h=>feedback?h.map(v=>.94*feedback*v):null;
-  function prepare(input){
+  function prepare(input,contact){
+   external=contact;
    packet={structure:net.links.slice(),contest,law:net.rule.map(v=>Math.tanh(v))};
    if(input){
     for(const key of channels){
@@ -21933,16 +22063,21 @@ globalThis.installDeception=function(options,trust){
     }
    }
    field=mix(memory,packet,null,0,lens);
+   if(external)field=external.receive(field);
    control.signal=field.map(x=>x*feedback);
    circuit.gates=gates(field)
   }
   function review(d,replay){
    const run=h=>replay({mix:net.mix,gates:h?gates(h):null});
-   const silent=feedback?run(null):d;
    d.pattern=pattern;d.packet=packet;d.memory=memory;d.field=field;
    d.rule=net.rule.slice();d.nextRule=null;d.passiveRule=null;d.passiveMesh=null;
-   d.silent=silent.winner;d.silentFirst=silent.first;d.silentScores=silent.scores;
    d.lens=lens;d.nextLens=null;
+   if(external){
+    external.review(d,h=>feedback?run(h).winner:d.winner);
+    return
+   }
+   const silent=feedback?run(null):d;
+   d.silent=silent.winner;d.silentFirst=silent.first;d.silentScores=silent.scores;
    d.neutral=feedback&&lens.some(Boolean)?run(mix(memory,packet)).winner:d.winner;
    d.rotated=feedback?run(mix(memory,packet,null,Math.floor(n/3),lens)).winner:d.winner;
    d.without=channels.map(k=>feedback&&packet[k].some(Boolean)?run(mix(memory,packet,k,0,lens)).winner:d.winner)
@@ -21961,12 +22096,13 @@ globalThis.installDeception=function(options,trust){
     d.passiveMesh=control.passiveMesh.slice();d.passiveRule=control.passiveRule.slice()
    }
    memory=field;contest=pressure(ring,d);circuit.record=null;
+   external?.emit(field,contest,d);
    return edits
   }
   const circuit={mix:net.mix,links:net.links,prepare,review,write};
   return circuit
  }
- function run(cohort,options={}){
+ function run(cohort,options={},medium=null){
   const opts={...defaults,...options};
   const {feedback,gain,strength,traceRetention,swap=null,mode,...settings}=opts;
   if(mode!=='open'||!Number.isFinite(feedback)||feedback<0||feedback>1||
@@ -21978,19 +22114,20 @@ globalThis.installDeception=function(options,trust){
   const nets=new Map(),edits={formed:0,lost:0};
   const applied=new Set();
   const plastic={
+   begin:medium?.begin,
    read(a,t){
     if(!nets.has(a.id))nets.set(a.id,network(a.ring,opts));
     const net=nets.get(a.id);
     const input=swap&&swap.t===t?swap.inputs[a.id]:null;
     if(input)applied.add(a.id);
-    net.prepare(input);
+    net.prepare(input,medium?.contact(a));
     return net
    },
    write(a,f){
     const {formed,lost}=nets.get(a.id).write(f);
     edits.formed+=formed;edits.lost+=lost
    },
-   drop:id=>nets.delete(id)
+   drop:id=>{nets.delete(id);medium?.drop(id)}
   };
   const trial=GenesisChoice.run(cohort,{...settings,mode,plastic});
   if(swap&&applied.size!==2)throw new RangeError('Both readings must be delivered');
@@ -22110,6 +22247,259 @@ globalThis.installDeception=function(options,trust){
   return {pairs}
  }
  globalThis.GenesisSubjectStudy={survey}
+})();
+
+;
+(function(){
+ 'use strict';
+ const U=GenesisSubject;
+ const defaults={...U.defaults,coupling:.85};
+ const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ const vectors=()=>[null,null,null,null];
+ // Free continuation under the current coefficients. No observations or
+ // correction steps are available to these three internal predictions.
+ function project(w,x){
+  const path=[];
+  for(let k=0;k<3;k++){
+   const next=Math.max(-1,Math.min(1,x[1]+w.reduce((s,v,i)=>s+v*x[i],0)));
+   path.push(next);
+   x=[1,next,x[1]]
+  }
+  return path
+ }
+ // A filter belongs to a physical receiving port, never to a named
+ // individual. Only the scalar arriving now can correct its last forecast.
+ function observe(previous,value){
+  const p=previous;
+  const history=p?p.history+1:0;
+  const w=p?p.w.slice():[0,0,0],x=[1,value,p?.value??0];
+  let error=0,baseError=0;
+  if(p){
+   const delta=value-p.prediction;
+   const norm=p.x.reduce((s,k)=>s+k*k,.15);
+   for(let k=0;k<w.length;k++)w[k]+=.64*delta*p.x[k]/norm;
+   error=(p.history*p.error+Math.abs(delta))/history;
+   baseError=(p.history*p.baseError+Math.abs(value-p.value))/history
+  }
+  // Fit the change from persistence. On a new port the forecast and
+  // baseline coincide, so loud first arrivals carry no reliability debt.
+  const path=project(w,x);
+  return {value,history,w,x,error,baseError,prediction:path[0],path}
+ }
+ function run(cohort,options={}){
+  const {coupling,intervention=null,...opts}={...defaults,...options};
+  if(!Number.isFinite(coupling)||coupling<0||coupling>1.5||opts.swap||
+     (intervention&&(!Number.isInteger(intervention.t)||!['cut','pulse'].includes(intervention.kind)||
+      (intervention.kind==='pulse'&&(!Number.isFinite(intervention.signal)||Math.abs(intervention.signal)>1)))))
+   throw new RangeError('Invalid signal conditions');
+  const edges=[],voices=[],ports=new Map();
+  let t,incoming,outgoing=new Map(),applied=false;
+  const medium={
+   begin(round){t=round;incoming=outgoing;outgoing=new Map()},
+   drop(id){ports.delete(id)},
+   contact(a){
+    const {id,cell,ring,family}=a;
+    const filters=ports.get(id)||vectors(),neighbors=GenesisEcosystem.neighbors(cell);
+    const readings=vectors(),current=[],raw=[0,0,0,0],total=[0,0,0,0];
+    for(let dir=0;dir<4;dir++){
+     const source=incoming.get(neighbors[dir]);
+     if(!source){filters[dir]=null;continue}
+     let signal=source.signal;
+     if(intervention?.t===t&&intervention.from===source.id){
+      if(intervention.kind==='cut'&&intervention.to===id){
+       filters[dir]=null;applied=true;continue
+      }
+      if(intervention.kind==='pulse'){signal=intervention.signal;applied=true}
+     }
+     const s=filters[dir]=observe(filters[dir],signal);
+     const {history,prediction,error,baseError}=s;
+     // The prediction error and the observer's labels never gate influence.
+     raw[dir]=coupling*signal;
+     total[dir]=coupling*(signal+prediction);
+     const e={t,from:source.id,to:id,dir,signal,prediction,history,error,baseError,path:s.path,
+      target:source.state,sourceCell:source.cell,cell,actual:null,r:null};
+     current.push(e);edges.push(e);readings[dir]=e
+    }
+    ports.set(id,filters);
+    let original,withRaw,withEcho,without;
+    function drive(base,x){
+     return base.map((v,i)=>{
+      const z=Math.tanh(x[ring[i].dir]);
+      return z?(v+z)/(1+v*z):v
+     })
+    }
+    return {
+     receive(base){
+      original=base;
+      if(!current.length)return base;
+      const field=drive(base,total),state=mean(field);
+      withRaw=drive(base,raw);withEcho=drive(base,raw.map(v=>v*2));without=vectors();
+      for(const e of current){
+       const silent=without[e.dir]=field.map((v,i)=>ring[i].dir===e.dir?base[i]:v);
+       e.before=mean(silent);e.after=state
+      }
+      return field
+     },
+     review(d,replay){
+      const rerun=h=>coupling&&h&&h.some((v,i)=>v!==d.field[i])?replay(h):d.winner;
+      d.quiet=rerun(original);d.raw=rerun(withRaw);d.echo=rerun(withEcho);
+      d.muted=readings.map(e=>e?rerun(without[e.dir]):d.winner)
+     },
+     emit(field,contest,d){
+      const state=mean(field);
+      const signal=Math.tanh(2.1*state+1.45*mean(contest));
+      // Broadcast a single projection. The rest of this record is for
+      // retrospective scoring only and is never passed to the filter.
+      const v={id,t,cell,family,signal,state,action:d?d.options[d.chosen]:null};
+      voices.push(v);outgoing.set(cell,v)
+     }
+    }
+   }
+  };
+  const trial=U.run(cohort,opts,medium);
+  if(intervention&&!applied)throw new RangeError('No matching transmission');
+  const key=(t,id)=>t+':'+id;
+  const sound=new Map(voices.map(v=>[key(v.t,v.id),v]));
+  const actions=new Map(trial.log.map(r=>[key(r.t,r.id),r]));
+  // Resolve labels and outcomes only after both sweeps are finished.
+  for(const e of edges){
+   e.actual=sound.get(key(e.t,e.from))?.signal??null;
+   e.r=actions.get(key(e.t,e.to))??null
+  }
+  Object.assign(trial.settings,{coupling,intervention});
+  return {...trial,edges,voices}
+ }
+ function inspect(trial){
+  const rows=trial.log.filter(r=>r.decision);
+  const changed=rows.filter(({decision:d})=>d.winner!==d.quiet);
+  const modeled=rows.filter(({decision:d})=>d.winner!==d.raw);
+  const beyond=rows.filter(({decision:d})=>d.winner!==d.echo);
+  const contacts=trial.edges.filter(e=>e.r?.decision);
+  const decisive=contacts.filter(e=>e.r.decision.muted[e.dir]!==e.r.decision.winner);
+  const probes=[24,72].map(t=>contacts.find(e=>e.t>=t&&e.t<t+30&&e.t+8<=trial.settings.rounds)).filter(Boolean);
+  return {rows,changed,modeled,beyond,contacts,decisive,probes,...GenesisOtherStudy.survey(trial)}
+ }
+ function fork(cohort,trial,edge,horizon=8){
+  if(!Number.isInteger(horizon)||horizon<0||trial.settings.intervention||!trial.edges.includes(edge)||!edge.r?.decision)
+   throw new RangeError('Invalid transmission');
+  const {from,to,t}=edge,end=Math.min(t+horizon,trial.settings.rounds);
+  const alt=run(cohort,{...trial.settings,rounds:end,intervention:{kind:'cut',from,to,t}});
+  const other=alt.log.find(r=>r.id===to&&r.t===t);
+  const collect=w=>{
+   const m=new Map();
+   for(const r of w.log)if(r.t>=t&&r.t<=end){
+    if(!m.has(r.t))m.set(r.t,new Map());
+    m.get(r.t).set(r.id,r)
+   }
+   return m
+  };
+  const a=collect(trial),b=collect(alt),steps=[];
+  // Only original lives, never unrelated births sharing a later serial.
+  const original=trial.frames[t-1].agents.map(p=>p.id);
+  const differs=(x,y)=>x&&y?x.action.some((v,i)=>v!==y.action[i]):null;
+  for(let k=t;k<=end;k++){
+    const ids=[],comparable=[];
+   let sender=null,receiver=null;
+   for(const id of original){
+    const delta=differs(a.get(k)?.get(id),b.get(k)?.get(id));
+    if(id===from)sender=delta;
+    else if(id===to)receiver=delta;
+    else if(delta!==null){comparable.push(id);if(delta)ids.push(id)}
+   }
+   steps.push({t:k,sender,receiver,ids,n:comparable.length})
+  }
+  // Isolate the signal path to third parties. In an otherwise untouched
+  // world replace only the receiver's next broadcast, never its materials.
+  const broadcast=w=>w.voices.find(v=>v.id===to&&v.t===t);
+  const main=broadcast(trial),modified=broadcast(alt);
+  let relay=null;
+  if(end>t&&main&&modified&&trial.edges.some(e=>e.t===t+1&&e.from===to)){
+   const candidates=trial.edges.filter(e=>e.t===t+1&&e.from===to&&e.to!==from&&e.r?.decision);
+   if(candidates.length){
+    const pulse=run(cohort,{...trial.settings,rounds:t+1,
+     intervention:{kind:'pulse',from:to,signal:modified.signal,t:t+1}});
+    const results=collect(pulse).get(t+1);
+    relay={before:main.signal,after:modified.signal,ids:candidates.map(e=>e.to),
+     changed:candidates.filter(e=>differs(e.r,results?.get(e.to))).map(e=>e.to)}
+   }
+  }
+  return {end,other,steps,relay}
+ }
+ globalThis.GenesisOther={defaults,run,inspect,fork,observe,project}
+})();
+
+;
+(function(){
+ 'use strict';
+ // Observer only. The training boundary is fixed even on a shorter replay.
+ const cutoff=60,minimum=6;
+ const counts=()=>({EW:0,NS:0});
+ function majority({EW,NS}){
+  if(EW+NS<minimum||EW===NS)return null;
+  return EW>NS?'EW':'NS'
+ }
+
+ function decode(voices){
+  const groups=new Map(),seen=new Set(),held=[],language=[];
+  // A single emission can reach several neighbours. Count the sender's
+  // action once, independent of audience size and of successful reception.
+  for(const v of voices){
+   if(!v.action||!v.signal)continue;
+   const ew=v.action[0]+v.action[2],ns=v.action[1]+v.action[3];
+   if(ew===ns)continue;
+   const key=v.id+':'+v.t;
+   if(seen.has(key))continue;
+   seen.add(key);
+   const truth=ew>ns?'EW':'NS',sign=v.signal>0?'positive':'negative';
+   if(v.t>cutoff){held.push({v,truth,sign});continue}
+   if(!groups.has(v.family))groups.set(v.family,{all:counts(),positive:counts(),negative:counts()});
+   const g=groups.get(v.family);
+   g.all[truth]++;g[sign][truth]++
+  }
+  for(const {v,truth,sign} of held){
+   const g=groups.get(v.family);
+   if(!g)continue;
+   const guess=majority(g[sign]),base=majority(g.all);
+   if(guess&&base)language.push({v,guess,base,truth})
+  }
+  return language
+ }
+
+ // Form one group per broadcast, never one group per receiving edge.
+ // This is an observer's readout. No listener is told the mean.
+ function pool(forecast){
+  const groups=new Map(),out=[];
+  for(const e of forecast){
+   const key=e.from+':'+e.t;
+   if(!groups.has(key))groups.set(key,new Map());
+   groups.get(key).set(e.to,e)
+  }
+  for(const members of groups.values()){
+   if(members.size<2)continue;
+   const edges=Array.from(members.values()),e=edges[0];
+   const estimate=edges.reduce((s,x)=>s+x.prediction,0)/edges.length;
+   const losses=edges.map(x=>Math.abs(x.prediction-e.actual));
+   const error=Math.abs(estimate-e.actual);
+   out.push({edges,estimate,error,individual:losses.reduce((s,x)=>s+x,0)/edges.length,
+    repeat:Math.abs(e.signal-e.actual),better:error+1e-10<Math.min(...losses)})
+  }
+  return out
+ }
+ function survey({edges,voices}){
+  const forecast=[],reliable=[],unreliable=[];
+  for(const e of edges){
+   if(e.history>=2&&Number.isFinite(e.actual))forecast.push(e);
+   // Group by prior errors alone. Keep silent senders, ties and unchanged
+   // decisions here; neither the current error nor the outcome is a filter.
+   if(e.history>=3&&e.r?.decision){
+    if(e.error<e.baseError)reliable.push(e);
+    else unreliable.push(e)
+   }
+  }
+  // Every edge remains eligible for the internal-wave distance comparison.
+  return {forecast,resonance:edges.slice(),reliable,unreliable,language:decode(voices),collective:pool(forecast)}
+ }
+ globalThis.GenesisOtherStudy={survey}
 })();
 
 ;
@@ -26380,6 +26770,353 @@ globalThis.installDeception=function(options,trust){
 ;
 (function(){
  'use strict';
+ const {fit}=ConflictView.stars;
+ const O=GenesisOther,$=id=>document.getElementById(id);
+ const mint='#75efd5',violet='#ba9eff',gold='#ffc074',dim='#96aec6';
+ const dir='东南西北',letter=i=>i<0?'并列':'ABCD'[i];
+
+ const pages={
+  meet:['相遇','信号只能传到相邻格，隔一轮抵达。选一条传递路径，保留材料、内波和候选，只让其中一路静音。'],
+  model:['他者模型','接收者只见到一串数值。沿这个方向学习变化后，它能推演出下一次信号吗？与直接重复刚收到的读数比较。'],
+  empathy:['共情检验','同一处内波，分别在收到信号和单路静音时演化。哪一次更接近发送时的内波？两边都计入。'],
+  speech:['语言检验','先观察 60 轮，再冻结解码方法。信号的正负能否帮助旁观者猜中发送者把更多请求投向了哪个轴？'],
+  trust:['信任检验','只依据当时已有的预测记录，区分过去较容易预测和较难预测的方向。再观察接收者的选择受哪一侧影响更大。'],
+  group:['群体传播','暂时切断一条路径，观察其他个体会不会改选。再单独替换接收者发出的下一段信号，隔离经由材料和环境传递的影响。']
+ };
+ const btn=(id,s)=>'<button id="'+id+'">'+s+'</button>';
+ const head=s=>'<h3>'+s+'</h3>',note=s=>'<p>'+s+'</p>';
+ const tools=s=>'<div class="gyTools">'+s+'</div>';
+ const stats=(...pairs)=>'<div class="gyStats">'+pairs.map(([v,s])=>'<div><strong>'+v+'</strong>'+s+'</div>').join('')+'</div>';
+ const table=(header,rows)=>'<table><thead><tr>'+header.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+
+  rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ const sum=v=>v.reduce((a,b)=>a+b,0);
+ const fmt=x=>x==null?'—':Math.abs(x)<.0005?'0.000':(x>0?'+':'')+x.toFixed(3);
+
+ const {width:W,height:H}=GenesisSelection;
+ const pct=(v,n)=>n?(100*v/n).toFixed(1)+'%':'—';
+ const turn=e=>e.r?.decision&&e.r.decision.muted[e.dir]!==e.r.decision.winner;
+ const diff=e=>Math.abs(e.before-e.target)-Math.abs(e.after-e.target);
+ const axis=x=>x==='EW'?'东西':'南北';
+ const key=(t,id)=>t+'|'+id;
+ const avg=(a,f)=>a.length?(sum(a.map(f))/a.length).toFixed(4):'—';
+ const raw=e=>Math.abs(e.actual-e.signal),err=e=>Math.abs(e.actual-e.prediction);
+ const sides=e=>e.v?[e.v.id]:[e.from,e.to];
+ const time=e=>e.v?.t??e.t;
+ const colors=[mint,violet,'#8fc9ff',gold];
+ function map(frame,links,item){
+  const z=fit($('gyTrace'));if(!z)return;
+  const {c,w,h}=z;
+  function text(x,y,s,col=dim,size=11,align='center'){
+   c.font='500 '+size+'px system-ui,sans-serif';c.textBaseline='middle';c.textAlign=align;c.fillStyle=col;c.fillText(s,x,y)
+  }
+  if(!frame){text(w/2,h/2,'暂无可比记录');return}
+  const dx=(w-22)/W,dy=(h-51)/H,R=Math.min(dx,dy);
+  const pos=cell=>[11+dx*(cell%W+.5),27+dy*(Math.floor(cell/W)+.5)];
+  const dot=(x,y,r,col)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()};
+  function line(a,b,color,width=1){
+   c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=color;c.lineWidth=width;c.stroke()
+  }
+  const [src,dst]=sides(item);
+  for(let i=0;i<W*H;i++)dot(...pos(i),1.3,'#29425a');
+  const drawEdge=(e,hot)=>{
+   const [x,y]=pos(e.sourceCell),[u,v]=pos(e.cell);
+   const a=Math.abs(x-u)>2*dx?Math.sign(x-u)*dx:u-x;
+   const b=Math.abs(y-v)>2*dy?Math.sign(y-v)*dy:v-y;
+   function beam(x,y){
+    const mx=x+a*.55,my=y+b*.55;
+    const col=hot?'#fff1ab':e.signal>=0?'#53d6bb66':'#af91f588';
+    line([x,y],[x+a,y+b],col,hot?3.5:1+Math.abs(e.signal)*1.55);
+    if(hot){
+     const angle=Math.atan2(b,a);
+     for(const sign of [-1,1])line([mx,my],[mx-R*.25*Math.cos(angle+sign*.75),my-R*.25*Math.sin(angle+sign*.75)],col,2)
+    }
+   }
+   beam(x,y);
+   if(x+a!==u||y+b!==v)beam(u-a,v-b)
+  };
+  if(dst)for(const e of links)drawEdge(e,false);
+  for(const a of frame.agents){
+   const [x,y]=pos(a.cell),color=colors[a.family%4];
+   const radius=R*.26;
+   dot(x,y,radius*1.75,color+'17');dot(x,y,radius,color+'43');
+   c.beginPath();c.arc(x,y,radius,0,Math.PI*2);c.strokeStyle=color+'ac';c.lineWidth=1;c.stroke();
+   dot(x,y,radius*.40,color)
+  }
+  if(item.group)for(const e of item.group.edges){
+   const [x,y]=pos(e.cell);
+   drawEdge(e,true);
+   c.beginPath();c.arc(x,y,R*.38,0,Math.PI*2);c.strokeStyle=mint;c.lineWidth=2;c.stroke()
+  }
+  else if(dst)drawEdge(item,true);
+  const horizontal=dst&&Math.floor(item.cell/W)===Math.floor(item.sourceCell/W);
+  for(const [i,id] of sides(item).entries()){
+   const [x,y]=pos(item.v?item.v.cell:i?item.cell:item.sourceCell),color=i?mint:gold;
+   c.save();c.shadowBlur=12;c.shadowColor=color;dot(x,y,.36*R,color);c.restore();
+   dot(x,y,.25*R,'#102132');dot(x,y,.125*R,color);
+   let side=i?1:-1;
+   if(!horizontal&&(x<62||x>w-62))side=x<62?1:-1;
+   const px=Math.max(24,Math.min(w-24,horizontal?x:x+side*(26+R*.4)));
+   const py=horizontal?y+side*(R*.4+11):y;
+   c.fillStyle='#081421ef';c.fillRect(px-21,py-9,42,18);text(px,py,'#'+id,color)
+  }
+  text(12,13,'第 '+frame.t+' 轮末  ·  '+frame.agents.length+' 个体',dim,11,'left');
+  text(w-12,13,dst?'下一轮抵达 '+links.length+' 路':'发送时刻',dim,11,'right');
+  text(w/2,h-11,dst?'金色为发送者   →   青色为接收者':'高亮发送者  ·  每次发出只计一次',dim,11);
+  return {pos,R}
+ }
+ globalThis.installOtherPanel=function({analysis,config,downloadCSV,icon}){
+  const std=Object.keys(GenesisModel.defaults).every(k=>config[k]===GenesisModel.defaults[k]);
+  const cohort=GenesisSelection.origins(std?analysis.history[24]:undefined),root=$('gyPanel');
+  const fields={seed:['种子',1,9999,1],stock:['每格材料',0,96,1],haze:['遮光强度',0,8,.5],
+   coupling:['传递强度',0,1.5,.05],feedback:['内部反馈',0,1,.05]};
+  root.innerHTML='<div id="gyHead"><div id="gyPages">'+Object.entries(pages).map(([k,[s]])=>
+   '<button data-page="'+k+'">'+s+'</button>').join('')+'</div>'+
+   '<div id="gyNav"><select id="gyFilter" aria-label="记录范围"></select><button id="gyBack" aria-label="上一例">'+icon('prev')+'</button>'+
+   '<input type="number" min="1" id="gyIndex" aria-label="样本编号"><span id="gyCount"></span><button id="gyMore" aria-label="下一例">'+icon('step')+'</button></div></div>'+
+   '<div id="gyIntro"></div><div id="gyGrid"><div id="gyLeft"><div id="gyTop"><b id="gyFocus"></b><span id="gyResult"></span></div>'+
+   '<canvas id="gyTrace" role="img" aria-label="各个体的位置和局部信号的传递路径"></canvas>'+
+   '<div id="gySite"><button id="gyPlay" aria-label="回放时间轴">▶</button><button id="gyPrev" aria-label="上一轮">'+icon('prev')+'</button><span id="gyNumber"></span>'+
+   '<input type="range" id="gyRange" min="1" aria-label="样本轮次"><button id="gyNext" aria-label="下一轮">'+icon('step')+'</button></div>'+
+   '<div id="gyMoves"></div></div><div id="gyRight"></div></div>'+
+   '<div id="gyBase"><div id="gyConfig">'+Object.entries(fields).map(([k,[name,min,max,step]])=>
+   '<label>'+name+'<input id="gy-'+k+'" type="number" min="'+min+'" max="'+max+'" step="'+step+'"></label>').join('')+'</div>'+
+   btn('gyReset','恢复默认')+btn('gySave','导出记录')+'</div>'+
+
+
+   '<details id="gyMethod"><summary>信号里有什么？怎样检验理解、信任与集体意识？</summary>'+
+   note('每轮存续者的混合内波与竞争残留各自取均值，按 2.1 和 1.45 加权后经双曲正切压缩，只留下一个数，下一轮传给四邻。世界上下、左右相接。编号和真实内波只供观察者使用。没有词典、伙伴名单、关系奖励或合作指令。')+
+   note('每个方向独立保留最近两次输入及局部系数。新读数抵达时，根据上次预测的偏差修订系数，拟合下一次的变化量。中断后清空。收到的数和第一步预测共同扰动该方向的接点，后两步只用于展示。传递强度调到零可复现「主体涌现」的行动。')+
+   note('只比较已有至少两次历史预测、发送方随后又发出信号的场合。预测的是可观测的信号，隐藏的完整内部活动不可直接读取。内波接近按接收方与发送方发出时的均值绝对差计算，不能当作情感体验。')+
+   note('语言检验按发送者的起源组，分别统计正、负信号和不看符号时的请求主轴。前 60 轮每组至少六条且有唯一多数才可解码，略过零信号、无竞争与轴向平局。第 61 轮起只检验原解码器。信任检验按同一接收方向至少三次以往绝对误差分组，检验单路静音是否改变胜者。')+
+   note('固定窗口取第 24 至 53 轮、72 至 101 轮各首个接收方有竞争的样本，不按后果选取。分支只静音一次，往后最多八轮，第三方统计限干预前已存在且两边都有请求的个体。另在原世界仅替换接收者下一次广播，比较原世界下一轮的其他听者，包含当轮新生者。')+
+   note('观察器不向模型提供配对、评分或解码结果。信号传播、预测或同步不能单独证明语言、信任、共情或集体意识。')+'</details>';
+  const right=$('gyRight'),filter=$('gyFilter');
+  let trial,opts,report,branch,index=0,page='meet',list=[],item,timer=null,geo,byTime,voice,relayEdge=null;
+  const draw=()=>{
+   const view=relayEdge||item;
+   geo=map(view&&trial.frames[time(view)-(view.v?0:1)],view?byTime.get(time(view))||[]:[],view)
+  };
+  const observer=new ResizeObserver(draw);observer.observe($('gyTrace'));
+  function pause(){clearTimeout(timer);timer=null;$('gyPlay').textContent='▶'}
+  function dispose(){pause();observer.disconnect()}
+  function meet(e){
+   const d=e.r.decision;
+   const cases=[['实际选择',d.winner],['只静音 #'+e.from,d.muted[e.dir]],['全部静音',d.quiet],['仅当前信号',d.raw],['重复当前信号',d.echo]];
+   return head('来自'+dir[e.dir]+'侧的一个数')+
+    stats([fmt(e.signal),'收到的信号'],[fmt(e.prediction),'对下一轮的估计'])+
+    table(['条件','胜者','请求 · 东南西北'],cases.map(([name,i])=>[name,letter(i),d.options[i].join(' / ')]))+
+    note('接收者不知道信号属于谁。模型只沿这个方向积累经验，当前已有 '+e.history+' 次历史预测。')+
+    tools(btn('gyCut','追踪静音后果')+btn('gyGo','看他者模型'))+
+    note('全场 '+report.rows.length+' 次竞争，全部静音后 '+report.changed.length+' 次改选。用重复读数替换预测，仅 '+report.beyond.length+' 次改选。')
+  }
+  function model(e){
+   if(e.group){
+    const a=report.collective,g=e.group;
+    return head('同一段广播 · '+g.edges.length+' 个接收者')+
+     table(['接收者','预测','绝对误差'],g.edges.map(v=>['#'+v.to,fmt(v.prediction),err(v).toFixed(4)])
+      .concat([['合并预测',fmt(g.estimate),g.error.toFixed(4)]]))+
+     note('实测 '+fmt(e.actual)+'。'+(g.better?'合并后比每个成员都准。':'至少有一个成员的预测和平均值一样准或更准。'))+
+     head('整场 · '+a.length+' 组的平均绝对误差')+
+     stats([avg(a,x=>x.individual),'个体'],[avg(a,x=>x.error),'合并'],[avg(a,x=>x.repeat),'沿用读数'])+
+     note(a.filter(x=>x.better).length+' 组合并后严格优于所有成员。平均值由观察者计算，没有传给任何个体，不能由此推断共享意识。')
+   }
+   const a=report.forecast;
+   return head('#'+e.to+' 对这个方向的内部推演')+
+    table(['轮次','内推信号','事后实测','重复读数'],e.path.map((x,i)=>[
+     e.t+i,fmt(x),fmt(voice.get(key(e.t+i,e.from))?.signal),fmt(e.signal)]))+
+    note('不接收中间的新信号，用当前学到的系数连续推演三步。只有第一步会进入接收者本轮的内部活动。破折号表示发送者没有后续记录。')+
+    head('整场 · '+a.length+' 次可比的一步预测')+
+    stats([avg(a,err),'模型平均绝对误差'],[avg(a,raw),'重复读数误差'])+
+    note('误差越小越准。只有方向上的历史经验，没有对方身份或未来行动。')+
+    tools(btn('gyPool','比较多人预测'))
+  }
+  function empathy(e){
+   const a=report.resonance,up=a.filter(v=>diff(v)>1e-10).length,down=a.filter(v=>diff(v)<-1e-10).length;
+   return head('一次传递让内波更接近吗？')+
+    table(['内波均值','强度','距发送者'],[
+     ['发送时',fmt(e.target),'—'],['单路静音',fmt(e.before),Math.abs(e.before-e.target).toFixed(3)],
+     ['实际接收',fmt(e.after),Math.abs(e.after-e.target).toFixed(3)]])+
+    note('这次接收后，双方内波的距离'+(Math.abs(diff(e))<=1e-10?'没有变化。':(diff(e)>0?'缩短了 ':'增加了 ')+Math.abs(diff(e)).toFixed(3)+'。'))+
+    head('整场 · '+a.length+' 次传递')+
+    stats([up,'更近'],[down,'更远'],[a.length-up-down,'不变'])+
+    note('发送信号本身就来自内波。简单的物理耦合也会造成接近，无法凭此判定接收者感受到了对方的体验。')
+  }
+  function speech(s){
+   const {v,guess,truth,base}=s,a=report.language;
+   const hits=k=>a.filter(x=>x[k]===x.truth).length;
+   return head('信号能透露行动吗？')+
+    stats([fmt(v.signal),'广播值'],[axis(truth),'实际主轴'])+
+    table(['观察端解码','推测','本次'],[['起源组与正负号',guess],['只看起源组',base]].map(([name,x])=>[name,axis(x),x===truth?'命中':'未命中']))+
+    head('第 61 至 120 轮 · '+a.length+' 条')+
+    stats([pct(hits('guess'),a.length),'加入信号'],[pct(hits('base'),a.length),'不看信号'])+
+    note('观察者尝试把正负号当作符号。只在未参与拟合的后半场检验。即使能猜中行动，也无法单独证明双方共享词义。')
+  }
+  function trust(e){
+   const group=a=>[a.length,a.filter(turn).length,pct(a.filter(turn).length,a.length)];
+   const d=e.r.decision;
+   return head('过去 '+e.history+' 次预测 · '+(e.error<e.baseError?'优于重复':'未优于重复'))+
+    stats([e.error.toFixed(4),'历史模型误差'],[e.baseError.toFixed(4),'历史重复误差'])+
+    note('只静音这一路，#'+e.to+' 的选择'+(turn(e)?'从 '+letter(d.winner)+' 变为 '+letter(d.muted[e.dir])+'。':'仍然是 '+letter(d.winner)+'。'))+
+    head('更容易预测的信号更有影响吗？')+
+    table(['按过去误差分组','机会','改选','比例'],[['优于重复',...group(report.reliable)],['未优于重复',...group(report.unreliable)]])+
+    note('分组只用本轮以前已能核对的预测误差。没有给任何个体预设信誉。两个方向的样本数和信号强度都可能不同。')
+  }
+  function group(e){
+   const mode=filter.value==='probes'?'固定窗口':demo(e)?'事后选取的传播示例':'自由选样';
+   let out=head(mode+' · 第 '+e.t+' 轮')+
+    note('只让 #'+e.from+' 到 #'+e.to+' 的这次信号缺席，随后恢复正常传递。');
+   if(!branch)return out+tools(btn('gyFork','静音一次 · 分出两个世界'))+
+    note('第一项比较原有个体的行动。第二项回到原世界，只替换 #'+e.to+' 的下一次广播，检验其他接收者是否单凭信号就会改变行动。');
+   const b=branch;
+   const lane=(name,get)=>'<div class="gyLane"><span>'+name+'</span>'+b.steps.map(s=>{
+    const v=get(s);
+    return '<i class="'+(v==null?'absent':v?'on':'')+'">'+(v==null?'·':typeof v==='boolean'?(v?'异':'同'):v)+'</i>'
+   }).join('')+'</div>';
+   out+='<div id="gyBranch" style="--n:'+b.steps.length+'">'+lane('轮次',x=>x.t)+lane('接收者',x=>x.receiver)+lane('其他',x=>x.ids.length)+'</div>'+
+    note('其他一行只统计分支前已存在的第三方中改变行动的个体数。圆点表示没有可比请求。')+head('第二次传递 · 单独替换广播');
+   if(!b.relay)return out+note('没有可比的后续广播或第三方竞争。');
+   const {before,after,ids,changed}=b.relay;
+   return out+note('#'+e.to+' 发出的信号由 '+fmt(before)+' 换成 '+fmt(after)+'，其余条件保持原样。')+
+    note('第 '+(e.t+1)+' 轮有 '+ids.length+' 个可比的其他接收者。'+(changed.length?changed.map(id=>'#'+id+
+     (trial.ancestry.get(id).born===e.t?'（新生）':'')).join('、')+' 改变了选择。':'没有出现改选。'))+
+    tools(btn('gySource','首次传递')+ids.map(id=>'<button data-recipient="'+id+'" aria-pressed="'+(relayEdge?.to===id)+'">查看 #'+id+'</button>').join(''))+
+    note('这里也包括新生者。信号能传递影响，不能据此认定整个群体有统一体验。')
+  }
+  function demo(e){
+   return e&&opts.seed===37&&e.t===10&&e.from===72&&e.to===94&&Object.keys(O.defaults).every(k=>opts[k]===O.defaults[k])
+  }
+  function show(){
+   item=list[index];
+   $('gyIndex').value=list.length?index+1:'';$('gyIndex').max=Math.max(1,list.length);
+   $('gyCount').textContent='/ '+list.length;$('gyIndex').disabled=!item;
+   $('gyBack').disabled=index===0;$('gyMore').disabled=index+1>=list.length;
+   $('gySite').hidden=!item;
+   if(!item){
+    $('gyFocus').textContent='暂无符合条件的记录';
+    $('gyMoves').innerHTML=$('gyResult').textContent='';
+    right.innerHTML=note('本场没有符合条件的记录。可切换范围、换一个种子或恢复默认。');draw();return
+   }
+   const e=relayEdge||item,t=time(e),d=e.r?.decision;
+   $('gyRange').max=opts.rounds;$('gyRange').value=time(item);
+   $('gyNumber').textContent='第 '+time(item)+' 轮';
+   $('gyPrev').disabled=time(item)===time(list[0]);$('gyNext').disabled=time(item)===time(list.at(-1));
+   $('gyFocus').textContent=e.v?'#'+e.v.id+' 发出信号':'#'+e.from+' → #'+e.to;
+   if(e.group)$('gyFocus').textContent='#'+e.from+' → '+e.group.edges.length+' 个邻居';
+   $('gyResult').textContent=e.v?'第 '+t+' 轮':'第 '+(t-1)+' 轮发出 · 第 '+t+' 轮抵达';
+   $('gyTrace').setAttribute('aria-label',$('gyFocus').textContent+'，'+$('gyResult').textContent);
+   draw();
+   $('gyMoves').innerHTML=e.v?table(['实际分配',...dir],[['请求束数',...e.v.action]]):
+    table(['信号','发送时刻','实际','单路静音'],[[fmt(e.signal),'第 '+(t-1)+' 轮发出',d?letter(d.winner):'无竞争',d?letter(d.muted[e.dir]):'无竞争']]);
+   if(relayEdge)$('gyMoves').innerHTML=table(['第二次传递','原广播','替换后','行动'],[
+    ['#'+e.from+' → #'+e.to,fmt(branch.relay.before),fmt(branch.relay.after),branch.relay.changed.includes(e.to)?'改选':'不变']]);
+   if(e.group)$('gyMoves').innerHTML=note('金色是发送者，青色外环标出所有参与本次比较的接收者。每个方向都至少有两次可核对的历史预测。');
+   right.innerHTML={meet,model,empathy,speech,trust,group}[page](item);
+   if(page==='group'&&report.example&&item!==report.example)right.innerHTML+=tools(btn('gyDemo','查看三方传播示例'))
+  }
+  function select(i,keep=false){
+   if(!keep)pause();
+   index=Math.min(Math.max(0,i),Math.max(0,list.length-1));branch=null;relayEdge=null;show()
+  }
+  function pick(key,focus){
+   filter.value=key;list=report[key];select(focus?list.indexOf(focus):0)
+  }
+  function visit(key,focus=null){
+   page=key;
+   for(const b of $('gyPages').children)b.setAttribute('aria-pressed',b.dataset.page===key);
+   $('gyIntro').textContent=pages[key][1];
+   const groups={meet:{contacts:'全部接收',decisive:'单路改选',surprise:'预测改变选择'},model:{forecast:'可核对预测',many:'多人预测'},
+    empathy:{resonance:'全部信号'},speech:{language:'留出检验'},trust:{reliable:'优于重复',unreliable:'未优于重复'},
+    group:{probes:'固定窗口',contacts:'全部接收',decisive:'单路改选'}}[key];
+   filter.innerHTML=Object.entries(groups).map(([k,s])=>'<option value="'+k+'">'+s+'</option>').join('');
+   filter.disabled=filter.children.length===1;
+   pick(focus?'contacts':filter.value,focus||(key==='meet'?(report.example||report.decisive[0]):null))
+  }
+  function compute(values){
+   opts={...values};
+   for(const k in fields)$('gy-'+k).value=opts[k];
+   trial=O.run(cohort,opts);report=O.inspect(trial);
+   report.many=report.collective.map(group=>({...group.edges[0],group}));
+   report.example=report.contacts.find(demo);
+   report.surprise=report.contacts.filter(e=>e.r.decision.echo!==e.r.decision.winner&&e.prediction!==e.signal);
+   voice=new Map(trial.voices.map(v=>[key(v.t,v.id),v]));
+   byTime=new Map();
+   for(const e of trial.edges){
+    if(!byTime.has(e.t))byTime.set(e.t,[]);
+    byTime.get(e.t).push(e)
+   }
+   visit(page)
+  }
+  $('gyPages').onclick=e=>{if(e.target.dataset.page)visit(e.target.dataset.page)};
+  filter.onchange=()=>pick(filter.value);
+  $('gyIndex').onchange=e=>select(Math.trunc(+e.target.value)-1);
+  $('gyBack').onclick=()=>select(index-1);$('gyMore').onclick=()=>select(index+1);
+  function seek(t,keep=false){
+   const i=list.findIndex(e=>time(e)>=t);
+   select(i<0?list.length-1:i,keep)
+  }
+  $('gyPrev').onclick=()=>{let i=index;while(i>0&&time(list[i])===time(item))i--;select(i)};
+  $('gyNext').onclick=()=>seek(time(item)+1);
+  $('gyRange').oninput=e=>seek(+e.target.value);
+  $('gyPlay').onclick=()=>{
+   if(timer){pause();return}
+   $('gyPlay').textContent='Ⅱ';
+   if(time(item)===time(list.at(-1)))select(0,true);
+   const tick=()=>{
+    if(time(item)===time(list.at(-1))){pause();return}
+    seek(time(item)+1,true);timer=setTimeout(tick,780)
+   };
+   timer=setTimeout(tick,620)
+  };
+  $('gyTrace').onclick=e=>{
+   if(!geo||relayEdge)return;
+   const rect=e.currentTarget.getBoundingClientRect(),dx=e.clientX-rect.left,dy=e.clientY-rect.top;
+   let best=geo.R,hit=-1;
+   list.forEach((v,i)=>{
+    if(time(v)!==time(item))return;
+    const [x,y]=geo.pos(v.v?.cell??v.cell);
+    const dist=Math.hypot(x-dx,y-dy);
+    if(dist<best){best=dist;hit=i}
+   });
+   if(hit>=0)select(hit)
+  };
+  right.onclick=e=>{
+   const b=e.target.closest('button');if(!b)return;
+   pause();
+   if(b.id==='gyCut')visit('group',item);
+   if(b.id==='gyDemo')visit('group',report.example);
+   if(b.id==='gySource'){relayEdge=null;show()}
+   if(b.dataset.recipient){
+    relayEdge=byTime.get(item.t+1).find(e=>e.from===item.to&&e.to===Number(b.dataset.recipient));
+    show()
+   }
+   if(b.id==='gyGo')visit('model');
+   if(b.id==='gyPool')pick('many');
+   if(b.id==='gyFork'){branch=O.fork(cohort,trial,item);show()}
+  };
+  for(const k in fields)$('gy-'+k).onchange=e=>{
+   const b=e.target;if(!b.value||!b.validity.valid){b.value=opts[k];return}
+   compute({...opts,[k]:+b.value})
+  };
+  $('gyReset').onclick=()=>{page='meet';compute(O.defaults)};
+  $('gySave').onclick=()=>{
+   const data=[['种子','每格材料','遮光','传递强度','内部反馈','接收轮','发送者','接收者','接收方向','信号','预测1','预测2','预测3','下轮实测','历史样本','历史模型误差','历史重复误差','发送时内波','接收内波','静音内波','实际选择','单路静音','全部静音','仅当前信号','重复信号','发送主轴','符号解码','只看起源组','干预后其他改选数','中继原信号','中继替换值','单独替换后改变的个体']];
+   const decoded=new Map(report.language.map(x=>[key(x.v.t,x.v.id),x]));
+   for(const e of trial.edges){
+    const d=e.r?.decision,b=e===item?branch:null,s=decoded.get(key(e.t-1,e.from));
+    data.push([opts.seed,opts.stock,opts.haze,opts.coupling,opts.feedback,e.t,e.from,e.to,dir[e.dir],
+     e.signal,...e.path,e.actual,e.history,e.error,e.baseError,e.target,e.after,e.before,
+     ...(d?[d.winner,d.muted[e.dir],d.quiet,d.raw,d.echo].map(letter):[null,null,null,null,null]),
+     s?.truth,s?.guess,s?.base,b?.steps.map(x=>x.ids.length).join('/'),b?.relay?.before,b?.relay?.after,b?.relay?.changed.join('/')])
+   }
+   downloadCSV('Genesis-Other-'+opts.seed+'.csv',data)
+  };
+  compute(O.defaults);return {pause,dispose}
+ }
+})();
+
+;
+(function(){
+ 'use strict';
  const {width:W,height:H,limit}=GenesisModel;
  const {section,scan,fork,before,after,overlap}=GenesisTrace;
  const $=id=>document.getElementById(id);
@@ -26447,7 +27184,7 @@ globalThis.installDeception=function(options,trust){
     '<div id="gxWatch"><div id="gwWait" role="status">正在追踪第 0 至 80 拍的亮区…</div></div>',1030);
    const root=$('gxWatch');
    let running=0,pending=0,analysis,event,branch,t,mode='original',start,end;
-   let wide=false,paint,compare,aloneReport,line,copies,relay,loop,selection,ecosystem,habitat,sense,inner,agency,choice,motive,meta,subject;
+   let wide=false,paint,compare,aloneReport,line,copies,relay,loop,selection,ecosystem,habitat,sense,inner,agency,choice,motive,meta,subject,other;
    const maskAt=n=>line?line.rows.get(n):event?section(event,n):[];
    const again=()=>root.isConnected&&$('dialog').open&&active===cleanup;
    function stop(){
@@ -26458,7 +27195,7 @@ globalThis.installDeception=function(options,trust){
     // A queued close event may belong to the previous use of this dialog.
     if(active!==cleanup||(e&&$('dialog').open))return;
     stop();cancelAnimationFrame(pending);$('dialog').removeEventListener('close',cleanup);
-    copies?.dispose();relay?.dispose();loop?.dispose();selection?.dispose();ecosystem?.dispose();habitat?.dispose();sense?.dispose();inner?.dispose();agency?.dispose();choice?.dispose();motive?.dispose();meta?.dispose();subject?.dispose();active=null;root.replaceChildren()
+    copies?.dispose();relay?.dispose();loop?.dispose();selection?.dispose();ecosystem?.dispose();habitat?.dispose();sense?.dispose();inner?.dispose();agency?.dispose();choice?.dispose();motive?.dispose();meta?.dispose();subject?.dispose();other?.dispose();active=null;root.replaceChildren()
    }
    active=cleanup;$('dialog').addEventListener('close',cleanup);
    function compute(step,done){
@@ -26480,8 +27217,8 @@ globalThis.installDeception=function(options,trust){
     const depth=Math.max(0,...events.map(e=>e.depth));
     const choices=events.map((e,i)=>'<option value="'+i+'">事件 '+(i+1)+'　·　第 '+e.t+' 拍　·　连续 '+e.depth+' 次</option>');
     root.innerHTML=
-     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button><button>信息接力</button><button>因果闭环</button><button>自然选择</button><button>生态系统</button><button>环境记忆</button><button>感知与学习</button><button>内部世界</button><button>自我与非我</button><button>自主选择</button><button>内生目标</button><button>自改法则</button><button>主体涌现</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
-     '<div id="guPanel" hidden></div><div id="gzPanel" hidden></div><div id="gmPanel" hidden></div><div id="gcPanel" hidden></div><div id="gjPanel" hidden></div><div id="gnPanel" hidden></div><div id="giPanel" hidden></div><div id="ghPanel" hidden></div><div id="gePanel" hidden></div><div id="gsPanel" hidden></div><div id="glPanel" hidden></div><div id="grPanel" hidden></div><div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
+     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button><button>信息接力</button><button>因果闭环</button><button>自然选择</button><button>生态系统</button><button>环境记忆</button><button>感知与学习</button><button>内部世界</button><button>自我与非我</button><button>自主选择</button><button>内生目标</button><button>自改法则</button><button>主体涌现</button><button>彼此与群体</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
+     '<div id="gyPanel" hidden></div><div id="guPanel" hidden></div><div id="gzPanel" hidden></div><div id="gmPanel" hidden></div><div id="gcPanel" hidden></div><div id="gjPanel" hidden></div><div id="gnPanel" hidden></div><div id="giPanel" hidden></div><div id="ghPanel" hidden></div><div id="gePanel" hidden></div><div id="gsPanel" hidden></div><div id="glPanel" hidden></div><div id="grPanel" hidden></div><div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
      '<div id="gwSummary"><div>一分为二 <b>'+splits+'</b> 次</div><div>通过筛选 <b>'+events.length+'</b> 次</div><div>最长连续分裂 <b>'+depth+'</b> 次</div></div>'+
      '<div id="gwGrid"><div id="gwLeft">'+
      '<div id="gwTools"><div id="gwModes" class="segments" role="group" aria-label="干预方式">'+Object.entries(modes).map(([key,label])=>'<button data-trial="'+key+'">'+label+'</button>').join('')+'</div>'+
@@ -26505,8 +27242,9 @@ globalThis.installDeception=function(options,trust){
     if(demo)$('gwJump').textContent='载入这个世界';
     const tabs=$('gwTabs').children;
     function tab(index){
-     stop();copies?.pause();relay?.pause();loop?.pause();selection?.pause();ecosystem?.pause();habitat?.pause();sense?.pause();inner?.pause();agency?.pause();choice?.pause();motive?.pause();meta?.pause();subject?.pause();
+     stop();copies?.pause();relay?.pause();loop?.pause();selection?.pause();ecosystem?.pause();habitat?.pause();sense?.pause();inner?.pause();agency?.pause();choice?.pause();motive?.pause();meta?.pause();subject?.pause();other?.pause();
      $('dialogTitle').innerHTML=icon('eye')+'寻生 · '+(index===0?'追踪自发分裂':tabs[index].textContent);
+     $('gyPanel').hidden=index!==15;
      $('guPanel').hidden=index!==14;
      $('gzPanel').hidden=index!==13;
      $('gmPanel').hidden=index!==12;
@@ -26552,6 +27290,8 @@ globalThis.installDeception=function(options,trust){
       meta=installMetaPanel({analysis,config,downloadCSV,icon});
      if(index===14&&!subject)
       subject=installSubjectPanel({analysis,config,downloadCSV,icon});
+     if(index===15&&!other)
+      other=installOtherPanel({analysis,config,downloadCSV,icon});
      $('body').scrollTop=0
     }
     for(const [i,b] of Array.from(tabs).entries())b.onclick=()=>tab(i);
@@ -26964,6 +27704,7 @@ globalThis.installGenesis=function(options,atlas){
  $('gxMotive').onclick=()=>trace(12);
  $('gxMeta').onclick=()=>trace(13);
  $('gxSubject').onclick=()=>trace(14);
+ $('gxOther').onclick=()=>trace(15);
  $('gxMethod').onclick=method;$('gxExplain').onclick=explain;
  for(const [id,fn] of [['Balance',balance],['HistoryLog',log],['Team',team]])$('gx'+id).onclick=()=>{if(!task)fn()};
  const watcher=new ResizeObserver(picture);

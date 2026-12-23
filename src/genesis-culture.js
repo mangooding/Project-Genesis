@@ -16,7 +16,7 @@
   return wave.map((x,k)=>Math.tanh(1.25*x-.72*wave[(k+2)%4]+
    .54*read[k]+.17*(read[(k+3)%4]-read[(k+1)%4])))
  }
- function run(cohort,options={}){
+ function run(cohort,options={},layer=null){
   const {access,duration,intervention=null,...opts}={...defaults,...options};
   if(!Number.isFinite(access)||access<0||access>1.5||
      !Number.isInteger(duration)||duration<1||duration>120||opts.swap)
@@ -40,6 +40,7 @@
     pending=visible.slice();archive.push(pending)
    },
    contact(a,neighbors){
+    const extra=layer?.contact(a,t,[a.cell,...neighbors].map(cell=>marks[visible[cell]-1]));
     const sources=[];
     for(let dir=-1;dir<4;dir++){
      const id=visible[dir<0?a.cell:neighbors[dir]];
@@ -66,16 +67,26 @@
     }
     const read=combine(null);
     let original;
-    const overlay=(base,v=read)=>base.map((x,i)=>{
+    const imprint=(base,v)=>base.map((x,i)=>{
      const input=Math.tanh(v[a.ring[i].dir]);
      return input?(x+input)/(1+input*x):x
     });
+    // Rematches of the older channels hold this extra input fixed.
+    const overlay=(base,v=read)=>{
+     const h=imprint(base,v);
+     return extra?extra.project(h):h
+    };
     return {
      overlay,
-     receive(base){original=base;return overlay(base)},
+     receive(base){
+      original=base;
+      const h=imprint(base,read);
+      return extra?extra.receive(h):h
+     },
      review(d,replay){
       const select=h=>differs(h,d.field)?replay(h):d.winner;
-      d.unread=select(original);
+      extra?.review(d,select);
+      d.unread=select(extra?extra.project(original):original);
       d.reads=sources.map(s=>({mark:s.mark,dir:s.dir,
        muted:sources.length===1?d.unread:select(overlay(original,combine(s)))}));
       // Ownership and dates exist only in the observer's counterfactuals.
@@ -95,6 +106,7 @@
       const id=marks.length+1;
       const m={id,t,cell:a.cell,author:a.id,family:a.family,ink,parents,
        previous:visible[a.cell],action:d?d.options[d.chosen]:null};
+      extra?.write(m,field,contest);
       marks.push(m);pending[a.cell]=id;
       if(d)d.written=id
      }

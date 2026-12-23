@@ -1,0 +1,81 @@
+#giPanel{font-size:13px;font-variant-numeric:tabular-nums;color:#c0d3e7}
+#giPanel [hidden]{display:none}
+#giNav,#giPages,#giHead,#giKey,#giPlayer,#giCases,#giBase,#giConfig,#giConfig label,.giTools{display:flex;align-items:center;gap:8px}
+#giNav,#giHead,#giConfig{justify-content:space-between}
+#giNav{margin:11px 0 8px}
+#giMode,#giKey,#giCases,#giConfig,#giCount,#giMethod{font-size:12px;color:#9cb6cb}
+#giMode{color:#d9bd90}
+#giPages{gap:5px}
+#giPanel button{font-size:12px;color:#c4d6e9;background:#0c1a29;padding:6px 10px;border-radius:7px;border:1px solid #2b4257}
+#giPages button{font-size:13px;padding:7px 16px}
+#giPanel button[aria-pressed=true]{color:var(--accent);background:#10342f;border-color:#448b78}
+#giPanel button:enabled:hover{border-color:#7ccbb5}
+#giPanel button:disabled{opacity:.42}
+#giIntro{margin-bottom:10px;line-height:1.7}
+#giGrid{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(345px,1fr);gap:20px}
+#giLeft,#giRight{min-width:0}
+#giHead{margin-bottom:7px}
+#giFocus{font-size:14px;color:#e5f4ff}
+#giHead button,#giCases button{padding:4px 8px}
+#giView{display:block;width:100%;height:clamp(274px,34vh,356px);border-radius:14px;background:radial-gradient(ellipse at center,#0c2c3d,#071320 80%);box-shadow:inset 0 0 0 1px #274057}
+#giView.map{cursor:crosshair}
+#giKey{gap:6px 17px;flex-wrap:wrap;justify-content:center;margin:8px 0 10px}
+#giPlayer button{padding:0;width:24px;height:24px;flex:none;border:0;background:transparent}
+#giPlayer svg{width:16px;height:16px}
+#giPlayer #giPlay{background:var(--accent);color:#09212c;height:29px;width:29px;border-radius:50%}
+#giTime{width:100%;min-width:0;flex:1;accent-color:var(--accent);cursor:ew-resize}
+#giCases{margin-top:9px;justify-content:center}
+#giCases span{min-width:128px;text-align:center}
+#giRight h3{font-size:15px;font-weight:600;color:#e2f1ff;line-height:1.65;margin:3px 0 10px}
+#giRight p,#giMethod p{font-size:12px;line-height:1.8;color:#b3c8db;margin:9px 0 0}
+.giStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 8px}
+.giStats div{border:1px solid #253b50;background:#0c1b2b;border-radius:9px;text-align:center;padding:8px 2px;color:#a5bfd3;font-size:12px}
+.giStats strong{display:block;font-size:21px;font-weight:600;line-height:1.4;color:#e6f4ff}
+.giStats div:nth-child(2) strong{color:#76efd7}
+.giStats div:last-child strong{color:#ffc57e}
+#giRight table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+#giRight th,#giRight td{border-bottom:1px solid #253548;padding:8px 2px;text-align:right;font-weight:400}
+#giRight th{color:#93afc7}
+#giRight th:first-child,#giRight td:first-child{text-align:left}
+#giRight td:nth-last-child(2){color:#78ebcf}
+#giRight td:last-child{color:#ffca87}
+.giTools{gap:6px;flex-wrap:wrap;margin-top:11px}
+#giRight .giTools button{padding:6px 9px}
+#giRight #giCut,#giRight #giReveal{background:#133833;border-color:#416f65;color:var(--accent)}
+#giBase{gap:12px;margin-top:13px;padding-top:11px;border-top:1px solid #263b4f}
+#giConfig{flex:1;gap:6px}
+#giConfig label{white-space:nowrap;gap:5px}
+#giConfig input,#giConfig select{border:1px solid #365267;border-radius:6px;color:#d6e8f8;background:#071320;width:60px;height:29px;font-size:12px;padding:3px 5px}
+#giConfig select{width:71px}
+#giBase button{padding:5px 8px}
+#giBase #giSave,#giMethod summary{color:var(--accent);cursor:pointer}
+#giMethod{margin-top:8px}
+@media(max-width:900px){
+ #giGrid{gap:12px}
+ #giPages button{font-size:12px;padding:6px 12px}
+ #giBase{gap:7px}
+}
+@media(max-width:780px){
+ #giGrid{grid-template-columns:minmax(0,1fr)}
+ #giRight{padding-top:8px;border-top:1px solid #263b4f}
+ #giBase,#giNav{flex-wrap:wrap}
+ #giConfig{flex-basis:100%}
+ #giView{height:clamp(262px,64vw,350px)}
+ #giKey{margin:6px 0}
+ #giIntro{font-size:12px}
+ #giNav{margin-top:8px;gap:5px}
+}
+@media(max-width:555px){
+ #giPages{width:100%}
+ #giPages button{flex:1 0 auto;padding:6px 4px}
+ #giKey{gap:4px 9px;font-size:11px}
+ #giPlayer{gap:4px}
+ #giConfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #giConfig label{display:block}
+ #giConfig input,#giConfig select{display:block;width:100%;margin-top:4px}
+ .giStats div{font-size:11px}
+ .giStats strong{font-size:18px}
+ #giFocus{font-size:13px}
+ #giCases span{min-width:0}
+ #giRight .giTools button{padding-inline:6px}
+}

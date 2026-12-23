@@ -78,7 +78,7 @@
   const birth=live&&s.site>=0&&mass>=s.n&&power>=s.n;
   return {pressure,light,intake,out,mass,power,live,birth,broken}
  }
- function run(cohort,{seed=37,stock=40,ambient=2,hardness=10,mutation=12,rounds=72,mode='open',record=true,radiance=3/8,remove=null,terrain=null}={}){
+ function run(cohort,{seed=37,stock=40,ambient=2,hardness=10,mutation=12,rounds=72,mode='open',record=true,radiance=3/8,remove=null,terrain=null,coupling=null}={}){
   const valid=(n,l,h)=>Number.isInteger(n)&&n>=l&&n<=h;
   if(cohort.length!==4||cohort.some(o=>!o.ring.length)||!valid(seed,1,0xffffffff)||
    !valid(stock,0,96)||!valid(ambient,0,4)||!valid(hardness,1,80)||!valid(rounds,1,180)||
@@ -113,6 +113,7 @@
    if(terrain)terrain.advance(t,neighbors);
    weather(land,silt,t,seed,terrain);
    if(terrain)terrain.supply(land);
+   if(coupling)coupling.begin(terrain);
    const cells=Array(N).fill(null),sites=[],occupied=new Set(agents.map(a=>a.cell)),fresh=[];
    const flux={light:0,loose:0,shell:0,breaks:0};
    function retire(a,detached=0){
@@ -144,6 +145,10 @@
      if(!r)continue;
      s.channels[d]=r;
      if(radiate)r.incoming[(d+2)%4]=s.light[d]
+    }
+    if(coupling&&s.imports.length){
+     coupling.orient(s,links,t);
+     coupling.observe(s,links,land)
     }
     for(const req of s.imports){
      const j=links[req.dir],r=cells[j];
@@ -178,6 +183,7 @@
     }
     dissipated+=o.power-(o.birth?s.n:0);
     if(terrain)terrain.disturb(a.cell,s.gathered+o.intake,o.birth?s.n:0);
+    if(coupling)coupling.settle(s,o);
     if(o.live)fresh.push(a);else retire(a,o.broken?o.out:0);
     silt[a.cell]+=o.mass-(o.birth?s.n:0)-(o.broken?o.out:0)
    }

@@ -11,7 +11,7 @@
   const imprints=[],fade=Math.pow(.5,1/halfLife);
   let supply=new Int32Array(N);
   return {
-   imprints,light,release,retention,
+   imprints,pore,light,release,retention,
    advance(t,links){
     if(t===erase){dust.fill(0);pore.fill(0);loft.fill(0)}
     const air=field();

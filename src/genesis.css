@@ -190,7 +190,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gwViews.compare figcaption{font-size:10px}
 }
 #gxInherit,#gxSelection{color:var(--accent);margin-left:auto}
-#gxEcosystem,#gxHabitat{color:var(--accent)}
+#gxEcosystem,#gxHabitat,#gxSense{color:var(--accent)}
 #gwTabs,#gtFrames{border-radius:8px;padding:2px;background:#0b121c}
 #gwTabs button.on,#gtFrames button.on{color:var(--accent);background:var(--shade)}
 #gtPanel{margin-top:13px;font-size:13px;font-variant-numeric:tabular-nums}
@@ -342,10 +342,10 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gxHistory .heading{gap:6px}
  #gxHistoryLog .ico{display:none}
 }
-@media(max-width:395px),(min-width:766px) and (max-width:820px){
- #gxHistory .heading{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 6px}
- #gxHistory h2{grid-column:1/3}
- #gxHistoryLog{grid-column:3;grid-row:1;justify-self:end}
+@media(max-width:465px),(min-width:766px) and (max-width:940px){
+ #gxHistory .heading{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(62px,1.15fr);gap:2px 6px}
+ #gxHistory h2{grid-column:1/4}
+ #gxHistoryLog{grid-column:4;grid-row:1;justify-self:end}
  #gxSelection{margin-left:0}
 }
 #gxLoop,#gxRelay,#grEqual,#grMethod summary{color:var(--accent)}
@@ -411,9 +411,9 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #grModes button{padding:7px 9px}
  #grSource{grid-template-columns:78px 1fr}
 }
-@media(max-width:700px){
- #gwTabs{flex-wrap:wrap;gap:2px}
- #gwTabs button{flex:1 0 22%;padding:6px 2px;font-size:12px}
+@media(max-width:800px){
+ #gwTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+ #gwTabs button{padding:6px 2px;font-size:12px}
 }
 @media(max-width:370px){
  #gwTabs button{font-size:11px}
@@ -509,7 +509,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #glSettings{flex-wrap:wrap}
  #glLegend{gap:7px}
 }
-#gxWatch:has(:is(#gsPanel,#gePanel,#ghPanel):not([hidden])) #gwTop>span{display:none}
+#gxWatch:has(:is(#gsPanel,#gePanel,#ghPanel,#giPanel):not([hidden])) #gwTop>span{display:none}
 #gsPanel{font-size:13px;color:#b7c9dc;font-variant-numeric:tabular-nums}
 #gsIntro{margin:8px 0;line-height:1.65}
 #gsMenu,#gsModes,#gsPlayer,#gsKey,#gsHeading,#gsMeans>div{display:flex;align-items:center;gap:8px}
@@ -595,7 +595,6 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gsMeans span{margin-left:auto}
  #gsReset,#gsPlayer #gsReplay{font-size:11px}
 }
-#gxWatch:has(#gePanel:not([hidden])) #gwTop>span{display:none}
 #gePanel{color:#bed1e3;font-size:13px;font-variant-numeric:tabular-nums}
 #geIntro{margin:9px 0;line-height:1.65}
 #geHead,#geModes,#gePlayer,#geStudy,#geTitle,#geNav,#geBranch,#geCounts,#geKey,#geHistory{display:flex;align-items:center;gap:8px}
@@ -692,9 +691,8 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gePlayer #geReplay,#geReset,#geJump,#geBranch{font-size:11px}
  #geBranch button{padding:3px 6px}
 }
-#gxWatch:has(#ghPanel:not([hidden])) #gwTop>span{display:none}
-dialog[open]:has(#ghPanel:not([hidden])){max-height:94dvh}
-#body:has(#ghPanel:not([hidden])){padding-block:14px}
+dialog[open]:has(:is(#ghPanel,#giPanel):not([hidden])){max-height:94dvh}
+#body:has(:is(#ghPanel,#giPanel):not([hidden])){padding-block:14px}
 #ghPanel{font-size:13px;color:#bdd2e4;font-variant-numeric:tabular-nums}
 #ghIntro{margin:8px 0;line-height:1.55}
 #ghMenu,#ghPages,#ghBar,#ghLayers,#ghKey,#ghScale,#ghPlayer,#ghBase,#ghCompare,.ghButtons,#ghLinks,#ghClear{display:flex;align-items:center;gap:8px}

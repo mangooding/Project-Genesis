@@ -267,3 +267,74 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gtCounts{font-size:10px}
  #gtFrames button{padding-inline:4px}
 }
+#gxCopy{font-size:13px;color:#ffd292;padding:4px 10px;border:1px solid #715138;background:#352819;border-radius:16px}
+#gxCopy:hover{background:#51381e}
+#gpPanel{font-size:13px;margin-top:12px;font-variant-numeric:tabular-nums}
+#gpMenu,#gpPlayer,#gpActions,#gpSteps,#gpModes{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#gpMenu{padding:10px 12px;border:1px solid #28404a;background:linear-gradient(120deg,#132f34,#101e31);border-radius:10px}
+#gpMenu select{min-width:0;max-width:100%;padding:6px;background:#0b1621;border:1px solid #34495d;border-radius:7px;font-size:13px}
+#gpMenu span{color:#b5c8dd}
+#gpMenu b{font:600 19px var(--mono);color:var(--accent)}
+#gpEmpty{padding:20px 0 12px}
+#gpTry{margin-top:14px;border:1px solid #31685b;border-radius:7px;background:var(--shade);color:var(--accent);padding:6px 14px}
+#gpGrid,#gpImages{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(304px,1fr);gap:18px;margin-top:14px}
+#gpLeft,#gpRight{min-width:0}
+#gpImages{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+#gpImages figure{margin:0;border:1px solid #293c48;border-radius:10px;background:#0c1421;overflow:hidden}
+#gpImages figcaption{color:var(--accent);text-align:center;padding:4px}
+#gpImages #gpCapB{color:#ffce89}
+#gpImages canvas{width:100%;aspect-ratio:1;display:block}
+#gpModes{background:#0b131d;border:1px solid #263340;border-radius:8px;padding:2px;gap:3px}
+#gpModes button{padding:3px 5px;flex:1}
+#gpModes button.on{color:var(--accent);background:var(--shade)}
+#gpModes :disabled,#gpSave:disabled{opacity:.45}
+#gpPlay{flex:none;border-radius:50%;height:31px;width:31px;background:var(--accent);color:#0e1e24}
+#gpPlay svg{width:17px;height:17px}
+#gpBeat{white-space:nowrap;font:600 13px var(--mono);color:var(--accent)}
+#gpTime{width:100%;min-width:0;accent-color:var(--accent);cursor:ew-resize}
+#gpSteps{gap:6px;margin:9px 0}
+#gpSteps button{color:#a9b8cc;flex:1;padding:4px;font-size:12px;background:#0c1623;border-radius:6px;border:1px solid #2b3b4d}
+#gpSteps button[aria-pressed=true],#gpTests button[aria-pressed=true]{background:#112d2a;border-color:#316b5d;color:var(--accent)}
+#gpRight{display:flex;flex-direction:column;gap:10px}
+#gpShape{background:#0b151f;border-radius:9px;padding:10px 14px;border:1px solid #223440}
+#gpShape h3{font-size:14px;margin-bottom:5px}
+#gpShape div{display:flex;justify-content:space-between;align-items:center}
+#gpShape b{color:var(--accent);font:600 16px var(--mono)}
+#gpShape div+div b{color:#ffd292}
+#gpShape p{font-size:12px;line-height:1.6;margin-top:4px}
+#gpTests{display:grid;gap:5px}
+#gpTests button{justify-content:space-between;font-size:12px;gap:5px;background:#0e1925;border:1px solid #2a3b4b;border-radius:7px;padding:7px 9px}
+#gpTests button:hover,#gpSteps button:hover{border-color:#4d847a}
+#gpTests span{color:#a6b8ce}
+#gpTests em{font-style:normal;color:#ffca83}
+#gpTests em[data-result=true],#gpDescendant,#gpMethod summary{color:var(--accent)}
+#gpConclusion{line-height:1.6;color:#c8d6e5}
+#gpActions{margin-top:auto}
+#gpSave{margin-left:auto}
+#gpContext{margin:12px 0 4px}
+#gpMethod summary{cursor:pointer}
+#gpMethod p{margin-top:7px}
+@media(max-width:860px){
+ #gpGrid{grid-template-columns:1fr;gap:12px}
+ #gpImages canvas{max-height:34vh;object-fit:contain;background:#030911}
+ #gpMenu{gap:7px;flex-wrap:wrap}
+ #gpMenu span{order:-1;width:100%}
+ #gpMenu select{flex:1}
+}
+@media(max-width:600px){
+ #gxCopy{display:none}
+ #gpMenu{padding:6px}
+ #gpMenu select,#gpModes button,#gpPanel #gpSteps button,#gpImages figcaption{font-size:11px;padding-inline:3px}
+ #gpPanel #gpSteps{gap:3px}
+ #gpModes button{padding-inline:1px}
+ #gpImages{gap:5px}
+ #gpRight{gap:8px}
+ #gpTests button{padding:6px}
+ #gpPlayer{gap:6px}
+ #gpPanel #gpMenu b{font-size:15px}
+ #gpMethod p{font-size:12px}
+}
+@media(max-width:400px){
+ #gpMenu select{flex-basis:100%}
+ #gwTabs button{padding-inline:3px;font-size:11px}
+}

@@ -59,7 +59,7 @@
 
  globalThis.installGenesisWatch=function({open,close,icon,downloadCSV}){
   let active;
-  function show(config,world,refresh,jump,traits,demo,toggleSample){
+  function show(config,world,refresh,jump,page,demo,visit){
    if(active)active();
    const off=Dao.order.filter(k=>!config[k]).map(k=>Dao.models[k].title);
    const settings='种子 '+config.seed+'　回流 '+config.feed+'‰　额外耗散 '+config.fade+'‰';
@@ -67,7 +67,7 @@
     '<div id="gxWatch"><div id="gwWait" role="status">正在追踪第 0 至 80 拍的亮区…</div></div>',1030);
    const root=$('gxWatch');
    let running=0,pending=0,analysis,event,branch,t,mode='original',start,end;
-   let wide=false,paint,compare,aloneReport,line;
+   let wide=false,paint,compare,aloneReport,line,copies;
    const maskAt=n=>line?line.rows.get(n):event?section(event,n):[];
    const again=()=>root.isConnected&&$('dialog').open&&active===cleanup;
    function stop(){
@@ -78,7 +78,7 @@
     // A queued close event may belong to the previous use of this dialog.
     if(active!==cleanup||(e&&$('dialog').open))return;
     stop();cancelAnimationFrame(pending);$('dialog').removeEventListener('close',cleanup);
-    active=null;root.replaceChildren()
+    copies?.dispose();active=null;root.replaceChildren()
    }
    active=cleanup;$('dialog').addEventListener('close',cleanup);
    function compute(step,done){
@@ -100,8 +100,8 @@
     const depth=Math.max(0,...events.map(e=>e.depth));
     const choices=events.map((e,i)=>'<option value="'+i+'">事件 '+(i+1)+'　·　第 '+e.t+' 拍　·　连续 '+e.depth+' 次</option>');
     root.innerHTML=
-     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button></div><span>'+(demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
-     '<div id="gtPanel" hidden></div><div id="gwExperiment">'+
+     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
+     '<div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
      '<div id="gwSummary"><div>一分为二 <b>'+splits+'</b> 次</div><div>通过筛选 <b>'+events.length+'</b> 次</div><div>最长连续分裂 <b>'+depth+'</b> 次</div></div>'+
      '<div id="gwGrid"><div id="gwLeft">'+
      '<div id="gwTools"><div id="gwModes" class="segments" role="group" aria-label="干预方式">'+Object.entries(modes).map(([key,label])=>'<button data-trial="'+key+'">'+label+'</button>').join('')+'</div>'+
@@ -124,21 +124,21 @@
      '<p>干预发生在分开前 4 拍。擦去一半按局部横坐标从左到右取整团格数的一半，移除整团清零其光，虚线标记原场位置。仅留这团会清空其余光，保留全场暗质。移走的光在守恒开启时进入储池，否则计入离场。全场反馈也会跟着改变。</p></details></div>';
     if(demo)$('gwJump').textContent='载入这个世界';
     const tabs=$('gwTabs').children;
-    function tab(isTraits){
-     stop();
-     $('dialogTitle').innerHTML=icon('eye')+(isTraits?'寻生 · 遗传与变异':'寻生 · 追踪自发分裂');
-     $('gwExperiment').hidden=isTraits;$('gtPanel').hidden=!isTraits;
+    function tab(index){
+     stop();copies?.pause();
+     $('dialogTitle').innerHTML=icon('eye')+'寻生 · '+['追踪自发分裂','遗传与变异','自我复制'][index];
+     $('gwExperiment').hidden=index!==0;$('gtPanel').hidden=index!==1;$('gpPanel').hidden=index!==2;
      for(const [i,b] of Array.from(tabs).entries()){
-      b.classList.toggle('on',i===+isTraits);b.setAttribute('aria-pressed',i===+isTraits)
+      b.classList.toggle('on',i===index);b.setAttribute('aria-pressed',i===index)
      }
-     if(isTraits&&!$('gtPanel').children.length){
-      installTraitPanel({events,world,config,microscope,downloadCSV,demo,toggleSample,
-       replay(item){tab(false);choose(item);play(start)}
-      })
-     }
+     function replay(item){tab(0);choose(item);play(start)}
+     if(index===1&&!$('gtPanel').children.length)
+      installTraitPanel({events,world,config,microscope,downloadCSV,demo,toggleSample:()=>visit(1,!demo),replay});
+     if(index===2&&!copies)
+      copies=installCopyPanel({analysis,world,config,microscope,downloadCSV,demo,visit,replay,icon});
      $('body').scrollTop=0
     }
-    tabs[0].onclick=()=>tab(false);tabs[1].onclick=()=>tab(true);
+    for(const [i,b] of Array.from(tabs).entries())b.onclick=()=>tab(i);
     $('gwPick').hidden=!events.length;$('gwTools').hidden=!events.length;
     $('gwPick').onchange=e=>choose(events[+e.target.value]);
     $('gwModes').onclick=e=>{if(e.target.dataset.trial)run(e.target.dataset.trial)};
@@ -149,7 +149,7 @@
     $('gwReplay').onclick=()=>play(start);
     $('gwJump').onclick=()=>{stop();close();jump(t)};
     $('gwSave').onclick=save;
-    choose(events.find(e=>e.depth===depth));tab(traits)
+    choose(events.find(e=>e.depth===depth));tab(page)
    }
    function choose(item){
     event=item;wide=false;

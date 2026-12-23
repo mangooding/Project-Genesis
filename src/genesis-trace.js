@@ -78,7 +78,7 @@
    e.children=[byParent.get(e.left[0]),byParent.get(e.right[0])].filter(Boolean);
    e.depth=1+Math.max(0,...e.children.map(c=>c.depth))
   }
-  return {events,splits,stats}
+  return {events,splits,stats,history}
  }
  // Resolve ties by scan order and fill the time between consecutive splits.
  function lineage(first){

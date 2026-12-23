@@ -242,17 +242,18 @@ globalThis.installGenesis=function(options,atlas){
  for(const id of ['Feed','Fade'])$('gx'+id).oninput=e=>reset({...config,[id.toLowerCase()]:+e.target.value});
  $('gxReset').onclick=()=>sample(defaults.fade,24);
  $('gxSamples').onclick=samples;$('gxZoom').onclick=()=>zoom(!full);
- function trace(traits=false,demo=false){
+ function trace(page=0,demo=false){
   playback(false);
   if(full)zoom(false);
-  const c=demo?{...defaults,fade:65}:config;
+  const c=demo==='repeat'?{...defaults,feed:32,fade:67}:demo?{...defaults,fade:65}:config;
   watch.show(c,demo?start(c):world,()=>picture(),n=>{
-   if(demo)sample(c.fade,n);
+   if(demo){mode='field';key='recursion';reset(c,n)}
    else{switchMode('field');seek(n)}
-  },traits,demo,()=>trace(true,!demo))
+  },page,demo,trace)
  }
  $('gxLife').onclick=$('gxTrack').onclick=()=>trace();
- $('gxInherit').onclick=()=>trace(true);
+ $('gxInherit').onclick=()=>trace(1);
+ $('gxCopy').onclick=()=>trace(2);
  $('gxMethod').onclick=method;$('gxExplain').onclick=explain;
  for(const [id,fn] of [['Balance',balance],['HistoryLog',log],['Team',team]])$('gx'+id).onclick=()=>{if(!task)fn()};
  const watcher=new ResizeObserver(picture);

@@ -85,22 +85,36 @@
    }
    return snapshot()
   }
-  function erase(indices){
+  function selection(indices){
    if(!(Array.isArray(indices)||ArrayBuffer.isView(indices))||!indices.length||indices.length>N)
     throw new RangeError('Expected a nonempty array of cell indices');
    const cells=new Set(indices);
    if(cells.size!==indices.length)throw new RangeError('Duplicate cell index');
-   for(const i of cells)if(!Number.isInteger(i)||i<0||i>=N)throw new RangeError('Invalid cell index');
+   let light=0;
+   for(const i of cells){
+    if(!Number.isInteger(i)||i<0||i>=N)throw new RangeError('Invalid cell index');
+    light+=v[i]
+   }
+   return {cells,light}
+  }
+  function withdraw({cells,light},removed=light){
+   if(removed>light)throw new RangeError('Insufficient light in control region');
    // An intervention between beats never contributes to the measured reaction flux.
-   let removed=0;
-   for(const i of cells){removed+=v[i];v[i]=0}
+   const keep=light?(light-removed)/light:0;
+   for(const i of cells)v[i]*=keep;
    if(c.conservation)reserve+=removed;
    else lost+=removed;
    sumV=0;peak=0;
    for(const y of v){sumV+=y;if(y>peak)peak=y}
    return snapshot()
   }
-  return {snapshot,advance,erase}
+  function erase(indices){return withdraw(selection(indices))}
+  function eraseEquivalent(sourceIndices,poolIndices){
+   const source=selection(sourceIndices),pool=selection(poolIndices);
+   for(const i of source.cells)if(pool.cells.has(i))throw new RangeError('Overlapping control region');
+   return withdraw(pool,source.light)
+  }
+  return {snapshot,advance,erase,eraseEquivalent}
  }
  globalThis.GenesisModel={width,height,limit,steps,defaults,settings,create}
 })();

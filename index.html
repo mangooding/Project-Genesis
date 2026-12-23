@@ -3067,7 +3067,6 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gxModes{gap:0}
  #gxModes button{padding-inline:4px}
  #gxReport .smallbtn{font-size:12px}
- #gxTrack .ico{display:none}
  #gxTry{padding-inline:7px}
  #gwSummary{font-size:10px}
  #gwSummary b{font-size:13px}
@@ -3225,9 +3224,9 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gpMenu select{flex-basis:100%}
  #gwTabs button{padding-inline:3px;font-size:11px}
 }
-#gxRelay,#grEqual,#grMethod summary{color:var(--accent)}
+#gxLoop,#gxRelay,#grEqual,#grMethod summary{color:var(--accent)}
 #gxReport .gxRow{gap:4px}
-#gxTrack .ico{display:none}
+#gxReport #gxTry{padding-inline:7px}
 #gwTop{gap:6px 10px}
 #gwTabs button{padding-inline:9px}
 #grPanel{font-size:13px;font-variant-numeric:tabular-nums}
@@ -3271,6 +3270,9 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 #grBottom{border-top:1px solid var(--line);padding-top:9px;margin:10px 0 4px}
 #grMethod summary{cursor:pointer}
 #grMethod p{margin-top:8px}
+@media(max-width:1300px){
+ #gxReport .gxRow button{font-size:12px}
+}
 @media(max-width:950px){
  #gwTabs{width:100%;margin-bottom:4px}
  #gwTabs button{flex:1}
@@ -3296,16 +3298,88 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #grMarks button{padding:3px;font-size:11px}
  #grBottom{flex-wrap:wrap}
  #grSave{margin-left:auto}
- #gxReport .gxRow button{font-size:12px}
- #gxReport .gxRow .ico{display:none}
  #gxReport #gxTry{padding-inline:5px}
+}
+@media(max-width:390px){
+ #gxReport .gxRow{flex-wrap:wrap}
+ #gxReport #gxTry{flex-basis:100%}
 }
 @media(max-width:380px){
  #gwTabs button{font-size:10px}
  #grFacts{font-size:10px}
- #gxReport .gxRow button{font-size:11px}
  #grMarks{gap:3px}
  #grPlayer #grRestart{font-size:11px}
+}
+#glPanel{font-size:13px;font-variant-numeric:tabular-nums;color:#c0d2e2}
+#glIntro{margin:10px 0 12px}
+#glGrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(296px,1fr);gap:20px}
+#glView,#glTools,#glPlayer input{min-width:0}
+#glView{position:relative}
+#glLegend,#glFacts,#glPlayer,#glSteps,#glPhases,#glBottom,#glSettings,#glSource,#glActions,#glWhen,#glTools label{display:flex;align-items:center;gap:8px}
+#glLegend{position:absolute;top:10px;left:0;width:100%;justify-content:center;gap:14px;font-size:12px;pointer-events:none}
+#glLegend span:first-child{color:#75d4ff}
+#glLegend span:nth-child(2){color:#ffbe67}
+#glLegend span:nth-child(3),#glStage,#glTight,#glMethod summary{color:var(--accent)}
+#glLegend span:last-child{color:#ff9481}
+#glField{display:block;width:100%;height:clamp(285px,37vh,395px);border-radius:12px;border:1px solid #2a435c;background:#060d1b}
+#glFacts,#glBottom,#glSource,#glSettings,#glActions{justify-content:space-between}
+#glFacts{font-size:12px;margin:8px 0;min-height:20px;flex-wrap:wrap;color:#b1c4da}
+#glPlayer button{flex:none}
+#glPlayer button:disabled,#glSteps button:disabled{opacity:.33;cursor:default}
+#glPlayer svg{width:17px;height:17px}
+#glPlay{background:var(--accent);color:#092128;width:31px;height:31px;border-radius:50%}
+#glTime{flex:1;width:100%;cursor:ew-resize;accent-color:var(--accent)}
+#glSteps{margin:9px 0 6px;font-size:12px}
+#glPhases{flex:1;gap:4px}
+#glPhases button,#glModes button{background:#0c1725;border:1px solid #2a4056;border-radius:7px;color:#bbd0df}
+#glPhases button{flex:1;height:29px}
+#glModes button[aria-pressed=true],#glPhases button[aria-pressed=true]{color:var(--accent);background:#102e2d;border-color:#3d7b6f}
+#glModes button:hover,#glPhases button:enabled:hover{border-color:#559a92}
+#glTools label,#glBottom,#glNote,#glResult,#glMethod{font-size:12px;line-height:1.65}
+#glTools label{white-space:nowrap;gap:6px}
+#glPanel input[type=number],#glPanel select{font-size:12px;padding:4px 6px;background:#081422;border:1px solid #314358;border-radius:6px;color:#d8e7f9;height:29px}
+#glPanel input[type=number]{width:55px;text-align:center}
+#glSource select{flex:1;min-width:0}
+#glSettings{margin-top:8px}
+#glActions{margin:5px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+#glModes{display:grid;gap:5px;margin:8px 0}
+#glModes button{justify-content:space-between;padding:8px 10px}
+#glModes b{font-weight:500;font-size:12px}
+#glResult{color:#bed0e3}
+#glBottom{border-top:1px solid var(--line);padding:7px 0 3px;margin-top:10px;color:#a8bacf}
+#glSave{flex:none}
+#glMethod p{margin-top:8px}
+#glMethod summary{cursor:pointer}
+#glAudit{font-size:12px;line-height:1.65;margin:2px 0 7px}
+#glAudit summary{color:var(--accent);cursor:pointer}
+#glAudit p{margin:6px 0 9px;padding:9px 12px;border-radius:7px;background:#0a1927}
+@media(max-width:950px){
+ #glGrid{gap:12px}
+ #glPhases button{font-size:11px;padding-inline:1px}
+}
+@media(max-width:820px){
+ #glGrid{grid-template-columns:1fr}
+ #glTools{border-top:1px solid var(--line);padding-top:10px}
+ #glModes{grid-template-columns:1fr 1fr}
+ #glNote{min-height:3em}
+}
+@media(max-width:590px){
+ #glIntro{font-size:12px}
+ #glField{height:clamp(266px,83vw,335px)}
+ #glLegend{position:static;gap:12px;margin-bottom:7px;font-size:11px}
+ #glFacts{font-size:11px;gap:3px}
+ #glSteps{flex-wrap:wrap;gap:4px}
+ #glPhases{flex-basis:100%}
+ #glSteps select{width:100%}
+ #glModes{grid-template-columns:1fr}
+ #glPlayer{gap:5px}
+ #glBottom{flex-wrap:wrap}
+ #glSave{margin-left:auto}
+}
+@media(max-width:370px){
+ #glTools label,#glPlayer #glRestart{font-size:11px}
+ #glSettings{flex-wrap:wrap}
+ #glLegend{gap:7px}
 }
 </style>
 </head>
@@ -4276,7 +4350,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  <section class="panel" id="gxReport">
   <div class="heading"><h2><i data-i="eye"></i>涌现检验</h2><button class="smallbtn" id="gxInherit" aria-haspopup="dialog">遗传与变异</button><button class="smallbtn" id="gxTeam">研究团队<i data-i="right"></i></button></div>
   <div><h3 id="gxFinding"></h3><p id="gxDetail"></p></div>
-   <div class="gxRow"><button class="smallbtn" id="gxExplain">指标说明<i data-i="right"></i></button><button class="smallbtn" id="gxTrack">追踪分裂<i data-i="right"></i></button><button class="smallbtn" id="gxRelay">信息接力</button><button id="gxTry">查看打散对照</button></div>
+   <div class="gxRow"><button class="smallbtn" id="gxExplain">指标说明</button><button class="smallbtn" id="gxTrack">追踪分裂</button><button class="smallbtn" id="gxRelay">信息接力</button><button class="smallbtn" id="gxLoop" aria-haspopup="dialog">因果闭环</button><button id="gxTry">查看打散对照</button></div>
  </section>
 </main>
 <main id="daoLab" hidden>
@@ -6105,11 +6179,12 @@ dialog.addEventListener('close',()=>{
 });
 function fromHash(){
  const x=location.hash.slice(1);
- dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay'].includes(x)?location.hash:'';
+ dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay','genesis-loop'].includes(x)?location.hash:'';
  if(x==='dimensions'){if(!current)switchLab('genesis');atlas.show();return}
  if(x==='genesis-life'){switchLab('genesis');genesis.trace();return}
  if(x==='genesis-copy'){switchLab('genesis');genesis.trace(2,'repeat');return}
  if(x==='genesis-relay'){switchLab('genesis');genesis.trace(3);return}
+ if(x==='genesis-loop'){switchLab('genesis');genesis.trace(4);return}
  if(x==='genesis-traits'||x==='genesis-variation'){
   switchLab('genesis');genesis.trace(1,x==='genesis-variation');return
  }
@@ -18579,6 +18654,142 @@ globalThis.installDeception=function(options,trust){
 ;
 (function(){
  'use strict';
+ // Clockwise angles in screen coordinates. A site carries a physical outgoing
+ // direction and a separate coupling. Neither field identifies a generation.
+ const {x,y,pack}=GenesisRelay;
+ const dx=[1,0,-1,0],dy=[0,1,0,-1],reach=6;
+ const modes=['normal','mute','deafen','bend','dark','drain'];
+ const angle=(a,b)=>(b-a+5)%4-1;
+ const next=(p,d)=>({x:p.x+dx[d],y:p.y+dy[d]});
+ function seed(edges){
+  // Trace the actual boundary pulses, rejecting junctions and multiple loops.
+  const adj=new Map();
+  function connect(a,b){
+   if(!adj.has(a))adj.set(a,[]);
+   adj.get(a).push(b)
+  }
+  for(const e of edges){
+   const i=e>>1,a=pack(x(i)+(e%2===0?1:0),y(i)+e%2);
+   const b=a+(e%2?1:1024);
+   connect(a,b);connect(b,a)
+  }
+  if(adj.size<4||Array.from(adj.values()).some(v=>v.length!==2))return [];
+  const start=Math.min(...adj.keys()),path=[];
+  let p=start,last;
+  do{
+   const pair=adj.get(p);
+   if(!pair)return [];
+   const q=last===undefined?p+1:pair.find(v=>v!==last);
+   if(!pair.includes(q))return [];
+   const dir=[1,1024,-1,-1024].indexOf(q-p);
+   path.push({x:x(p),y:y(p),dir});
+   last=p;p=q
+  }while(p!==start&&path.length<edges.length);
+  if(path.length!==edges.length||p!==start)return [];
+  // This initial transduction is an experimental assumption, applied once.
+  for(let i=0;i<path.length;i++)path[i].port=angle(path.at(i-1).dir,path[i].dir);
+  const k=Math.max(0,path.findIndex(s=>s.port===0));
+  return path.slice(k).concat(path.slice(0,k)).map((v,id)=>({...v,id}))
+ }
+ function geometry(a,b){
+  return a.length===b.length&&a.every((v,i)=>v.dir===b[i].dir&&
+   v.x-a[0].x===b[i].x-b[0].x&&v.y-a[0].y===b[i].y-b[0].y)
+ }
+ // A travelling front has no access to the source. It turns relative to its
+ // incoming heading, consumes one raw grain and one unit of captured energy.
+ function deposit(front,packet,id){
+  const dir=(front.dir+packet.turn+4)%4;
+  // Coincident / one-tick / two-tick echoes bind different couplings.
+  // A lone steering pulse still makes a wire, but it has no active port.
+  const port=[0,-1,1][packet.echo]??null;
+  const part={x:front.x,y:front.y,dir,id,port};
+  return {part,front:{...next(part,dir),dir}}
+ }
+ function run(initial,{mode='normal',stock=96,period=2,at=2,generations=8,record=true}={}){
+  const valid=(n,lo,hi)=>Number.isInteger(n)&&n>=lo&&n<=hi;
+  if(!modes.includes(mode)||!valid(stock,0,4096)||!valid(period,0,8)||
+   !valid(at,0,511)||!valid(generations,1,512))throw new RangeError('Invalid loop settings');
+  if(!initial.length||new Set(initial.map(v=>v.id)).size!==initial.length||
+   initial.some(v=>!valid(v.dir,0,3)||!valid(v.id,0,Number.MAX_SAFE_INTEGER)||
+    !Number.isInteger(v.x)||!Number.isInteger(v.y)||![0,1,-1,null].includes(v.port)))
+   throw new RangeError('Invalid circuit');
+  let ring=initial.map(s=>({...s})),clock=0,charge=0,energy=0,spent=0,lost=0,completed=0;
+  const base=Math.max(...ring.map(s=>s.id))+1;
+  const pool=Array.from({length:stock},(_,i)=>base+i),cargo=[],frames=[],rows=[];
+  let reason='limit';
+  for(let g=0;g<generations;g++){
+   const old=ring,train=[],active=g>=at;
+   const light=mode==='dark'&&active?0:period;
+   const row={g,start:frames.length,n:old.length,matter:0,power:0,made:0,discard:0,renewals:0};
+   let wave=1,turned=false,front=null;
+   function save(phase,index){
+    if(!record)return;
+    frames.push({g,phase,index,clock,ring,front,packets:phase==='read'?train.slice():train,
+     free:pool.length,held:cargo.length,lost,charge,energy,spent,wave})
+   }
+   function finish(status){
+    reason=status;rows.push({...row,end:frames.length-1,free:pool.length,lost,status})
+   }
+   // One contact impulse. Only live relay ports can refresh it. A corner
+   // samples the passing streams for eight ticks, a straight for one tick.
+   save('read',-1);
+   for(const [i,s] of old.entries()){
+    const back=old.at(i-1),p=next(back,back.dir);
+    if(p.x!==s.x||p.y!==s.y){finish('open');break}
+    let turn=angle(back.dir,s.dir),echo=null;
+    if(s.port===0){wave=reach;row.renewals++;echo=0}
+    if(!wave){finish('wave');break}
+    wave--;
+    for(let t=0;t<(turn?8:1);t++){
+     clock++;
+     if(s.port===-1&&clock%2===0&&pool.length){cargo.push(pool.pop());row.matter++;echo=1}
+     if(s.port===1&&light&&clock%light===0){charge++;energy++;row.power++;echo=2}
+    }
+    // Only an interaction produces an echo. An idle collector leaves
+    // nothing to transmit, even when the old port itself was intact.
+    if(g===at){
+     if((mode==='mute'&&echo===0)||(mode==='deafen'&&echo===1))echo=null;
+     if(mode==='bend'&&turn===1&&!turned){turned=true;turn=0}
+    }
+    train.push(i?{turn,echo}:{turn,echo,heading:back.dir});save('read',i)
+   }
+   if(reason!=='limit')break;
+   // Unbind every old site. No old grain can enter this build. Recovered
+   // grains lose their type and return to the common pool for later laps.
+   if(mode==='drain'&&active){lost+=old.length;row.discard=old.length}
+   else for(const s of old)pool.push(s.id);
+   ring=[];clock++;save('flight',-1);
+   const heading=train[0].heading;
+   front={x:0,y:0,dir:heading};
+   const seen=new Set();
+   for(const [i,packet] of train.entries()){
+    const pos=front.x+','+front.y;
+    if(seen.has(pos)){finish('open');break}
+    if(!cargo.length||!charge){finish(!cargo.length?'matter':'energy');break}
+    seen.add(pos);
+    const step=deposit(front,packet,cargo.pop());
+    charge--;spent++;clock++;
+    if(record)ring=ring.concat(step.part);else ring.push(step.part);
+    front=step.front;
+    row.made++;save('build',i)
+   }
+   if(reason!=='limit')break;
+   if(front.x||front.y||front.dir!==heading){finish('open');break}
+   // Only physical contact starts the next wave. No observer score or
+   // ancestral sequence is consulted. Unused charge dissipates as heat.
+   pool.push(...cargo);cargo.length=0;spent+=charge;charge=0;
+   completed++;save('closed',ring.length-1);
+   row.same=geometry(old,ring);row.ports=row.same&&old.every((v,i)=>v.port===ring[i].port);
+   finish('closed');reason='limit'
+  }
+  return {completed,reason,rows,frames}
+ }
+ globalThis.GenesisLoop={seed,run,deposit,reach}
+})();
+
+;
+(function(){
+ 'use strict';
  const {width:W,height:H,limit}=GenesisModel;
  const {fit,ink,glow,text,sky,random}=ConflictView.stars;
  const mint='#89f0d5',gold='#ffc481',muted='#99adc7';
@@ -19296,6 +19507,338 @@ globalThis.installDeception=function(options,trust){
 ;
 (function(){
  'use strict';
+ const {fit,sky,glow,text,ink}=ConflictView.stars;
+ const {seed,run}=GenesisLoop;
+ const $=id=>document.getElementById(id),mint='#88f4cf',aqua='#75d4ff',gold='#ffbe67',red='#ff9481';
+ const tones={'-1':aqua,0:mint,1:gold,null:red},tau=2*Math.PI;
+ const modes={normal:'完整循环',deafen:'抹去取材回声',mute:'抹去续波回声',bend:'改动一次转向',dark:'切断外部供能',drain:'停止材料回收'};
+ const results={limit:'到达上限',wave:'波消散',open:'未闭合',energy:'缺能',matter:'缺料'};
+ const phases={read:'沿环采集',flight:'信号离体',build:'逐节组装',closed:'新环闭合'};
+ const num=n=>String(n).padStart(2,'0');
+ const portCount=(a,k)=>a.filter(p=>p.port===k).length;
+ function plot(canvas){
+  let bg,key;
+  return (f,origin)=>{
+   const size=fit(canvas);if(!size)return;
+   const {c,w,h,d}=size,stamp=[w,h,d].join('/');
+   if(key!==stamp){bg=sky(w,h,d);key=stamp}
+   c.drawImage(bg,0,0,w,h);
+   const small=w<430,cx=w/2,cy=h*.48,R=Math.min((w-103)/2.16,(h-77)/2.16),s=small?11:12;
+   const head=f.phase==='read',flying=f.phase==='flight',closed=f.phase==='closed';
+   const ring=f.ring,n=origin.length;
+   function line(a,b,x,y,col,t){
+    c.strokeStyle=col;c.lineWidth=t;c.beginPath();c.moveTo(a,b);c.lineTo(x,y);c.stroke()
+   }
+   c.lineCap='round';c.lineJoin='round';
+   function arc(r,a,b,col,t){
+    c.strokeStyle=col;c.lineWidth=t;c.beginPath();c.arc(cx,cy,r,a,b);c.stroke()
+   }
+   function gem(x,y,k,r){
+    const col=tones[k];
+    glow(c,x,y,r*3,col+'52');
+    c.save();c.translate(x,y);
+    if(k===0){
+     ink(c,0,0,r*1.08,col);ink(c,0,0,r*.52,'#0b3841')
+    }else if(k===null){
+     ink(c,0,0,r*1.3,'#291827');
+     line(-r,-r,r,r,red,1.6);line(-r,r,r,-r,red,1.6)
+    }else{
+     if(k===1)c.rotate(Math.PI/4);
+     c.fillStyle=col;c.fillRect(-r*.9,-r*.9,r*1.8,r*1.8);
+     ink(c,0,0,r*.38,'#ffffffe0')
+    }
+    c.restore()
+   }
+   glow(c,cx,cy,R*1.85,'#0a54764a');
+   for(const r of [.87,1,1.075])arc(R*r,0,tau,'#47698a49',1);
+   // The two gauges use the cost of a complete circuit as their scale.
+   for(const [r,value,color,start] of [[R,f.held,aqua,-Math.PI/2],[R*1.075,f.charge,gold,Math.PI/2]]){
+    const a=tau*Math.min(1,value/n);
+    arc(r,start,start+a,color+'ab',2);
+    for(let i=0;i<n;i++){
+     const u=start+tau*i/n;
+     ink(c,cx+r*Math.cos(u),cy+r*Math.sin(u),1.5,i<value?color:'#50607a9a')
+    }
+   }
+   const available=origin.map(p=>p.x),levels=origin.map(p=>p.y);
+   // Frame the actual wire, including a diverted tip. No old wire is drawn in flight.
+   const points=ring.concat(f.front?[f.front]:[]);
+   if(points.length){
+    // Keep the camera fixed during assembly. The envelope is visual only.
+    const anchor=ring[0]||f.front;
+    const box=origin.map(p=>({x:anchor.x+p.x-origin[0].x,y:anchor.y+p.y-origin[0].y})).concat(points);
+    const xs=box.map(p=>p.x),ys=box.map(p=>p.y);
+    const mid=a=>(Math.min(...a)+Math.max(...a))*.5,span=a=>Math.max(...a)-Math.min(...a);
+    const ox=mid(xs),oy=mid(ys),distance=Math.max(...box.map(p=>Math.hypot(p.x-ox,p.y-oy)));
+    const z=Math.min(R*.815/Math.max(1,distance),R*1.55/Math.max(span(available),span(levels),1));
+    const at=p=>[cx+z*(p.x-ox),cy+z*(p.y-oy)];
+    const r=Math.min(5.6,z*.31);
+    for(let i=0;i<ring.length;i++){
+     const v=ring[i],p=ring[i+1]||f.front||ring[0],xy=at(v),end=at(p);
+     const lit=!head||i<=f.index;
+     line(...xy,...end,lit?'#51dec43b':'#35597850',r*2.4);
+     line(...xy,...end,lit?mint:'#527697',Math.max(1,r*.51))
+    }
+    for(const [i,p] of ring.entries()){
+     c.globalAlpha=head&&i>f.index ? .64:1;
+     gem(...at(p),p.port,r)
+    }
+    c.globalAlpha=1;
+    const tip=head?ring[Math.max(f.index,0)]:f.front;
+    if(tip&&!closed){
+     const [a,b]=at(tip);glow(c,a,b,18,'#caffffbc');ink(c,a,b,3,'white');
+     c.strokeStyle='white';c.lineWidth=1;c.beginPath();c.arc(a,b,r+4,0,tau);c.stroke()
+    }
+   }else if(flying){
+    // Spatially separate the serial pulses so the turn and echo are visible.
+    const pitch=Math.min(16,R*1.56/Math.ceil(Math.sqrt(n))),cols=Math.ceil(Math.sqrt(n));
+    for(const [i,p] of f.packets.entries()){
+     const x=cx+(i%cols-(cols-1)/2)*pitch,y=cy+(Math.floor(i/cols)-(Math.ceil(n/cols)-1)/2)*pitch;
+     const col=[mint,aqua,gold][p.echo]||red;
+     glow(c,x,y,pitch,col+'50');line(x-3,y,x+3,y+p.turn*4,col,2)
+    }
+   }
+   function gauge(x,title,value,color){
+    text(c,title,x,cy-17,s,'#aec1d6');text(c,String(value),x,cy+6,small?17:23,color,true);
+    text(c,'需 '+n,x,cy+28,s-1,'#879db6')
+   }
+   const pad=Math.min(w*.175,(w/2-1.08*R)/2);
+   if(pad>24){gauge(pad,'已取材',f.held,aqua);gauge(w-pad,'已蓄能',f.charge,gold)}
+   text(c,'G'+f.g+' → G'+(f.g+1),44,18,12,mint,true);
+   text(c,ring.length+' 节在场',w-50,18,s,'#bed3e8');
+   const pitch=Math.min(12,(w-30)/n);
+   for(let i=0;i<n;i++){
+    const x=cx+(i-(n-1)/2)*pitch,y=h-21,packet=f.packets[i];
+    const col=packet?[mint,aqua,gold][packet.echo]||red:'#36435a';
+    const used=closed||f.phase==='build'&&i<=f.index;
+    c.globalAlpha=used ? .33:1;
+    line(x,y-4,x,y+4,col,Math.max(1,pitch*.44));
+    if(packet&&packet.turn)ink(c,x,y-packet.turn*8,Math.min(1.7,pitch*.25),col)
+   }
+   c.globalAlpha=1
+  }
+ }
+ globalThis.installLoopPanel=function({analysis,world,config,icon,downloadCSV}){
+  const root=$('glPanel');
+  let beat=24,index=0,mode='normal',subjects,origin,trial,tick=0,timer,limits;
+  const labels=o=>Object.entries(o).map(([k,label])=>'<button data-key="'+k+'">'+label+'</button>').join('');
+  root.innerHTML=
+   '<div id="glIntro">让信号重建一整圈能取材、蓄能和传波的线路。旧环拆散后，新环能独自造出下一代吗？</div>'+
+   '<div id="glGrid"><div id="glView">'+
+   '<div id="glLegend"><span>■ 取材</span><span>◆ 蓄能</span><span>● 续波</span><span>× 失效</span></div>'+
+   '<canvas id="glField" role="img" aria-label="构造回路"></canvas>'+
+   '<div id="glFacts"><b id="glStage"></b><span id="glBalance"></span></div>'+
+   '<div id="glPlayer"><button id="glPlay" aria-label="播放闭环">'+icon('play')+'</button>'+
+   '<button id="glBack" aria-label="上一帧">'+icon('prev')+'</button>'+
+   '<input id="glTime" type="range" aria-label="闭环进程" min="0" value="0">'+
+   '<button id="glForward" aria-label="下一帧">'+icon('step')+'</button>'+
+   '<button class="smallbtn" id="glRestart">从头回看</button></div>'+
+   '<div id="glSteps"><select id="glGeneration" aria-label="选择代次"></select><div id="glPhases">'+labels(phases)+'</div></div>'+
+   '<div id="glNote" aria-live="polite"></div></div>'+
+   '<div id="glTools"><div id="glSource"><label>第 <input id="glBeat" type="number" min="0" max="80" value="24" aria-label="原场拍号"> 拍</label><select id="glPick" aria-label="选择原场亮区"></select></div>'+
+   '<div id="glSettings"><label>游离材料 <input id="glStock" type="number" min="0" max="512" value="96" aria-label="初始游离材料"></label>'+
+   '<label>供能间隔 <select id="glPeriod" aria-label="供能间隔">'+Array.from({length:8},(_,i)=>'<option value="'+(i+1)+'"'+(i===1?' selected':'')+'>'+(i+1)+' 微拍</option>').join('')+'</select></label></div>'+
+   '<div id="glActions"><button id="glTight" class="smallbtn">材料刚好够一圈</button><button id="glReset" class="smallbtn">恢复默认</button></div>'+
+   '<label id="glWhen">从第 <input id="glAt" type="number" min="0" max="7" value="2" aria-label="干预代次"> 代发出信号时干预</label>'+
+   '<div id="glModes">'+Object.entries(modes).map(([k,name])=>'<button data-key="'+k+'"><span>'+name+'</span><b></b></button>').join('')+'</div>'+
+   '<div id="glResult"></div></div></div>'+
+   '<div id="glBottom"><span id="glSummary"></span><button id="glSave" class="smallbtn">导出 CSV</button></div>'+
+   '<details id="glAudit"><summary></summary><p role="status"></p></details>'+
+   '<details id="glMethod"><summary>回路怎样构造自身？</summary>'+
+   '<p>原场只提供起始轮廓。取「信息接力」的边界脉冲，只接受一条无分叉的简单闭环。第 0 代由实验赋予初始接线，顺时针凸角蓄能，凹角取材，直段续波。默认展示种子 37 下第 24 拍的第 4 区，属于筛选出的成功样本。</p>'+
+   '<p>波从接点出发。续波口把传播距离恢复到 6 节，若下一节无法再传波，读取就会停止。每个转角停留 8 个微拍，直段 1 个微拍。材料每 2 个微拍经过一粒，外部能流按所选间隔到达，只有相应端口在工作时才可接收。圆弧以一圈所需的数量为满刻度。</p>'+
+   '<p>下方色条逐节记录信号，小点朝上为右转，朝下为左转。续波、取到材料、收到能量分别产生同步、延迟一拍、延迟两拍的回声，决定新接点如何接线。没有回声时只有导线。旧环解散后，只剩转向、回声、起始朝向和刚收集的资源。</p>'+
+   '<p>每装一节消耗一粒材料和一份能量。接回起点且朝向一致，接触才会触发下一轮。材料有独立编号，旧环拆散的材料最早隔代使用。余料回池，余能耗散。切断供能或回收一直生效，删回声和改向只在指定一代干预一次。</p>'+
+   '<p>结果按实际闭合次数统计，最多观察 8 代。即使缺少端口也可能闭合，能否继续要看下一轮。局部接线、传波、资源流和接触激发是额外假设。这里观察一条谱系的延续，无法据此推断十道单独产生了生命，或系统能脱离外界能流。</p></details>';
+  const draw=plot($('glField'));
+  const buttons=Array.from($('glModes').children);
+  function pause(){
+   clearTimeout(timer);timer=0;
+   if(!root.isConnected)return;
+   $('glPlay').innerHTML=icon('play');$('glPlay').setAttribute('aria-label','播放闭环')
+  }
+  function redraw(){
+   if(!root.hidden&&trial&&root.isConnected)draw(trial.frames[tick],origin)
+  }
+  const observer=new ResizeObserver(redraw);observer.observe($('glField'));
+  function dispose(){pause();observer.disconnect()}
+  function say(f){
+   const n=origin.length,j=f.index+1,next=f.g+1;
+   if(tick===trial.frames.length-1&&trial.reason!=='limit'){
+    return {matter:'没有可用于组装的材料。本轮只能用旧环在解散前采到的材料。',energy:'蓄能耗尽，装配停在第 '+f.ring.length+' 节。',open:'信号改变了行进方向，线路没能按原朝向接回起点。',wave:'传波中断。未读完回路，无法发出完整的构造信号。'}[trial.reason]
+   }
+   if(f.phase==='closed'){
+    const missing=portCount(f.ring,null);
+    return '第 '+next+' 代闭合，'+portCount(f.ring,-1)+' 个取材口、'+portCount(f.ring,1)+' 个蓄能口、'+portCount(f.ring,0)+' 个续波口。'+
+     (missing?missing+' 个接点没有回声，只形成了导线。':next===8?'已到观察上限。':'余料回池，下一轮从零库存开始。')
+   }
+   if(f.phase==='flight')return '旧环已解散。'+n+' 条信号将引导组装，携带 '+f.held+' 粒材料和 '+f.charge+' 份能量。';
+   if(f.phase==='build')return '新环已装 '+j+' / '+n+' 节。每节消耗一粒材料和一份能量。'+(f.ring.at(-1).port===null?'此处没有回声，只留下导线。':'');
+   if(!j)return '第 '+f.g+' 代从零库存出发，外界仍有 '+f.free+' 粒游离材料。';
+   return '已读 '+j+' / '+n+' 节。'+({'-1':'凹角从材料流中取材。',1:'凸角从外部能流中蓄能。',0:'直段把信号的传播距离恢复到 6 节。',null:'这个接点没有功能端口。'}[f.ring[f.index].port])+
+    (f.packets.at(-1).echo===null?'这一节没有传出功能回声。':'下方色条记录已发出的回声。')
+  }
+  function display(){
+   const f=trial.frames[tick],label='第 '+(f.phase==='closed'?f.g+1:f.g)+' 代 · '+phases[f.phase];
+   $('glStage').textContent=label;
+   $('glBalance').textContent='池中 '+f.free+'　携带 '+f.held+'　环上 '+f.ring.length+'　流失 '+f.lost;
+   $('glNote').textContent=say(f);$('glTime').value=tick;
+   $('glTime').setAttribute('aria-valuetext',label+'，第 '+f.clock+' 微拍');
+   $('glField').setAttribute('aria-label',label+'，已取材 '+f.held+'，已蓄能 '+f.charge+'。'+$('glNote').textContent);
+   $('glBack').disabled=!tick;$('glForward').disabled=tick===trial.frames.length-1;
+   $('glGeneration').value=f.g;
+   for(const b of $('glPhases').children){
+    b.disabled=limits[f.g][b.dataset.key]===undefined;
+    b.setAttribute('aria-pressed',b.dataset.key===f.phase)
+   }
+   redraw()
+  }
+  function seek(i){
+   pause();if(!trial)return;
+   tick=Math.max(0,Math.min(i,trial.frames.length-1));display()
+  }
+  function play(i){
+   if(!trial)return;
+   seek(i);$('glPlay').innerHTML=icon('pause');$('glPlay').setAttribute('aria-label','暂停闭环');
+   function step(){
+    if(!root.isConnected||root.hidden||document.hidden||tick===trial.frames.length-1){pause();return}
+    tick++;display();
+    const f=trial.frames[tick];
+    if(tick===trial.frames.length-1)pause();
+    else timer=setTimeout(step,f.phase==='closed'||f.phase==='flight'?940:Math.max(26,1600/origin.length))
+   }
+   timer=setTimeout(step,230)
+  }
+  function explain(at){
+   const r=trial.rows[at],first=trial.rows[0],last=trial.rows.at(-1);
+   if(mode!=='normal'&&!r)return '到达干预代次前，循环已经停止。';
+   if((mode==='deafen'||mode==='mute')&&r?.same){
+    const what=mode==='deafen'?'取材':'续波';
+    return '第 '+(at+1)+' 代外形完整，'+(r.ports?'没有可擦除的回声。':'失去了'+what+'口。')+
+     (trial.reason==='limit'?'已到观察上限。':'下一轮'+results[trial.reason]+'，接力停止。')
+   }
+   if(mode==='drain')return '旧材料流失 '+last.lost+' 粒。'+(trial.reason==='limit'?'本次观察中仍有余量。':'最后一轮只取到 '+last.matter+' 粒材料。');
+   if(mode==='dark')return '材料仍在流动，停供后本轮蓄能为 '+last.power+'。能量不会从上一代结转。';
+   if(mode==='bend'&&trial.reason==='open')return '只改一个凸角的转向，几何连接被打断，下一代无法启动。';
+   if(trial.reason==='wave')return '波走不到下一个续波口，无法读完整圈。';
+   if(first.status==='closed'&&!first.ports){
+    const child=trial.frames[first.end].ring;
+    return '第 1 代取材口从 '+portCount(origin,-1)+' 个降到 '+portCount(child,-1)+' 个。没有取到材料的端口没留下回声。'
+   }
+   return '首轮采到 '+first.matter+' 粒材料、'+first.power+' 份能量。每圈各需 '+origin.length+'。'+
+    (trial.reason==='limit'?'':'第 '+last.g+' 代因'+results[trial.reason]+'停止。')
+  }
+  function settings(){
+   return {stock:+$('glStock').value,period:+$('glPeriod').value,at:+$('glAt').value}
+  }
+  // Both trials start without the old stream, charge, clock or intervention.
+  $('glAudit').ontoggle=()=>{
+   if(!$('glAudit').open||!trial?.completed)return;
+   const child=trial.frames[trial.rows[trial.completed-1].end].ring;
+   const stock=Math.max(96,child.length);
+   const isolate=ring=>run(ring,{stock,period:2,generations:512,record:false});
+   const a=isolate(origin),b=isolate(child);
+   $('glAudit').querySelector('p').textContent='把初代和第 '+trial.completed+' 代分别放入新环境，各有 '+stock+
+    ' 粒游离材料，每 2 个微拍供能一次。清空库存和在途信号，取消干预。初代又闭合 '+a.completed+
+    ' 次，后代又闭合 '+b.completed+' 次'+(b.reason==='limit'?'，达到观察上限。':'，因'+results[b.reason]+'停止。')+
+    '两者的取材口分别有 '+portCount(origin,-1)+' 和 '+portCount(child,-1)+' 个，续波口分别有 '+portCount(origin,0)+' 和 '+portCount(child,0)+' 个。'
+  };
+  function compute(){
+   pause();
+   $('glAudit').open=false;$('glAudit').hidden=true;$('glAudit').querySelector('p').textContent='';
+   const opts=settings(),empty=!origin?.length;
+   $('glView').inert=empty;$('glSave').disabled=empty;$('glTight').disabled=empty;
+   for(const b of buttons){
+    b.disabled=empty;
+    const k=b.dataset.key;
+    b.setAttribute('aria-pressed',!empty&&mode===k);
+    const test=empty?null:run(origin,{...opts,mode:k,record:k===mode});
+    b.querySelector('b').textContent=empty?'—':test.completed+' 代 · '+results[test.reason];
+    if(k===mode)trial=test
+   }
+   if(empty){
+    $('glField').width=$('glField').width;
+    $('glStage').textContent='无可用回路';$('glBalance').textContent='';
+    $('glResult').textContent='请换一个亮区或拍号。';$('glSummary').textContent='未进行干预';
+    $('glNote').textContent=subjects.length?'边界存在分支或多个环，无法作为单一回路。':'这一拍没有可取样的亮区。';
+    $('glGeneration').replaceChildren();$('glTime').value=0;
+    $('glField').setAttribute('aria-label',$('glNote').textContent);
+    return
+   }
+   const {rows,frames}=trial;
+   $('glTime').max=frames.length-1;
+   $('glGeneration').innerHTML=rows.map(r=>'<option value="'+r.g+'">第 '+r.g+' → '+(r.g+1)+' 代</option>').join('');
+   limits=rows.map(()=>({}));
+   for(const [i,f] of frames.entries()){
+    const steps=limits[f.g];
+    if(f.phase==='build')steps.build??=i;
+    else steps[f.phase]=i
+   }
+   for(const [i,m] of limits.entries())if(m.build!==undefined)m.build=Math.floor((m.build+rows[i].end-(m.closed===undefined?0:1))/2);
+   $('glResult').textContent=explain(opts.at);
+   $('glAudit').hidden=!trial.completed;
+   $('glAudit').querySelector('summary').textContent='取出第 '+trial.completed+' 代，在新环境独立复验 512 轮';
+   const matches=rows.filter(r=>r.ports).length;
+   $('glSummary').textContent='闭合 '+trial.completed+' 次，形状与端口均相同 '+matches+' 次。初始材料共 '+(origin.length+opts.stock)+' 粒，能量由外界提供。';
+   const fault=limits[opts.at];
+   if(mode==='normal')seek(trial.completed?(rows[0].ports?limits[0].read:limits[0].closed):frames.length-1);
+   else if((mode==='mute'||mode==='deafen')&&fault?.closed!==undefined)seek(fault.closed);
+   else seek(frames.length-1)
+  }
+  function choose(n){
+   index=n;$('glPick').value=index;
+   origin=subjects[n]?seed(GenesisRelay.emit(GenesisRelay.source(subjects[n],world.wrap))):[];
+   mode='normal';compute()
+  }
+  function sample(n){
+   beat=n;$('glBeat').value=n;
+   subjects=analysis.history[n].filter(node=>node.live);
+   $('glPick').innerHTML=subjects.length?subjects.map((node,i)=>'<option value="'+i+'">第 '+num(i+1)+' 区 · '+node.area+' 格</option>').join(''):'<option value="0">无可用亮区</option>';
+   $('glPick').disabled=!subjects.length;
+   choose(n===24&&subjects[3]?.area===71?3:0)
+  }
+  for(const id of ['glBeat','glStock','glPeriod','glAt']){
+   $(id).onchange=e=>{
+    const v=e.target;
+    if(!v.value||!v.validity.valid){v.value=v.defaultValue; if(id!=='glBeat')compute();else sample(+v.value);return}
+    if(id==='glBeat')sample(+v.value);else compute()
+   }
+  }
+  $('glPick').onchange=e=>choose(+e.target.value);
+  $('glTight').onclick=()=>{mode='normal';$('glStock').value=origin.length;compute()};
+  $('glReset').onclick=()=>{$('glStock').value=96;$('glAt').value=2;$('glPeriod').value=2;sample(24)};
+  $('glModes').onclick=e=>{
+   const b=e.target.closest('button');if(b&&!b.disabled){mode=b.dataset.key;compute()}
+  };
+  $('glTime').oninput=e=>seek(+e.target.value);
+  $('glBack').onclick=()=>seek(tick-1);$('glForward').onclick=()=>seek(tick+1);
+  $('glPlay').onclick=()=>timer?pause():play(tick===trial.frames.length-1?0:tick);
+  $('glRestart').onclick=()=>play(0);
+  $('glPhases').onclick=e=>{
+   const b=e.target.closest('button');if(b&&!b.disabled)seek(limits[trial.frames[tick].g][b.dataset.key])
+  };
+  $('glGeneration').onchange=e=>{
+   const m=limits[+e.target.value];seek(m[trial.frames[tick].phase]??m.read)
+  };
+  $('glSave').onclick=()=>{
+   const opts=settings(),off=Dao.order.filter(k=>!config[k]).map(k=>Dao.models[k].title).join('、');
+   const data=[['种子','回流‰','耗散‰','关闭法则','原场拍号','亮区','起始环长','游离材料','供能间隔','组别','干预母代','母代','取材数','蓄能数','续波次数','组装节数','回收后池中余量','累计流失','闭合','同形','端口也一致','停止原因']];
+   for(const [k,name] of Object.entries(modes)){
+    for(const r of run(origin,{...opts,mode:k,record:false}).rows){
+     data.push([config.seed,config.feed,config.fade,off,beat,index+1,origin.length,opts.stock,opts.period,name,k==='normal'?'':opts.at,
+      r.g,r.matter,r.power,r.renewals,r.made,r.free,r.lost,+(r.status==='closed'),+!!r.same,+!!r.ports,results[r.status]||''])
+    }
+   }
+   downloadCSV('Genesis-Loop-'+config.seed+'-'+beat+'-'+(index+1)+'.csv',data)
+  };
+  sample(24);
+  return {pause,dispose}
+ }
+})();
+
+;
+(function(){
+ 'use strict';
  const {width:W,height:H,limit}=GenesisModel;
  const {section,scan,fork,before,after,overlap}=GenesisTrace;
  const $=id=>document.getElementById(id);
@@ -19363,7 +19906,7 @@ globalThis.installDeception=function(options,trust){
     '<div id="gxWatch"><div id="gwWait" role="status">正在追踪第 0 至 80 拍的亮区…</div></div>',1030);
    const root=$('gxWatch');
    let running=0,pending=0,analysis,event,branch,t,mode='original',start,end;
-   let wide=false,paint,compare,aloneReport,line,copies,relay;
+   let wide=false,paint,compare,aloneReport,line,copies,relay,loop;
    const maskAt=n=>line?line.rows.get(n):event?section(event,n):[];
    const again=()=>root.isConnected&&$('dialog').open&&active===cleanup;
    function stop(){
@@ -19374,7 +19917,7 @@ globalThis.installDeception=function(options,trust){
     // A queued close event may belong to the previous use of this dialog.
     if(active!==cleanup||(e&&$('dialog').open))return;
     stop();cancelAnimationFrame(pending);$('dialog').removeEventListener('close',cleanup);
-    copies?.dispose();relay?.dispose();active=null;root.replaceChildren()
+    copies?.dispose();relay?.dispose();loop?.dispose();active=null;root.replaceChildren()
    }
    active=cleanup;$('dialog').addEventListener('close',cleanup);
    function compute(step,done){
@@ -19396,8 +19939,8 @@ globalThis.installDeception=function(options,trust){
     const depth=Math.max(0,...events.map(e=>e.depth));
     const choices=events.map((e,i)=>'<option value="'+i+'">事件 '+(i+1)+'　·　第 '+e.t+' 拍　·　连续 '+e.depth+' 次</option>');
     root.innerHTML=
-     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button><button>信息接力</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
-     '<div id="grPanel" hidden></div><div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
+     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button><button>信息接力</button><button>因果闭环</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
+     '<div id="glPanel" hidden></div><div id="grPanel" hidden></div><div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
      '<div id="gwSummary"><div>一分为二 <b>'+splits+'</b> 次</div><div>通过筛选 <b>'+events.length+'</b> 次</div><div>最长连续分裂 <b>'+depth+'</b> 次</div></div>'+
      '<div id="gwGrid"><div id="gwLeft">'+
      '<div id="gwTools"><div id="gwModes" class="segments" role="group" aria-label="干预方式">'+Object.entries(modes).map(([key,label])=>'<button data-trial="'+key+'">'+label+'</button>').join('')+'</div>'+
@@ -19421,8 +19964,9 @@ globalThis.installDeception=function(options,trust){
     if(demo)$('gwJump').textContent='载入这个世界';
     const tabs=$('gwTabs').children;
     function tab(index){
-     stop();copies?.pause();relay?.pause();
-     $('dialogTitle').innerHTML=icon('eye')+'寻生 · '+['追踪自发分裂','遗传与变异','自我复制','信息接力'][index];
+     stop();copies?.pause();relay?.pause();loop?.pause();
+     $('dialogTitle').innerHTML=icon('eye')+'寻生 · '+['追踪自发分裂','遗传与变异','自我复制','信息接力','因果闭环'][index];
+     $('glPanel').hidden=index!==4;
      $('grPanel').hidden=index!==3;
      $('gwExperiment').hidden=index!==0;$('gtPanel').hidden=index!==1;$('gpPanel').hidden=index!==2;
      for(const [i,b] of Array.from(tabs).entries()){
@@ -19435,6 +19979,8 @@ globalThis.installDeception=function(options,trust){
       copies=installCopyPanel({analysis,world,config,microscope,downloadCSV,demo,visit,replay,icon});
      if(index===3&&!relay)
       relay=installRelayPanel({analysis,world,config,microscope,downloadCSV,icon});
+     if(index===4&&!loop)
+      loop=installLoopPanel({analysis,world,config,microscope,downloadCSV,icon});
      $('body').scrollTop=0
     }
     for(const [i,b] of Array.from(tabs).entries())b.onclick=()=>tab(i);
@@ -19836,6 +20382,7 @@ globalThis.installGenesis=function(options,atlas){
  $('gxInherit').onclick=()=>trace(1);
  $('gxCopy').onclick=()=>trace(2);
  $('gxRelay').onclick=()=>trace(3);
+ $('gxLoop').onclick=()=>trace(4);
  $('gxMethod').onclick=method;$('gxExplain').onclick=explain;
  for(const [id,fn] of [['Balance',balance],['HistoryLog',log],['Team',team]])$('gx'+id).onclick=()=>{if(!task)fn()};
  const watcher=new ResizeObserver(picture);

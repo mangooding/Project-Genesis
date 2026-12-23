@@ -180,7 +180,6 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gxModes{gap:0}
  #gxModes button{padding-inline:4px}
  #gxReport .smallbtn{font-size:12px}
- #gxTrack .ico{display:none}
  #gxTry{padding-inline:7px}
  #gwSummary{font-size:10px}
  #gwSummary b{font-size:13px}
@@ -338,9 +337,9 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gpMenu select{flex-basis:100%}
  #gwTabs button{padding-inline:3px;font-size:11px}
 }
-#gxRelay,#grEqual,#grMethod summary{color:var(--accent)}
+#gxLoop,#gxRelay,#grEqual,#grMethod summary{color:var(--accent)}
 #gxReport .gxRow{gap:4px}
-#gxTrack .ico{display:none}
+#gxReport #gxTry{padding-inline:7px}
 #gwTop{gap:6px 10px}
 #gwTabs button{padding-inline:9px}
 #grPanel{font-size:13px;font-variant-numeric:tabular-nums}
@@ -384,6 +383,9 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 #grBottom{border-top:1px solid var(--line);padding-top:9px;margin:10px 0 4px}
 #grMethod summary{cursor:pointer}
 #grMethod p{margin-top:8px}
+@media(max-width:1300px){
+ #gxReport .gxRow button{font-size:12px}
+}
 @media(max-width:950px){
  #gwTabs{width:100%;margin-bottom:4px}
  #gwTabs button{flex:1}
@@ -409,14 +411,86 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #grMarks button{padding:3px;font-size:11px}
  #grBottom{flex-wrap:wrap}
  #grSave{margin-left:auto}
- #gxReport .gxRow button{font-size:12px}
- #gxReport .gxRow .ico{display:none}
  #gxReport #gxTry{padding-inline:5px}
+}
+@media(max-width:390px){
+ #gxReport .gxRow{flex-wrap:wrap}
+ #gxReport #gxTry{flex-basis:100%}
 }
 @media(max-width:380px){
  #gwTabs button{font-size:10px}
  #grFacts{font-size:10px}
- #gxReport .gxRow button{font-size:11px}
  #grMarks{gap:3px}
  #grPlayer #grRestart{font-size:11px}
+}
+#glPanel{font-size:13px;font-variant-numeric:tabular-nums;color:#c0d2e2}
+#glIntro{margin:10px 0 12px}
+#glGrid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(296px,1fr);gap:20px}
+#glView,#glTools,#glPlayer input{min-width:0}
+#glView{position:relative}
+#glLegend,#glFacts,#glPlayer,#glSteps,#glPhases,#glBottom,#glSettings,#glSource,#glActions,#glWhen,#glTools label{display:flex;align-items:center;gap:8px}
+#glLegend{position:absolute;top:10px;left:0;width:100%;justify-content:center;gap:14px;font-size:12px;pointer-events:none}
+#glLegend span:first-child{color:#75d4ff}
+#glLegend span:nth-child(2){color:#ffbe67}
+#glLegend span:nth-child(3),#glStage,#glTight,#glMethod summary{color:var(--accent)}
+#glLegend span:last-child{color:#ff9481}
+#glField{display:block;width:100%;height:clamp(285px,37vh,395px);border-radius:12px;border:1px solid #2a435c;background:#060d1b}
+#glFacts,#glBottom,#glSource,#glSettings,#glActions{justify-content:space-between}
+#glFacts{font-size:12px;margin:8px 0;min-height:20px;flex-wrap:wrap;color:#b1c4da}
+#glPlayer button{flex:none}
+#glPlayer button:disabled,#glSteps button:disabled{opacity:.33;cursor:default}
+#glPlayer svg{width:17px;height:17px}
+#glPlay{background:var(--accent);color:#092128;width:31px;height:31px;border-radius:50%}
+#glTime{flex:1;width:100%;cursor:ew-resize;accent-color:var(--accent)}
+#glSteps{margin:9px 0 6px;font-size:12px}
+#glPhases{flex:1;gap:4px}
+#glPhases button,#glModes button{background:#0c1725;border:1px solid #2a4056;border-radius:7px;color:#bbd0df}
+#glPhases button{flex:1;height:29px}
+#glModes button[aria-pressed=true],#glPhases button[aria-pressed=true]{color:var(--accent);background:#102e2d;border-color:#3d7b6f}
+#glModes button:hover,#glPhases button:enabled:hover{border-color:#559a92}
+#glTools label,#glBottom,#glNote,#glResult,#glMethod{font-size:12px;line-height:1.65}
+#glTools label{white-space:nowrap;gap:6px}
+#glPanel input[type=number],#glPanel select{font-size:12px;padding:4px 6px;background:#081422;border:1px solid #314358;border-radius:6px;color:#d8e7f9;height:29px}
+#glPanel input[type=number]{width:55px;text-align:center}
+#glSource select{flex:1;min-width:0}
+#glSettings{margin-top:8px}
+#glActions{margin:5px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+#glModes{display:grid;gap:5px;margin:8px 0}
+#glModes button{justify-content:space-between;padding:8px 10px}
+#glModes b{font-weight:500;font-size:12px}
+#glResult{color:#bed0e3}
+#glBottom{border-top:1px solid var(--line);padding:7px 0 3px;margin-top:10px;color:#a8bacf}
+#glSave{flex:none}
+#glMethod p{margin-top:8px}
+#glMethod summary{cursor:pointer}
+#glAudit{font-size:12px;line-height:1.65;margin:2px 0 7px}
+#glAudit summary{color:var(--accent);cursor:pointer}
+#glAudit p{margin:6px 0 9px;padding:9px 12px;border-radius:7px;background:#0a1927}
+@media(max-width:950px){
+ #glGrid{gap:12px}
+ #glPhases button{font-size:11px;padding-inline:1px}
+}
+@media(max-width:820px){
+ #glGrid{grid-template-columns:1fr}
+ #glTools{border-top:1px solid var(--line);padding-top:10px}
+ #glModes{grid-template-columns:1fr 1fr}
+ #glNote{min-height:3em}
+}
+@media(max-width:590px){
+ #glIntro{font-size:12px}
+ #glField{height:clamp(266px,83vw,335px)}
+ #glLegend{position:static;gap:12px;margin-bottom:7px;font-size:11px}
+ #glFacts{font-size:11px;gap:3px}
+ #glSteps{flex-wrap:wrap;gap:4px}
+ #glPhases{flex-basis:100%}
+ #glSteps select{width:100%}
+ #glModes{grid-template-columns:1fr}
+ #glPlayer{gap:5px}
+ #glBottom{flex-wrap:wrap}
+ #glSave{margin-left:auto}
+}
+@media(max-width:370px){
+ #glTools label,#glPlayer #glRestart{font-size:11px}
+ #glSettings{flex-wrap:wrap}
+ #glLegend{gap:7px}
 }

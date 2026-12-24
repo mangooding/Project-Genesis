@@ -14,7 +14,7 @@
   n=Math.imul(n^(n>>>15),0x846ca68b);
   return ((n^(n>>>16))>>>0)/4294967296
  }
- function run(cohort,options={}){
+ function run(cohort,options={},relations=null){
   const {influence,resonance,bitFlip,mute=null,...opts}={...defaults,...options};
   const inRange=(n,max)=>Number.isFinite(n)&&n>=0&&n<=max;
   if(!inRange(influence,1.5)||!inRange(resonance,1)||!inRange(bitFlip,1)||opts.intervention||
@@ -36,27 +36,32 @@
     // Two finite modes compete for space independently. A contact only
     // sees signed amplitudes, transient phase and the surrounding field.
     // The observer can also remove the content term on these same inputs.
+    let exchange;
     function occupy(base){
      const here=average(base);
-     const scores=sources.map(s=>{
+     const raw=sources.map(s=>{
       const halves=[0,4].map(j=>axes.reduce((v,i)=>v+sign(s.code,i+j)*here[i],0)/4);
       const overlap=halves[0]+halves[1];
       return halves.map(v=>s.phase*s.fade*Math.exp(resonance*(1.15*overlap+1.65*v)))
      });
      const take=get=>sources.reduce((best,s,i)=>get(i)>get(best)?i:best,0);
-     const picks=[0,1].map(k=>take(i=>scores[i][k]));
-     const [left,right]=picks.map(i=>sources[i]);
      const blind=sources[take(i=>sources[i].phase*sources[i].fade)];
-     const code=join(left.code,right.code);
      const strength=influence*opts.access;
-     const drive=axes.map(k=>Math.tanh(strength*(.62*left.fade*sign(code,k)+.38*right.fade*sign(code,k+4))));
-     return {code,sources:[left.mark,right.mark],blind:blind.mark,candidates:sources.map(s=>s.mark),scores,drive}
+     function choose(scores){
+      const picks=[0,1].map(k=>take(i=>scores[i][k]));
+      const [left,right]=picks.map(i=>sources[i]);
+      const code=join(left.code,right.code);
+      const drive=axes.map(k=>Math.tanh(strength*(.62*left.fade*sign(code,k)+.38*right.fade*sign(code,k+4))));
+      return {code,sources:[left.mark,right.mark],blind:blind.mark,candidates:sources.map(s=>s.mark),scores,drive}
+     }
+     exchange=relations?.receive(a.id,t,sources,here,raw,choose);
+     return exchange?exchange.actual:choose(raw)
     }
     let before,idea,silent=false;
-    function project(h){
-     if(!idea||silent||!influence)return h;
+    function project(h,input=idea){
+     if(!input||silent||!influence)return h;
      return h.map((v,i)=>{
-      const z=idea.drive[ring[i].dir];
+      const z=input.drive[ring[i].dir];
       return z?(v+z)/(1+v*z):v
      })
     }
@@ -71,6 +76,7 @@
       return project(h)
      },
      review(d,select){
+      exchange?.review(d,input=>select(project(before,input)));
       d.idea=idea?{...idea,off:select(before)}:null
      },
      write(m,field,contest){
@@ -84,6 +90,7 @@
       let flip=0;
       for(let i=0;i<8;i++)if(noise(opts.seed,t,cell,i+5)<bitFlip)flip|=128>>i;
       m.idea={code:idea.code^flip,sources:idea.sources,flip,blind:idea.blind,candidates:idea.candidates}
+      exchange?.write(m)
      }
     }
    }

@@ -27,7 +27,7 @@
    return result
   }
  }
- function calculator(done,error){
+ function calculator(done,error,factory=ideaJobs){
   let worker,job,url,timer;
   function stop(){
    clearTimeout(timer);worker?.terminate();worker=null;job=null;
@@ -38,18 +38,19 @@
    if(!job&&!worker){
     try{
      const code='('+installGenesisModels.toString()+')({order:'+JSON.stringify(Dao.order)+'});'+
-      'const job=('+ideaJobs.toString()+')();onmessage=e=>postMessage(job(e.data));';
+      'const job=('+factory.toString()+')();onmessage=e=>postMessage(job(e.data));';
      url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
      worker=new Worker(url);
      worker.onmessage=e=>done(e.data);
      worker.onerror=e=>{stop();error(e.message)}
-    }catch{job=ideaJobs()}
+    }catch{job=factory()}
    }
    if(worker)worker.postMessage(data);
    else timer=setTimeout(()=>{try{done(job(data))}catch(e){error(e.message)}},20)
   }
   return {stop,send}
  }
+ globalThis.genesisCalculator=calculator;
  const $=id=>document.getElementById(id);
  const binary=n=>n.toString(2).padStart(8,'0'),name=n=>'Φ '+n.toString(16).toUpperCase().padStart(2,'0');
  const pct=(n,d=1)=>d&&n!=null?(100*n/d).toFixed(2)+'%':'—';

@@ -10,7 +10,7 @@
  }
  // The same, one-way boundary for every inscription, at every depth. Only
  // the local mark and the velocity of each private field are available.
- function run(cohort,settings,physical=null,law=null){
+ function run(cohort,settings,physical=null,law=null,channel=null){
   const {seed,stock,rounds,barrier}=settings;
   const events=[],last=new Map(),states=[physical?.state??null];
   let attempts=0,peak=0;
@@ -40,7 +40,13 @@
     terrain.light[i]*=.9+.05*(x*v[2]+y*v[3])
    }
   };
+  if(channel){
+   const climate=space.advance;
+   space.reference=!physical;
+   space.advance=(t,terrain)=>{climate?.(t,terrain);channel.advance(t,terrain)}
+  }
   const w=V.run(cohort,{seed,stock,rounds},space);
+  if(channel)channel.observe(w.marks,w.ancestry);
   const frames=w.frames.map(({t,agents,counts,births,deaths,land,free,buried,bound,power,dissipated,used})=>
    ({t,agents,counts,births,deaths,land,free,buried,bound,power,dissipated,used,state:states[t]}));
   const seen=new Map();
@@ -52,15 +58,18 @@
   }
   return {settings,frames,total:w.total,attempts,peak,events,physical}
  }
- function root(cohort,options={}){
-  return run(cohort,check({...defaults,...options}))
+ function root(cohort,options={},channel=null){
+  return run(cohort,check({...defaults,...options}),null,null,channel)
  }
  // No reference to a parent, its organisms, its terrain or its clock.
- function spawn(e,{rounds=defaults.rounds,control=false}={}){
+ function prepare(e,{rounds=defaults.rounds,control=false}={}){
   const settings=check({...e,rounds});
   const law=control?e.baseLaw:e.law;
   const physical=F.form({seed:e.seed,origin:e.origin,law});
-  return run(physical.cohort,settings,physical,law)
+  return (channel=null)=>run(physical.cohort,settings,physical,law,channel)
+ }
+ function spawn(e,options){
+  return prepare(e,options)()
  }
  // A place in the queue is a complete initial condition, not a simulated
  // universe. The scheduler sees neither prospective outcomes nor ancestry.
@@ -107,5 +116,5 @@
   return JSON.stringify(events)===JSON.stringify(before.events)&&
    before.frames.every((f,i)=>JSON.stringify(f)===JSON.stringify(after.frames[i]))
  }
- globalThis.GenesisNested={defaults,root,spawn,next,attach,summarize,prefix}
+ globalThis.GenesisNested={defaults,root,prepare,spawn,next,attach,summarize,prefix}
 })();

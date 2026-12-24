@@ -86,7 +86,7 @@
        let raw=[...m.ink,...average(field.map((x,i)=>x-.8*contest[i]))];
        // Near-exact cancellation in a newly formed circuit can otherwise
        // amplify opposite floating-point residuals into unrelated symbols.
-       if(opts.cosmos)raw=raw.map(x=>Math.abs(x)<1e-12?0:x);
+       if(opts.cosmos&&!opts.cosmos.reference)raw=raw.map(x=>Math.abs(x)<1e-12?0:x);
        m.idea=raw.some(Boolean)?{code:pattern(raw),sources:[],flip:0}:null;
        return
       }

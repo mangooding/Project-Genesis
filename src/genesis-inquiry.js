@@ -103,7 +103,7 @@
       d.inquiry=q
      },
      write(m){
-      projection?.write();
+      projection?.write(m);
       const next=revise(lens,actual,here,m.ink,plasticity);
       memory.set(id,{lens,next,mark:m.id})
      }

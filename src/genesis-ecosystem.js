@@ -78,17 +78,20 @@
   const birth=live&&s.site>=0&&mass>=s.n&&power>=s.n;
   return {pressure,light,intake,out,mass,power,live,birth,broken}
  }
- function run(cohort,{seed=37,stock=40,ambient=2,hardness=10,mutation=12,rounds=72,mode='open',record=true,radiance=3/8,remove=null,terrain=null,coupling=null}={}){
+ function run(cohort,{seed=37,stock=40,ambient=2,hardness=10,mutation=12,rounds=72,mode='open',record=true,radiance=3/8,remove=null,terrain=null,coupling=null,cosmos=null}={}){
   const valid=(n,l,h)=>Number.isInteger(n)&&n>=l&&n<=h;
-  if(cohort.length!==4||cohort.some(o=>!o.ring.length)||!valid(seed,1,0xffffffff)||
+  if((cosmos?cohort.length>4||!terrain||typeof cosmos.advance!=='function'||
+      cohort.some(o=>!valid(o.cell,0,N-1))||new Set(cohort.map(o=>o.cell)).size!==cohort.length
+     :cohort.length!==4)||cohort.some(o=>!o.ring.length)||!valid(seed,1,0xffffffff)||
    !valid(stock,0,96)||!valid(ambient,0,4)||!valid(hardness,1,80)||!valid(rounds,1,180)||
    !Number.isFinite(radiance)||radiance<0||radiance>1||
    (remove!==null&&(!valid(remove.t,1,rounds)||!valid(remove.id,1,Number.MAX_SAFE_INTEGER)))||
    !valid(mutation,0,1000)||!['open','dark','rigid','sealed'].includes(mode))throw new RangeError('Invalid habitat');
   const radiate=mode==='open'||mode==='rigid',pull=mode==='open'||mode==='dark';
-  const initial=GenesisSelection.run(cohort,{seed,rounds:0});
+  const initial=cosmos?cohort.map(({cell},family)=>({cell,family,root:family})):
+   GenesisSelection.run(cohort,{seed,rounds:0}).frames[0].agents;
   let next=0;
-  let agents=initial.frames[0].agents.map(a=>({id:++next,cell:a.cell,family:a.family,root:a.root,
+  let agents=initial.map(a=>({id:++next,cell:a.cell,family:a.family,root:a.root,
    g:0,ring:cohort[a.family].ring,parent:null,edits:0}));
   if(coupling?.register)for(const a of agents)coupling.register(a,0);
   const land=new Int32Array(N).fill(stock),silt=new Int32Array(N),total=stock*N+sum(agents.map(a=>a.ring.length));
@@ -112,6 +115,7 @@
     retire(agents.splice(i,1)[0]);removed=true
    }
    if(terrain)terrain.advance(t,neighbors);
+   cosmos?.advance(t,terrain);
    weather(land,silt,t,seed,terrain);
    if(terrain)terrain.supply(land);
    if(coupling)coupling.begin(terrain,t);

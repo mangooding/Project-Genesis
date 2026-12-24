@@ -21,13 +21,14 @@
   return all
  }
  const edges=[neighbors(false),neighbors(true)];
- function create(options){
+ function create(options,climate=null){
   const c=settings(options),[left,right,up,down]=edges[+c.infinity];
   const field=()=>new Float64Array(N);
   let u=field(),v=field(),nextU=field(),nextV=field();
   const converted=field(),dissipated=field();
   let t=0,reserve=0,lost=0,mass=0,sumU=0,sumV=0,peak=0,opened=0,step=0;
-  const feed=c.feed/1000,remote=c.nonlocality ? .0015:0;
+  const remote=c.nonlocality ? .0015:0;
+  let feed=c.feed/1000,decay=c.fade/1000;
   function birth(){
    if(!c.void)return;
    let state=c.seed;
@@ -46,7 +47,7 @@
    // Only matter already in the reservoir can reenter the field.
    const turn=sumU<N?Math.min(feed,reserve/(N-sumU)):0;
    const feedback=c.selfReference ? .04*(sumV/N-.15):0;
-   const fade=c.irreversibility?feed+c.fade/1000+feedback:0;
+   const fade=c.irreversibility?feed+decay+feedback:0;
    let a=0,b=0,high=0,removed=0;
    for(let i=0;i<N;i++){
     const x=u[i],y=v[i],l=left[i],r=right[i];
@@ -80,6 +81,14 @@
    if(t>=limit)throw new RangeError('End of run');
    if(++t===1)birth();
    else if(mass){
+    // A nested field can vary its rates once per beat. The initial noise
+    // and the reservoir accounting are identical in a paired comparison.
+    if(climate){
+     const r=climate(t);
+     if(!Number.isFinite(r.feed)||r.feed<12||r.feed>65||
+        !Number.isFinite(r.fade)||r.fade<40||r.fade>75)throw new RangeError('Invalid field rates');
+     feed=r.feed/1000;decay=r.fade/1000
+    }
     converted.fill(0);dissipated.fill(0);
     for(let j=0;j<steps;j++)evolve()
    }

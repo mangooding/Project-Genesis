@@ -60,7 +60,7 @@
   });
   return {worlds,baseLaw}
  }
- function run(cohort,options={}){
+ function run(cohort,options={},space=null){
   const {projection,freedom,intervene=null,...opts}={...defaults,...options};
   if(!Number.isFinite(projection)||projection<0||projection>1.5||
      !Number.isFinite(freedom)||freedom<0||freedom>1||opts.cut||
@@ -101,15 +101,17 @@
       }
       d.unseen=u
      },
-     write(){
+     write(m){
       // Only the channel to this choice can be closed in a fork. The two
       // trajectory residues remain private, and are never copied to a mark.
-      memory.set(id,worlds.map(w=>w.tail))
+      memory.set(id,worlds.map(w=>w.tail));
+      space?.emit(m,u)
      }
     }
    }
   };
-  const trial=Q.run(cohort,opts,inner);
+  const trial=Q.run(cohort,space?.advance?{...opts,cosmos:space}:opts,inner);
+  delete trial.settings.cosmos;
   if(intervene&&!applied)throw new RangeError('No matching internal field');
   Object.assign(trial.settings,{projection,freedom,intervene});
   return {...trial,received}

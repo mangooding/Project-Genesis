@@ -135,7 +135,8 @@
     pending.delete(id)
    }
   };
-  const trial=GenesisSense.run(cohort,{seed,stock,haze,mutation,rounds,redirect,selector,recordFree:true});
+  const trial=GenesisSense.run(cohort,{seed,stock,haze,mutation,rounds,redirect,selector,recordFree:true,
+   ...(opts.cosmos?{cosmos:opts.cosmos}:{})});
   trial.settings={...trial.settings,rate,mode};
   delete trial.settings.selector;
   return {...trial,lineage,ancestry}

@@ -3222,20 +3222,20 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 @media(max-width:400px){
  #gpMenu select{flex-basis:100%}
 }
-@media(max-width:1760px){
+@media(max-width:1960px){
  #gxHistory .smallbtn{font-size:12px}
  #gxHistory .heading{gap:6px}
  #gxHistoryLog .ico{display:none}
 }
-@media(max-width:1580px){
- #gxHistory .heading{display:grid;grid-template-columns:repeat(14,auto);gap:2px 3px}
+@media(max-width:1660px){
+ #gxHistory .heading{display:grid;grid-template-columns:repeat(15,auto);gap:2px 3px}
  #gxHistory h2{grid-column:1/7}
  #gxHistoryLog{grid-column:7/-1;grid-row:1;justify-self:end}
  #gxSelection{margin-left:0}
 }
-@media(max-width:1260px){
+@media(max-width:1350px){
  #gxHistory .heading{grid-template-columns:repeat(9,auto);gap:2px 1px}
- #gxHistory h2{grid-column:1/4}
+ #gxHistory h2{grid-column:1/3}
  #gxHistoryLog{grid-column:9/-1}
 }
 @media(max-width:580px),(min-width:766px) and (max-width:940px){
@@ -3243,7 +3243,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gxHistory .heading{grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
  #gxHistory h2{grid-column:1/9}
  #gxHistory .smallbtn{grid-column:span 3}
- #gxHistory .smallbtn:nth-child(n+10){grid-column:span 4}
+ #gxHistory .smallbtn:nth-child(n+14){grid-column:span 4}
  #gxHistory #gxHistoryLog{grid-column:9/-1}
 }
 @media(max-width:360px),(min-width:941px) and (max-width:980px){
@@ -3313,7 +3313,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 }
 @media(max-width:800px){
  #gwTabs button{flex-basis:13%;padding-block:5px}
- #gwTabs button:where(:nth-child(n+8)){flex-basis:15%}
+ #gwTabs button:where(:nth-child(n+15)){flex-basis:15%}
 }
 @media(max-width:580px){
  #gwTabs button{flex-basis:18%}
@@ -3412,7 +3412,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #glSettings{flex-wrap:wrap}
  #glLegend{gap:7px}
 }
-#gxWatch:has(:is(#gsPanel,#gePanel,#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel):not([hidden])) #gwTop>span{display:none}
+#gxWatch:has(:is(#gsPanel,#gePanel,#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel,#gxUnseenPanel):not([hidden])) #gwTop>span{display:none}
 #gsPanel{font-size:13px;color:#b7c9dc;font-variant-numeric:tabular-nums}
 #gsIntro{margin:8px 0;line-height:1.65}
 #gsMenu,#gsModes,#gsPlayer,#gsKey,#gsHeading,#gsMeans>div{display:flex;align-items:center;gap:8px}
@@ -3594,8 +3594,8 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gePlayer #geReplay,#geReset,#geJump,#geBranch{font-size:11px}
  #geBranch button{padding:3px 6px}
 }
-dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel):not([hidden])){max-height:94dvh}
-#body:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel):not([hidden])){padding-block:14px}
+dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel,#gxUnseenPanel):not([hidden])){max-height:94dvh}
+#body:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel,#gxUnseenPanel):not([hidden])){padding-block:14px}
 #ghPanel{font-size:13px;color:#bdd2e4;font-variant-numeric:tabular-nums}
 #ghIntro{margin:8px 0;line-height:1.55}
 #ghMenu,#ghPages,#ghBar,#ghLayers,#ghKey,#ghScale,#ghPlayer,#ghBase,#ghCompare,.ghButtons,#ghLinks,#ghClear{display:flex;align-items:center;gap:8px}
@@ -4849,6 +4849,97 @@ dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPa
  #gqRight td button{padding-inline:4px;font-size:11px}
  .gqMatrix span{font-size:9px;width:26px;padding:3px 0}
 }
+
+#gxUnseenPanel{font:13px/1.65 system-ui,sans-serif;color:#c8d9ed;font-variant-numeric:tabular-nums;--sea:#81ecd4;--sun:#ffca83;--iris:#c1abff}
+#gxUnseenPanel [hidden]{display:none}
+#uxHead,#uxNav,#uxPages,#uxFocus,#uxPlayer,#uxBase,#uxConfig,#uxConfig label,.uxTools{display:flex;align-items:center;gap:6px}
+#gxUnseenPanel button,#gxUnseenPanel select,#gxUnseenPanel input{font:12px/1.5 system-ui,sans-serif;border-radius:7px;border:1px solid #31445f;background:#0e1c2d;padding:5px 8px;color:#c6dbef}
+#gxUnseenPanel input,#gxUnseenPanel select{background:#071422;height:29px;padding:3px 5px}
+#gxUnseenPanel button:enabled:hover{border-color:#7abab8}
+#gxUnseenPanel button[aria-pressed=true],#uxRight [data-do=remove],#uxRight [data-do=fixed],#uxRight [data-do=reveal]{background:#12352f;border-color:#408e7a;color:var(--sea)}
+#gxUnseenPanel button:disabled{opacity:.4}
+#uxHead,#uxFocus,#uxBase,#uxConfig{justify-content:space-between}
+#uxHead{margin:10px 0 9px}
+#uxFilter{width:151px}
+#uxNav button,#uxPlayer button{width:24px;height:26px;border:0;padding:0;background:none;flex:none}
+#uxPlayer #uxPlay{border:1px solid #347162;color:var(--sea);background:#10332f;border-radius:50%}
+#uxPlayer svg,#uxNav svg{width:16px;height:16px}
+#uxIndex{width:62px}
+#uxCount{white-space:nowrap;font-size:12px}
+#uxIntro,#gxUnseenPanel p,#uxMethod,#uxKey{font-size:12px;line-height:1.75;color:#adc1d8;margin:8px 0}
+#uxIntro{color:#c9d8eb}
+#uxBusy{display:grid;place-items:center;text-align:center;min-height:270px;border-radius:12px;color:var(--sea);background:radial-gradient(ellipse,#162f43,#070f1d)}
+#uxGrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(350px,1fr);gap:18px}
+#uxGrid.uxEmpty{grid-template-columns:minmax(0,1fr)}
+#uxLeft,#uxRight{min-width:0}
+#uxMap{width:100%;display:block;height:clamp(274px,34vh,326px);background:radial-gradient(ellipse at 28% 31%,#112b38,transparent 50%),radial-gradient(ellipse at 73% 35%,#1d1e39,transparent 50%),#070f1e;border:1px solid #263d55;border-radius:10px;cursor:crosshair}
+#uxFocus{font-weight:600;margin:1px 0 8px;line-height:24px}
+#uxFocus span,#uxRight em,#uxMethod summary,#uxBase #uxSave{font-style:normal;color:var(--sea)}
+#uxMethod summary{cursor:pointer}
+#uxPlayer{margin-top:8px;gap:8px}
+#uxTime{font-size:12px;color:var(--sun);min-width:48px;text-align:right}
+#uxPlayer #uxRange,#uxPulse #uxPush{width:100%;min-width:0;accent-color:var(--sea);flex:1;padding:0;cursor:pointer}
+#uxKey{font-size:11px;margin-bottom:0}
+#uxRight h3{font-size:15px;margin:0 0 9px;color:#e1efff;line-height:1.7}
+#uxRight h3:not(:first-child){margin-top:14px}
+#uxRight table{width:100%;border-collapse:collapse;font-size:12px}
+#uxRight th,#uxRight td{text-align:right;font-weight:400;padding:6px 2px;border-bottom:1px solid #27394d}
+#uxRight th{color:#95acc3}
+#uxRight td:first-child,#uxRight th:first-child{text-align:left}
+.uxTools{flex-wrap:wrap;margin:10px 0}
+.uxTools button{white-space:nowrap}
+.uxStats{display:flex;gap:7px;margin:10px 0}
+.uxStats div{flex:1;text-align:center;background:#0c1a2a;border:1px solid #263a51;border-radius:8px;padding:6px 1px;color:#a4bbd2;font-size:11px}
+.uxStats strong{display:block;font-size:19px;color:var(--sea);font-weight:600}
+.uxStats div+div strong{color:var(--iris)}
+.uxStats div:nth-child(3) strong{color:var(--sun)}
+#uxBase{gap:9px;border-top:1px solid #2a3c51;margin-top:12px;padding-top:10px}
+#uxConfig{flex:1;font-size:12px}
+#uxConfig label{white-space:nowrap}
+#uxConfig input{width:62px}
+#uxMethod{margin-bottom:0}
+.uxMatrices{display:flex;justify-content:space-evenly;gap:8px;text-align:center}
+.uxMatrices>div{max-width:49%;font-size:12px}
+.uxMatrix{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.uxMatrix span{font-size:10px;border-radius:3px;padding:3px;width:32px}
+#uxPulse{display:grid;grid-template-columns:66px 60px 1fr;gap:9px;text-align:left;font-size:12px}
+#uxPulse label{display:flex;flex-direction:column;min-width:0}
+#uxPulse label:last-child{display:block}
+#uxPulse output{float:right;color:var(--sun)}
+#uxBranch{display:grid;grid-template-columns:50px repeat(var(--n),minmax(0,1fr));gap:3px 2px;align-items:center;margin-top:12px;font-size:11px}
+#uxBranch span{text-align:center;background:#162638;padding:4px 0;border-radius:4px}
+#uxBranch span.hot{background:#453361;color:#e0ceff}
+#uxBranch span.live{background:#143832;color:var(--sea)}
+@media(max-width:1010px){
+ #uxHead{flex-wrap:wrap}
+ #uxPages,#uxNav{width:100%}
+ #uxPages button{flex:1;white-space:nowrap;padding-inline:2px}
+ #uxNav select{flex:1;min-width:0}
+ #uxNav button{width:32px;border:1px solid #2a3b50;height:28px}
+ #uxConfig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #uxConfig label{display:block}
+ #uxConfig input{width:100%;display:block}
+ #uxGrid{gap:12px}
+}
+@media(max-width:800px){
+ #uxBase{flex-wrap:wrap}
+ #uxConfig{flex-basis:100%}
+ #uxGrid{grid-template-columns:minmax(0,1fr)}
+ #uxRight{border-top:1px solid #2a3b50;padding-top:12px}
+}
+@media(max-width:540px){
+ #uxPages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ #uxPages button{grid-column:span 2}
+ #uxPages button:nth-child(n+4){grid-column:span 3}
+ #uxConfig{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #uxFocus{font-size:12px}
+ .uxStats strong{font-size:16px}
+ #gxUnseenPanel .uxTools button{padding-inline:5px}
+ #uxRight td,#uxRight th{font-size:11px;padding-inline:1px}
+ .uxMatrix span{font-size:9px;width:26px;padding:3px 0}
+ #uxPlayer{gap:5px}
+ #uxPulse{grid-template-columns:56px 51px 1fr}
+}
 </style>
 </head>
 <body>
@@ -5811,7 +5902,7 @@ dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPa
   <div class="gxRow"><button class="smallbtn" id="gxMethod">法则如何作用<i data-i="right"></i></button><button id="gxBalance" class="smallbtn">总量核对<i data-i="right"></i></button></div>
  </section>
  <section class="panel" id="gxHistory">
-  <div class="heading"><h2><i data-i="chart"></i>结构演化</h2><button class="smallbtn" id="gxSelection" aria-haspopup="dialog">自然选择</button><button class="smallbtn" id="gxEcosystem" aria-haspopup="dialog">生态系统</button><button class="smallbtn" id="gxHabitat" aria-haspopup="dialog">环境记忆</button><button class="smallbtn" id="gxSense" aria-haspopup="dialog">感知与学习</button><button class="smallbtn" id="gxInner" aria-haspopup="dialog">内部世界</button><button class="smallbtn" id="gxAgency" aria-haspopup="dialog">自我与非我</button><button class="smallbtn" id="gxChoice" aria-haspopup="dialog">自主选择</button><button class="smallbtn" id="gxMotive" aria-haspopup="dialog">内生目标</button><button class="smallbtn" id="gxMeta" aria-haspopup="dialog">自改法则</button><button class="smallbtn" id="gxSubject" aria-haspopup="dialog">主体涌现</button><button class="smallbtn" id="gxOther" aria-haspopup="dialog">彼此与群体</button><button class="smallbtn" id="gxCulture" aria-haspopup="dialog">跨代文明</button><button class="smallbtn" id="gxIdea" aria-haspopup="dialog">思想演化</button><button class="smallbtn" id="gxInquiry" aria-haspopup="dialog">思想与真理</button><button class="smallbtn" id="gxHistoryLog">逐拍记录<i data-i="right"></i></button></div>
+  <div class="heading"><h2><i data-i="chart"></i>结构演化</h2><button class="smallbtn" id="gxSelection" aria-haspopup="dialog">自然选择</button><button class="smallbtn" id="gxEcosystem" aria-haspopup="dialog">生态系统</button><button class="smallbtn" id="gxHabitat" aria-haspopup="dialog">环境记忆</button><button class="smallbtn" id="gxSense" aria-haspopup="dialog">感知与学习</button><button class="smallbtn" id="gxInner" aria-haspopup="dialog">内部世界</button><button class="smallbtn" id="gxAgency" aria-haspopup="dialog">自我与非我</button><button class="smallbtn" id="gxChoice" aria-haspopup="dialog">自主选择</button><button class="smallbtn" id="gxMotive" aria-haspopup="dialog">内生目标</button><button class="smallbtn" id="gxMeta" aria-haspopup="dialog">自改法则</button><button class="smallbtn" id="gxSubject" aria-haspopup="dialog">主体涌现</button><button class="smallbtn" id="gxOther" aria-haspopup="dialog">彼此与群体</button><button class="smallbtn" id="gxCulture" aria-haspopup="dialog">跨代文明</button><button class="smallbtn" id="gxIdea" aria-haspopup="dialog">思想演化</button><button class="smallbtn" id="gxInquiry" aria-haspopup="dialog">思想与真理</button><button class="smallbtn" id="gxUnseen" aria-haspopup="dialog">未见之物</button><button class="smallbtn" id="gxHistoryLog">逐拍记录<i data-i="right"></i></button></div>
   <div id="gxStats"></div>
   <canvas id="gxChart" role="slider" tabindex="0" aria-label="查看历史" aria-valuemin="0" aria-valuemax="80"></canvas>
  </section>
@@ -7647,7 +7738,7 @@ dialog.addEventListener('close',()=>{
 });
 function fromHash(){
  const x=location.hash.slice(1);
- dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay','genesis-loop','genesis-selection','genesis-ecosystem','genesis-habitat','genesis-sense','genesis-inner','genesis-agency','genesis-choice','genesis-motive','genesis-meta','genesis-subject','genesis-other','genesis-culture','genesis-idea','genesis-inquiry'].includes(x)?location.hash:'';
+ dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay','genesis-loop','genesis-selection','genesis-ecosystem','genesis-habitat','genesis-sense','genesis-inner','genesis-agency','genesis-choice','genesis-motive','genesis-meta','genesis-subject','genesis-other','genesis-culture','genesis-idea','genesis-inquiry','genesis-unseen'].includes(x)?location.hash:'';
  if(x==='dimensions'){if(!current)switchLab('genesis');atlas.show();return}
  if(x==='genesis-life'){switchLab('genesis');genesis.trace();return}
  if(x==='genesis-copy'){switchLab('genesis');genesis.trace(2,'repeat');return}
@@ -7667,6 +7758,7 @@ function fromHash(){
  if(x==='genesis-culture'){switchLab('genesis');genesis.trace(16);return}
  if(x==='genesis-idea'){switchLab('genesis');genesis.trace(17);return}
  if(x==='genesis-inquiry'){switchLab('genesis');genesis.trace(18);return}
+ if(x==='genesis-unseen'){switchLab('genesis');genesis.trace(19);return}
  if(x==='genesis-traits'||x==='genesis-variation'){
   switchLab('genesis');genesis.trace(1,x==='genesis-variation');return
  }
@@ -23450,7 +23542,7 @@ function installGenesisModels(Dao){
   const scores=settle(q,edges,field,history);
   return {...pick(q,scores),scores,steps:history.map(s=>pick(q,s))}
  }
- function run(cohort,options={}){
+ function run(cohort,options={},inner=null){
   const {interaction,plasticity,cut=null,...opts}={...defaults,...options};
   if(!Number.isFinite(interaction)||interaction<0||interaction>2||
     !Number.isFinite(plasticity)||plasticity<0||plasticity>1||opts.mute||
@@ -23475,16 +23567,20 @@ function installGenesisModels(Dao){
     const q={ids,codes,here,interaction,lens,oldLens,last:state?.mark??null,raw,edges};
     const intervene=cut&&cut.t===t&&cut.id===id;
     if(intervene)applied=true;
-    const actual=choose(intervene?replay(q,cut.disabled,cut.field,cut.clamp).scores:settle(q));
+    const input=choose(intervene?replay(q,cut.disabled,cut.field,cut.clamp).scores:settle(q));
+    const projection=inner?.receive(id,t,q,input);
+    const actual=projection?.actual||input;
     return {
      actual,
      review(d,select){
+      projection?.review(d,select);
       const plain=choose(raw),prior=choose(settle(q,edges,'old')),fixed=choose(settle(q,edges,'reset'));
       Object.assign(q,{code:actual.code,echo:actual.drive,plain:plain.code,plainEcho:plain.drive,
        prior:prior.code,fixed:fixed.code,without:select(plain),previous:select(prior)});
       d.inquiry=q
      },
      write(m){
+      projection?.write();
       const next=revise(lens,actual,here,m.ink,plasticity);
       memory.set(id,{lens,next,mark:m.id})
      }
@@ -23668,6 +23764,276 @@ function installGenesisModels(Dao){
   return tested
  }
  globalThis.GenesisInquiryStudy={forecast,transfer}
+})();
+
+;
+(function(){
+ 'use strict';
+ const Q=GenesisInquiry;
+ const defaults={...Q.defaults,projection:.9,freedom:.8};
+ const modes=[0,1,2,3,4,5,6,7],steps=12;
+ const sign=(v,i)=>v&(128>>i)?1:-1;
+ const encode=a=>a.reduce((x,v)=>x*2+Number(v>0),0);
+ const vector=(a,n)=>Array.isArray(a)&&a.length===n&&Array.from(a).every(Number.isFinite);
+ // A private second-order field: four current amplitudes and four delayed
+ // amplitudes. After initialization no outside sample enters these steps.
+ function simulate(origin,law,pulse=null,states=null){
+  if(!vector(origin,8)||!vector(law,16))throw new RangeError('Invalid internal state');
+  if(pulse&&(!Number.isInteger(pulse.step)||pulse.step<1||pulse.step>steps||
+    !Number.isInteger(pulse.port)||pulse.port<0||pulse.port>3||
+    !Number.isFinite(pulse.amount)||Math.abs(pulse.amount)>2))throw new RangeError('Invalid pulse');
+  let v=origin;
+  const codes=[];
+  for(let k=1;k<=steps;k++){
+   const next=[];
+   for(let i=0;i<4;i++){
+    let x=.36*v[i]-.77*v[i+4];
+    for(let j=0;j<4;j++)x+=law[4*i+j]*v[j];
+    if(pulse&&k===pulse.step&&pulse.port===i)x+=pulse.amount;
+    next.push(Math.tanh(x))
+   }
+   v=next.concat(v.slice(0,4));
+   states?.push(v);
+   codes.push(encode(v))
+  }
+  return {codes,tail:v}
+ }
+ const evolve=(origin,law)=>simulate(origin,law).codes;
+ function trace(world,pulse=null){
+  const states=[world.origin];
+  simulate(world.origin,world.law,pulse,states);
+  return states
+ }
+ const end=codes=>codes[steps-1];
+ function generate(q,input,prior,freedom){
+  const baseLaw=q.lens.map((a,k)=>{
+   const i=k>>2,j=k%4;
+   return .72*a+.38*q.here[i]*input.drive[j]+.32*sign(input.code,i+4)*sign(input.code,j)
+  });
+  const worlds=[0,1].map(b=>{
+   const origin=modes.map(i=>{
+    const d=i%4,k=(d+1+b)%4;
+    const local=i<4?q.here[d]:input.drive[d];
+    return Math.tanh(.62*local+.74*prior[b][i]+.43*sign(input.code,(i+4*b)%8)+
+     .48*(q.lens[4*k+d]+(b?1:-1)*q.here[k]))
+   });
+   // The same transformation generates both operators. No target outcome,
+   // external archive or measure of novelty enters the recurrence.
+   const law=baseLaw.map((v,k)=>{
+    const i=k>>2,j=k%4;
+    return v+freedom*(origin[i+4]*origin[j]-.65*origin[i]*origin[j+4]+.4*prior[b][4*j%8+i])
+   });
+   const {codes,tail}=simulate(origin,law);
+   const fixed=freedom?end(evolve(origin,baseLaw)):end(codes);
+   return {origin,law,codes,tail,fixed}
+  });
+  return {worlds,baseLaw}
+ }
+ function run(cohort,options={}){
+  const {projection,freedom,intervene=null,...opts}={...defaults,...options};
+  if(!Number.isFinite(projection)||projection<0||projection>1.5||
+     !Number.isFinite(freedom)||freedom<0||freedom>1||opts.cut||
+     (intervene!==null&&(!Number.isInteger(intervene.id)||intervene.id<1||
+      !Number.isInteger(intervene.t)||intervene.t<1||![0,1].includes(intervene.branch)||
+      !['remove','fixed'].includes(intervene.kind))))throw new RangeError('Invalid unseen settings');
+  const memory=new Map(),blank=modes.map(()=>0),received=new Set();
+  let applied=false;
+  const inner={
+   receive(id,t,q,input){
+    received.add(input.code);
+    const u=generate(q,input,memory.get(id)||[blank,blank],freedom);
+    const {worlds}=u;
+    const pair=worlds.map(w=>end(w.codes));
+    function drive(codes){
+     if(!projection)return input;
+     return {...input,drive:input.drive.map((v,i)=>{
+      let delta=0;
+      for(const code of codes)if(code!==null)delta+=.34*sign(code,i)+.21*sign(code,i+4);
+      const z=Math.tanh(projection*delta);
+      return z?(v+z)/(1+v*z):v
+     })}
+    }
+    function change(b,kind){
+     return pair.map((v,i)=>i!==b?v:kind==='fixed'?worlds[i].fixed:null)
+    }
+    const active=intervene&&intervene.t===t&&intervene.id===id;
+    if(active)applied=true;
+    const actual=drive(active?change(intervene.branch,intervene.kind):pair);
+    return {
+     actual,
+     review(d,select){
+      u.quiet=select(input);
+      for(let i=0;i<2;i++){
+       const w=worlds[i];
+       w.off=select(drive(change(i,'remove')));
+       w.common=w.fixed===pair[i]&&!active?d.winner:select(drive(change(i,'fixed')))
+      }
+      d.unseen=u
+     },
+     write(){
+      // Only the channel to this choice can be closed in a fork. The two
+      // trajectory residues remain private, and are never copied to a mark.
+      memory.set(id,worlds.map(w=>w.tail))
+     }
+    }
+   }
+  };
+  const trial=Q.run(cohort,opts,inner);
+  if(intervene&&!applied)throw new RangeError('No matching internal field');
+  Object.assign(trial.settings,{projection,freedom,intervene});
+  return {...trial,received}
+ }
+ const glimpse=code=>code>>6;
+ const probeDefaults={step:4,port:2,amount:1};
+ function probe(world,pulse=probeDefaults){
+  const forced=simulate(world.origin,world.law,pulse);
+  const first=forced.codes.findIndex((v,k)=>v!==world.codes[k]);
+  const visible=forced.codes.findIndex((v,k)=>glimpse(v)!==glimpse(world.codes[k]));
+  return {codes:forced.codes,first:first<0?null:first+1,visible:visible<0?null:visible+1}
+ }
+ // Only the observer labels absences, regularities and compatible pasts.
+ // Register a pair of origins once, at the reader's second encounter.
+ function inspect(w){
+  const study=GenesisUnseenStudy,history=study.catalog(w.marks);
+  const all=[],unseen=[],absent=[],realized=[],changed=[],witnesses=[],familiar=[],lawShift=[],lawAction=[];
+  const patterns=[],cycles=[],constants=[],hidden=[],exposed=[],pairs=[],origins=[],split=[];
+  const privateOnly=[],privateEffects=[],portable=[];
+  const seen=new Map(),distinct=new Set();
+  let altered=0,encounters=0;
+  for(const r of w.log){
+   const d=r.decision,u=d?.unseen;
+   if(!u)continue;
+   const q=d.inquiry,record=seen.get(r.id)||[];
+   seen.set(r.id,record);
+   const sample=glimpse(encode([...q.here,0,0,0,0]));
+   if(record.length<3)record.push({t:r.t,sample});
+   if(u.quiet!==d.winner)altered++;
+   encounters++;
+   const start=all.length;
+   u.worlds.forEach((world,branch)=>{
+    const code=end(world.codes),mark=history.get(code);
+    const e={index:all.length,id:r.id,t:r.t,branch,code,winner:d.winner,world,quiet:u.quiet,baseLaw:u.baseLaw,received:w.received.has(code),
+     initial:encode(world.origin),input:q.code,first:mark?.first??null,period:study.period(world.codes)};
+    all.push(e);
+    if(!mark||mark.first>=r.t){
+     unseen.push(e);
+     if(!mark){
+      absent.push(e);distinct.add(code);
+      if(world.off!==d.winner)witnesses.push(e)
+     if(!w.received.has(code)){
+      privateOnly.push(e);
+      if(world.off!==d.winner)privateEffects.push(e)
+     }
+     }else if(mark.first>r.t)realized.push(e)
+    }else familiar.push(e);
+    if(world.off!==d.winner)changed.push(e);
+    if(world.fixed!==code)lawShift.push(e);
+    if(world.common!==d.winner)lawAction.push(e);
+    if(e.period){
+     patterns.push(e);
+     (e.period.p===1?constants:cycles).push(e)
+     e.period.two=study.repeat(world.codes,2);
+     const partner=u.worlds[1-branch].codes;
+     if(e.period.p>1&&new Set(partner.slice(0,8)).size>1&&
+       partner.slice(0,8).some((v,k)=>v!==world.codes[k])){
+      e.transfer={correct:study.repeat(partner,e.period.p),two:study.repeat(partner,2),baseline:study.repeat(partner,1)};
+      portable.push(e)
+     }
+    }
+    const impact=probe(world);
+    if(impact.visible)exposed.push(e);
+    else if(impact.first)hidden.push(e)
+   });
+   if(record.length===2){
+    const pair={a:all[start],b:all[start+1],record};
+    pairs.push(pair);
+    if(pair.a.initial===pair.b.initial||!pair.a.world.law.some((v,i)=>v!==pair.b.world.law[i]))continue;
+    if(record.every(({sample},k)=>[pair.a,pair.b].every(e=>glimpse(e.world.codes[k])===sample))){
+     origins.push(pair);
+     if(glimpse(pair.a.world.codes[2])!==glimpse(pair.b.world.codes[2]))split.push(pair)
+    }
+   }
+  }
+  const roots=split.filter(v=>v.record.length===3);
+  const resolved=roots.filter(v=>[v.a,v.b].some(e=>glimpse(e.world.codes[2])===v.record[2].sample));
+  const probes=[24,72].map(t=>all.find(e=>e.t>=t&&e.t<t+30&&e.t+8<=w.settings.rounds)).filter(Boolean);
+  return {all,unseen,absent,realized,changed,witnesses,familiar,lawShift,lawAction,patterns,cycles,constants,
+   hidden,exposed,pairs,origins,split,roots,resolved,probes,privateOnly,privateEffects,portable,
+   encounters,altered,distinct:distinct.size,surface:history.size}
+ }
+ function fork(cohort,w,e,kind,horizon=8){
+  if(!['remove','fixed'].includes(kind)||w.settings.intervene||!Number.isInteger(horizon)||horizon<0||
+    !w.log.some(r=>r.t===e?.t&&r.id===e.id&&r.decision?.unseen?.worlds[e.branch]===e.world))
+   throw new RangeError('Invalid unseen replay');
+  const {id,t,branch}=e,until=Math.min(w.settings.rounds,t+horizon);
+  const alt=run(cohort,{...w.settings,rounds:until,intervene:{id,t,branch,kind}});
+  const track=s=>new Map(s.log.filter(r=>r.id===id&&r.t>=t&&r.t<=until).map(r=>[r.t,r]));
+  const base=track(w),other=track(alt),rows=[];
+  const alive=(s,k)=>s.frames[k].agents.some(v=>v.id===id);
+  const differs=(a,b)=>a&&b?a.some((x,i)=>x!==b[i]):null;
+  for(let k=t;k<=until;k++){
+   const a=base.get(k),b=other.get(k);
+   rows.push({t:k,live:alive(w,k),alternate:alive(alt,k),action:differs(a?.action,b?.action),
+    field:differs(a?.decision?.field,b?.decision?.field),
+    thought:differs(a?.decision?.unseen?.worlds[branch].codes,b?.decision?.unseen?.worlds[branch].codes)})
+  }
+  return {winner:other.get(t).decision.winner,rows}
+ }
+ globalThis.GenesisUnseen={defaults,run,evolve,trace,inspect,fork,probe,probeDefaults,glimpse,encode}
+})();
+
+;
+(function(){
+ 'use strict';
+ const valid=x=>Number.isInteger(x)&&x>=0&&x<=255;
+
+ // Only inscriptions count. A later appearance must not be mistaken for
+ // evidence that a shape was available when it first arose internally.
+ function catalog(marks){
+  const history=new Map();
+  for(const {t,idea} of marks){
+   if(idea==null)continue;
+   const {code}=idea;
+   if(!valid(code)||!Number.isInteger(t)||t<0)throw new RangeError('Invalid surface record');
+   const entry=history.get(code);
+   if(!entry)history.set(code,{first:t,last:t,count:1});
+   else{
+    entry.first=Math.min(entry.first,t);
+    entry.last=Math.max(entry.last,t);
+    entry.count++
+   }
+  }
+  return history
+ }
+
+ // The first eight steps fix both the shortest template and its phase.
+ // Never append a test observation to either predictor.
+ function period(codes){
+  if((!Array.isArray(codes)&&!ArrayBuffer.isView(codes))||codes.length!==12)
+   throw new RangeError('Expected twelve internal shapes');
+  for(let i=0;i<12;i++)if(!valid(codes[i]))throw new RangeError('Invalid internal shape');
+  for(let p=1;p<=4;p++){
+   let i=p;
+   while(i<8&&codes[i]===codes[i%p])i++;
+   if(i<8)continue;
+   let correct=0,baseline=0;
+   for(;i<12;i++){
+    if(codes[i]===codes[i%p])correct++;
+    if(codes[i]===codes[7])baseline++
+   }
+   return {p,correct,total:4,baseline,perfect:correct===4}
+  }
+  return null
+ }
+ // Freeze the last p training values. None of the four answers becomes
+ // input to a later prediction, even when p comes from the other world.
+ function repeat(codes,p){
+  if(!Number.isInteger(p)||p<1||p>4||codes.length!==12)throw new RangeError('Invalid template');
+  let correct=0;
+  for(let i=0;i<4;i++)if(codes[8+i]===codes[8-p+i%p])correct++;
+  return correct
+ }
+ globalThis.GenesisUnseenStudy={catalog,period,repeat}
 })();
 
 }
@@ -29431,6 +29797,339 @@ installGenesisModels(Dao);
 ;
 (function(){
  'use strict';
+ function jobs(){
+  const V=GenesisUnseen;
+  let w,p,cohort;
+  return function work({kind,settings,origins,index}){
+   if(kind!=='run')return V.fork(cohort,w,p.all[index],kind);
+   cohort=origins;
+   w=V.run(cohort,settings);p=V.inspect(w);
+   return p
+  }
+ }
+ const V=GenesisUnseen,$=id=>document.getElementById(id);
+ const mint='#78eed5',violet='#c2adff',gold='#ffca87',dim='#96b0ce',ice='#e0eeff';
+ const hex=n=>n.toString(16).padStart(2,'0').toUpperCase();
+ const phi=n=>'Φ '+hex(n),name=i=>'甲乙'[i],letter=i=>'ABCD'[i];
+ const read=n=>n.toString(2).padStart(2,'0'),sense=code=>read(V.glimpse(code));
+ const head=s=>'<h3>'+s+'</h3>',note=s=>'<p>'+s+'</p>';
+ const action=(k,s)=>'<button data-do="'+k+'">'+s+'</button>';
+ const group=s=>'<div class="uxTools">'+s+'</div>';
+ const focus=(s,on)=>on?'<em>'+s+'</em>':s;
+ const stats=(...items)=>'<div class="uxStats">'+items.map(([v,k])=>'<div><strong>'+v+'</strong>'+k+'</div>').join('')+'</div>';
+ const table=(cols,rows)=>'<table><thead><tr>'+cols.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+
+  rows.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ const pct=(v,n)=>n?(100*v/n).toFixed(1)+'%':'—';
+ const pages={
+  unseen:['未见之物','同一次接收，生命内部展开甲、乙两个世界。各自演化 12 步后，末态可以影响宿主的真实选择。用时间轴回看每一步。',
+   {privateEffects:'从未接收且改选',privateOnly:'未写入也未接收',witnesses:'未写入且改选',absent:'始终未写入',realized:'后来才写入',unseen:'此前未写入',changed:'撤去会改选',probes:'固定窗口',all:'全部推演'}],
+  law:['另一套法则','保持同一个内部起点。左边按生命生成的法则演化，右边只换回它的基础法则。两边都不再读取外部信息。',
+   {lawAction:'换法则会改选',lawShift:'法则改变末态',all:'全部推演'}],
+  math:['数学猜想','只看前 8 步，寻找能完整重复的最短周期。锁定猜想后再看最后 4 步，并用同一个周期检验另一个内部世界。',
+   {cycles:'非恒定周期',broken:'外推失败',portable:'可跨世界检验',constants:'始终同形',all:'全部推演'}],
+  origin:['起源之谜','把生命前两次接收时的局部读数，当作它最早的两段经验。两个内部世界能否从不同起点解释同一段过去？',
+   {roots:'有第三次可核对',split:'第三步预测分歧',origins:'两种起源都吻合',pairs:'全部成对推演'}],
+  pulse:['造物之问','观察者只在右侧世界的某一步注入一次扰动。若内部只能看见东、南两个方向的正负，它能发现外界介入吗？',
+   {hidden:'隐蔽干预',exposed:'可见干预',all:'全部推演'}]
+ };
+ function paint(tracks,k,labels,page,pulse){
+  const v=ConflictView.stars.fit($('uxMap'));if(!v||!tracks)return;
+  const {c,w,h}=v,tiny=w<385;
+  function text(x,y,s,col=dim,n=11,align='center'){
+   c.fillStyle=col;c.textAlign=align;c.textBaseline='middle';c.font='500 '+n+'px system-ui,sans-serif';c.fillText(s,x,y)
+  }
+  function line(x,y,a,b,col,size=1){
+   c.strokeStyle=col;c.lineWidth=size;c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke()
+  }
+  function circle(x,y,r,col,fill=false){
+   c.beginPath();c.arc(x,y,r,0,Math.PI*2);
+   if(fill){c.fillStyle=col;c.fill()}else{c.lineWidth=1;c.strokeStyle=col;c.stroke()}
+  }
+  const h0=h-108,cy=h0*.51,R=Math.min(w*.18,(h0-61)/2);
+  const dx=(w-32)/13,grid=h0+15;
+  line(w/2,14,w/2,h0-8,'#263a50');
+  tracks.forEach((track,j)=>{
+   const x=w*(.25+.5*j),tone=j?violet:mint,a=track[k],code=V.encode(a);
+   text(x,16,labels[j],tone,tiny?11:12);
+   const g=c.createRadialGradient(x,cy,2,x,cy,R*1.16);
+   g.addColorStop(0,tone+'30');g.addColorStop(1,'#09142300');circle(x,cy,R*1.16,g,true);
+   for(let i=1;i<=3;i++)circle(x,cy,i*R/3,'#2b4159');
+   const xy=(i,r)=>[x+Math.cos(i*Math.PI/4)*r,cy+Math.sin(i*Math.PI/4)*r];
+   for(let i=0;i<8;i++){
+    line(x,cy,...xy(i,R),'#293d52');
+    const vertical=i===2||i===6;
+    const [sx,sy]=xy(i,vertical?R-7:R+9);
+    text(sx+(vertical?11:0),sy,i%2?'·':'东南西北'[i/2],dim,tiny?9:10)
+   }
+   // Cardinal axes are the current four amplitudes. The in-between
+   // positions are the four delayed amplitudes from the same trajectory.
+   const point=(a,i)=>xy(i,R*(.18+.8*Math.abs(a[i%2?4+(i>>1):i>>1])));
+   for(let t=Math.max(0,k-5);t<=k;t++){
+    c.beginPath();
+    for(let i=0;i<8;i++){
+     const p=point(track[t],i);
+     if(!i)c.moveTo(...p);else c.lineTo(...p)
+    }
+    c.closePath();c.strokeStyle=t===k?tone:tone+'36';c.lineWidth=t===k?1.5:.85;c.stroke();
+    if(t===k){c.fillStyle=tone+'22';c.fill()}
+   }
+   for(let i=0;i<8;i++){
+    const z=a[i%2?4+(i>>1):i>>1],p=point(a,i),col=z>0?mint:violet;
+    circle(...p,4.4,col+'45',true);circle(...p,2.2,col,true)
+   }
+   circle(x,cy,2.5,gold,true);
+   text(x,h0-10,phi(code)+'   ·   '+sense(code),ice,13);
+   const y=grid+32*j;
+   track.forEach((values,t)=>{
+    for(let b=0;b<8;b++){
+     c.globalAlpha=.47+.53*Math.min(1,Math.abs(values[b]));
+     c.fillStyle=values[b]>0?mint:violet;
+     c.fillRect(16+dx*t+1,y+b*3.25,dx-2,2.55)
+    }
+    c.globalAlpha=1;
+    if(j===1)text(16+dx*(t+.5),y+39,t===0?'初':String(t),k===t?gold:dim,10)
+   })
+  });
+  line(13,h0+3,w-13,h0+3,'#2b3b51');
+  c.strokeStyle=gold;c.lineWidth=1.35;c.strokeRect(16+dx*k,grid-3,dx,64);
+  const divider=page==='math'?9:page==='pulse'?pulse.step:null;
+  if(divider)line(16+dx*divider,grid-6,16+dx*divider,grid+61,gold,1.6);
+  return {dx,grid}
+ }
+ globalThis.installUnseenPanel=function({analysis,config,downloadCSV,icon}){
+  const std=Object.keys(GenesisModel.defaults).every(k=>config[k]===GenesisModel.defaults[k]);
+  const origins=GenesisSelection.origins(std?analysis.history[24]:undefined),root=$('gxUnseenPanel');
+  const fields={seed:['种子',1,9999,1],duration:['留存轮数',1,120,1],freedom:['法则偏移',0,1,.05],
+   projection:['想象反馈',0,1.5,.05],plasticity:['规则可塑性',0,1,.05]};
+  root.innerHTML='<div id="uxHead"><div id="uxPages">'+Object.entries(pages).map(([k,v])=>'<button data-page="'+k+'">'+v[0]+'</button>').join('')+
+   '</div><div id="uxNav"><select id="uxFilter" aria-label="样本范围"></select><button id="uxPrev" aria-label="上一例">'+icon('prev')+'</button>'+
+   '<input id="uxIndex" type="number" min="1" aria-label="样本序号"><span id="uxCount"></span><button id="uxNext" aria-label="下一例">'+icon('step')+'</button></div></div>'+
+   '<div id="uxIntro"></div><div id="uxBusy" role="status"></div><div id="uxGrid" hidden><div id="uxLeft"><div id="uxFocus"></div>'+
+   '<canvas id="uxMap" role="img" aria-label="两个内部世界的十二步推演"></canvas>'+
+   '<div id="uxPlayer"><button id="uxPlay" aria-label="播放或暂停">▶</button><button id="uxBefore" aria-label="上一步">'+icon('prev')+'</button>'+
+   '<input id="uxRange" aria-label="推演步数" type="range" min="0" max="12"><button id="uxAfter" aria-label="下一步">'+icon('step')+'</button><span id="uxTime"></span></div>'+
+   '<div id="uxKey">青点为正，紫点为负。半径表示振幅，斜向点保留前一步。下方每列是一帧，八行记录正负，编号旁两位只显示东、南。</div>'+
+   '</div><div id="uxRight"></div></div>'+
+   '<div id="uxBase"><div id="uxConfig">'+Object.entries(fields).map(([k,[s,min,max,step]])=>'<label>'+s+
+   '<input id="ux-'+k+'" type="number" min="'+min+'" max="'+max+'" step="'+step+'"></label>').join('')+'</div>'+
+   '<button id="uxReset">恢复默认</button><button id="uxSave" disabled>导出推演</button></div>'+
+   '<details id="uxMethod"><summary>这里的「不存在」指什么？怎样区分想象、猜想与证据？</summary>'+
+   note('每次接收后，前一轮内部推演的余波、当前内波、思想和判断矩阵组成两组起点，并各自改变四向耦合。推演中只使用起点和生成的法则。前后两步的四向振幅共八个正负位，沿用地表形态的编号。两条末态共同参与当轮选择，外部档案和检验结果不参与计算。')+
+   note('地表指全部写入记录，直接接收指在内部推演前已被接收的八位形态。整场未见只限本次模拟与这两个通道，允许内部重复出现。后来出现不等于由想象创造。固定窗口取第 24–53、72–101 轮各首次可比较接收的甲世界。关闭想象反馈可复现上一层。')+
+   note('每条轨迹前八步完整匹配的最短周期须在 1 至 4 内。排除恒定后再检验末四步。迁移检验只把周期长度带给同一次接收的另一世界，用对方前八步末尾的模板预测，剔除训练段相同或对方恒定的情形。统计由观察者完成。')+
+   note('起源检验每个生命只取第二次可观察接收时内生的两个世界，对照前两次接收前内波东、南的正负。两个起点的编号和矩阵都不同、且都符合前两次读数才算并存。第三次可比接收只用于核对，缺失不补。前两次是回看，起点不是实际出生记录。')+
+   note('外部扰动是观察者另做的实验，只在副本内向一个方向加入一次振幅。两位和八位读出都可能漏掉连续数值的变化。能看到差异也不能据此判断原因具有意图。模型中没有数字概念、神灵、创世故事或相信它们的奖励。')+'</details>';
+  const right=$('uxRight'),filter=$('uxFilter');
+  let report,opts,task,branch,page='unseen',index=0,list=[],item,e,tracks,labels,geo,step=12,timer=null,pulse,reveal=false;
+  const sibling=v=>report.all[v.index^1];
+  function pause(){clearInterval(timer);timer=null;$('uxPlay').textContent='▶'}
+  function seek(t){
+   if(!tracks)return;
+   step=Math.max(0,Math.min(12,t));
+   $('uxTime').textContent=step?'第 '+step+' 步':'起点';
+   $('uxBefore').disabled=!step;$('uxAfter').disabled=step===12;$('uxRange').value=step;
+   $('uxMap').setAttribute('aria-label','第 '+step+' 步，'+tracks.map((v,i)=>labels[i]+' '+phi(V.encode(v[step]))).join('，'));
+   geo=paint(tracks,step,labels,page,pulse)
+  }
+  const observer=new ResizeObserver(()=>seek(step));observer.observe($('uxMap'));
+  function compare(){
+   const b=sibling(e);
+   labels=['内部世界 '+name(e.branch),'内部世界 '+name(b.branch)];
+   tracks=[V.trace(e.world),V.trace(b.world)];
+   if(page==='law'){
+    labels=['生成法则 · '+name(e.branch),'基础法则'];
+    tracks[1]=V.trace({...e.world,law:e.baseLaw})
+   }
+   if(page==='pulse'){
+    labels=['封闭推演','单次外力'];
+    tracks[1]=V.trace(e.world,pulse)
+   }
+   if(page==='math')labels=['提出周期 · '+name(e.branch),'迁移检验 · '+name(b.branch)];
+   seek(step)
+  }
+  function unseen(){
+   const a=e.first==null?'整场没有写入':e.first<e.t?'第 '+e.first+' 轮已有':e.first===e.t?'同轮才写入':'第 '+e.first+' 轮才写入';
+   return head('形态 '+phi(e.code)+' 在哪里出现过？')+
+    table(['观察范围','结果'],[['本轮直接接收',phi(e.input)],['内部起点 → 末态',phi(e.initial)+' → '+phi(e.code)],['地表记录',a],['整场直接接收',e.received?'曾经接收':'从未接收']])+
+    stats([letter(e.winner),'实际选择'],[letter(e.world.off),'移除'+name(e.branch)+'的反馈'],[letter(e.quiet),'移除两路反馈'])+
+    group(action('remove',task?'正在重放…':'移除一次 · 追踪后果')+action('sibling','查看另一世界'))+
+    note('本场 '+report.all.length+' 次推演中，'+report.privateOnly.length+' 次末态既未写入地表，也未被任何生命直接接收。其中 '+report.privateEffects.length+' 次单独移除这一路反馈会改选。')+
+    note('另有 '+report.realized.length+' 次末态在之后才首次写入。两类均按推演计数，同一形态可以重复出现。')
+  }
+  function matrix(s,v){
+   return '<div><div class="uxMatrix">'+v.map(x=>'<span style="background:rgba('+(x>=0?'59,193,170':'161,106,235')+','+(.08+Math.min(1,Math.abs(x))*.55)+')">'+x.toFixed(1)+'</span>').join('')+'</div>'+s+'</div>'
+  }
+  function law(){
+   const diff=e.world.codes.findIndex((v,i)=>v!==V.encode(tracks[1][i+1]));
+   return head('从同一个 '+phi(e.initial)+' 出发')+
+    '<div class="uxMatrices">'+matrix('生成法则',e.world.law)+matrix('基础法则',e.baseLaw)+'</div>'+
+    table(['观察量','生成法则','基础法则'],[['末态',phi(e.code),phi(e.world.fixed)],['宿主选择',letter(e.winner),letter(e.world.common)]])+
+    note(diff<0?'十二步的八位形态相同，连续振幅仍可能不同。':'两条轨迹在第 '+(diff+1)+' 步首次出现不同形态。矩阵颜色和数字表示四个方向之间的耦合。')+
+    group((diff>=0?action('diff','跳到首次分歧'):'')+action('fixed',task?'正在重放…':'换回一次 · 追踪后果'))+
+    note('本场 '+report.lawShift.length+' 次更换法则会改变末态，'+report.lawAction.length+' 次进一步改变当轮选择。只替换这一路的反馈，保留原来的内部记忆。')
+  }
+  function math(){
+   const p=e.period,v=report.cycles,j=report.portable;
+   const rate=(a,k,key)=>pct(a.reduce((s,b)=>s+b[k][key],0),a.length*4);
+   let s=head(!p?'前八步没有找到短周期':p.p===1?'前八步是同一个形态':'前八步提出的猜想 · 周期 '+p.p);
+   if(p){
+    const predicted=(v,i)=>v[8-p.p+i%p.p];
+    const row=(v,k)=>[k,...v.slice(8).map((x,i)=>focus(hex(x),x===predicted(v,i)))];
+    const predict=v=>[0,1,2,3].map(i=>hex(predicted(v,i)));
+    const a=e.world.codes,b=sibling(e).world.codes;
+    s+=table(['末四步',9,10,11,12],[['世界'+name(e.branch)+' · 预测',...predict(a)],row(a,'实际'),...(e.transfer?[['迁移 · 预测',...predict(b)],row(b,'对方实际')]:[])])+
+     note('青色表示命中。原世界命中 '+p.correct+' / 4 步。'+(e.transfer?'只带走周期长度，另一个世界命中 '+e.transfer.correct+' / 4 步。':'此例没有进入跨世界检验。'))
+   }
+   return s+head('本场非恒定周期 · 盲测命中率')+
+    table(['检验','轨迹数','最短周期','固定两步','沿用末步'],[['自身',v.length,...['correct','two','baseline'].map(k=>rate(v,'period',k))],
+     ['迁移',j.length,...['correct','two','baseline'].map(k=>rate(j,'transfer',k))]])+
+    note('金线右侧四步不参与猜想。找周期的是观察者。规律可以来自振荡，不能据此断言生命理解了数。')
+  }
+  function origin(){
+   const {a,b,record}=item;
+   const guess=i=>[i+1,sense(a.world.codes[i]),sense(b.world.codes[i]),i===2&&!reveal?'待揭晓':record[i]?read(record[i].sample):'无记录'];
+   return head('两个起点，同一段过去？')+
+    table(['局部经验','世界甲','世界乙','实际读数'],[['起点',phi(a.initial),phi(b.initial),'未知'],guess(0),guess(1),...(reveal?[guess(2)]:[])])+
+    note('读数只取东、南两个方向。第 '+record[0].t+'、'+record[1].t+' 轮是这个生命最早两次可比接收。'+
+      (report.origins.includes(item)?'两组不同起点和法则都符合这两段经验。':'这一对未满足两种起源并存的条件。'))+
+    group(action('reveal',reveal?'收起第三次':'核对第三次经验'))+
+    (reveal?note(!record[2]?'没有观察到第三次接收。':('第 '+record[2].t+' 轮实际读数为 '+read(record[2].sample)+'。'+
+     (V.glimpse(a.world.codes[2])===V.glimpse(b.world.codes[2])?'两者预测相同，这次读数无法在两者中作出区分。':
+      (report.resolved.includes(item)?'只有世界'+(V.glimpse(a.world.codes[2])===record[2].sample?'甲':'乙')+'吻合。':'两种预测都落空。')))):'')+
+    stats([report.origins.length,'两种起源并存'],[report.split.length,'第三步有分歧'],[report.resolved.length,'仅一个吻合'])+
+    note('在 '+report.pairs.length+' 对推演中，预测有分歧且真的有第三次经验可核对的只有 '+report.roots.length+' 对。这里检验的是解释是否唯一。')
+  }
+  function impact(){
+   const v=V.probe(e.world,pulse);
+   const time=t=>t?'第 '+t+' 步':'未发现';
+   const delta=tracks[0].reduce((d,a,i)=>Math.max(d,...a.map((x,j)=>Math.abs(x-tracks[1][i][j]))),0);
+   return table(['两侧首次出现差异','观察结果'],[
+    ['连续振幅最大差',delta.toFixed(4)],['全部八位形态',time(v.first)],['只读东、南两位',time(v.visible)]])+
+    note(v.visible?'这个有限的观察者可以看出差异，仍无法仅凭差异判断外力来自谁。':v.first?'八位形态已经改变，但只凭这两位，十二步内无法区分两条历史。':
+     delta?'连续振幅改变了，两种正负读数都没有察觉。':'没有施加扰动。')+
+    note('默认实验在第 4 步把西向振幅加 1。本场 '+report.hidden.length+' 次改变了完整形态却没有改变两位读数，'+report.exposed.length+' 次两位读数也改变。上方调节只重放当前例。')
+  }
+  function pulseView(){
+   return head('如果从外部拨动一次')+
+    '<div id="uxPulse"><label>第几步<select id="uxTick">'+Array.from({length:12},(_,i)=>'<option '+(pulse.step===i+1?'selected':'')+'>'+(i+1)+'</option>').join('')+'</select></label>'+
+    '<label>方向<select id="uxPort">'+[...'东南西北'].map((s,i)=>'<option value="'+i+'" '+(pulse.port===i?'selected':'')+'>'+s+'</option>').join('')+'</select></label>'+
+    '<label>注入振幅 <output id="uxAmount">'+pulse.amount.toFixed(1)+'</output><input id="uxPush" type="range" min="-2" max="2" step=".1" value="'+pulse.amount+'"></label></div>'+
+    group(action('zero','撤去外力')+action('standard','默认扰动')+action('go','定位干预步'))+
+    '<div id="uxImpact">'+impact()+'</div>'
+  }
+  function result(){
+   const lane=(s,key,live=false)=>'<b>'+s+'</b>'+branch.rows.map(r=>'<span class="'+(r[key]?live?'live':'hot':'')+'">'+
+    (r[key]==null?'—':live?r[key]?'在':'亡':r[key]?'异':'同')+'</span>').join('');
+   return head('第 '+e.t+' 轮 · '+(page==='law'?'换回基础法则':'撤去世界'+name(e.branch)+'的反馈'))+
+    stats([letter(e.winner),'原选择'],[letter(branch.winner),'重放选择'])+
+    '<div id="uxBranch" style="--n:'+branch.rows.length+'"><b>轮次</b>'+branch.rows.map(r=>'<span>'+r.t+'</span>').join('')+
+    lane('原世界','live',true)+lane('重放后','alternate',true)+lane('行动','action')+lane('内波','field')+lane('推演','thought')+'</div>'+
+    note('只改变一次推演末态对宿主的反馈。原来的内部推演和记忆保留。从下一轮起，生命和环境各自演化。')+
+    note('存亡按轮末计算。其余行比较同一生命的当轮记录，横线表示无法配对。后续差异也可能由环境传递。')+group(action('back','返回当前样本'))
+  }
+  function show(){
+   $('uxIndex').value=item?index+1:'';$('uxIndex').disabled=!item;
+   $('uxIndex').max=Math.max(1,list.length);$('uxCount').textContent='/ '+list.length;
+   $('uxPrev').disabled=index===0;$('uxNext').disabled=index+1>=list.length;
+   $('uxLeft').hidden=!item;$('uxGrid').classList.toggle('uxEmpty',!item);
+   if(!item){tracks=null;right.innerHTML=note('这次模拟没有符合条件的样本。可以切换观察范围或恢复默认。');return}
+   $('uxFocus').innerHTML='第 '+e.t+' 轮 · #'+e.id+'<span>'+(page==='origin'?'第 2 次经验':'世界'+name(e.branch)+' · 末态 '+phi(e.code))+'</span>';
+   compare();
+   right.innerHTML=branch?result():({unseen,law,math,origin,pulse:pulseView})[page]()
+  }
+  function select(i){
+   pause();index=Math.max(0,Math.min(list.length-1,i));item=list[index];
+   e=item?.a||item;
+   pulse={...V.probeDefaults};reveal=false;branch=null;
+   step=page==='origin'?2:page==='pulse'?pulse.step:page==='math'?8:12;show()
+  }
+  function pick(k,i=0){filter.value=k;list=report[k];select(i)}
+  function visit(k){
+   page=k;$('uxIntro').textContent=pages[page][1];
+   for(const b of $('uxPages').children)b.setAttribute('aria-pressed',b.dataset.page===page);
+   const sets=Object.entries(pages[page][2]);
+   filter.innerHTML=sets.map(([s,v])=>'<option value="'+s+'">'+v+'</option>').join('');
+   pick(sets.find(([s])=>report[s].length)?.[0]||sets[0][0])
+  }
+  const calc=genesisCalculator(data=>{
+   const operation=task;task=null;$('uxHead').inert=$('uxGrid').inert=false;
+   if(operation==='run'){
+    report=data;report.broken=report.cycles.filter(v=>!v.period.perfect);
+    $('uxBusy').hidden=true;$('uxHead').hidden=$('uxGrid').hidden=$('uxSave').disabled=false;visit(page)
+   }else{branch=data;show()}
+  },message=>{
+   task=null;$('uxBusy').hidden=false;$('uxBusy').textContent='计算中断，可恢复默认后重试。'+(message||'')
+  },jobs);
+  function compute(values){
+   pause();opts={...values};report=item=e=branch=tracks=null;task='run';
+   for(const k in fields)$('ux-'+k).value=opts[k];
+   $('uxIntro').textContent=pages[page][1];$('uxBusy').textContent='正在演化 '+opts.rounds+' 轮，核对内部推演和外部记录…';
+   $('uxBusy').hidden=false;$('uxGrid').hidden=$('uxHead').hidden=$('uxSave').disabled=true;
+   calc.send({kind:'run',origins,settings:opts})
+  }
+  $('uxPages').onclick=ev=>{if(report&&ev.target.dataset.page)visit(ev.target.dataset.page)};
+  filter.onchange=()=>pick(filter.value);
+  $('uxIndex').onchange=ev=>select(Math.trunc(+ev.target.value)-1);
+  $('uxPrev').onclick=()=>select(index-1);$('uxNext').onclick=()=>select(index+1);
+  $('uxRange').oninput=ev=>{pause();seek(+ev.target.value)};
+  $('uxBefore').onclick=()=>{pause();seek(step-1)};$('uxAfter').onclick=()=>{pause();seek(step+1)};
+  $('uxMap').onclick=ev=>{
+   if(!geo)return;
+   const b=ev.currentTarget.getBoundingClientRect();
+   if(ev.clientY-b.top>=geo.grid-8){pause();seek(Math.floor((ev.clientX-b.left-16)/geo.dx))}
+  };
+  $('uxPlay').onclick=()=>{
+   if(timer){pause();return}
+   if(step===12)seek(0);$('uxPlay').textContent='Ⅱ';
+   timer=setInterval(()=>{seek(step+1);if(step===12)pause()},440)
+  };
+  right.oninput=ev=>{
+   if(!ev.target.closest('#uxPulse'))return;
+   pause();pulse={step:+$('uxTick').value,port:+$('uxPort').value,amount:+$('uxPush').value};
+   step=pulse.step;compare();
+   $('uxAmount').value=pulse.amount.toFixed(1);$('uxImpact').innerHTML=impact()
+  };
+  right.onclick=ev=>{
+   const cmd=ev.target.closest('button')?.dataset.do;if(!cmd||task)return;
+   pause();
+   if(cmd==='sibling')return pick('all',e.index^1);
+   if(cmd==='diff')return seek(1+e.world.codes.findIndex((v,i)=>v!==V.encode(tracks[1][i+1])));
+   if(cmd==='go')return seek(pulse.step);
+   if(cmd==='reveal'){reveal=!reveal;step=reveal?3:2}
+   if(cmd==='standard'||cmd==='zero'){
+    pulse=cmd==='standard'?{...V.probeDefaults}:{...pulse,amount:0};step=pulse.step
+   }
+   if(cmd==='back')branch=null;
+   if(cmd==='remove'||cmd==='fixed'){
+    task=cmd;$('uxHead').inert=$('uxGrid').inert=true;
+    calc.send({kind:cmd,index:e.index})
+   }
+   show()
+  };
+  for(const k in fields)$('ux-'+k).onchange=ev=>{
+   const b=ev.target;if(!b.value||!b.validity.valid){b.value=opts[k];return}
+   compute({...opts,[k]:+b.value})
+  };
+  $('uxReset').onclick=()=>{page='unseen';compute(V.defaults)};
+  $('uxSave').onclick=()=>{
+   const data=[['种子','留存轮数','法则偏移','想象反馈','可塑性','轮次','宿主','世界','当轮输入','起点','12步形态','末态','首次地表写入','本场直接接收过','实际选择','撤去本路','撤去两路','基础法则末态','换法则选择','周期','命中数','迁移命中数','默认扰动八位分歧步','默认扰动两位分歧步','初始振幅','生成矩阵','基础矩阵']];
+   for(const v of report.all){
+    const w=v.world,a=V.probe(w);
+    const vec=xs=>JSON.stringify(xs);
+    data.push([opts.seed,opts.duration,opts.freedom,opts.projection,opts.plasticity,v.t,v.id,name(v.branch),phi(v.input),phi(v.initial),
+     w.codes.map(hex).join('/'),phi(v.code),v.first,+v.received,letter(v.winner),letter(w.off),letter(v.quiet),phi(w.fixed),letter(w.common),
+     v.period?.p,v.period?.correct,v.transfer?.correct,a.first,a.visible,vec(w.origin),vec(w.law),vec(v.baseLaw)])
+   }
+   downloadCSV('Genesis-Unseen-'+opts.seed+'.csv',data)
+  };
+  compute(V.defaults);
+  return {pause,dispose(){pause();observer.disconnect();calc.stop()}}
+ }
+})();
+
+;
+(function(){
+ 'use strict';
  const {width:W,height:H,limit}=GenesisModel;
  const {section,scan,fork,before,after,overlap}=GenesisTrace;
  const $=id=>document.getElementById(id);
@@ -29498,7 +30197,7 @@ installGenesisModels(Dao);
     '<div id="gxWatch"><div id="gwWait" role="status">正在追踪第 0 至 80 拍的亮区…</div></div>',1030);
    const root=$('gxWatch');
    let running=0,pending=0,analysis,event,branch,t,mode='original',start,end;
-   let wide=false,paint,compare,aloneReport,line,copies,relay,loop,selection,ecosystem,habitat,sense,inner,agency,choice,motive,meta,subject,other,culture,idea,inquiry;
+   let wide=false,paint,compare,aloneReport,line,copies,relay,loop,selection,ecosystem,habitat,sense,inner,agency,choice,motive,meta,subject,other,culture,idea,inquiry,unseen;
    const maskAt=n=>line?line.rows.get(n):event?section(event,n):[];
    const again=()=>root.isConnected&&$('dialog').open&&active===cleanup;
    function stop(){
@@ -29509,7 +30208,7 @@ installGenesisModels(Dao);
     // A queued close event may belong to the previous use of this dialog.
     if(active!==cleanup||(e&&$('dialog').open))return;
     stop();cancelAnimationFrame(pending);$('dialog').removeEventListener('close',cleanup);
-    copies?.dispose();relay?.dispose();loop?.dispose();selection?.dispose();ecosystem?.dispose();habitat?.dispose();sense?.dispose();inner?.dispose();agency?.dispose();choice?.dispose();motive?.dispose();meta?.dispose();subject?.dispose();other?.dispose();culture?.dispose();idea?.dispose();inquiry?.dispose();active=null;root.replaceChildren()
+    copies?.dispose();relay?.dispose();loop?.dispose();selection?.dispose();ecosystem?.dispose();habitat?.dispose();sense?.dispose();inner?.dispose();agency?.dispose();choice?.dispose();motive?.dispose();meta?.dispose();subject?.dispose();other?.dispose();culture?.dispose();idea?.dispose();inquiry?.dispose();unseen?.dispose();active=null;root.replaceChildren()
    }
    active=cleanup;$('dialog').addEventListener('close',cleanup);
    function compute(step,done){
@@ -29531,8 +30230,8 @@ installGenesisModels(Dao);
     const depth=Math.max(0,...events.map(e=>e.depth));
     const choices=events.map((e,i)=>'<option value="'+i+'">事件 '+(i+1)+'　·　第 '+e.t+' 拍　·　连续 '+e.depth+' 次</option>');
     root.innerHTML=
-     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button><button>信息接力</button><button>因果闭环</button><button>自然选择</button><button>生态系统</button><button>环境记忆</button><button>感知与学习</button><button>内部世界</button><button>自我与非我</button><button>自主选择</button><button>内生目标</button><button>自改法则</button><button>主体涌现</button><button>彼此与群体</button><button>跨代文明</button><button>思想演化</button><button>思想与真理</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
-     '<div id="gqPanel" hidden></div><div id="gkPanel" hidden></div><div id="gvPanel" hidden></div><div id="gyPanel" hidden></div><div id="guPanel" hidden></div><div id="gzPanel" hidden></div><div id="gmPanel" hidden></div><div id="gcPanel" hidden></div><div id="gjPanel" hidden></div><div id="gnPanel" hidden></div><div id="giPanel" hidden></div><div id="ghPanel" hidden></div><div id="gePanel" hidden></div><div id="gsPanel" hidden></div><div id="glPanel" hidden></div><div id="grPanel" hidden></div><div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
+     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button><button>信息接力</button><button>因果闭环</button><button>自然选择</button><button>生态系统</button><button>环境记忆</button><button>感知与学习</button><button>内部世界</button><button>自我与非我</button><button>自主选择</button><button>内生目标</button><button>自改法则</button><button>主体涌现</button><button>彼此与群体</button><button>跨代文明</button><button>思想演化</button><button>思想与真理</button><button>未见之物</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
+     '<div id="gxUnseenPanel" hidden></div><div id="gqPanel" hidden></div><div id="gkPanel" hidden></div><div id="gvPanel" hidden></div><div id="gyPanel" hidden></div><div id="guPanel" hidden></div><div id="gzPanel" hidden></div><div id="gmPanel" hidden></div><div id="gcPanel" hidden></div><div id="gjPanel" hidden></div><div id="gnPanel" hidden></div><div id="giPanel" hidden></div><div id="ghPanel" hidden></div><div id="gePanel" hidden></div><div id="gsPanel" hidden></div><div id="glPanel" hidden></div><div id="grPanel" hidden></div><div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
      '<div id="gwSummary"><div>一分为二 <b>'+splits+'</b> 次</div><div>通过筛选 <b>'+events.length+'</b> 次</div><div>最长连续分裂 <b>'+depth+'</b> 次</div></div>'+
      '<div id="gwGrid"><div id="gwLeft">'+
      '<div id="gwTools"><div id="gwModes" class="segments" role="group" aria-label="干预方式">'+Object.entries(modes).map(([key,label])=>'<button data-trial="'+key+'">'+label+'</button>').join('')+'</div>'+
@@ -29556,8 +30255,9 @@ installGenesisModels(Dao);
     if(demo)$('gwJump').textContent='载入这个世界';
     const tabs=$('gwTabs').children;
     function tab(index){
-     stop();copies?.pause();relay?.pause();loop?.pause();selection?.pause();ecosystem?.pause();habitat?.pause();sense?.pause();inner?.pause();agency?.pause();choice?.pause();motive?.pause();meta?.pause();subject?.pause();other?.pause();culture?.pause();idea?.pause();inquiry?.pause();
+     stop();copies?.pause();relay?.pause();loop?.pause();selection?.pause();ecosystem?.pause();habitat?.pause();sense?.pause();inner?.pause();agency?.pause();choice?.pause();motive?.pause();meta?.pause();subject?.pause();other?.pause();culture?.pause();idea?.pause();inquiry?.pause();unseen?.pause();
      $('dialogTitle').innerHTML=icon('eye')+'寻生 · '+(index===0?'追踪自发分裂':tabs[index].textContent);
+     $('gxUnseenPanel').hidden=index!==19;
      $('gqPanel').hidden=index!==18;
      $('gkPanel').hidden=index!==17;
      $('gvPanel').hidden=index!==16;
@@ -29615,6 +30315,8 @@ installGenesisModels(Dao);
       idea=installIdeaPanel({analysis,config,downloadCSV,icon});
      if(index===18&&!inquiry)
       inquiry=installInquiryPanel({analysis,config,downloadCSV,icon});
+     if(index===19&&!unseen)
+      unseen=installUnseenPanel({analysis,config,downloadCSV,icon});
      $('body').scrollTop=0
     }
     for(const [i,b] of Array.from(tabs).entries())b.onclick=()=>tab(i);
@@ -30031,6 +30733,7 @@ globalThis.installGenesis=function(options,atlas){
  $('gxCulture').onclick=()=>trace(16);
  $('gxIdea').onclick=()=>trace(17);
  $('gxInquiry').onclick=()=>trace(18);
+ $('gxUnseen').onclick=()=>trace(19);
  $('gxMethod').onclick=method;$('gxExplain').onclick=explain;
  for(const [id,fn] of [['Balance',balance],['HistoryLog',log],['Team',team]])$('gx'+id).onclick=()=>{if(!task)fn()};
  const watcher=new ResizeObserver(picture);

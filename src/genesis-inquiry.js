@@ -65,7 +65,7 @@
   const scores=settle(q,edges,field,history);
   return {...pick(q,scores),scores,steps:history.map(s=>pick(q,s))}
  }
- function run(cohort,options={}){
+ function run(cohort,options={},inner=null){
   const {interaction,plasticity,cut=null,...opts}={...defaults,...options};
   if(!Number.isFinite(interaction)||interaction<0||interaction>2||
     !Number.isFinite(plasticity)||plasticity<0||plasticity>1||opts.mute||
@@ -90,16 +90,20 @@
     const q={ids,codes,here,interaction,lens,oldLens,last:state?.mark??null,raw,edges};
     const intervene=cut&&cut.t===t&&cut.id===id;
     if(intervene)applied=true;
-    const actual=choose(intervene?replay(q,cut.disabled,cut.field,cut.clamp).scores:settle(q));
+    const input=choose(intervene?replay(q,cut.disabled,cut.field,cut.clamp).scores:settle(q));
+    const projection=inner?.receive(id,t,q,input);
+    const actual=projection?.actual||input;
     return {
      actual,
      review(d,select){
+      projection?.review(d,select);
       const plain=choose(raw),prior=choose(settle(q,edges,'old')),fixed=choose(settle(q,edges,'reset'));
       Object.assign(q,{code:actual.code,echo:actual.drive,plain:plain.code,plainEcho:plain.drive,
        prior:prior.code,fixed:fixed.code,without:select(plain),previous:select(prior)});
       d.inquiry=q
      },
      write(m){
+      projection?.write();
       const next=revise(lens,actual,here,m.ink,plasticity);
       memory.set(id,{lens,next,mark:m.id})
      }

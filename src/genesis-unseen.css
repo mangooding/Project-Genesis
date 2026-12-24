@@ -1,0 +1,90 @@
+#gxUnseenPanel{font:13px/1.65 system-ui,sans-serif;color:#c8d9ed;font-variant-numeric:tabular-nums;--sea:#81ecd4;--sun:#ffca83;--iris:#c1abff}
+#gxUnseenPanel [hidden]{display:none}
+#uxHead,#uxNav,#uxPages,#uxFocus,#uxPlayer,#uxBase,#uxConfig,#uxConfig label,.uxTools{display:flex;align-items:center;gap:6px}
+#gxUnseenPanel button,#gxUnseenPanel select,#gxUnseenPanel input{font:12px/1.5 system-ui,sans-serif;border-radius:7px;border:1px solid #31445f;background:#0e1c2d;padding:5px 8px;color:#c6dbef}
+#gxUnseenPanel input,#gxUnseenPanel select{background:#071422;height:29px;padding:3px 5px}
+#gxUnseenPanel button:enabled:hover{border-color:#7abab8}
+#gxUnseenPanel button[aria-pressed=true],#uxRight [data-do=remove],#uxRight [data-do=fixed],#uxRight [data-do=reveal]{background:#12352f;border-color:#408e7a;color:var(--sea)}
+#gxUnseenPanel button:disabled{opacity:.4}
+#uxHead,#uxFocus,#uxBase,#uxConfig{justify-content:space-between}
+#uxHead{margin:10px 0 9px}
+#uxFilter{width:151px}
+#uxNav button,#uxPlayer button{width:24px;height:26px;border:0;padding:0;background:none;flex:none}
+#uxPlayer #uxPlay{border:1px solid #347162;color:var(--sea);background:#10332f;border-radius:50%}
+#uxPlayer svg,#uxNav svg{width:16px;height:16px}
+#uxIndex{width:62px}
+#uxCount{white-space:nowrap;font-size:12px}
+#uxIntro,#gxUnseenPanel p,#uxMethod,#uxKey{font-size:12px;line-height:1.75;color:#adc1d8;margin:8px 0}
+#uxIntro{color:#c9d8eb}
+#uxBusy{display:grid;place-items:center;text-align:center;min-height:270px;border-radius:12px;color:var(--sea);background:radial-gradient(ellipse,#162f43,#070f1d)}
+#uxGrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(350px,1fr);gap:18px}
+#uxGrid.uxEmpty{grid-template-columns:minmax(0,1fr)}
+#uxLeft,#uxRight{min-width:0}
+#uxMap{width:100%;display:block;height:clamp(274px,34vh,326px);background:radial-gradient(ellipse at 28% 31%,#112b38,transparent 50%),radial-gradient(ellipse at 73% 35%,#1d1e39,transparent 50%),#070f1e;border:1px solid #263d55;border-radius:10px;cursor:crosshair}
+#uxFocus{font-weight:600;margin:1px 0 8px;line-height:24px}
+#uxFocus span,#uxRight em,#uxMethod summary,#uxBase #uxSave{font-style:normal;color:var(--sea)}
+#uxMethod summary{cursor:pointer}
+#uxPlayer{margin-top:8px;gap:8px}
+#uxTime{font-size:12px;color:var(--sun);min-width:48px;text-align:right}
+#uxPlayer #uxRange,#uxPulse #uxPush{width:100%;min-width:0;accent-color:var(--sea);flex:1;padding:0;cursor:pointer}
+#uxKey{font-size:11px;margin-bottom:0}
+#uxRight h3{font-size:15px;margin:0 0 9px;color:#e1efff;line-height:1.7}
+#uxRight h3:not(:first-child){margin-top:14px}
+#uxRight table{width:100%;border-collapse:collapse;font-size:12px}
+#uxRight th,#uxRight td{text-align:right;font-weight:400;padding:6px 2px;border-bottom:1px solid #27394d}
+#uxRight th{color:#95acc3}
+#uxRight td:first-child,#uxRight th:first-child{text-align:left}
+.uxTools{flex-wrap:wrap;margin:10px 0}
+.uxTools button{white-space:nowrap}
+.uxStats{display:flex;gap:7px;margin:10px 0}
+.uxStats div{flex:1;text-align:center;background:#0c1a2a;border:1px solid #263a51;border-radius:8px;padding:6px 1px;color:#a4bbd2;font-size:11px}
+.uxStats strong{display:block;font-size:19px;color:var(--sea);font-weight:600}
+.uxStats div+div strong{color:var(--iris)}
+.uxStats div:nth-child(3) strong{color:var(--sun)}
+#uxBase{gap:9px;border-top:1px solid #2a3c51;margin-top:12px;padding-top:10px}
+#uxConfig{flex:1;font-size:12px}
+#uxConfig label{white-space:nowrap}
+#uxConfig input{width:62px}
+#uxMethod{margin-bottom:0}
+.uxMatrices{display:flex;justify-content:space-evenly;gap:8px;text-align:center}
+.uxMatrices>div{max-width:49%;font-size:12px}
+.uxMatrix{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.uxMatrix span{font-size:10px;border-radius:3px;padding:3px;width:32px}
+#uxPulse{display:grid;grid-template-columns:66px 60px 1fr;gap:9px;text-align:left;font-size:12px}
+#uxPulse label{display:flex;flex-direction:column;min-width:0}
+#uxPulse label:last-child{display:block}
+#uxPulse output{float:right;color:var(--sun)}
+#uxBranch{display:grid;grid-template-columns:50px repeat(var(--n),minmax(0,1fr));gap:3px 2px;align-items:center;margin-top:12px;font-size:11px}
+#uxBranch span{text-align:center;background:#162638;padding:4px 0;border-radius:4px}
+#uxBranch span.hot{background:#453361;color:#e0ceff}
+#uxBranch span.live{background:#143832;color:var(--sea)}
+@media(max-width:1010px){
+ #uxHead{flex-wrap:wrap}
+ #uxPages,#uxNav{width:100%}
+ #uxPages button{flex:1;white-space:nowrap;padding-inline:2px}
+ #uxNav select{flex:1;min-width:0}
+ #uxNav button{width:32px;border:1px solid #2a3b50;height:28px}
+ #uxConfig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #uxConfig label{display:block}
+ #uxConfig input{width:100%;display:block}
+ #uxGrid{gap:12px}
+}
+@media(max-width:800px){
+ #uxBase{flex-wrap:wrap}
+ #uxConfig{flex-basis:100%}
+ #uxGrid{grid-template-columns:minmax(0,1fr)}
+ #uxRight{border-top:1px solid #2a3b50;padding-top:12px}
+}
+@media(max-width:540px){
+ #uxPages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ #uxPages button{grid-column:span 2}
+ #uxPages button:nth-child(n+4){grid-column:span 3}
+ #uxConfig{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #uxFocus{font-size:12px}
+ .uxStats strong{font-size:16px}
+ #gxUnseenPanel .uxTools button{padding-inline:5px}
+ #uxRight td,#uxRight th{font-size:11px;padding-inline:1px}
+ .uxMatrix span{font-size:9px;width:26px;padding:3px 0}
+ #uxPlayer{gap:5px}
+ #uxPulse{grid-template-columns:56px 51px 1fr}
+}

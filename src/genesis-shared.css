@@ -1,0 +1,68 @@
+#gxSharedPanel{font:13px/1.65 system-ui,sans-serif;color:#c8dbef;font-variant-numeric:tabular-nums;--sea:#81ecd4;--sun:#ffca83;--iris:#c4abff}
+#shxHead,#shxNav,#shxPages,#shxFocus,#shxBase,.shxTools,.shxStats{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#gxSharedPanel button,#gxSharedPanel select{font:12px/1.5 system-ui,sans-serif;border-radius:7px;border:1px solid #31445f;background:#0e1c2d;padding:5px 8px;color:#c6dbef;min-width:0}
+#gxSharedPanel select{background:#071422;height:30px;padding:3px 5px}
+#gxSharedPanel button:enabled:hover{border-color:#7abab8}
+#gxSharedPanel button[aria-pressed=true],#gxSharedPanel #shxSave{background:#12352f;border-color:#408e7a;color:var(--sea)}
+#gxSharedPanel button:disabled{opacity:.45}
+#shxPages button{transition:none}
+#shxHead,#shxFocus{justify-content:space-between}
+#shxHead{margin:10px 0}
+#shxStatus{margin-bottom:10px;color:#abc3db;font-size:12px}
+#gxSharedPanel em,#gxSharedPanel summary{font-style:normal;color:var(--sea)}
+#shxGrid{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(358px,1fr);gap:18px}
+#shxLeft,#shxRight{min-width:0}
+#shxFocus{margin:0 0 8px;line-height:24px}
+#shxMap{display:flex;align-items:center;justify-content:center;width:100%;border:1px solid #263d55;border-radius:11px;background:radial-gradient(ellipse at 22% 28%,#112b38,transparent 50%),radial-gradient(ellipse at 80% 78%,#1d1e39,transparent 54%),#070f1e}
+#shxKey,#gxSharedPanel p,#gxSharedPanel details{font-size:12px;line-height:1.75;color:#adc1d8;margin:8px 0}
+#gxSharedPanel summary{cursor:pointer}
+#gxSharedPanel #shxKey{margin-bottom:0}
+#shxControls .shxTools{justify-content:center;gap:6px}
+#shxRight h3{font-size:15px;margin:0 0 8px;color:#e1efff;line-height:1.65}
+.shxTools,.shxStats{margin:10px 0}
+.shxStats div{flex:1;text-align:center;background:#0c1a2a;border:1px solid #263a51;border-radius:8px;padding:6px 1px;color:#a4bbd2;font-size:11px}
+.shxStats b{display:block;font-size:19px;color:var(--sea);font-weight:600}
+.shxStats div+div b{color:var(--iris)}
+.shxStats div:nth-child(3) b{color:var(--sun)}
+#gxSharedPanel table{width:100%;border-collapse:collapse;font-size:12px}
+#gxSharedPanel th,#gxSharedPanel td{text-align:right;font-weight:400;padding:5px 2px;border-bottom:1px solid #27394d}
+#gxSharedPanel td:first-child,#gxSharedPanel th:first-child{text-align:left}
+#gxSharedPanel th{color:#91aac7}
+#shxBase{gap:8px;border-top:1px solid #2a3c51;margin-top:12px;padding-top:10px}
+#shxSave{margin-left:auto}
+#gxSharedPanel #shxMethod{margin-bottom:0}
+
+#shxStatus,#shxControls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between}
+#shxNav label,#shxControls label,#shxRight label{font-size:12px}
+
+#shxMap{padding:4px;overflow:hidden}
+#shxMap svg{display:block;width:100%;height:auto;max-width:560px}
+#shxControls{justify-content:center}
+#shxControls .shxTools{margin:7px 0 0}
+#shxStatus{min-height:21px}
+#shxFocus{font-size:12px;color:#a4c2df}
+#shxEdit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#shxEdit label{display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;background:#0b1626;border:1px solid #293b53;border-radius:7px;padding:6px 0;color:#a9bbda;font:15px/1.5 system-ui,sans-serif}
+#shxEdit input{margin:0;accent-color:var(--sea)}
+#shxEdit label:has(:checked){color:var(--sea);background:#0e2c30;border-color:#388372}
+#shxEdit label:has(:disabled){cursor:default}
+.shxVoice{margin:10px 0 0;border-left:2px solid #6eb7af;padding:6px 10px;background:#12273480;color:#d3e9f6;font-size:13px;line-height:1.7}
+.shxWarn{color:var(--sun)}
+#shxMethod{padding-bottom:2px}
+@media(max-width:880px){
+ #shxGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #shxMap svg{max-width:520px}
+}
+@media(max-width:530px){
+ #shxPages,#shxNav{width:100%;gap:4px}
+ #shxPages button{flex:1}
+ #shxPages button[data-page=blind]{flex:.58}
+ #shxHead #shxPages button{padding-inline:1px;white-space:nowrap;font-size:11px}
+ #shxHead #shxNav button,#shxBase button,#shxControls button,#shxRight button{padding-inline:5px;font-size:11px}
+ #shxBase,#shxControls .shxTools,#shxEdit{gap:4px}
+ #shxMap{padding:2px}
+ #shxEdit label{font-size:13px;gap:2px}
+ #shxRight .shxStats b{font-size:16px}
+ #shxSave{margin-left:0}
+ #shxNav label,#shxControls label,#shxRight label{font-size:11px}
+}

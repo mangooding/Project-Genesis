@@ -1,0 +1,71 @@
+#gxStillPanel{font:13px/1.65 system-ui,sans-serif;color:#c8dbef;font-variant-numeric:tabular-nums;--sea:#81ecd4;--sun:#ffca83;--iris:#c4abff}
+#stxHead,#stxNav,#stxPages,#stxFocus,#stxBase,.stxTools,.stxStats{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#gxStillPanel button,#gxStillPanel select{font:12px/1.5 system-ui,sans-serif;border-radius:7px;border:1px solid #31445f;background:#0e1c2d;padding:5px 8px;color:#c6dbef;min-width:0}
+#gxStillPanel select{background:#071422;height:30px;padding:3px 5px}
+#gxStillPanel button:enabled:hover{border-color:#7abab8}
+#gxStillPanel button[aria-pressed=true],#gxStillPanel #stxSave{background:#12352f;border-color:#408e7a;color:var(--sea)}
+#gxStillPanel button:disabled{opacity:.45}
+#stxPages button{transition:none}
+#stxHead,#stxFocus{justify-content:space-between}
+#stxHead{margin:10px 0}
+#stxStatus{margin-bottom:10px;color:#abc3db;font-size:12px}
+#gxStillPanel em,#gxStillPanel summary{font-style:normal;color:var(--sea)}
+#stxGrid{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(358px,1fr);gap:18px}
+#stxLeft,#stxRight{min-width:0}
+#stxFocus{margin:0 0 8px;line-height:24px}
+#stxMap{display:flex;align-items:center;justify-content:center;width:100%;min-height:clamp(276px,35vh,334px);padding:10px;border:1px solid #263d55;border-radius:11px;background:radial-gradient(ellipse at 22% 28%,#112b38,transparent 50%),radial-gradient(ellipse at 80% 78%,#1d1e39,transparent 54%),#070f1e}
+#stxKey,#gxStillPanel p,#gxStillPanel details{font-size:12px;line-height:1.75;color:#adc1d8;margin:8px 0}
+#gxStillPanel summary{cursor:pointer}
+#gxStillPanel #stxKey{margin-bottom:0}
+#stxControls .stxTools{justify-content:center;gap:6px}
+#stxRight h3{font-size:15px;margin:0 0 8px;color:#e1efff;line-height:1.65}
+.stxTools,.stxStats{margin:10px 0}
+.stxStats div{flex:1;text-align:center;background:#0c1a2a;border:1px solid #263a51;border-radius:8px;padding:6px 1px;color:#a4bbd2;font-size:11px}
+.stxStats b{display:block;font-size:19px;color:var(--sea);font-weight:600}
+.stxStats div+div b{color:var(--iris)}
+.stxStats div:nth-child(3) b{color:var(--sun)}
+#gxStillPanel table{width:100%;border-collapse:collapse;font-size:12px}
+#gxStillPanel th,#gxStillPanel td{text-align:right;font-weight:400;padding:5px 2px;border-bottom:1px solid #27394d}
+#gxStillPanel td:first-child,#gxStillPanel th:first-child{text-align:left}
+#gxStillPanel th{color:#91aac7}
+#stxBase{gap:8px;border-top:1px solid #2a3c51;margin-top:12px;padding-top:10px}
+#stxSave{margin-left:auto}
+#gxStillPanel #stxMethod{margin-bottom:0}
+
+#stxStatus,#stxControls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between}
+#stxNav label,#stxControls label,#stxRight label{font-size:12px}
+
+#gxStillPanel [hidden]{display:none}
+#stxMap{min-height:0;padding:5px;overflow:hidden}
+#stxMap svg{display:block;width:100%;height:auto;max-width:560px}
+#stxNav select{max-width:140px}
+#stxControls{justify-content:center;margin-top:10px}
+#stxControls #stxPlay{color:var(--sea);border-color:#39846f;background:#12352f}
+.stxVoice{border-left:2px solid var(--sea);background:linear-gradient(100deg,#153434,#162332);padding:11px 13px;font-size:14px;line-height:1.85;margin:12px 0 17px;color:#e1f4f6}
+.stxVoice small{display:block;font-size:11px;color:#87acba;margin-top:4px}
+.stxPath{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#88a4be;margin:10px 0}
+#stxRight .stxPath button[aria-pressed=true]{color:var(--sun);border-color:#ac8050;background:#352b24}
+.stxScroll{max-height:215px;overflow:auto}
+.stxScroll thead{position:sticky;top:0;background:#142236}
+.stxCensus{width:96%;padding-block:4px}
+#gxStillPanel .stxCensus th,#gxStillPanel .stxCensus td{padding:7px 3px}
+#gxStillPanel .stxCensus th{color:#a6bbd2}
+#gxStillPanel .stxCensus td:nth-child(4){color:var(--sea)}
+@media(max-width:880px){
+ #stxGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #stxMap svg{max-width:520px}
+}
+@media(max-width:530px){
+ #stxPages,#stxNav{width:100%;gap:4px}
+ #stxPages button{flex:1}
+ #stxHead #stxPages button{padding-inline:1px;white-space:nowrap;font-size:11px}
+ #stxHead #stxPages button:last-child{flex:1.2}
+ #stxBase,#stxControls,.stxPath{gap:4px}
+ #stxBase button,#stxControls button,#stxNav button,.stxPath button{padding-inline:5px}
+ #stxControls button{font-size:11px}
+ #stxMap{padding:2px}
+ #gxStillPanel .stxCensus td,#gxStillPanel .stxCensus th{font-size:11px;padding:6px 1px}
+ #stxRight .stxStats b{font-size:16px}
+ .stxVoice{font-size:13px}
+ #stxRight .stxScroll button{padding-inline:3px;font-size:11px}
+}

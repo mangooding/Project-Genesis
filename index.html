@@ -3224,18 +3224,19 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 }
 #gxHistory .smallbtn{font-size:12px}
 #gxHistory .heading{gap:3px}
+#gxHistory h2{white-space:nowrap}
 @media(max-width:2200px){
  #gxHistoryLog .ico{display:none}
 }
-@media(max-width:2100px){
- #gxHistory .heading{display:grid;grid-template-columns:repeat(22,auto);gap:2px 3px}
+@media(max-width:2160px){
+ #gxHistory .heading{display:grid;grid-template-columns:repeat(23,auto);gap:2px 3px}
  #gxHistory h2{grid-column:1/7}
  #gxHistoryLog{grid-column:7/-1;grid-row:1;justify-self:end}
  #gxSelection{margin-left:0}
 }
 @media(max-width:2000px){
  #gxHistory .heading{grid-template-columns:repeat(13,auto);gap:2px 1px}
- #gxHistory h2{grid-column:1/4}
+ #gxHistory h2{grid-column:1/3}
  #gxHistoryLog{grid-column:13/-1;grid-row:2}
 }
 @media(min-width:941px) and (max-width:1220px){
@@ -3249,14 +3250,15 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 }
 @media(max-width:630px),(min-width:766px) and (max-width:940px){
  #gxHistory{min-height:319px}
- #gxHistory .heading{grid-template-columns:repeat(5,auto);gap:2px}
- #gxHistory h2{grid-column:1/3}
- #gxHistoryLog{grid-column:5/-1;grid-row:5}
+ #gxHistory .heading{grid-template-columns:repeat(6,auto);gap:2px}
+ #gxHistory h2{grid-column:1/4}
+ #gxHistoryLog{grid-column:4/-1}
 }
-@media(max-width:380px){
+@media(max-width:420px),(min-width:766px) and (max-width:840px){
  #gxHistory{min-height:347px}
  #gxHistory .heading{grid-template-columns:repeat(4,minmax(0,1fr))}
- #gxHistoryLog{grid-column:3/-1;grid-row:1}
+ #gxHistory h2{grid-column:1/3}
+ #gxHistoryLog{grid-column:3/-1}
 }
 @media(max-width:360px){
  #gxHistory .smallbtn{font-size:11px}
@@ -3265,14 +3267,14 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 #gxReport .gxRow{gap:4px}
 #gxReport #gxTry{padding-inline:7px}
 #gwTop{gap:6px 10px}
-#gwTabs{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
-#gwTabs button{flex:1 0 65px;max-width:105px;padding:4px 2px;font-size:12px;white-space:nowrap}
-@media(min-width:735px) and (max-width:1009px){
- #gwTabs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr))}
+#gwTabs{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+#gwTabs button{padding:4px 2px;font-size:12px;white-space:nowrap}
+@media(min-width:580px){
+ #gwTabs{grid-template-columns:repeat(7,minmax(0,1fr))}
 }
 @media(min-width:1010px){
- #gwTabs{gap:2px 1px}
- #gwTabs button{flex-basis:calc((100% - 13px)/14);padding-inline:0}
+ #gwTabs{grid-template-columns:repeat(14,minmax(0,1fr));gap:2px 1px}
+ #gwTabs button{padding-inline:0}
 }
 #grPanel{font-size:13px;font-variant-numeric:tabular-nums}
 #grIntro{color:#bbcedf;margin:10px 0 13px}
@@ -3334,7 +3336,6 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gwTabs button{padding-block:5px}
 }
 @media(max-width:510px){
- #gwTabs button{flex-basis:58px}
  #gwTabs button{font-size:11px;padding-inline:1px}
 }
 @media(max-width:530px){
@@ -3428,7 +3429,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #glSettings{flex-wrap:wrap}
  #glLegend{gap:7px}
 }
-#gxWatch:has(:is(#gsPanel,#gePanel,#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel,#gxUnseenPanel,#gxNestedPanel,#gxCausalPanel,#gxLawbirthPanel,#gxRealityPanel,#gxFirstPanel,#gxLogicPanel,#gxHorizonPanel):not([hidden])) #gwTop>span{display:none}
+#gxWatch:has(:is(#gsPanel,#gePanel,#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel,#gxUnseenPanel,#gxNestedPanel,#gxCausalPanel,#gxLawbirthPanel,#gxRealityPanel,#gxFirstPanel,#gxLogicPanel,#gxHorizonPanel,#gxStillPanel):not([hidden])) #gwTop>span{display:none}
 #gsPanel{font-size:13px;color:#b7c9dc;font-variant-numeric:tabular-nums}
 #gsIntro{margin:8px 0;line-height:1.65}
 #gsMenu,#gsModes,#gsPlayer,#gsKey,#gsHeading,#gsMeans>div{display:flex;align-items:center;gap:8px}
@@ -3610,8 +3611,8 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gePlayer #geReplay,#geReset,#geJump,#geBranch{font-size:11px}
  #geBranch button{padding:3px 6px}
 }
-dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel,#gxUnseenPanel,#gxNestedPanel,#gxCausalPanel,#gxLawbirthPanel,#gxRealityPanel,#gxFirstPanel,#gxLogicPanel,#gxHorizonPanel):not([hidden])){max-height:94dvh}
-#body:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel,#gxUnseenPanel,#gxNestedPanel,#gxCausalPanel,#gxLawbirthPanel,#gxRealityPanel,#gxFirstPanel,#gxLogicPanel,#gxHorizonPanel):not([hidden])){padding-block:14px}
+dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel,#gxUnseenPanel,#gxNestedPanel,#gxCausalPanel,#gxLawbirthPanel,#gxRealityPanel,#gxFirstPanel,#gxLogicPanel,#gxHorizonPanel,#gxStillPanel):not([hidden])){max-height:94dvh}
+#body:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel,#gxUnseenPanel,#gxNestedPanel,#gxCausalPanel,#gxLawbirthPanel,#gxRealityPanel,#gxFirstPanel,#gxLogicPanel,#gxHorizonPanel,#gxStillPanel):not([hidden])){padding-block:14px}
 #ghPanel{font-size:13px;color:#bdd2e4;font-variant-numeric:tabular-nums}
 #ghIntro{margin:8px 0;line-height:1.55}
 #ghMenu,#ghPages,#ghBar,#ghLayers,#ghKey,#ghScale,#ghPlayer,#ghBase,#ghCompare,.ghButtons,#ghLinks,#ghClear{display:flex;align-items:center;gap:8px}
@@ -5488,6 +5489,78 @@ dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPa
  .hzxScroll{width:100%}
  #hzxRight .hzxTools{gap:4px}
 }
+
+#gxStillPanel{font:13px/1.65 system-ui,sans-serif;color:#c8dbef;font-variant-numeric:tabular-nums;--sea:#81ecd4;--sun:#ffca83;--iris:#c4abff}
+#stxHead,#stxNav,#stxPages,#stxFocus,#stxBase,.stxTools,.stxStats{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#gxStillPanel button,#gxStillPanel select{font:12px/1.5 system-ui,sans-serif;border-radius:7px;border:1px solid #31445f;background:#0e1c2d;padding:5px 8px;color:#c6dbef;min-width:0}
+#gxStillPanel select{background:#071422;height:30px;padding:3px 5px}
+#gxStillPanel button:enabled:hover{border-color:#7abab8}
+#gxStillPanel button[aria-pressed=true],#gxStillPanel #stxSave{background:#12352f;border-color:#408e7a;color:var(--sea)}
+#gxStillPanel button:disabled{opacity:.45}
+#stxPages button{transition:none}
+#stxHead,#stxFocus{justify-content:space-between}
+#stxHead{margin:10px 0}
+#stxStatus{margin-bottom:10px;color:#abc3db;font-size:12px}
+#gxStillPanel em,#gxStillPanel summary{font-style:normal;color:var(--sea)}
+#stxGrid{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(358px,1fr);gap:18px}
+#stxLeft,#stxRight{min-width:0}
+#stxFocus{margin:0 0 8px;line-height:24px}
+#stxMap{display:flex;align-items:center;justify-content:center;width:100%;min-height:clamp(276px,35vh,334px);padding:10px;border:1px solid #263d55;border-radius:11px;background:radial-gradient(ellipse at 22% 28%,#112b38,transparent 50%),radial-gradient(ellipse at 80% 78%,#1d1e39,transparent 54%),#070f1e}
+#stxKey,#gxStillPanel p,#gxStillPanel details{font-size:12px;line-height:1.75;color:#adc1d8;margin:8px 0}
+#gxStillPanel summary{cursor:pointer}
+#gxStillPanel #stxKey{margin-bottom:0}
+#stxControls .stxTools{justify-content:center;gap:6px}
+#stxRight h3{font-size:15px;margin:0 0 8px;color:#e1efff;line-height:1.65}
+.stxTools,.stxStats{margin:10px 0}
+.stxStats div{flex:1;text-align:center;background:#0c1a2a;border:1px solid #263a51;border-radius:8px;padding:6px 1px;color:#a4bbd2;font-size:11px}
+.stxStats b{display:block;font-size:19px;color:var(--sea);font-weight:600}
+.stxStats div+div b{color:var(--iris)}
+.stxStats div:nth-child(3) b{color:var(--sun)}
+#gxStillPanel table{width:100%;border-collapse:collapse;font-size:12px}
+#gxStillPanel th,#gxStillPanel td{text-align:right;font-weight:400;padding:5px 2px;border-bottom:1px solid #27394d}
+#gxStillPanel td:first-child,#gxStillPanel th:first-child{text-align:left}
+#gxStillPanel th{color:#91aac7}
+#stxBase{gap:8px;border-top:1px solid #2a3c51;margin-top:12px;padding-top:10px}
+#stxSave{margin-left:auto}
+#gxStillPanel #stxMethod{margin-bottom:0}
+
+#stxStatus,#stxControls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between}
+#stxNav label,#stxControls label,#stxRight label{font-size:12px}
+
+#gxStillPanel [hidden]{display:none}
+#stxMap{min-height:0;padding:5px;overflow:hidden}
+#stxMap svg{display:block;width:100%;height:auto;max-width:560px}
+#stxNav select{max-width:140px}
+#stxControls{justify-content:center;margin-top:10px}
+#stxControls #stxPlay{color:var(--sea);border-color:#39846f;background:#12352f}
+.stxVoice{border-left:2px solid var(--sea);background:linear-gradient(100deg,#153434,#162332);padding:11px 13px;font-size:14px;line-height:1.85;margin:12px 0 17px;color:#e1f4f6}
+.stxVoice small{display:block;font-size:11px;color:#87acba;margin-top:4px}
+.stxPath{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#88a4be;margin:10px 0}
+#stxRight .stxPath button[aria-pressed=true]{color:var(--sun);border-color:#ac8050;background:#352b24}
+.stxScroll{max-height:215px;overflow:auto}
+.stxScroll thead{position:sticky;top:0;background:#142236}
+.stxCensus{width:96%;padding-block:4px}
+#gxStillPanel .stxCensus th,#gxStillPanel .stxCensus td{padding:7px 3px}
+#gxStillPanel .stxCensus th{color:#a6bbd2}
+#gxStillPanel .stxCensus td:nth-child(4){color:var(--sea)}
+@media(max-width:880px){
+ #stxGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #stxMap svg{max-width:520px}
+}
+@media(max-width:530px){
+ #stxPages,#stxNav{width:100%;gap:4px}
+ #stxPages button{flex:1}
+ #stxHead #stxPages button{padding-inline:1px;white-space:nowrap;font-size:11px}
+ #stxHead #stxPages button:last-child{flex:1.2}
+ #stxBase,#stxControls,.stxPath{gap:4px}
+ #stxBase button,#stxControls button,#stxNav button,.stxPath button{padding-inline:5px}
+ #stxControls button{font-size:11px}
+ #stxMap{padding:2px}
+ #gxStillPanel .stxCensus td,#gxStillPanel .stxCensus th{font-size:11px;padding:6px 1px}
+ #stxRight .stxStats b{font-size:16px}
+ .stxVoice{font-size:13px}
+ #stxRight .stxScroll button{padding-inline:3px;font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -6450,7 +6523,7 @@ dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPa
   <div class="gxRow"><button class="smallbtn" id="gxMethod">法则如何作用<i data-i="right"></i></button><button id="gxBalance" class="smallbtn">总量核对<i data-i="right"></i></button></div>
  </section>
  <section class="panel" id="gxHistory">
-  <div class="heading"><h2><i data-i="chart"></i>结构演化</h2><button class="smallbtn" id="gxSelection" aria-haspopup="dialog">自然选择</button><button class="smallbtn" id="gxEcosystem" aria-haspopup="dialog">生态系统</button><button class="smallbtn" id="gxHabitat" aria-haspopup="dialog">环境记忆</button><button class="smallbtn" id="gxSense" aria-haspopup="dialog">感知与学习</button><button class="smallbtn" id="gxInner" aria-haspopup="dialog">内部世界</button><button class="smallbtn" id="gxAgency" aria-haspopup="dialog">自我与非我</button><button class="smallbtn" id="gxChoice" aria-haspopup="dialog">自主选择</button><button class="smallbtn" id="gxMotive" aria-haspopup="dialog">内生目标</button><button class="smallbtn" id="gxMeta" aria-haspopup="dialog">自改法则</button><button class="smallbtn" id="gxSubject" aria-haspopup="dialog">主体涌现</button><button class="smallbtn" id="gxOther" aria-haspopup="dialog">彼此与群体</button><button class="smallbtn" id="gxCulture" aria-haspopup="dialog">跨代文明</button><button class="smallbtn" id="gxIdea" aria-haspopup="dialog">思想演化</button><button class="smallbtn" id="gxInquiry" aria-haspopup="dialog">思想与真理</button><button class="smallbtn" id="gxUnseen" aria-haspopup="dialog">未见之物</button><button class="smallbtn" id="gxNested" aria-haspopup="dialog">嵌套宇宙</button><button class="smallbtn" id="gxCausal" aria-haspopup="dialog">跨界因果</button><button class="smallbtn" id="gxLawbirth" aria-haspopup="dialog">大道自生</button><button class="smallbtn" id="gxReality" aria-haspopup="dialog">现实涌现</button><button class="smallbtn" id="gxFirst" aria-haspopup="dialog">第一道差异</button><button class="smallbtn" id="gxLogic" aria-haspopup="dialog">逻辑涌现</button><button class="smallbtn" id="gxHorizon" aria-haspopup="dialog">可能性涌现</button><button class="smallbtn" id="gxHistoryLog">逐拍记录<i data-i="right"></i></button></div>
+  <div class="heading"><h2><i data-i="chart"></i>结构演化</h2><button class="smallbtn" id="gxSelection" aria-haspopup="dialog">自然选择</button><button class="smallbtn" id="gxEcosystem" aria-haspopup="dialog">生态系统</button><button class="smallbtn" id="gxHabitat" aria-haspopup="dialog">环境记忆</button><button class="smallbtn" id="gxSense" aria-haspopup="dialog">感知与学习</button><button class="smallbtn" id="gxInner" aria-haspopup="dialog">内部世界</button><button class="smallbtn" id="gxAgency" aria-haspopup="dialog">自我与非我</button><button class="smallbtn" id="gxChoice" aria-haspopup="dialog">自主选择</button><button class="smallbtn" id="gxMotive" aria-haspopup="dialog">内生目标</button><button class="smallbtn" id="gxMeta" aria-haspopup="dialog">自改法则</button><button class="smallbtn" id="gxSubject" aria-haspopup="dialog">主体涌现</button><button class="smallbtn" id="gxOther" aria-haspopup="dialog">彼此与群体</button><button class="smallbtn" id="gxCulture" aria-haspopup="dialog">跨代文明</button><button class="smallbtn" id="gxIdea" aria-haspopup="dialog">思想演化</button><button class="smallbtn" id="gxInquiry" aria-haspopup="dialog">思想与真理</button><button class="smallbtn" id="gxUnseen" aria-haspopup="dialog">未见之物</button><button class="smallbtn" id="gxNested" aria-haspopup="dialog">嵌套宇宙</button><button class="smallbtn" id="gxCausal" aria-haspopup="dialog">跨界因果</button><button class="smallbtn" id="gxLawbirth" aria-haspopup="dialog">大道自生</button><button class="smallbtn" id="gxReality" aria-haspopup="dialog">现实涌现</button><button class="smallbtn" id="gxFirst" aria-haspopup="dialog">第一道差异</button><button class="smallbtn" id="gxLogic" aria-haspopup="dialog">逻辑涌现</button><button class="smallbtn" id="gxHorizon" aria-haspopup="dialog">可能性涌现</button><button class="smallbtn" id="gxStill" aria-haspopup="dialog">静止宇宙</button><button class="smallbtn" id="gxHistoryLog">逐拍记录<i data-i="right"></i></button></div>
   <div id="gxStats"></div>
   <canvas id="gxChart" role="slider" tabindex="0" aria-label="查看历史" aria-valuemin="0" aria-valuemax="80"></canvas>
  </section>
@@ -8286,7 +8359,7 @@ dialog.addEventListener('close',()=>{
 });
 function fromHash(){
  const x=location.hash.slice(1);
- dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay','genesis-loop','genesis-selection','genesis-ecosystem','genesis-habitat','genesis-sense','genesis-inner','genesis-agency','genesis-choice','genesis-motive','genesis-meta','genesis-subject','genesis-other','genesis-culture','genesis-idea','genesis-inquiry','genesis-unseen','genesis-nested','genesis-causal','genesis-lawbirth','genesis-reality','genesis-first','genesis-logic','genesis-horizon'].includes(x)?location.hash:'';
+ dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay','genesis-loop','genesis-selection','genesis-ecosystem','genesis-habitat','genesis-sense','genesis-inner','genesis-agency','genesis-choice','genesis-motive','genesis-meta','genesis-subject','genesis-other','genesis-culture','genesis-idea','genesis-inquiry','genesis-unseen','genesis-nested','genesis-causal','genesis-lawbirth','genesis-reality','genesis-first','genesis-logic','genesis-horizon','genesis-still'].includes(x)?location.hash:'';
  if(x==='dimensions'){if(!current)switchLab('genesis');atlas.show();return}
  if(x==='genesis-life'){switchLab('genesis');genesis.trace();return}
  if(x==='genesis-copy'){switchLab('genesis');genesis.trace(2,'repeat');return}
@@ -8314,6 +8387,7 @@ function fromHash(){
  if(x==='genesis-first'){switchLab('genesis');genesis.trace(24);return}
  if(x==='genesis-logic'){switchLab('genesis');genesis.trace(25);return}
  if(x==='genesis-horizon'){switchLab('genesis');genesis.trace(26);return}
+ if(x==='genesis-still'){switchLab('genesis');genesis.trace(27);return}
  if(x==='genesis-traits'||x==='genesis-variation'){
   switchLab('genesis');genesis.trace(1,x==='genesis-variation');return
  }
@@ -26092,6 +26166,135 @@ function installGenesisModels(Dao){
  globalThis.GenesisHorizon={initial,contact,fire,inspect,plan,step,run,choices,survey}
 })();
 
+;
+(function(){
+ 'use strict';
+ const ids=n=>Array.from({length:n},(_,i)=>i);
+ function count(m){
+  let k=0;
+  for(;m;m&=m-1)k++;
+  return k
+ }
+ const inside=(x,y)=>x!==y&&(x&y)===x;
+ // A view has a distinguished centre. Its other visible points all touch
+ // that centre. Canonicalize their induced graph and (optionally) the
+ // number of stubs each has, without looking at the far ends of the stubs.
+ function signature(rows,v,mask,boundary,layout=false){
+  const others=ids(rows.length).filter(i=>rows[v]>>i&1);
+  const labels=others.map(i=>8*count(rows[i]&mask)+(boundary?count(rows[i]&~mask):0));
+  const sorted=labels.slice().sort((x,y)=>x-y),order=[];
+  let best=Infinity,sequence;
+  function visit(used,code){
+   if(code>=best)return;
+   const k=order.length;
+   if(k===others.length){best=code;if(layout)sequence=order.slice();return}
+   for(let a=0;a<others.length;a++)if(!(used>>a&1)&&labels[a]===sorted[k]){
+    const i=others[a];
+    let next=code;
+    for(let j=0;j<k;j++)if(rows[i]>>order[j]&1)next|=1<<(k*(k-1)/2+j);
+    order.push(i);visit(used|1<<a,next);order.pop()
+   }
+  }
+  visit(0,0);return layout?sequence:sorted.join('.')+':'+best
+ }
+ // No initial observer, orientation, transition function or event log.
+ // Every query below is a function of the same immutable undirected graph.
+ function inspect(input){
+  if(!Array.isArray(input)||input.length>7)throw new RangeError('只接受 0 至 7 个位置');
+  const rows=Object.freeze(input.slice()),n=rows.length,all=ids(n);
+  for(const v of all){
+   const x=rows[v];
+   if(!Number.isInteger(x)||x<0||x>=1<<n||(x>>v&1)||all.some(i=>(rows[i]>>v&1)!==(x>>i&1)))
+    throw new RangeError('需要无自环的对称关系')
+  }
+  const masks=rows.map((x,i)=>x|1<<i);
+  const views=masks.map((mask,v)=>{
+   const points=all.filter(i=>mask>>i&1);
+   const past=all.filter(i=>inside(masks[i],mask)),future=all.filter(i=>inside(mask,masks[i]));
+   const parents=past.filter(i=>!past.some(j=>inside(masks[i],masks[j])));
+   const stubs=rows.map((x,i)=>mask>>i&1?count(x&~mask):0);
+   const outside=stubs.reduce((s,k)=>s+k,0);
+   const code=signature(rows,v,mask,true);
+   return {v,mask,points,past,parents,future,stubs,outside,code,
+    blind:outside?signature(rows,v,mask,false):code,
+    // If one silently seals every cut edge, these partial views pass
+    // the apparent containment test despite missing information.
+    falsePast:points.filter(i=>stubs[i]&&inside(masks[i]&mask,mask))}
+  });
+  // Enumerate all saturated chains, never treating the order of graph
+  // construction, point numbers, or rendering as a chronology.
+  function paths(v){
+   const u=views[v];
+   if(!u.paths)u.paths=u.parents.length?u.parents.flatMap(i=>paths(i).map(p=>[...p,v])):[[v]];
+   return u.paths
+  }
+  function extension(v){
+   const u=views[v];
+   if(u.ahead===undefined)u.ahead=u.future.length?1+Math.max(...u.future.map(extension)):0;
+   return u.ahead
+  }
+  let max=0;
+  for(const u of views){
+   const chains=paths(u.v);
+   u.stories=[...new Map(chains.map(p=>[p.map(i=>views[i].code).join('/'),p])).values()];
+   u.stories.sort((a,b)=>b.length-a.length);
+   u.depth=u.stories[0].length;
+   u.starts=new Set(u.stories.map(p=>views[p[0]].code)).size;
+   max=Math.max(max,u.depth);extension(u.v)
+  }
+  return {rows,views,max}
+ }
+ // Only one local image is available to the inner observer. Search for
+ // another whole with the same image but a different possible continuation.
+ function study(limit=7){
+  if(!Number.isInteger(limit)||limit<0||limit>7)throw new RangeError('规模应为 0 至 7');
+  const worlds=[],totals=[];
+  for(let n=0;n<=limit;n++){
+   const catalog=GenesisReality.catalog(n,false);
+   const total={n,all:catalog.length,pair:0,chain:0,four:0,many:0,max:0};
+   for(const [index,rows] of catalog.entries()){
+    const g=inspect(rows),many=g.views.some(u=>u.starts>1);
+    total.pair+=+(g.max>=2);total.chain+=+(g.max>=3);total.many+=+many;
+    total.four+=+(g.max>=4);total.max=Math.max(total.max,g.max);
+    worlds.push({n,index,rows,max:g.max,many,readings:g.views.map(u=>[u.code,u.blind,u.ahead,u.depth])})
+   }
+   totals.push(total)
+  }
+  return {worlds,totals}
+ }
+ function matches(worlds,key,centre,blind=false){
+  const field=blind?1:0,w=worlds[key],value=w.readings[centre][field],out=[];
+  for(const [k,other] of worlds.entries())if(k!==key){
+   for(const [i,r] of other.readings.entries())if(r[field]===value)
+    out.push({key:k,centre:i,ahead:r[2],depth:r[3]})
+  }
+  return out
+ }
+ function layout(g,v,blind=false){
+  return signature(g.rows,v,g.views[v].mask,!blind,true)
+ }
+ function examples({worlds,totals}){
+  const depth=Math.max(...totals.map(x=>x.max));
+  const key=worlds.findIndex(w=>w.max===depth);
+  const g=inspect(worlds[key].rows),end=g.views.find(u=>u.depth===depth);
+  const first=end?.stories[0][0],base={key,centre:end?.v};
+  let twins,cut;
+  if(first!==undefined){
+   const view=g.views[first];
+   const other=matches(worlds,key,first).find(m=>worlds[m.key].n===g.rows.length&&m.ahead!==view.ahead);
+   if(other)twins=[{key,centre:first},other]
+  }
+  for(const [k,w] of worlds.entries()){
+   const view=inspect(w.rows).views.find(u=>!u.past.length&&u.falsePast.length);
+   if(!view)continue;
+   const other=matches(worlds,k,view.v,true).find(m=>m.depth>1);
+   if(other){cut=[{key:k,centre:view.v},other];break}
+  }
+  return {base,twins,cut}
+ }
+ globalThis.GenesisStill={inspect,study,matches,examples,layout}
+})();
+
 }
 installGenesisModels(Dao);
 ;
@@ -34584,6 +34787,295 @@ installGenesisModels(Dao);
 ;
 (function(){
  'use strict';
+ const S=GenesisStill,$=id=>document.getElementById('stx'+id);
+ const sea='#81efd4',ice='#deedff',sun='#ffd18a',iris='#c9b3ff',dim='#98aecb';
+ const id=i=>'ABCDEFG'[i],seq=n=>Array.from({length:n},(_,i)=>i),route=a=>a.map(id).join(' → ');
+ const pick=(k,s,on=false,off=false)=>'<button data-act="'+k+'"'+(on?' aria-pressed="true"':'')+(off?' disabled':'')+'>'+s+'</button>';
+ const p=s=>'<p>'+s+'</p>',em=s=>'<em>'+s+'</em>',title=s=>'<h3>'+s+'</h3>',tools=s=>'<div class="stxTools">'+s+'</div>';
+ const stats=(...a)=>'<div class="stxStats">'+a.map(([n,s])=>'<div><b>'+n+'</b>'+s+'</div>').join('')+'</div>';
+ const menu=(k,label,options,v)=>'<label>'+label+' <select id="stx'+k+'">'+options.map(([i,s])=>'<option value="'+i+'"'+(i===v?' selected':'')+'>'+s+'</option>').join('')+'</select></label>';
+ const table=(cols,rows)=>'<table><thead><tr>'+cols.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+
+  rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ const svg=s=>'<svg aria-hidden="true" viewBox="0 0 510 300">'+s+'</svg>';
+ const txt=(x,y,s,c=ice,z=13)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-size="'+z+'" fill="'+c+'">'+s+'</text>';
+ const dot=(x,y,r,c,d=1,fill='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="'+d+'" fill="'+fill+'"/>';
+ const edge=(x,y,u,v,c,d=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke-width="'+d+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>';
+ const sky=seq(135).map(i=>dot(i*137.71%510,i*i*31.273%300,i%5?.58:1,'none',0,'#b5d1ed52')).join('');
+ function jobs(){
+  return ()=>{const data=GenesisStill.study();return {...data,examples:GenesisStill.examples(data)}}
+ }
+ function point(x,y,label,color,small,selected=false){
+  const r=small?10:16;
+  return dot(x,y,r+10,'none',0,color+'0b')+dot(x,y,r+5,selected?color:color+'30',1,color+'0e')+
+   dot(x,y,r,color,1.4,'#08192b')+dot(x,y,r-1,'none',0,color+'20')+txt(x,y,label,color,small?11:14)
+ }
+ // Screen coordinates and letters are external annotations. The overview
+ // layout depends only on the graph. A local comparison is canonicalized
+ // separately so outside labels or a different layout cannot leak identity.
+ function skyView(g,u,{whole=false,blind=false,small=false,cx=255,cy=150}={}){
+  if(!u)return txt(255,129,'∅',sea,32)+txt(255,174,'空解 · 没有视角',dim,15);
+  const n=g.rows.length,central=whole?g.views.find(v=>v.points.length===g.maxSize).v:u.v;
+  const ring=whole?seq(n).filter(i=>i!==central):S.layout(g,u.v,blind);
+  const pos=[],angles=[];
+  pos[central]=[cx,cy];
+  const radius=small?71:97,spread=small?1.04:1.57;
+  ring.forEach((v,k)=>{
+   const angle=k*Math.PI*2/ring.length-Math.PI/2+.21;
+   pos[v]=[cx+Math.cos(angle)*radius*spread,cy+Math.sin(angle)*radius];angles[v]=angle
+  });
+  let s='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+radius*spread+'" ry="'+radius+'" stroke="#7398bd42" fill="none" stroke-dasharray="2 5"/>';
+  const shown=whole?seq(n):u.points;
+  for(const i of shown)for(const j of shown)if(j<i&&(g.rows[i]>>j&1)){
+   const seen=u.points.includes(i)&&u.points.includes(j),here=i===u.v||j===u.v;
+   const [x,y]=pos[i],[a,b]=pos[j],color=!seen?'#506683':here?'#8bdccf':'#849ece';
+   const wide=here?1.7:1,dash=seen?'':'3 4';
+   // A diameter would visually merge three separate edges at the centre.
+   if(Math.abs(x+a-2*cx)+Math.abs(y+b-2*cy)<.01){
+    const offset=(small?43:74)/Math.hypot(b-y,a-x);
+    s+='<path d="M'+x+' '+y+' Q'+(cx+(y-b)*offset)+' '+(cy+(a-x)*offset)+' '+a+' '+b+
+     '" fill="none" stroke="'+color+'" stroke-width="'+wide+'" stroke-dasharray="'+dash+'"/>'
+   }else s+=edge(x,y,a,b,color,wide,dash)
+  }
+  if(!whole&&!blind)for(const i of ring){
+   const [x,y]=pos[i],angle=angles[i],k=u.stubs[i];
+   for(let j=0;j<k;j++){
+    const a=angle+(j-(k-1)/2)*.32,l=small?25:39;
+    const tx=x+l*Math.cos(a),ty=y+l*Math.sin(a);
+    s+=edge(x,y,tx,ty,iris,1.4,'2 2')+dot(tx,ty,small?1.8:2.4,iris,1,'#292746')
+   }
+  }
+  for(const i of shown){
+   const active=i===u.v;
+   const color=active?sun:!u.points.includes(i)?'#7c91ab':whole&&u.past.includes(i)?sea:ice;
+   const label=whole?id(i):active?'我':'';
+   s+=point(...pos[i],label,color,small,active)
+  }
+  return s
+ }
+ function archive(g,chain){
+  let s=sky;
+  if(!g.max)return svg(s+txt(255,150,'空解中没有观察位置',dim));
+  const pos=[];
+  for(let depth=1;depth<=g.max;depth++){
+   const level=g.views.filter(u=>u.depth===depth);
+   const x=g.max===1?255:52+406*(depth-1)/(g.max-1);
+   s+=txt(x,18,'层 '+depth,dim,12);
+   for(const [i,v] of level.entries())pos[v.v]=[x,35+(i+.5)*250/level.length]
+  }
+  for(const v of g.views)for(const i of v.parents){
+   const hot=chain.includes(v.v)&&chain.includes(i);
+   const [x,y]=pos[i],[u,z]=pos[v.v],a=Math.atan2(z-y,u-x);
+   const col=hot?sea:'#6381a3';
+   s+=edge(x,y,u,z,col,hot?2.3:1.2);
+   for(const sign of [-1,1])s+=edge(u-23*Math.cos(a),z-23*Math.sin(a),
+    u-31*Math.cos(a+sign*.14),z-31*Math.sin(a+sign*.14),col,1.7)
+  }
+  for(const u of g.views)s+=point(...pos[u.v],id(u.v),u.v===chain.at(-1)?sun:chain.includes(u.v)?sea:dim,false);
+  return svg(s)
+ }
+ function read(rows){
+  const g=S.inspect(rows);g.maxSize=Math.max(0,...g.views.map(u=>u.points.length));return g
+ }
+ globalThis.installStillPanel=function({downloadCSV}){
+  const root=document.getElementById('gxStillPanel');
+  const pages={inner:'此刻之内',history:'历史分岔',twins:'同一此刻',census:'全部静态图'};
+  const entry=new URLSearchParams(location.search).get('still');
+  let data,key,g,centre,chain=[],at=0,index=0,page='inner',whole=false,blind=false,open=false,reverse=false,timer;
+  root.innerHTML='<div id="stxHead"><div id="stxPages">'+Object.entries(pages).map(([k,s])=>'<button data-page="'+k+'">'+s+'</button>').join('')+
+   '</div><div id="stxNav"></div></div><div id="stxStatus" role="status">正在枚举静态关系，核对每一个局部视角…</div>'+
+   '<div id="stxGrid" hidden><div id="stxLeft"><div id="stxFocus"></div><div id="stxMap"></div><div id="stxControls"></div><div id="stxKey"></div></div>'+
+   '<div id="stxRight"></div></div><div id="stxBase">'+pick('reset','恢复示例')+pick('birth','最早记忆')+pick('branch','三种开端')+pick('sealed','遮去边界')+
+   pick('empty','空解')+'<button id="stxSave" disabled>导出记录</button></div>'+
+   '<details id="stxMethod"><summary>没有时钟和过程，如何读出一段历史？</summary>'+
+   p('本实验直接枚举 0 到 7 个匿名位置的无向关系。不设初态、演化规则、时间坐标或观察者身份。重命名后相同的图只保留一份，空图也保留。编号、字母、颜色、画面位置和翻阅速度均由界面提供。')+
+   p('把每个位置都试作视角。它能读到自己、所有直接相连的位置、眼前的全部连线，以及每个可见位置通往视野外的线头数。它不知道线头在外面接到了谁。')+
+   p('若甲的视野被乙严格包含，乙能重建甲的完整视野和边界。此时把甲称为乙的候选记忆。两份视野一样大时不定先后。只保留中间无法再插入视角的相邻层，枚举从最小视角通往当前视角的全部路径。')+
+   p('每幅局部画面都抹去外部名字，保留中心、内部连线和各位置的线头数。逐幅外观相同的路径合为一种读法。至少三层只是一项研究统计标准。把包含看成记忆、把层次增加读成向前，是观察者判据。内部独白根据这些读数生成。')+
+   p('切换读法不会触发关系更新。最早画面表示找不到更小的完整记录。有限的严格包含链本来就有起点，不能据此证明宇宙真的诞生过、时间真的流逝，或这些视角拥有意识。')+'</details>';
+  function pause(){clearInterval(timer);timer=null;if($('Play'))$('Play').textContent=reverse?'倒序翻阅':'顺序翻阅'}
+  function path(i){
+   index=i;chain=g.views[centre]?.stories[i]||[];at=Math.max(0,chain.length-1);reverse=false
+  }
+  function select(k,v){
+   key=k;g=read(data.worlds[k].rows);
+   centre=v??g.views.find(u=>u.depth===g.max)?.v;
+   path(0)
+  }
+  function reset(){
+   const x=data.examples.base;select(x.key,x.centre);page='inner';whole=false;open=false;blind=false;
+   at=Math.min(1,chain.length-1)
+  }
+  function done(result){
+   data=result;reset();
+   if(entry==='birth')at=0;
+   if(entry==='history')page='history';
+   if(entry==='twins'||entry==='sealed'){page='twins';blind=entry==='sealed'}
+   if(entry==='empty')select(0);
+   if(entry==='census')page='census';
+   $('Grid').hidden=$('Save').disabled=$('Head').inert=false;show()
+  }
+  function fail(msg){
+   calc.stop();$('Status').textContent='枚举中断。'+msg
+  }
+  const calc=genesisCalculator(done,fail,jobs);
+  function top(label,sub,extra=''){
+   const w=data.worlds[key];
+   const sets=data.worlds.map((x,i)=>[i,x]).filter(([,v])=>v.n===w.n);
+   $('Nav').innerHTML=extra||menu('N','规模',seq(8).map(i=>[i,i]),w.n)+menu('World','结构',sets.map(([k,v])=>[k,'#'+(v.index+1)+' · '+v.max+' 层']),key);
+   $('Status').innerHTML='<span>全部关系固定　·　'+em('没有演化步骤')+'</span><span>翻阅只切换观察位置</span>';
+   $('Focus').innerHTML='<b>'+label+'</b>'+em(sub);$('Key').innerHTML='';$('Controls').innerHTML=''
+  }
+  function inner(){
+   const u=g.views[chain[at]],n=chain.length;
+   top(whole?'同一个静态整体':'视野之内',u?'画面 '+(at+1)+' / '+n:'无记录');
+   $('Map').innerHTML=svg(sky+skyView(g,u,{whole}));
+   if(!u){
+    $('Right').innerHTML=title('空解也保留')+p('没有位置，没有关系，也没有能够读出记忆的局部。这里既无第一幅画面，也无需从它跳到另一个世界。')+
+     tools(pick('reset','回到有记录的样本'));return
+   }
+   $('Controls').innerHTML=pick('prev','上一幅',false,!at)+'<button id="stxPlay" data-act="play"'+(n<2?' disabled':'')+'>'+(timer?'暂停':reverse?'倒序翻阅':'顺序翻阅')+'</button>'+
+    pick('next','下一幅',false,at===n-1)+pick('reverse','倒读',reverse,n<2)+pick('whole',whole?'只看内部':'展开全景',whole);
+   $('Key').textContent=whole?'字母是外部索引。金色为当前中心，绿色为完整收录的其他视角。灰色点线也一直存在，只是超出眼前所见。':
+    '金色是当前视角，白点是眼前其他位置，紫色线头通向看不见的地方。每幅图都从中心重新排布。';
+   const previous=g.views[chain[at-1]];
+   const story=!previous?'我找不到一幅比眼前更小、又能完整读出的画面。这就是我能追溯到的开端。':
+    '沿这条记忆回看，上一幅里有 '+previous.points.length+' 处，眼前有 '+u.points.length+' 处。'+
+    (u.starts>1?'我还能找出 '+u.starts+' 种不同的开端。':'当时有 '+previous.outside+' 个线头伸向看不见的地方，现在'+(u.outside?'有 '+u.outside+' 个。':'所有连线都在眼前。'));
+   $('Right').innerHTML=title('我能从此刻读到什么？')+
+    stats([u.points.length,'眼前位置'],[u.past.length,'收录的视角'],[u.outside,'边界线头'])+
+    '<div class="stxVoice">'+story+'<small>根据局部记录重述</small></div>'+
+    title('这一条读法')+'<div class="stxPath">'+(reverse?seq(n).reverse():seq(n)).map(i=>
+     pick('at-'+i,(whole?id(chain[i])+' · ':'')+g.views[chain[i]].points.length+' 处',i===at)).join(' → ')+'</div>'+
+    p(n>1?'沿选定的包含关系翻阅。越大的视野能完整保留较小的画面。倒读仍是同一组记录。':'没有更小的完整记录。单独这一幅不足以构成一段历史。')+
+    tools(pick('history','查看所有来路')+pick('first','这条读法的开端',false,!at))
+  }
+  function history(){
+   const u=g.views[centre];
+   top('完整视角的包含关系',u?'终点 '+id(centre):'无终点');
+   $('Map').innerHTML=archive(g,chain);
+   if(!u){$('Right').innerHTML=title('没有可回溯的视角')+p('空解没有记录。');return}
+   $('Controls').innerHTML=menu('Centre','把谁当作此刻',g.views.map(v=>[v.v,id(v.v)+' · '+v.depth+' 层']),centre)+pick('read','进入这条读法',true);
+   $('Key').textContent='箭头从小视野指向完整包含它的大视野。这里只画相邻层的包含关系。绿色标出所选路径，金色为终点。';
+   const paths=u.stories.map((r,i)=>[pick('path-'+i,route(r),index===i),r.length,g.views[r[0]].points.length+' 处']);
+   $('Right').innerHTML=title('同一份现在，有几种过去？')+
+    stats([u.paths.length,'按位置计的路径'],[u.stories.length,'不同读法'],[u.starts,'不同开端'])+
+    '<div class="stxScroll">'+table(['选一条路径','层数','开端所见'],paths)+'</div>'+
+    p('去掉字母，逐幅画面相同的路径只算一种。'+(u.paths.length>u.stories.length?'这里有 '+(u.paths.length-u.stories.length)+' 条路径与其他路径外观重复。':''))+
+    p('开端只代表沿这条路径再也读不到更早的完整视角。多个开端可以一起保存在眼前。')
+  }
+  function twins(){
+   const group=data.examples[blind?'cut':'twins'];
+   const [a,b]=group.map(x=>{
+    const w=data.worlds[x.key],z=read(w.rows);
+    return {w,g:z,u:z.views[x.centre]}
+   });
+   top(blind?'忽略边界的代价':'相同的眼前所见',open?'展开两个整体':'隐藏外界',pick('same','保留线头',!blind)+pick('blind','遮去线头',blind));
+   const draw=({g,u,w},cx)=>skyView(g,u,{small:true,whole:open,blind,cx,cy:145})+
+    txt(cx,25,w.n+' 个位置 · #'+(w.index+1),ice,14)+txt(cx,267,
+     !open?(blind?'线头未读':u.outside+' 个边界线头'):blind?u.past.length+' 个完整旧视角':'最多再接 '+u.ahead+' 层',sea,14);
+   $('Map').innerHTML=svg(sky+edge(255,20,255,280,'#47566d',1,'3 5')+draw(a,126)+draw(b,384));
+   $('Controls').innerHTML=pick('open',open?'只看内部':'展开两个全景',true)+pick('left','进入左图')+pick('right','进入右图');
+   $('Key').textContent='两幅图来自枚举结果。内部图抹去字母后按相同规则排布。上方编号属于实验者，内部视角读不到。';
+   $('Right').innerHTML=blind?
+    title('看不见外界，会多出记忆吗？')+
+    p('不看边界时，两个中心都只看到两条分开的线。若误以为外面再没有东西，就会把左图的 '+em(a.u.falsePast.length)+' 个残缺视角当成完整记忆。')+
+    table(['恢复边界后','左图','右图'],[['通往外界的线头',a.u.outside,b.u.outside],['真正完整的旧视角',a.u.past.length,b.u.past.length]])+
+    p('左图两端还有看不见的联系。右图两端的全部联系都能在眼前复原。缺少记录不能直接当作记录了空无。'):
+    title('同样的现在能决定未来吗？')+
+    p('连每个可见位置通向外界的线头数都相同。两边的观察者无法凭眼前的资料判断自己属于哪一幅整体。')+
+    table(['外部核对','左图','右图'],[['所见位置',a.u.points.length,b.u.points.length],['完整旧视角',a.u.past.length,b.u.past.length],
+     ['最长后续层数',em(a.u.ahead),em(b.u.ahead)]])+
+    p('后续指更大的视角还能把这一幅收录多少层。它描述静态关系能容纳的延续，没有预测哪件事将来会发生。')
+  }
+  function census(){
+   const totals=data.totals,all=data.worlds.length,last=totals.at(-1);
+   top('按位置数穷举',all+' 个整体',pick('empty','空解')+pick('uniform','完全对称'));
+   $('Map').innerHTML='<div class="stxCensus">'+table(['位置','全部','≥ 2 层','≥ 3 层','≥ 4 层','多开端'],
+    totals.map(s=>[s.n,s.all,s.pair,s.chain,s.four,s.many]))+'</div>';
+   $('Key').textContent='按重命名去重。只要有一个视角满足条件，整张图就计一次。多开端表示同一个视角含至少两种外观不同的最早画面。各列可以重叠。';
+   $('Controls').innerHTML=pick('reset','看最长的一组')+pick('branch','看多种开端');
+   $('Right').innerHTML=title('静止的整体一定有历史吗？')+
+    stats([totals.find(x=>x.chain).n,'三层最少位置'],[last.four,'七位置有四层'],[last.max,'最长层数'])+
+    p('七位置共有 '+last.all+' 种整体，其中 '+em(last.chain)+' 种至少包含三层完整视角。完全相同的视野没有严格先后。空解中连观察位置也没有。')+
+    p('每增加一层都要多出至少一个位置。包含链上的所有中心也必须彼此相连。因此 k 层至少要有 k 个共同中心和 k − 1 个额外位置。')+
+    p('这里统计的是容纳记录的结构。没有给定意识、真实经历或物理时间。')
+  }
+  function show(){
+   for(const el of $('Pages').children)el.setAttribute('aria-pressed',el.dataset.page===page);
+   ({inner,history,twins,census})[page]()
+  }
+  function play(){
+   if(timer){pause();return}
+   const end=reverse?0:chain.length-1;
+   if(at===end)at=reverse?chain.length-1:0;
+   timer=setInterval(()=>{at+=reverse?-1:1;if(at===end)pause();show()},1400);show()
+  }
+  root.onclick=e=>{
+   const b=e.target.closest('button');if(!data||!b||b.disabled)return;
+   const action=b.dataset.act;
+   if(action==='play'){play();return}
+   pause();
+   if(b.dataset.page){page=b.dataset.page;show();return}
+   if(!action)return;
+   const [op,k]=action.split('-');
+   if(op==='reset'||op==='birth'||op==='branch'){
+    reset();if(op==='birth')at=0;if(op==='branch')page='history'
+   }
+   if(op==='empty'||op==='uniform'){
+    select(op==='empty'?0:data.worlds.length-1);page='inner';whole=op==='uniform'
+   }
+   if(op==='sealed'||op==='same'||op==='blind'){page='twins';blind=op!=='same';open=false}
+   if(op==='open')open=!open;
+   if(op==='left'||op==='right'){
+    const x=data.examples[blind?'cut':'twins'][op==='left'?0:1];
+    select(x.key,x.centre);
+    // Open at the matched view, keeping a longest continuation available.
+    const choices=g.views.flatMap(v=>v.stories.map((r,i)=>({end:v.v,r,i})))
+     .filter(c=>c.r.includes(x.centre)).sort((a,b)=>b.r.length-a.r.length);
+    if(choices.length){
+     centre=choices[0].end;path(choices[0].i);at=chain.indexOf(x.centre)
+    }
+    page='inner';whole=true
+   }
+   if(op==='path')path(+k);
+   if(op==='read'){page='inner';at=0;whole=false}
+   if(op==='history')page='history';
+   if(op==='first')at=0;
+   if(op==='prev')at--;
+   if(op==='next')at++;
+   if(op==='whole')whole=!whole;
+   if(op==='at')at=+k;
+   if(op==='reverse')reverse=!reverse;
+   show()
+  };
+  root.onchange=e=>{
+   pause();const k=e.target.id.slice(3),v=+e.target.value;
+   if(k==='N'){
+    const best=data.totals[v].max;
+    select(data.worlds.findIndex(w=>w.n===v&&w.max===best))
+   }
+   if(k==='World')select(v);
+   if(k==='Centre'){centre=v;path(0)}
+   show();$(k)?.focus()
+  };
+  $('Save').onclick=()=>{
+   if(!data)return;
+   const rows=[['规模','结构号','关系表位掩码','视角','可见位置','外部线头数','完整旧视角','直接前史','最长层数','最长后续层数','位置路径数','不同开端','按外观去重的读法']];
+   for(const w of data.worlds){
+    if(!w.n)rows.push([0,1,'','','','','','',0,0,0,0,'']);
+    for(const u of S.inspect(w.rows).views)rows.push([w.n,w.index+1,w.rows.join(' '),id(u.v),u.points.map(id).join(' '),
+     u.outside,u.past.map(id).join(' '),u.parents.map(id).join(' '),u.depth,u.ahead,u.paths.length,u.starts,u.stories.map(route).join(' / ')])
+   }
+   downloadCSV('Genesis-Still.csv',rows)
+  };
+  $('Head').inert=true;calc.send({kind:'run'});
+  return {pause,dispose(){pause();calc.stop()}}
+ }
+})();
+
+;
+(function(){
+ 'use strict';
  const {width:W,height:H,limit}=GenesisModel;
  const {section,scan,fork,before,after,overlap}=GenesisTrace;
  const $=id=>document.getElementById(id);
@@ -34651,7 +35143,7 @@ installGenesisModels(Dao);
     '<div id="gxWatch"><div id="gwWait" role="status">正在追踪第 0 至 80 拍的亮区…</div></div>',1030);
    const root=$('gxWatch');
    let running=0,pending=0,analysis,event,branch,t,mode='original',start,end;
-   let wide=false,paint,compare,aloneReport,line,copies,relay,loop,selection,ecosystem,habitat,sense,inner,agency,choice,motive,meta,subject,other,culture,idea,inquiry,unseen,nested,causal,lawbirth,reality,first,logic,horizon;
+   let wide=false,paint,compare,aloneReport,line,copies,relay,loop,selection,ecosystem,habitat,sense,inner,agency,choice,motive,meta,subject,other,culture,idea,inquiry,unseen,nested,causal,lawbirth,reality,first,logic,horizon,still;
    const maskAt=n=>line?line.rows.get(n):event?section(event,n):[];
    const again=()=>root.isConnected&&$('dialog').open&&active===cleanup;
    function stop(){
@@ -34662,7 +35154,7 @@ installGenesisModels(Dao);
     // A queued close event may belong to the previous use of this dialog.
     if(active!==cleanup||(e&&$('dialog').open))return;
     stop();cancelAnimationFrame(pending);$('dialog').removeEventListener('close',cleanup);
-    copies?.dispose();relay?.dispose();loop?.dispose();selection?.dispose();ecosystem?.dispose();habitat?.dispose();sense?.dispose();inner?.dispose();agency?.dispose();choice?.dispose();motive?.dispose();meta?.dispose();subject?.dispose();other?.dispose();culture?.dispose();idea?.dispose();inquiry?.dispose();unseen?.dispose();nested?.dispose();causal?.dispose();lawbirth?.dispose();reality?.dispose();first?.dispose();logic?.dispose();horizon?.dispose();active=null;root.replaceChildren()
+    copies?.dispose();relay?.dispose();loop?.dispose();selection?.dispose();ecosystem?.dispose();habitat?.dispose();sense?.dispose();inner?.dispose();agency?.dispose();choice?.dispose();motive?.dispose();meta?.dispose();subject?.dispose();other?.dispose();culture?.dispose();idea?.dispose();inquiry?.dispose();unseen?.dispose();nested?.dispose();causal?.dispose();lawbirth?.dispose();reality?.dispose();first?.dispose();logic?.dispose();horizon?.dispose();still?.dispose();active=null;root.replaceChildren()
    }
    active=cleanup;$('dialog').addEventListener('close',cleanup);
    function compute(step,done){
@@ -34684,8 +35176,8 @@ installGenesisModels(Dao);
     const depth=Math.max(0,...events.map(e=>e.depth));
     const choices=events.map((e,i)=>'<option value="'+i+'">事件 '+(i+1)+'　·　第 '+e.t+' 拍　·　连续 '+e.depth+' 次</option>');
     root.innerHTML=
-     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button><button>信息接力</button><button>因果闭环</button><button>自然选择</button><button>生态系统</button><button>环境记忆</button><button>感知与学习</button><button>内部世界</button><button>自我与非我</button><button>自主选择</button><button>内生目标</button><button>自改法则</button><button>主体涌现</button><button>彼此与群体</button><button>跨代文明</button><button>思想演化</button><button>思想与真理</button><button>未见之物</button><button>嵌套宇宙</button><button>跨界因果</button><button>大道自生</button><button>现实涌现</button><button>第一道差异</button><button>逻辑涌现</button><button>可能性涌现</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
-     '<div id="gxHorizonPanel" hidden></div><div id="gxLogicPanel" hidden></div><div id="gxFirstPanel" hidden></div><div id="gxRealityPanel" hidden></div><div id="gxLawbirthPanel" hidden></div><div id="gxCausalPanel" hidden></div><div id="gxNestedPanel" hidden></div><div id="gxUnseenPanel" hidden></div><div id="gqPanel" hidden></div><div id="gkPanel" hidden></div><div id="gvPanel" hidden></div><div id="gyPanel" hidden></div><div id="guPanel" hidden></div><div id="gzPanel" hidden></div><div id="gmPanel" hidden></div><div id="gcPanel" hidden></div><div id="gjPanel" hidden></div><div id="gnPanel" hidden></div><div id="giPanel" hidden></div><div id="ghPanel" hidden></div><div id="gePanel" hidden></div><div id="gsPanel" hidden></div><div id="glPanel" hidden></div><div id="grPanel" hidden></div><div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
+     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button><button>信息接力</button><button>因果闭环</button><button>自然选择</button><button>生态系统</button><button>环境记忆</button><button>感知与学习</button><button>内部世界</button><button>自我与非我</button><button>自主选择</button><button>内生目标</button><button>自改法则</button><button>主体涌现</button><button>彼此与群体</button><button>跨代文明</button><button>思想演化</button><button>思想与真理</button><button>未见之物</button><button>嵌套宇宙</button><button>跨界因果</button><button>大道自生</button><button>现实涌现</button><button>第一道差异</button><button>逻辑涌现</button><button>可能性涌现</button><button>静止宇宙</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
+     '<div id="gxStillPanel" hidden></div><div id="gxHorizonPanel" hidden></div><div id="gxLogicPanel" hidden></div><div id="gxFirstPanel" hidden></div><div id="gxRealityPanel" hidden></div><div id="gxLawbirthPanel" hidden></div><div id="gxCausalPanel" hidden></div><div id="gxNestedPanel" hidden></div><div id="gxUnseenPanel" hidden></div><div id="gqPanel" hidden></div><div id="gkPanel" hidden></div><div id="gvPanel" hidden></div><div id="gyPanel" hidden></div><div id="guPanel" hidden></div><div id="gzPanel" hidden></div><div id="gmPanel" hidden></div><div id="gcPanel" hidden></div><div id="gjPanel" hidden></div><div id="gnPanel" hidden></div><div id="giPanel" hidden></div><div id="ghPanel" hidden></div><div id="gePanel" hidden></div><div id="gsPanel" hidden></div><div id="glPanel" hidden></div><div id="grPanel" hidden></div><div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
      '<div id="gwSummary"><div>一分为二 <b>'+splits+'</b> 次</div><div>通过筛选 <b>'+events.length+'</b> 次</div><div>最长连续分裂 <b>'+depth+'</b> 次</div></div>'+
      '<div id="gwGrid"><div id="gwLeft">'+
      '<div id="gwTools"><div id="gwModes" class="segments" role="group" aria-label="干预方式">'+Object.entries(modes).map(([key,label])=>'<button data-trial="'+key+'">'+label+'</button>').join('')+'</div>'+
@@ -34709,8 +35201,9 @@ installGenesisModels(Dao);
     if(demo)$('gwJump').textContent='载入这个世界';
     const tabs=$('gwTabs').children;
     function tab(index){
-     stop();copies?.pause();relay?.pause();loop?.pause();selection?.pause();ecosystem?.pause();habitat?.pause();sense?.pause();inner?.pause();agency?.pause();choice?.pause();motive?.pause();meta?.pause();subject?.pause();other?.pause();culture?.pause();idea?.pause();inquiry?.pause();unseen?.pause();nested?.pause();causal?.pause();lawbirth?.pause();reality?.pause();first?.pause();logic?.pause();horizon?.pause();
+     stop();copies?.pause();relay?.pause();loop?.pause();selection?.pause();ecosystem?.pause();habitat?.pause();sense?.pause();inner?.pause();agency?.pause();choice?.pause();motive?.pause();meta?.pause();subject?.pause();other?.pause();culture?.pause();idea?.pause();inquiry?.pause();unseen?.pause();nested?.pause();causal?.pause();lawbirth?.pause();reality?.pause();first?.pause();logic?.pause();horizon?.pause();still?.pause();
      $('dialogTitle').innerHTML=icon('eye')+'寻生 · '+(index===0?'追踪自发分裂':tabs[index].textContent);
+     $('gxStillPanel').hidden=index!==27;
      $('gxHorizonPanel').hidden=index!==26;
      $('gxLogicPanel').hidden=index!==25;
      $('gxFirstPanel').hidden=index!==24;
@@ -34792,6 +35285,8 @@ installGenesisModels(Dao);
       logic=installLogicPanel({analysis,config,downloadCSV,icon});
      if(index===26&&!horizon)
       horizon=installHorizonPanel({analysis,config,downloadCSV,icon});
+     if(index===27&&!still)
+      still=installStillPanel({analysis,config,downloadCSV,icon});
      $('body').scrollTop=0
     }
     for(const [i,b] of Array.from(tabs).entries())b.onclick=()=>tab(i);
@@ -35216,6 +35711,7 @@ globalThis.installGenesis=function(options,atlas){
  $('gxFirst').onclick=()=>trace(24);
  $('gxLogic').onclick=()=>trace(25);
  $('gxHorizon').onclick=()=>trace(26);
+ $('gxStill').onclick=()=>trace(27);
  $('gxMethod').onclick=method;$('gxExplain').onclick=explain;
  for(const [id,fn] of [['Balance',balance],['HistoryLog',log],['Team',team]])$('gx'+id).onclick=()=>{if(!task)fn()};
  const watcher=new ResizeObserver(picture);

@@ -3222,23 +3222,27 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 @media(max-width:400px){
  #gpMenu select{flex-basis:100%}
 }
+#gxHistory .smallbtn{font-size:13px}
+#gxHistory .heading{gap:4px}
 @media(max-width:2200px){
  #gxHistory .smallbtn{font-size:12px}
- #gxHistory .heading{gap:6px}
  #gxHistoryLog .ico{display:none}
 }
-@media(max-width:2040px){
- #gxHistory .heading{display:grid;grid-template-columns:repeat(20,auto);gap:2px 3px}
+@media(max-width:2100px){
+ #gxHistory .heading{display:grid;grid-template-columns:repeat(21,auto);gap:2px 3px}
  #gxHistory h2{grid-column:1/7}
  #gxHistoryLog{grid-column:7/-1;grid-row:1;justify-self:end}
  #gxSelection{margin-left:0}
 }
-@media(max-width:1690px){
- #gxHistory .heading{grid-template-columns:repeat(11,auto);gap:2px 1px}
- #gxHistory h2{grid-column:1/2}
- #gxHistoryLog{grid-column:11/-1;grid-row:2}
+@media(max-width:1890px){
+ #gxHistory .heading{grid-template-columns:repeat(12,auto);gap:2px 1px}
+ #gxHistory h2{grid-column:1/3}
+ #gxHistoryLog{grid-column:12/-1;grid-row:2}
 }
-@media(max-width:1100px){
+@media(min-width:941px) and (max-width:1170px){
+ #genesisLab{grid-template-rows:minmax(458px,1fr) clamp(250px,23vh,300px);min-height:calc(708px + var(--gap)*3 + 3px)}
+}
+@media(max-width:1170px){
  #gxHistory .heading{grid-template-columns:repeat(7,auto)}
  #gxHistory{min-height:250px}
  #gxHistory h2{grid-column:1/5}
@@ -3246,12 +3250,11 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 }
 @media(max-width:630px),(min-width:766px) and (max-width:940px){
  #gxHistory{min-height:319px}
- #gxHistory .heading{grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
- #gxHistory h2{grid-column:1/9}
- #gxHistory .smallbtn{grid-column:span 3}
- #gxHistory #gxHistoryLog{grid-column:9/-1;grid-row:1}
+ #gxHistory .heading{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+ #gxHistory h2{grid-column:1/3}
+ #gxHistoryLog{grid-column:4/-1;grid-row:1}
 }
-@media(max-width:360px),(min-width:941px) and (max-width:965px){
+@media(max-width:360px){
  #gxHistory .smallbtn{font-size:11px}
 }
 #gxLoop,#gxRelay,#grEqual,#grMethod summary{color:var(--accent)}
@@ -3260,6 +3263,9 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
 #gwTop{gap:6px 10px}
 #gwTabs{width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
 #gwTabs button{flex:1 0 65px;max-width:105px;padding:4px 2px;font-size:12px;white-space:nowrap}
+@media(min-width:1010px){
+ #gwTabs{display:grid;grid-template-columns:repeat(13,minmax(0,1fr))}
+}
 #grPanel{font-size:13px;font-variant-numeric:tabular-nums}
 #grIntro{color:#bbcedf;margin:10px 0 13px}
 #grGrid{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(291px,1fr);gap:20px}
@@ -3414,7 +3420,7 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #glSettings{flex-wrap:wrap}
  #glLegend{gap:7px}
 }
-#gxWatch:has(:is(#gsPanel,#gePanel,#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel,#gxUnseenPanel,#gxNestedPanel,#gxCausalPanel,#gxLawbirthPanel,#gxRealityPanel,#gxFirstPanel):not([hidden])) #gwTop>span{display:none}
+#gxWatch:has(:is(#gsPanel,#gePanel,#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel,#gxUnseenPanel,#gxNestedPanel,#gxCausalPanel,#gxLawbirthPanel,#gxRealityPanel,#gxFirstPanel,#gxLogicPanel):not([hidden])) #gwTop>span{display:none}
 #gsPanel{font-size:13px;color:#b7c9dc;font-variant-numeric:tabular-nums}
 #gsIntro{margin:8px 0;line-height:1.65}
 #gsMenu,#gsModes,#gsPlayer,#gsKey,#gsHeading,#gsMeans>div{display:flex;align-items:center;gap:8px}
@@ -3596,8 +3602,8 @@ body[data-realm=genesis]{--accent:#8aefd4;--shade:#12312f}
  #gePlayer #geReplay,#geReset,#geJump,#geBranch{font-size:11px}
  #geBranch button{padding:3px 6px}
 }
-dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel,#gxUnseenPanel,#gxNestedPanel,#gxCausalPanel,#gxLawbirthPanel,#gxRealityPanel,#gxFirstPanel):not([hidden])){max-height:94dvh}
-#body:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel,#gxUnseenPanel,#gxNestedPanel,#gxCausalPanel,#gxLawbirthPanel,#gxRealityPanel,#gxFirstPanel):not([hidden])){padding-block:14px}
+dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel,#gxUnseenPanel,#gxNestedPanel,#gxCausalPanel,#gxLawbirthPanel,#gxRealityPanel,#gxFirstPanel,#gxLogicPanel):not([hidden])){max-height:94dvh}
+#body:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPanel,#guPanel,#gyPanel,#gvPanel,#gkPanel,#gqPanel,#gxUnseenPanel,#gxNestedPanel,#gxCausalPanel,#gxLawbirthPanel,#gxRealityPanel,#gxFirstPanel,#gxLogicPanel):not([hidden])){padding-block:14px}
 #ghPanel{font-size:13px;color:#bdd2e4;font-variant-numeric:tabular-nums}
 #ghIntro{margin:8px 0;line-height:1.55}
 #ghMenu,#ghPages,#ghBar,#ghLayers,#ghKey,#ghScale,#ghPlayer,#ghBase,#ghCompare,.ghButtons,#ghLinks,#ghClear{display:flex;align-items:center;gap:8px}
@@ -5311,6 +5317,98 @@ dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPa
  #fxAudit b{font-size:9px;letter-spacing:0}
  #fxAudit span{font-size:10px}
 }
+
+#gxLogicPanel{font:13px/1.65 system-ui,sans-serif;color:#c8dbef;font-variant-numeric:tabular-nums;--sea:#81ecd4;--sun:#ffca83;--iris:#c4abff}
+#lgxHead,#lgxNav,#lgxPages,#lgxFocus,#lgxBase,.lgxTools,.lgxStats{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#gxLogicPanel button,#gxLogicPanel select{font:12px/1.5 system-ui,sans-serif;border-radius:7px;border:1px solid #31445f;background:#0e1c2d;padding:5px 8px;color:#c6dbef;min-width:0}
+#gxLogicPanel select{background:#071422;height:30px;padding:3px 5px}
+#gxLogicPanel button:enabled:hover{border-color:#7abab8}
+#gxLogicPanel button[aria-pressed=true],#gxLogicPanel #lgxSave{background:#12352f;border-color:#408e7a;color:var(--sea)}
+#gxLogicPanel button:disabled{opacity:.45}
+#lgxPages button{transition:none}
+#lgxHead,#lgxFocus{justify-content:space-between}
+#lgxHead{margin:10px 0}
+#lgxStatus{margin-bottom:10px;color:#abc3db;font-size:12px}
+#gxLogicPanel em,#gxLogicPanel summary{font-style:normal;color:var(--sea)}
+#lgxGrid{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(358px,1fr);gap:18px}
+#lgxLeft,#lgxRight{min-width:0}
+#lgxFocus{margin:0 0 8px;line-height:24px}
+#lgxMap{display:flex;align-items:center;justify-content:center;width:100%;min-height:clamp(276px,35vh,334px);padding:10px;border:1px solid #263d55;border-radius:11px;background:radial-gradient(ellipse at 22% 28%,#112b38,transparent 50%),radial-gradient(ellipse at 80% 78%,#1d1e39,transparent 54%),#070f1e}
+#lgxKey,#gxLogicPanel p,#gxLogicPanel details{font-size:12px;line-height:1.75;color:#adc1d8;margin:8px 0}
+#gxLogicPanel summary{cursor:pointer}
+#gxLogicPanel #lgxKey{margin-bottom:0}
+#lgxControls .lgxTools{justify-content:center;gap:6px}
+#lgxRight h3{font-size:15px;margin:0 0 8px;color:#e1efff;line-height:1.65}
+.lgxTools,.lgxStats{margin:10px 0}
+.lgxStats div{flex:1;text-align:center;background:#0c1a2a;border:1px solid #263a51;border-radius:8px;padding:6px 1px;color:#a4bbd2;font-size:11px}
+.lgxStats b{display:block;font-size:19px;color:var(--sea);font-weight:600}
+.lgxStats div+div b{color:var(--iris)}
+.lgxStats div:nth-child(3) b{color:var(--sun)}
+#lgxRight table{width:100%;border-collapse:collapse;font-size:12px}
+#lgxRight th,#lgxRight td{text-align:right;font-weight:400;padding:5px 2px;border-bottom:1px solid #27394d}
+#lgxRight td:first-child,#lgxRight th:first-child{text-align:left}
+#lgxRight th{color:#91aac7}
+#lgxBase{gap:8px;border-top:1px solid #2a3c51;margin-top:12px;padding-top:10px}
+#lgxSave{margin-left:auto}
+#gxLogicPanel #lgxMethod{margin-bottom:0}
+
+#lgxSeed{width:84px;border-radius:7px;border:1px solid #31445f;background:#071422;color:#cee0f0;padding:3px 6px;height:30px}
+#lgxNav label,#lgxRight label{font-size:12px;max-width:100%}
+#lgxLaw{max-width:100%}
+#lgxTable,#lgxTrial{display:grid;width:94%;grid-template-columns:36px repeat(var(--n),minmax(0,1fr));gap:6px;text-align:center;align-items:center;font-variant-numeric:tabular-nums}
+#lgxTable>span,#lgxTrial>span{font-weight:600;color:#96aec9}
+#lgxTable button,#lgxTrial div{display:grid;place-items:center;border-radius:8px;height:clamp(34px,5vh,46px);font:600 16px/1.2 system-ui,sans-serif}
+#lgxTable button{color:var(--tone);border-color:color-mix(in srgb,var(--tone) 36%,transparent);background:color-mix(in srgb,var(--tone) 10%,#081628)}
+#lgxTable button:hover{border-color:var(--tone)}
+#lgxTrial div{border:1px solid transparent}
+#lgxTrial .lgxLocal{border-color:#82a5c0}
+#lgxTrial .lgxSample{box-shadow:0 0 0 2px var(--sun)}
+.lgxC0{color:#8397ab;background:#17263b}
+.lgxC1{color:var(--sea);background:#12413f}
+.lgxC2{color:#ffb892;background:#532f2f}
+.lgxInset{width:94%;font-size:13px;color:#b8cde0}
+.lgxInset table{border-collapse:collapse;width:100%;text-align:center}
+.lgxInset td,.lgxInset th{font-weight:500;padding:10px 1px;border-bottom:1px solid #25384d}
+.lgxInset tr:last-child td{border-bottom:0}
+.lgxInset th{color:#839eba}
+.lgxInset td:first-child{font-weight:650;color:#deedff}
+#lgxPatterns{display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#lgxPatterns button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.4;padding:7px 0;gap:2px}
+#lgxPatterns b{font:600 15px ui-monospace,monospace;letter-spacing:2px;color:#e7f3ff}
+#lgxPatterns small{color:#92aac3;font-size:11px}
+#lgxPatterns button[aria-pressed=true] b,#lgxPatterns button[aria-pressed=true] small{color:var(--sea)}
+.lgxScroll{max-height:220px;overflow:auto}
+.lgxScroll thead{position:sticky;top:0;background:#122135}
+#lgxRight .lgxScroll td:nth-child(3){font-family:ui-monospace,monospace;color:var(--iris)}
+#lgxBars{display:grid;gap:8px;width:96%}
+#lgxBars button{display:grid;grid-template-columns:48px minmax(0,1fr) 53px;align-items:center;padding:9px 7px;gap:6px;text-align:left}
+#lgxBars b:last-child{text-align:right}
+#lgxBars span,#lgxBars i{display:block;height:7px;border-radius:8px;background:#25394f}
+#lgxBars i{min-width:2px;background:var(--iris)}
+#lgxBars button[aria-pressed=true] i{background:var(--sea)}
+@media(max-width:880px){
+ #lgxGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+}
+@media(max-width:530px){
+ #lgxPages,#lgxNav{width:100%;gap:4px}
+ #lgxPages button{flex:1}
+ #lgxHead #lgxPages button{padding-inline:1px;white-space:nowrap;font-size:11px}
+ #lgxHead #lgxPages button:last-child{flex:.6}
+ #lgxBase{gap:5px}
+ #lgxBase button,#lgxControls button,#lgxNav button{padding-inline:5px}
+ #lgxRight table,.lgxInset table{font-size:11px}
+ #lgxMap{min-height:244px;padding:6px}
+ #lgxTable,#lgxTrial{width:100%;gap:4px;grid-template-columns:30px repeat(var(--n),minmax(0,1fr))}
+ #lgxTable button,#lgxTrial div{height:36px;font-size:14px}
+ #lgxPatterns{gap:4px}
+ #lgxPatterns b{font-size:12px;letter-spacing:1px}
+ #lgxPatterns span{font-size:11px}
+ #lgxBars{width:100%}
+ #lgxControls .lgxTools{font-size:11px}
+}
+@media(max-width:360px){
+ #lgxPages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -6273,7 +6371,7 @@ dialog[open]:has(:is(#ghPanel,#giPanel,#gnPanel,#gjPanel,#gcPanel,#gmPanel,#gzPa
   <div class="gxRow"><button class="smallbtn" id="gxMethod">法则如何作用<i data-i="right"></i></button><button id="gxBalance" class="smallbtn">总量核对<i data-i="right"></i></button></div>
  </section>
  <section class="panel" id="gxHistory">
-  <div class="heading"><h2><i data-i="chart"></i>结构演化</h2><button class="smallbtn" id="gxSelection" aria-haspopup="dialog">自然选择</button><button class="smallbtn" id="gxEcosystem" aria-haspopup="dialog">生态系统</button><button class="smallbtn" id="gxHabitat" aria-haspopup="dialog">环境记忆</button><button class="smallbtn" id="gxSense" aria-haspopup="dialog">感知与学习</button><button class="smallbtn" id="gxInner" aria-haspopup="dialog">内部世界</button><button class="smallbtn" id="gxAgency" aria-haspopup="dialog">自我与非我</button><button class="smallbtn" id="gxChoice" aria-haspopup="dialog">自主选择</button><button class="smallbtn" id="gxMotive" aria-haspopup="dialog">内生目标</button><button class="smallbtn" id="gxMeta" aria-haspopup="dialog">自改法则</button><button class="smallbtn" id="gxSubject" aria-haspopup="dialog">主体涌现</button><button class="smallbtn" id="gxOther" aria-haspopup="dialog">彼此与群体</button><button class="smallbtn" id="gxCulture" aria-haspopup="dialog">跨代文明</button><button class="smallbtn" id="gxIdea" aria-haspopup="dialog">思想演化</button><button class="smallbtn" id="gxInquiry" aria-haspopup="dialog">思想与真理</button><button class="smallbtn" id="gxUnseen" aria-haspopup="dialog">未见之物</button><button class="smallbtn" id="gxNested" aria-haspopup="dialog">嵌套宇宙</button><button class="smallbtn" id="gxCausal" aria-haspopup="dialog">跨界因果</button><button class="smallbtn" id="gxLawbirth" aria-haspopup="dialog">大道自生</button><button class="smallbtn" id="gxReality" aria-haspopup="dialog">现实涌现</button><button class="smallbtn" id="gxFirst" aria-haspopup="dialog">第一道差异</button><button class="smallbtn" id="gxHistoryLog">逐拍记录<i data-i="right"></i></button></div>
+  <div class="heading"><h2><i data-i="chart"></i>结构演化</h2><button class="smallbtn" id="gxSelection" aria-haspopup="dialog">自然选择</button><button class="smallbtn" id="gxEcosystem" aria-haspopup="dialog">生态系统</button><button class="smallbtn" id="gxHabitat" aria-haspopup="dialog">环境记忆</button><button class="smallbtn" id="gxSense" aria-haspopup="dialog">感知与学习</button><button class="smallbtn" id="gxInner" aria-haspopup="dialog">内部世界</button><button class="smallbtn" id="gxAgency" aria-haspopup="dialog">自我与非我</button><button class="smallbtn" id="gxChoice" aria-haspopup="dialog">自主选择</button><button class="smallbtn" id="gxMotive" aria-haspopup="dialog">内生目标</button><button class="smallbtn" id="gxMeta" aria-haspopup="dialog">自改法则</button><button class="smallbtn" id="gxSubject" aria-haspopup="dialog">主体涌现</button><button class="smallbtn" id="gxOther" aria-haspopup="dialog">彼此与群体</button><button class="smallbtn" id="gxCulture" aria-haspopup="dialog">跨代文明</button><button class="smallbtn" id="gxIdea" aria-haspopup="dialog">思想演化</button><button class="smallbtn" id="gxInquiry" aria-haspopup="dialog">思想与真理</button><button class="smallbtn" id="gxUnseen" aria-haspopup="dialog">未见之物</button><button class="smallbtn" id="gxNested" aria-haspopup="dialog">嵌套宇宙</button><button class="smallbtn" id="gxCausal" aria-haspopup="dialog">跨界因果</button><button class="smallbtn" id="gxLawbirth" aria-haspopup="dialog">大道自生</button><button class="smallbtn" id="gxReality" aria-haspopup="dialog">现实涌现</button><button class="smallbtn" id="gxFirst" aria-haspopup="dialog">第一道差异</button><button class="smallbtn" id="gxLogic" aria-haspopup="dialog">逻辑涌现</button><button class="smallbtn" id="gxHistoryLog">逐拍记录<i data-i="right"></i></button></div>
   <div id="gxStats"></div>
   <canvas id="gxChart" role="slider" tabindex="0" aria-label="查看历史" aria-valuemin="0" aria-valuemax="80"></canvas>
  </section>
@@ -8109,7 +8207,7 @@ dialog.addEventListener('close',()=>{
 });
 function fromHash(){
  const x=location.hash.slice(1);
- dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay','genesis-loop','genesis-selection','genesis-ecosystem','genesis-habitat','genesis-sense','genesis-inner','genesis-agency','genesis-choice','genesis-motive','genesis-meta','genesis-subject','genesis-other','genesis-culture','genesis-idea','genesis-inquiry','genesis-unseen','genesis-nested','genesis-causal','genesis-lawbirth','genesis-reality','genesis-first'].includes(x)?location.hash:'';
+ dialogHash=['dimensions','genesis-life','genesis-traits','genesis-variation','genesis-copy','genesis-relay','genesis-loop','genesis-selection','genesis-ecosystem','genesis-habitat','genesis-sense','genesis-inner','genesis-agency','genesis-choice','genesis-motive','genesis-meta','genesis-subject','genesis-other','genesis-culture','genesis-idea','genesis-inquiry','genesis-unseen','genesis-nested','genesis-causal','genesis-lawbirth','genesis-reality','genesis-first','genesis-logic'].includes(x)?location.hash:'';
  if(x==='dimensions'){if(!current)switchLab('genesis');atlas.show();return}
  if(x==='genesis-life'){switchLab('genesis');genesis.trace();return}
  if(x==='genesis-copy'){switchLab('genesis');genesis.trace(2,'repeat');return}
@@ -8135,6 +8233,7 @@ function fromHash(){
  if(x==='genesis-lawbirth'){switchLab('genesis');genesis.trace(22);return}
  if(x==='genesis-reality'){switchLab('genesis');genesis.trace(23);return}
  if(x==='genesis-first'){switchLab('genesis');genesis.trace(24);return}
+ if(x==='genesis-logic'){switchLab('genesis');genesis.trace(25);return}
  if(x==='genesis-traits'||x==='genesis-variation'){
   switchLab('genesis');genesis.trace(1,x==='genesis-variation');return
  }
@@ -25619,6 +25718,152 @@ function installGenesisModels(Dao){
  globalThis.GenesisFirst={build,observe,proof,fixed,decode,census,audit}
 })();
 
+;
+(function(){
+ 'use strict';
+ // The sole operation is a lookup, with no designated truth value. Signal
+ // channels and available names are independent of the operation.
+ function world(n,seed){
+  let s=seed>>>0;
+  function pick(max){
+   s=(Math.imul(s,1664525)+1013904223)>>>0;
+   return Math.floor(s*max/4294967296)
+  }
+  return {n,table:Array.from({length:n*n},()=>pick(n)),signals:Array.from({length:n},()=>pick(4)),names:1}
+ }
+ function express({n,names,table}){
+  const steps=Array.from({length:n},(_,i)=>names>>i&1?{depth:0}:null);
+  let mask=names;
+  for(let depth=1;;depth++){
+   const old=mask;
+   for(let i=0;i<n;i++)if(old>>i&1)for(let j=0;j<n;j++)if(old>>j&1){
+    const k=table[i*n+j];
+    if(mask>>k&1)continue;
+    mask|=1<<k;steps[k]={depth,left:i,right:j}
+   }
+   if(old===mask)return {mask,steps}
+  }
+ }
+ // Exact BFS over ordered pairs. The unknown is used once. Every side
+ // branch of a one-hole term denotes some element of the name closure.
+ function compare(w,i,j){
+  const {n,signals,table}=w,{mask}=express(w);
+  const seen=new Set([i*n+j]),queue=[{a:i,b:j,path:[]}];
+  for(let k=0;k<queue.length;k++){
+   const {a,b,path}=queue[k];
+   if(signals[a]!==signals[b])return path;
+   for(let t=0;t<n;t++)if(mask>>t&1)for(const left of [false,true]){
+    const x=table[left?t*n+a:a*n+t],y=table[left?t*n+b:b*n+t];
+    if(x===y||seen.has(x*n+y))continue;
+    seen.add(x*n+y);queue.push({a:x,b:y,path:[...path,{t,left,x,y}]})
+   }
+  }
+  return null
+ }
+ // Breadth first closure in the algebra of four simultaneous trials.
+ // A vector is a complete observation on aa,ab,ba,bb. Reusing one minimal
+ // representative is exact here, even when inner terms leave the pair.
+ function generate({n,table},a,b,summaryOnly=false){
+  if(a===b)throw new RangeError('选择两个不同的状态');
+  const nodes=[],patterns=Array(16).fill(-1),seen=new Uint8Array(n**4);
+  let size=0,depth=0;
+  function offer(u,v,w,z,left,right){
+   const k=((u*n+v)*n+w)*n+z;
+   if(seen[k])return;
+   seen[k]=1;
+   const id=nodes.length,values=[u,v,w,z];
+   nodes.push({values,depth,left,right});
+   let code=0;
+   for(const x of values){
+    if(x!==a&&x!==b)return;
+    code=code*2+(x===b?1:0)
+   }
+   patterns[code]=id;size++
+  }
+  offer(a,a,b,b,-1,-1);offer(a,b,a,b,-1,-1);
+  let start=0;
+  while(start<nodes.length){
+   const end=nodes.length;depth++;
+   for(let i=0;i<end;i++){
+    const x=nodes[i].values;
+    for(let j=i<start?start:0;j<end;j++){
+     const y=nodes[j].values;
+     offer(table[x[0]*n+y[0]],table[x[1]*n+y[1]],table[x[2]*n+y[2]],table[x[3]*n+y[3]],i,j);
+     if(summaryOnly&&size===16)return size
+    }
+   }
+   start=end
+  }
+  return summaryOnly?size:{nodes,patterns,size,a,b}
+ }
+ function closed(w,a,b){
+  for(const x of [a,b])for(const y of [a,b]){
+   const v=w.table[x*w.n+y];
+   if(v!==a&&v!==b)return false
+  }
+  return true
+ }
+ function decode(n,key){
+  const table=Array.from({length:n*n},()=>{const v=key%n;key=Math.floor(key/n);return v});
+  return {n,table,names:1,signals:Array(n).fill(0)}
+ }
+ function survey(n){
+  if(n!==2&&n!==3)throw new RangeError('仅穷举二或三状态');
+  const total=n**(n*n),hist=Array(17).fill(0),examples=[];
+  let full=0,indirect=0,example=null;
+  for(let key=0;key<total;key++){
+   const w=decode(n,key);
+   let best=0,pair,inside=false;
+   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+    const size=generate(w,i,j,true);
+    if(size>best){best=size;pair=[i,j]}
+    if(size===16&&closed(w,i,j))inside=true
+   }
+   hist[best]++;
+   examples[best]??={key,pair};
+   if(best===16){
+    full++;
+    if(!inside){indirect++;example??={key,pair}}
+   }
+  }
+  return {n,total,hist,full,indirect,examples,example}
+ }
+ // Replay the actual terms outside the two-state experiment. Terms
+ // indistinguishable on the four trials may differ elsewhere.
+ function infer(w,g){
+  const {n,table,signals}=w,{nodes,patterns,a,b}=g;
+  const codes=patterns.flatMap((id,c)=>id<0?[]:[c]);
+  const trials=[];
+  for(let x=0;x<n;x++)for(let y=0;y<n;y++){
+   const results=[x,y];
+   for(let i=2;i<nodes.length;i++){
+    const {left,right}=nodes[i];
+    results.push(table[results[left]*n+results[right]])
+   }
+   const outputs=patterns.map(id=>id<0?null:results[id]);
+   trials.push({x,y,outputs,local:(x===a||x===b)&&(y===a||y===b)})
+  }
+  const laws=[];
+  for(const p of codes)for(const q of codes){
+   if(p===q)continue;
+   let here=0,there=0,fail=null,invalid=false;
+   for(const t of trials){
+    if(!(signals[t.outputs[p]]&1))continue;
+    if(t.local)here++;
+    there++;
+    if(!(signals[t.outputs[q]]&1)){
+     if(t.local){invalid=true;break}
+     fail??=t
+    }
+   }
+   // A never observed premise cannot earn a law by vacuity.
+   if(here&&!invalid)laws.push({p,q,here,there,fail})
+  }
+  return {laws,trials}
+ }
+ globalThis.GenesisLogic={world,express,compare,generate,closed,decode,survey,infer}
+})();
+
 }
 installGenesisModels(Dao);
 ;
@@ -33488,6 +33733,285 @@ installGenesisModels(Dao);
 ;
 (function(){
  'use strict';
+ const F=GenesisLogic,$=id=>document.getElementById('lgx'+id);
+ const range=n=>Array.from({length:n},(_,i)=>i);
+ const letter=i=>'ABCDE'[i],fmt=n=>n.toLocaleString('en-US'),hex=i=>i.toString(16).toUpperCase();
+ const bits=i=>i.toString(2).padStart(4,'0');
+ const hue=['#a5b9d3','#7aead0','#ffbd86','#d2a8ff'];
+ const status=['沉默','仅支持','仅反对','冲突'],mark=['·','＋','−','±'];
+ const names=['常 0','与','x 且非 y','x','y 且非 x','y','异或','或','或非','同值','非 y','y 蕴含 x','非 x','x 蕴含 y','与非','常 1'];
+ const tone=(i,s)=>'<span style="color:'+hue[i]+'">'+s+'</span>';
+ const btn=(k,s,on=false,off=false)=>'<button data-act="'+k+'"'+(on?' aria-pressed="true"':'')+(off?' disabled':'')+'>'+s+'</button>';
+ const opt=(i,s)=>'<option value="'+i+'">'+s+'</option>';
+ const menu=(key,title,s)=>'<label>'+title+' <select id="lgx'+key+'">'+s+'</select></label>';
+ const line=s=>'<div class="lgxTools">'+s+'</div>',p=s=>'<p>'+s+'</p>',em=s=>'<em>'+s+'</em>',title=s=>'<h3>'+s+'</h3>';
+ const stats=(...a)=>'<div class="lgxStats">'+a.map(([n,s])=>'<div><b>'+n+'</b>'+s+'</div>').join('')+'</div>';
+ const table=(head,rows)=>'<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+
+  rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ const wrap=s=>'<div class="lgxInset">'+s+'</div>';
+ function jobs(){return ()=>[GenesisLogic.survey(2),GenesisLogic.survey(3)]}
+ function formula(g,id){
+  const lines=[],refs=new Map([[0,'x'],[1,'y']]);
+  function read(k){
+   if(refs.has(k))return refs.get(k);
+   const {left,right,values,depth}=g.nodes[k],l=read(left),r=read(right);
+   const ref='t'+(lines.length+1);
+   lines.push([ref,l+' ⋄ '+r,values.map(letter).join(' '),depth]);refs.set(k,ref);return ref
+  }
+  const last=read(id);return {last,lines}
+ }
+ globalThis.installLogicPanel=function({downloadCSV}){
+  const root=document.getElementById('gxLogicPanel');
+  const pages={raw:'冲突现场',lang:'表达边界',make:'运算生成',test:'推理检验',all:'穷举'};
+  let w,ids,seed,origin,edited,page='raw',selected=3,l=0,r=1,a,b,g,check,code=1,law=0;
+  let reports,waiting=false,err='',scale=3;
+  root.innerHTML='<div id="lgxHead"><div id="lgxPages">'+Object.entries(pages).map(([k,s])=>'<button data-page="'+k+'">'+s+'</button>').join('')+
+   '</div><div id="lgxNav"></div></div><div id="lgxStatus" role="status"></div>'+
+   '<div id="lgxGrid"><div id="lgxLeft"><div id="lgxFocus"></div><div id="lgxMap"></div><div id="lgxControls"></div><div id="lgxKey"></div></div>'+
+   '<div id="lgxRight"></div></div><div id="lgxBase">'+btn('reset','恢复示例')+btn('silent','沉默的两态')+
+   btn('indirect','借道第三态')+btn('broken','看一条反例')+'<button id="lgxSave">导出记录</button></div>'+
+   '<details id="lgxMethod"><summary>逻辑从哪里来？哪些条件是人给的？</summary>'+
+   p('实验保留有限状态、一次确定的二元组合、两路独立的信号和初始词汇。组合时不查看信号，不删除冲突、沉默或说不出的状态。把两个通道解释成支持与反对是外部约定。示例种子 8071 是为同时展示四种信号、无法命名和无法区分而挑选的。可自行换种子、改表、改读数。')+
+   p('表达试验只允许用初始名字和组合表造词。辨认试验中未知项出现一次，其他位置必须是能造出的词。广度优先搜索两态在相同追问下的全部可达配对。如果信号始终相同，就没有这种语言能实施的有限区分试验。这个结论只针对该语言。')+
+   p('运算试验另由实验者提供两个变量 x、y，各输入两个备选状态。反复用已有表达式左右组合，以四次试验的输出向量去重，直到再没有新向量。中途可经过任何状态。达到闭包后才给仅返回所选两态的模式标注传统运算名。变量由外面送入，能运算不等于能在内部说出所有输入。')+
+   p('推理试验为每种模式取首个最浅表达式。如果每当一个表达式得到支持，另一个也得到支持，就记录这条推理。前提至少要有一次获得支持。同时受到反对也保留这份支持。先检验四组局部输入，再扩大到全部输入。相同局部模式的其他表达式在外部可能不同。')+
+   p('穷举覆盖二、三状态的全部有标号确定组合表，未按重命名去重。只统计输出模式，完全不用信号。有限枚举、等价判据、信号解释和外部推理仍由人设定，结果不能证明无条件的逻辑创生。')+'</details>';
+  const output=i=>tone(w.signals[i],letter(i)+' · '+status[w.signals[i]]);
+  const pick=(key,name,v)=>menu(key,name,ids.map(i=>'<option value="'+i+'"'+(i===v?' selected':'')+'>'+letter(i)+'</option>').join(''));
+  const source=()=>origin+(edited?' · 已改动':'');
+  function top(label,value,nav='',info=''){
+   $('Nav').innerHTML=nav;$('Status').innerHTML=info||source()+'　·　'+w.n+' 个状态　·　'+em('所有状态均保留');
+   $('Focus').innerHTML='<b>'+label+'</b>'+em(value);
+   $('Controls').innerHTML='';$('Key').innerHTML='';
+   $('Map').className='lgx-'+page
+  }
+  function refresh(){
+   g=F.generate(w,a,b);check=F.infer(w,g);
+   if(g.patterns[code]<0)code=g.patterns.findIndex(i=>i>=0);
+   law=Math.max(0,check.laws.findIndex(t=>t.fail))
+  }
+  function loadWorld(next,tag,pair){
+   w=next;ids=range(w.n);origin=tag;edited=false;
+   selected=Math.max(0,w.signals.indexOf(3));l=0;r=1;
+   if(!pair){
+    const x=w.signals.indexOf(2),y=w.signals.indexOf(1);
+    pair=x>=0&&y>=0?[x,y]:[0,1]
+   }
+   [a,b]=pair;code=1;refresh()
+  }
+  function roll(s){
+   seed=s;loadWorld(F.world(5,s),'五态 · 种子 '+s)
+  }
+  function example(n,{key,pair}){
+   seed=null;
+   const z=F.decode(n,key);
+   z.signals[pair[0]]=2;z.signals[pair[1]]=1;
+   loadWorld(z,n+' 态 · 表号 '+key,pair);page='make'
+  }
+  function board(){
+   return '<div id="lgxTable" style="--n:'+w.n+'"><span>⋄</span>'+ids.map(i=>'<span>'+letter(i)+'</span>').join('')+
+    ids.map(i=>'<span>'+letter(i)+'</span>'+ids.map(j=>{
+     const k=i*w.n+j,v=w.table[k];
+     return '<button style="--tone:'+hue[w.signals[v]]+'" data-act="cell-'+k+'" aria-label="'+letter(i)+' 组合 '+letter(j)+' 得 '+letter(v)+'">'+letter(v)+'</button>'
+    }).join('')).join('')+'</div>'
+  }
+  function raw(){
+   const nav='<label>种子 <input id="lgxSeed" type="number" min="0" max="999999" step="1" value="'+(seed??'')+'"></label>'+btn('next','下一张表');
+   const dual=w.signals.indexOf(3),quiet=w.signals.indexOf(0),no=w.signals.findIndex(x=>!(x&1));
+   top('原始组合表','行 ⋄ 列 → 结果',nav);
+   $('Map').innerHTML=board();
+   $('Controls').innerHTML=line(status.map((s,i)=>tone(i,mark[i]+' '+s)).join('　'));
+   $('Key').textContent='点格子可以轮换组合结果。字母是状态，颜色是该状态的信号。改动信号不会重写组合表。';
+   const buttons=ids.map(i=>btn('sel-'+i,letter(i)+' '+tone(w.signals[i],mark[w.signals[i]]),selected===i)).join('');
+   const s=w.signals[selected];
+   $('Right').innerHTML=title('允许同时支持和反对')+
+    stats([w.signals.filter(v=>v===3).length,'冲突'],[w.signals.filter(v=>!v).length,'沉默'],[F.express(w).steps.filter(v=>!v).length,'无法表达'])+
+    line(buttons)+line(btn('flag-1','支持 '+(s&1?'开':'关'),!!(s&1))+btn('flag-2','反对 '+(s&2?'开':'关'),!!(s&2)))+
+    p(output(selected)+'。'+['两路都没有回应。目前没有证据判断。','只有支持的信号。','只有反对的信号。','两种相反对告同时保留，不互相抵消。'][s])+
+    title('矛盾会传给一切吗？')+
+    p(dual<0?'当前没有冲突样本。不能据此断言任何结论。':no<0?'当前所有状态都得到支持。可以关闭一个状态的支持信号再试。':
+     output(dual)+' 可以和 '+output(no)+' 同时作为一次试验的两个输入。前者有冲突，后者却没有获得支持。因此在这张表里，有矛盾也推不出任意结论。')+
+    p(quiet<0?'当前没有沉默状态。':'沉默只说明这次没读到。能否再追问分清它，取决于可用的词。')+line(btn('lang','检查表达边界')+btn('make','从这张表生成运算'))
+  }
+  function lang(){
+   const {mask,steps}=F.express(w),hidden=ids.filter(i=>!(mask>>i&1));
+   const path=F.compare(w,l,r),together=path===null;
+   const nameable=k=>steps[k]?(steps[k].depth?letter(steps[k].left)+' ⋄ '+letter(steps[k].right):'直接命名'):'无法表达';
+   let pairs=0;
+   for(const i of ids)for(let j=i+1;j<w.n;j++)if(!F.compare(w,i,j))pairs++;
+   const extra=hidden.find(i=>F.compare({...w,names:w.names|1<<i},l,r)!==null);
+   top('在当前语言里造词',hidden.length?'无法表达 '+hidden.map(letter).join('、'):'都能表达',pick('L','比较',l)+pick('R','与',r));
+   $('Map').innerHTML=wrap(table(['状态','构造方式','深度','信号'],ids.map(i=>[letter(i),nameable(i),steps[i]?.depth??'—',tone(w.signals[i],status[w.signals[i]])])));
+   $('Controls').innerHTML=line('初始词汇 '+ids.map(i=>btn('name-'+i,letter(i),!!(w.names>>i&1))).join(''));
+   $('Key').textContent='点字母增删语言里的名字。所有组合都试到不再出现新状态。表中能引用的字母均可替换为它们的造法。';
+   const route=path?.map(({t,left,x,y},k)=>[k+1,left?letter(t)+' ⋄ □':'□ ⋄ '+letter(t),output(x),output(y)]);
+   $('Right').innerHTML=title('沉默能否被打破？')+
+    stats([w.n-hidden.length,'能表达的状态'],[pairs,'无法分辨的对数'],[l===r?'—':together?'无':path.length,'最少追问次数'])+
+    p('初始读数　'+output(l)+'　'+output(r))+
+    (l===r?p('请选两个不同的状态。'):together?
+     p('用当前词汇做任意多次左右组合，两个状态的信号始终相同。只给其中一个，这套语言无法判定它是哪一个。每次试验只用一次未知输入。'):
+     path.length?table(['步','对两边都做','左侧','右侧'],route)+p('□ 是前一步的结果。两侧的信号首次不同。'):p('两侧的信号已经不同，无须再组合。'))+
+    (l!==r&&together&&extra!==undefined?line(btn('name-'+extra,'给 '+letter(extra)+' 一个名字再试')):'')+
+    p('名字决定能否把一个状态造出来。追问决定未知输入能否被辨认。沉默、无法表达、无法分辨是三件不同的事。')
+  }
+  function pairNav(){
+   return pick('A','0 读作',a)+pick('B','1 读作',b)+btn('flip','对调')
+  }
+  function derived(c){
+   const id=g.patterns[c],node=g.nodes[id],f=formula(g,id);
+   const start=[['x','输入',g.nodes[0].values.map(letter).join(' '),0],['y','输入',g.nodes[1].values.map(letter).join(' '),0]];
+   return title(names[c]+'　·　'+bits(c))+
+    p('四列依次输入 '+[a,a,b,b].map((v,i)=>letter(v)+letter(i%2?b:a)).join('、')+'。末行 '+em(f.last)+' 给出所选模式。')+
+    '<div class="lgxScroll">'+table(['项','构造','四次输出','层'],id<=1?[start[id]]:[...start,...f.lines])+'</div>'+
+    p('最少组合 '+node.depth+' 层。'+(f.lines.some(row=>row[2].split(' ').some(x=>x!==letter(a)&&x!==letter(b)))?'这条路径中途离开了输入的两个状态。':'这条路径始终留在两个状态之内。'))
+  }
+  function make(){
+   const inside=F.closed(w,a,b);
+   top('闭包中能表达的模式',g.size+' / 16',pairNav());
+   $('Map').innerHTML='<div id="lgxPatterns">'+g.patterns.map((id,c)=>btn('code-'+c,
+    '<b>'+bits(c)+'</b><span>'+names[c]+'</span><small>'+(id<0?'未生成':g.nodes[id].depth+' 层')+'</small>',c===code,id<0)).join('')+'</div>';
+   $('Controls').innerHTML=line(btn('raw','看原始表')+btn('test','检验这些表达式'));
+   $('Key').textContent='每种模式有四个输出位。只使用 x、y 和一次次查表。闭包完成后才把所选状态读成 0 与 1，并为模式起名。';
+   $('Right').innerHTML=derived(code)+
+    p('共得到 '+em(g.nodes.length)+' 种四次输出向量，'+g.size+' 种只输出 '+letter(a)+'、'+letter(b)+'。'+
+     (inside?'原始操作在这两态上封闭。':'原始操作有时会给出第三种状态。'))+
+    p('0 和 1 是这一页的外部读法。信号不会参与生成。')
+  }
+  function test(){
+   const {laws,trials}=check,kept=laws.filter(t=>!t.fail).length;
+   const pickLaw=laws[law],failed=laws.findIndex(v=>v.fail),passed=laws.findIndex(v=>!v.fail);
+   top('从四组输入扩大到 '+w.n*w.n+' 组',letter(a)+' / '+letter(b)+' → 全部',pairNav());
+   const sample=pickLaw?.fail||trials.find(t=>pickLaw&&(w.signals[t.outputs[pickLaw.p]]&1));
+   const classify=t=>{
+    if(!pickLaw)return 0;
+    const x=w.signals[t.outputs[pickLaw.p]],y=w.signals[t.outputs[pickLaw.q]];
+    return !(x&1)?0:y&1?1:2
+   };
+   $('Map').innerHTML='<div id="lgxTrial" style="--n:'+w.n+'"><span>x / y</span>'+ids.map(i=>'<span>'+letter(i)+'</span>').join('')+
+    ids.map(i=>'<span>'+letter(i)+'</span>'+trials.filter(t=>t.x===i).map(t=>{
+     const k=classify(t);
+     return '<div class="lgxC'+k+(t.local?' lgxLocal':'')+(t===sample?' lgxSample':'')+'">'+['·','✓','×'][k]+'</div>'
+    }).join('')).join('')+'</div>';
+   $('Controls').innerHTML=line('细框为原四组　'+tone(1,'✓ 都有支持')+'　'+tone(2,'× 反例')+'　· 前提无支持');
+   $('Key').textContent='只检验每个模式的一种最浅造法。前提获得支持时，结论也要获得支持。即使有冲突，支持仍然有效。排除从未获得支持的前提及自身推出自身的情形。';
+   $('Right').innerHTML=title('哪些推理走得出局部？')+
+    stats([laws.length,'局部成立'],[kept,'扩大后仍成立'],[laws.length-kept,'出现反例'])+
+    (!pickLaw?p('这对输入没有符合条件的推理。试试改变信号或更换输入对。')+line(btn('raw','看原始表')) :
+     line(menu('Law','前提 → 结论',laws.map(({p,q,fail},i)=>opt(i,(i+1)+' · '+names[p]+' → '+names[q]+(fail?' ×':' ✓'))).join('')))+
+     p('前提在原四组中有 '+pickLaw.here+' 次获得支持，扩大后有 '+pickLaw.there+' 次。'+(pickLaw.fail?'其中有一次或更多次，结论未获支持。':'这些输入的结论也都获得了支持。'))+
+     title((pickLaw.fail?'反例':'通过的例子')+'　x = '+letter(sample.x)+'　y = '+letter(sample.y))+
+     p('前提「'+names[pickLaw.p]+'」得到 '+output(sample.outputs[pickLaw.p])+'。结论「'+names[pickLaw.q]+'」得到 '+output(sample.outputs[pickLaw.q])+'。')+
+     line(btn('law-'+failed,'看失效的',false,failed<0)+btn('law-'+passed,'看保留的',false,passed<0))+
+     line(btn('term-'+pickLaw.p,'前提造法')+btn('term-'+pickLaw.q,'结论造法')));
+   if($('Law'))$('Law').value=law
+  }
+  const calc=genesisCalculator(x=>{reports=x;waiting=false;if(page==='all')show()},msg=>{
+   err=msg;waiting=false;if(page==='all')show()
+  },jobs);
+  function all(){
+   top('按能生成的模式数分组','取每张表最丰富的一对',btn('scale-2','两状态',scale===2)+btn('scale-3','三状态',scale===3),
+    '完全枚举　·　不给定信号和词汇　·　不丢弃任一张表');
+   if(!reports){
+    $('Map').innerHTML=wrap(err?'枚举中断':'正在枚举三状态组合表，逐对求闭包…');
+    $('Key').textContent=err;$('Right').innerHTML=err?btn('retry','重新计算'):'';
+    if(!waiting&&!err){waiting=true;calc.send({kind:'run'})}
+    return
+   }
+   const data=reports[scale-2],max=Math.max(...data.hist);
+   $('Map').innerHTML='<div id="lgxBars">'+data.hist.map((n,k)=>!n?'':btn('bucket-'+k,
+    '<b>'+k+' 种</b><span><i style="width:'+100*n/max+'%"></i></span><b>'+fmt(n)+'</b>',k===16)).join('')+'</div>';
+   $('Controls').innerHTML=line(btn('bucket-2','看最少的一组')+btn('bucket-16','看齐全的一组'));
+   $('Key').textContent='条长代表表的数量。点任意一行，可查看该组按表号排序的首个例子。进入示例后才给选中的两态分别标为仅反对、仅支持。';
+   $('Right').innerHTML=title(scale+' 个状态能生成什么？')+
+    stats([fmt(data.total),'原始表'],[fmt(data.full),'能生成 16 种'],[fmt(data.indirect),'必须借道第三态'])+
+    p('逐张检查每一对状态。允许中间结果越出这两态，最后一步回到这对状态。任何二元布尔函数都对应四位输出，最多 '+em('16 种')+'。')+
+    p('能集齐全部模式的表中，'+fmt(data.full-data.indirect)+' 张至少有一对能始终只用这两态完成。'+
+     (scale===3?'另有 '+em(fmt(data.indirect))+' 张必须用到第三态。':'这里没有第三态。'))+
+    line(btn('indirect','看借道第三态的造法'))+p('这检验的是表达能力。能构造某个运算，不代表世界必然使用它，更不能保证其推理适用于所有状态。')
+  }
+  function show(){
+   for(const el of $('Pages').children)el.setAttribute('aria-pressed',el.dataset.page===page);
+   ({raw,lang,make,test,all})[page]();
+   $('Save').disabled=page==='all'&&!reports
+  }
+  function visit(k){
+   if(k==='reset'||k==='silent'||k==='broken'){
+    roll(8071);page=({reset:'raw',silent:'lang',broken:'test'})[k]
+   }else if(k==='indirect'){
+    // The first such table by the same base-three enumeration used by survey.
+    example(3,{key:7,pair:[0,1]})
+   }else page=k
+  }
+  root.onclick=e=>{
+   const button=e.target.closest('button');
+   if(!button||button.disabled)return;
+   if(button.dataset.page){page=button.dataset.page;show();return}
+   if(!button.dataset.act)return;
+   const [op,num]=button.dataset.act.split('-'),k=+num;
+   if(pages[op]||['reset','silent','broken','indirect'].includes(op))visit(op);
+   if(op==='next'){roll(((seed??0)+1)%1000000)}
+   if(op==='sel')selected=k;
+   if(op==='flag'){w.signals[selected]^=k;edited=true;refresh()}
+   if(op==='cell'){w.table[k]=(w.table[k]+1)%w.n;edited=true;refresh()}
+   if(op==='name'){w.names^=1<<k;edited=true}
+   if(op==='flip'){[a,b]=[b,a];refresh()}
+   if(op==='code'||op==='term'){page='make';code=k}
+   if(op==='law')law=k;
+   if(op==='scale')scale=k;
+   if(op==='retry')err='';
+   if(op==='bucket')example(scale,reports[scale-2].examples[k]);
+   show()
+  };
+  root.onchange=e=>{
+   const key=e.target.id.slice(3),v=+e.target.value;
+   if(key==='Seed'){
+    if(!e.target.value||!e.target.validity.valid){e.target.value=seed??'';return}
+    roll(v)
+   }
+   if(key==='A'){if(b===v)b=a;a=v;refresh()}
+   if(key==='B'){if(a===v)a=b;b=v;refresh()}
+   if(key==='L')l=v;
+   if(key==='R')r=v;
+   if(key==='Law')law=v;
+   show();$(key)?.focus()
+  };
+  $('Save').onclick=()=>{
+   const meta=[source(),w.table.map(letter).join(''),w.signals.join(''),ids.filter(i=>w.names>>i&1).map(letter).join(''),letter(a),letter(b)];
+   let data;
+   if(page==='all'){
+    data=[['状态数','总表数','最高模式数','本组表数','首张表号','其中必须借道第三态'],...reports.flatMap(t=>
+     t.hist.flatMap((n,k)=>n?[[t.n,t.total,k,n,t.examples[k].key,k===16?t.indirect:0]]:[]))]
+   }else if(page==='raw'){
+    data=[['状态','支持','反对','初始可命名',...ids.map(i=>'右侧 '+letter(i))],
+     ...ids.map(i=>[letter(i),w.signals[i]&1,w.signals[i]>>1,w.names>>i&1,...w.table.slice(i*w.n,(i+1)*w.n).map(letter)])]
+   }else if(page==='lang'){
+    const {steps}=F.express(w);
+    data=[['状态','另一态','本态造法','另一态造法','最短区分次数','逐次向左右组合'],
+     ...ids.flatMap(i=>ids.filter(j=>i<j).map(j=>{
+      const path=F.compare(w,i,j),term=t=>!t?'不可表达':t.depth?letter(t.left)+' ⋄ '+letter(t.right):'初始名';
+      return [letter(i),letter(j),term(steps[i]),term(steps[j]),path?.length??'无法区分',
+       path?.map(z=>z.left?letter(z.t)+' ⋄ □':'□ ⋄ '+letter(z.t)).join(' / ')]
+     }))]
+   }else if(page==='make'){
+    data=[['节点号','左项','右项','深度','四次输出','二元模式'],...g.nodes.map((v,i)=>[i,i<2?['x','y'][i]:v.left,i<2?'':v.right,v.depth,v.values.map(letter).join(''),g.patterns.includes(i)?bits(g.patterns.indexOf(i)):'越出两态'])]
+   }else{
+    data=[['前提模式','结论模式','局部支持次数','全域支持次数','全域通过','反例 x','反例 y'],
+     ...check.laws.map(t=>[bits(t.p),bits(t.q),t.here,t.there,+!t.fail,t.fail?letter(t.fail.x):'',t.fail?letter(t.fail.y):''])]
+   }
+   if(page!=='all')data=data.map((v,i)=>[...(i?meta:['表来源','行序组合表','信号编码','初始词汇','零态','一态']),...v]);
+   downloadCSV('Genesis-Logic-'+page+'.csv',data)
+  };
+  roll(8071);
+  const entry=new URLSearchParams(location.search).get('logic');
+  if(['silent','broken','indirect','all'].includes(entry))visit(entry);
+  show();
+  return {pause(){},dispose(){calc.stop()}}
+ }
+})();
+
+;
+(function(){
+ 'use strict';
  const {width:W,height:H,limit}=GenesisModel;
  const {section,scan,fork,before,after,overlap}=GenesisTrace;
  const $=id=>document.getElementById(id);
@@ -33555,7 +34079,7 @@ installGenesisModels(Dao);
     '<div id="gxWatch"><div id="gwWait" role="status">正在追踪第 0 至 80 拍的亮区…</div></div>',1030);
    const root=$('gxWatch');
    let running=0,pending=0,analysis,event,branch,t,mode='original',start,end;
-   let wide=false,paint,compare,aloneReport,line,copies,relay,loop,selection,ecosystem,habitat,sense,inner,agency,choice,motive,meta,subject,other,culture,idea,inquiry,unseen,nested,causal,lawbirth,reality,first;
+   let wide=false,paint,compare,aloneReport,line,copies,relay,loop,selection,ecosystem,habitat,sense,inner,agency,choice,motive,meta,subject,other,culture,idea,inquiry,unseen,nested,causal,lawbirth,reality,first,logic;
    const maskAt=n=>line?line.rows.get(n):event?section(event,n):[];
    const again=()=>root.isConnected&&$('dialog').open&&active===cleanup;
    function stop(){
@@ -33566,7 +34090,7 @@ installGenesisModels(Dao);
     // A queued close event may belong to the previous use of this dialog.
     if(active!==cleanup||(e&&$('dialog').open))return;
     stop();cancelAnimationFrame(pending);$('dialog').removeEventListener('close',cleanup);
-    copies?.dispose();relay?.dispose();loop?.dispose();selection?.dispose();ecosystem?.dispose();habitat?.dispose();sense?.dispose();inner?.dispose();agency?.dispose();choice?.dispose();motive?.dispose();meta?.dispose();subject?.dispose();other?.dispose();culture?.dispose();idea?.dispose();inquiry?.dispose();unseen?.dispose();nested?.dispose();causal?.dispose();lawbirth?.dispose();reality?.dispose();first?.dispose();active=null;root.replaceChildren()
+    copies?.dispose();relay?.dispose();loop?.dispose();selection?.dispose();ecosystem?.dispose();habitat?.dispose();sense?.dispose();inner?.dispose();agency?.dispose();choice?.dispose();motive?.dispose();meta?.dispose();subject?.dispose();other?.dispose();culture?.dispose();idea?.dispose();inquiry?.dispose();unseen?.dispose();nested?.dispose();causal?.dispose();lawbirth?.dispose();reality?.dispose();first?.dispose();logic?.dispose();active=null;root.replaceChildren()
    }
    active=cleanup;$('dialog').addEventListener('close',cleanup);
    function compute(step,done){
@@ -33588,8 +34112,8 @@ installGenesisModels(Dao);
     const depth=Math.max(0,...events.map(e=>e.depth));
     const choices=events.map((e,i)=>'<option value="'+i+'">事件 '+(i+1)+'　·　第 '+e.t+' 拍　·　连续 '+e.depth+' 次</option>');
     root.innerHTML=
-     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button><button>信息接力</button><button>因果闭环</button><button>自然选择</button><button>生态系统</button><button>环境记忆</button><button>感知与学习</button><button>内部世界</button><button>自我与非我</button><button>自主选择</button><button>内生目标</button><button>自改法则</button><button>主体涌现</button><button>彼此与群体</button><button>跨代文明</button><button>思想演化</button><button>思想与真理</button><button>未见之物</button><button>嵌套宇宙</button><button>跨界因果</button><button>大道自生</button><button>现实涌现</button><button>第一道差异</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
-     '<div id="gxFirstPanel" hidden></div><div id="gxRealityPanel" hidden></div><div id="gxLawbirthPanel" hidden></div><div id="gxCausalPanel" hidden></div><div id="gxNestedPanel" hidden></div><div id="gxUnseenPanel" hidden></div><div id="gqPanel" hidden></div><div id="gkPanel" hidden></div><div id="gvPanel" hidden></div><div id="gyPanel" hidden></div><div id="guPanel" hidden></div><div id="gzPanel" hidden></div><div id="gmPanel" hidden></div><div id="gcPanel" hidden></div><div id="gjPanel" hidden></div><div id="gnPanel" hidden></div><div id="giPanel" hidden></div><div id="ghPanel" hidden></div><div id="gePanel" hidden></div><div id="gsPanel" hidden></div><div id="glPanel" hidden></div><div id="grPanel" hidden></div><div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
+     '<div id="gwTop"><div class="segments" id="gwTabs" role="group" aria-label="研究视角"><button>追踪分裂</button><button>遗传与变异</button><button>自我复制</button><button>信息接力</button><button>因果闭环</button><button>自然选择</button><button>生态系统</button><button>环境记忆</button><button>感知与学习</button><button>内部世界</button><button>自我与非我</button><button>自主选择</button><button>内生目标</button><button>自改法则</button><button>主体涌现</button><button>彼此与群体</button><button>跨代文明</button><button>思想演化</button><button>思想与真理</button><button>未见之物</button><button>嵌套宇宙</button><button>跨界因果</button><button>大道自生</button><button>现实涌现</button><button>第一道差异</button><button>逻辑涌现</button></div><span>'+(demo==='repeat'?'再分裂样本':demo?'分枝样本':'原场')+' · '+settings+'</span><span>'+(off.length?'关闭了'+off.join('、'):'十道全开')+'</span></div>'+
+     '<div id="gxLogicPanel" hidden></div><div id="gxFirstPanel" hidden></div><div id="gxRealityPanel" hidden></div><div id="gxLawbirthPanel" hidden></div><div id="gxCausalPanel" hidden></div><div id="gxNestedPanel" hidden></div><div id="gxUnseenPanel" hidden></div><div id="gqPanel" hidden></div><div id="gkPanel" hidden></div><div id="gvPanel" hidden></div><div id="gyPanel" hidden></div><div id="guPanel" hidden></div><div id="gzPanel" hidden></div><div id="gmPanel" hidden></div><div id="gcPanel" hidden></div><div id="gjPanel" hidden></div><div id="gnPanel" hidden></div><div id="giPanel" hidden></div><div id="ghPanel" hidden></div><div id="gePanel" hidden></div><div id="gsPanel" hidden></div><div id="glPanel" hidden></div><div id="grPanel" hidden></div><div id="gpPanel" hidden></div><div id="gtPanel" hidden></div><div id="gwExperiment">'+
      '<div id="gwSummary"><div>一分为二 <b>'+splits+'</b> 次</div><div>通过筛选 <b>'+events.length+'</b> 次</div><div>最长连续分裂 <b>'+depth+'</b> 次</div></div>'+
      '<div id="gwGrid"><div id="gwLeft">'+
      '<div id="gwTools"><div id="gwModes" class="segments" role="group" aria-label="干预方式">'+Object.entries(modes).map(([key,label])=>'<button data-trial="'+key+'">'+label+'</button>').join('')+'</div>'+
@@ -33613,8 +34137,9 @@ installGenesisModels(Dao);
     if(demo)$('gwJump').textContent='载入这个世界';
     const tabs=$('gwTabs').children;
     function tab(index){
-     stop();copies?.pause();relay?.pause();loop?.pause();selection?.pause();ecosystem?.pause();habitat?.pause();sense?.pause();inner?.pause();agency?.pause();choice?.pause();motive?.pause();meta?.pause();subject?.pause();other?.pause();culture?.pause();idea?.pause();inquiry?.pause();unseen?.pause();nested?.pause();causal?.pause();lawbirth?.pause();reality?.pause();first?.pause();
+     stop();copies?.pause();relay?.pause();loop?.pause();selection?.pause();ecosystem?.pause();habitat?.pause();sense?.pause();inner?.pause();agency?.pause();choice?.pause();motive?.pause();meta?.pause();subject?.pause();other?.pause();culture?.pause();idea?.pause();inquiry?.pause();unseen?.pause();nested?.pause();causal?.pause();lawbirth?.pause();reality?.pause();first?.pause();logic?.pause();
      $('dialogTitle').innerHTML=icon('eye')+'寻生 · '+(index===0?'追踪自发分裂':tabs[index].textContent);
+     $('gxLogicPanel').hidden=index!==25;
      $('gxFirstPanel').hidden=index!==24;
      $('gxRealityPanel').hidden=index!==23;
      $('gxLawbirthPanel').hidden=index!==22;
@@ -33686,10 +34211,12 @@ installGenesisModels(Dao);
       causal=installCausalPanel({analysis,config,downloadCSV,icon});
      if(index===22&&!lawbirth)
       lawbirth=installLawbirthPanel({analysis,config,downloadCSV,icon});
-     if(index===24&&!first)
-      first=installFirstPanel({analysis,config,downloadCSV,icon});
      if(index===23&&!reality)
       reality=installRealityPanel({analysis,config,downloadCSV,icon});
+     if(index===24&&!first)
+      first=installFirstPanel({analysis,config,downloadCSV,icon});
+     if(index===25&&!logic)
+      logic=installLogicPanel({analysis,config,downloadCSV,icon});
      $('body').scrollTop=0
     }
     for(const [i,b] of Array.from(tabs).entries())b.onclick=()=>tab(i);
@@ -34112,6 +34639,7 @@ globalThis.installGenesis=function(options,atlas){
  $('gxLawbirth').onclick=()=>trace(22);
  $('gxReality').onclick=()=>trace(23);
  $('gxFirst').onclick=()=>trace(24);
+ $('gxLogic').onclick=()=>trace(25);
  $('gxMethod').onclick=method;$('gxExplain').onclick=explain;
  for(const [id,fn] of [['Balance',balance],['HistoryLog',log],['Team',team]])$('gx'+id).onclick=()=>{if(!task)fn()};
  const watcher=new ResizeObserver(picture);

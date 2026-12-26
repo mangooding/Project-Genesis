@@ -275,6 +275,7 @@ globalThis.installGenesis=function(options,atlas){
  $('gxCausal').onclick=()=>trace(21);
  $('gxLawbirth').onclick=()=>trace(22);
  $('gxReality').onclick=()=>trace(23);
+ $('gxFirst').onclick=()=>trace(24);
  $('gxMethod').onclick=method;$('gxExplain').onclick=explain;
  for(const [id,fn] of [['Balance',balance],['HistoryLog',log],['Team',team]])$('gx'+id).onclick=()=>{if(!task)fn()};
  const watcher=new ResizeObserver(picture);

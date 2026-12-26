@@ -1,0 +1,74 @@
+#gxWePanel{font:13px/1.65 system-ui,sans-serif;color:#c8dbef;font-variant-numeric:tabular-nums;--sea:#81ecd4;--sun:#ffca83;--iris:#c4abff}
+#wexHead,#wexNav,#wexPages,#wexFocus,#wexBase,.wexTools,.wexStats{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#gxWePanel button,#gxWePanel select{font:12px/1.5 system-ui,sans-serif;border-radius:7px;border:1px solid #31445f;background:#0e1c2d;padding:5px 8px;color:#c6dbef;min-width:0}
+#gxWePanel select{background:#071422;height:30px;padding:3px 5px}
+#gxWePanel button:enabled:hover{border-color:#7abab8}
+#gxWePanel button[aria-pressed=true],#gxWePanel #wexSave{background:#12352f;border-color:#408e7a;color:var(--sea)}
+#gxWePanel button:disabled{opacity:.45}
+#wexPages button{transition:none}
+#wexHead,#wexFocus{justify-content:space-between}
+#wexHead{margin:10px 0}
+#wexStatus{margin-bottom:10px;color:#abc3db;font-size:12px}
+#gxWePanel em,#gxWePanel summary{font-style:normal;color:var(--sea)}
+#wexGrid{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(358px,1fr);gap:18px}
+#wexLeft,#wexRight{min-width:0}
+#wexFocus{margin:0 0 8px;line-height:24px}
+#wexMap{display:flex;align-items:center;justify-content:center;width:100%;border:1px solid #263d55;border-radius:11px;background:radial-gradient(ellipse at 22% 28%,#112b38,transparent 50%),radial-gradient(ellipse at 80% 78%,#1d1e39,transparent 54%),#070f1e}
+#wexKey,#gxWePanel p,#gxWePanel details{font-size:12px;line-height:1.75;color:#adc1d8;margin:8px 0}
+#gxWePanel summary{cursor:pointer}
+#gxWePanel #wexKey{margin-bottom:0}
+#wexControls .wexTools{justify-content:center;gap:6px}
+#wexRight h3{font-size:15px;margin:0 0 8px;color:#e1efff;line-height:1.65}
+.wexTools,.wexStats{margin:10px 0}
+.wexStats div{flex:1;text-align:center;background:#0c1a2a;border:1px solid #263a51;border-radius:8px;padding:6px 1px;color:#a4bbd2;font-size:11px}
+.wexStats b{display:block;font-size:19px;color:var(--sea);font-weight:600}
+.wexStats div+div b{color:var(--iris)}
+.wexStats div:nth-child(3) b{color:var(--sun)}
+#gxWePanel table{width:100%;border-collapse:collapse;font-size:12px}
+#gxWePanel th,#gxWePanel td{text-align:right;font-weight:400;padding:5px 2px;border-bottom:1px solid #27394d}
+#gxWePanel td:first-child,#gxWePanel th:first-child{text-align:left}
+#gxWePanel th{color:#91aac7}
+#wexBase{gap:8px;border-top:1px solid #2a3c51;margin-top:12px;padding-top:10px}
+#wexSave{margin-left:auto}
+#gxWePanel #wexMethod{margin-bottom:0}
+
+#wexStatus,#wexControls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between}
+#wexNav label,#wexControls label,#wexRight label{font-size:12px}
+
+#wexMap{padding:4px;overflow:hidden}
+#wexMap svg{display:block;width:100%;height:auto;max-width:560px}
+#wexControls{justify-content:center}
+#wexControls .wexTools{margin:7px 0 0}
+#wexStatus{min-height:21px}
+#wexFocus{font-size:12px;color:#a4c2df}
+
+#wexNav select,#wexRight select{max-width:100%}
+#wexEdges,#wexScale,.wexBands{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+#wexEdges button,#wexScale button,.wexBands div{flex:1;min-width:0}
+#wexScale b,.wexBands b{display:block;font-weight:500;color:#d5ebff;overflow-wrap:anywhere}
+#wexScale{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+#wexScale button{display:block;padding:5px 1px}
+.wexBands div{text-align:center;color:#9fb5d1;line-height:1.8;font-size:12px;letter-spacing:.3px}
+.wexVoice{margin:10px 0 0;border-left:2px solid #6eb7af;padding:6px 10px;background:#12273480;color:#d3e9f6;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.wexPoint{cursor:pointer;outline:none}
+.wexPoint:focus-visible circle:first-of-type,.wexPoint:hover circle:first-of-type{stroke:var(--sun);stroke-width:2}
+.wexScroll{max-height:149px;overflow:auto}
+#wexRight .wexTools:last-child{margin-bottom:0}
+@media(max-width:880px){
+ #wexGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #wexMap svg{max-width:520px}
+}
+@media(max-width:530px){
+ #wexPages,#wexNav{width:100%;gap:4px}
+ #wexPages button{flex:1}
+ #wexPages button[data-page=survey]{flex:.62}
+ #wexHead #wexPages button{padding-inline:1px;white-space:nowrap;font-size:11px}
+ #wexHead #wexNav button,#wexBase button,#wexControls button,#wexRight button{padding-inline:5px;font-size:11px}
+ #wexBase,#wexControls .wexTools,#wexEdges,#wexScale{gap:4px}
+ #wexMap{padding:2px}
+ #wexRight .wexStats b{font-size:16px}
+ #wexSave{margin-left:0}
+ #wexNav label,#wexControls label,#wexRight label{font-size:11px}
+ #wexRight #wexScale button{padding-inline:1px}
+ #wexRight table{font-size:11px}
+}

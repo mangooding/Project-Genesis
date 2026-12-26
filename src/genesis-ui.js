@@ -280,6 +280,7 @@ globalThis.installGenesis=function(options,atlas){
  $('gxHorizon').onclick=()=>trace(26);
  $('gxStill').onclick=()=>trace(27);
  $('gxShared').onclick=()=>trace(28);
+ $('gxWe').onclick=()=>trace(29);
  $('gxMethod').onclick=method;$('gxExplain').onclick=explain;
  for(const [id,fn] of [['Balance',balance],['HistoryLog',log],['Team',team]])$('gx'+id).onclick=()=>{if(!task)fn()};
  const watcher=new ResizeObserver(picture);

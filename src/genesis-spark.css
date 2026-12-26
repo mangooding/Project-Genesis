@@ -1,0 +1,77 @@
+#gxSparkPanel{font:13px/1.65 system-ui,sans-serif;color:#c8dbef;font-variant-numeric:tabular-nums;--sea:#81ecd4;--sun:#ffca83;--iris:#c4abff}
+#spxHead,#spxNav,#spxPages,#spxFocus,#spxBase,.spxTools,.spxStats{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#gxSparkPanel button,#gxSparkPanel select{font:12px/1.5 system-ui,sans-serif;border-radius:7px;border:1px solid #31445f;background:#0e1c2d;padding:5px 8px;color:#c6dbef;min-width:0}
+#gxSparkPanel select{background:#071422;height:30px;padding:3px 5px}
+#gxSparkPanel button:enabled:hover{border-color:#7abab8}
+#gxSparkPanel button[aria-pressed=true],#gxSparkPanel #spxSave{background:#12352f;border-color:#408e7a;color:var(--sea)}
+#gxSparkPanel button:disabled{opacity:.45}
+#spxPages button{transition:none}
+#spxHead,#spxFocus{justify-content:space-between}
+#spxHead{margin:10px 0}
+#spxStatus{margin-bottom:10px;color:#abc3db;font-size:12px}
+#gxSparkPanel em,#gxSparkPanel summary{font-style:normal;color:var(--sea)}
+#spxGrid{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(358px,1fr);gap:18px}
+#spxLeft,#spxRight{min-width:0}
+#spxFocus{margin:0 0 8px;line-height:24px}
+#spxMap{display:flex;align-items:center;justify-content:center;width:100%;border:1px solid #263d55;border-radius:11px;background:radial-gradient(ellipse at 22% 28%,#112b38,transparent 50%),radial-gradient(ellipse at 80% 78%,#1d1e39,transparent 54%),#070f1e}
+#spxKey,#gxSparkPanel p,#gxSparkPanel details{font-size:12px;line-height:1.75;color:#adc1d8;margin:8px 0}
+#gxSparkPanel summary{cursor:pointer}
+#gxSparkPanel #spxKey{margin-bottom:0}
+#spxControls .spxTools{justify-content:center;gap:6px}
+#spxRight h3{font-size:15px;margin:0 0 8px;color:#e1efff;line-height:1.65}
+.spxTools,.spxStats{margin:10px 0}
+.spxStats div{flex:1;text-align:center;background:#0c1a2a;border:1px solid #263a51;border-radius:8px;padding:6px 1px;color:#a4bbd2;font-size:11px}
+.spxStats b{display:block;font-size:19px;color:var(--sea);font-weight:600}
+.spxStats div+div b{color:var(--iris)}
+.spxStats div:nth-child(3) b{color:var(--sun)}
+#gxSparkPanel table{width:100%;border-collapse:collapse;font-size:12px}
+#gxSparkPanel th,#gxSparkPanel td{text-align:right;font-weight:400;padding:5px 2px;border-bottom:1px solid #27394d}
+#gxSparkPanel td:first-child,#gxSparkPanel th:first-child{text-align:left}
+#gxSparkPanel th{color:#91aac7}
+#spxBase{gap:8px;border-top:1px solid #2a3c51;margin-top:12px;padding-top:10px}
+#spxSave{margin-left:auto}
+#gxSparkPanel #spxMethod{margin-bottom:0}
+
+#spxStatus,#spxControls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between}
+#spxNav label,#spxControls label,#spxRight label{font-size:12px}
+
+#spxMap{padding:4px;overflow:hidden}
+#spxMap svg{display:block;width:100%;height:auto;max-width:560px}
+#spxControls{justify-content:center}
+#spxControls .spxTools{margin:7px 0 0}
+#spxStatus{min-height:21px}
+#spxFocus{font-size:12px;color:#a4c2df}
+
+#spxNav select,#spxRight select{max-width:100%}
+
+.spxWarn{color:var(--sun)}
+.spxRead{overflow:auto;margin:8px 0 10px;scrollbar-width:thin}
+#gxSparkPanel .spxRead td,#gxSparkPanel .spxRead th{white-space:nowrap;min-width:29px;padding-inline:5px}
+#gxSparkPanel .spxRead td:first-child,#gxSparkPanel .spxRead th:first-child{position:sticky;left:0;color:#b6cde0;background:#111926}
+#spxKey{overflow-wrap:anywhere}
+.spxVoice{margin:10px 0 0;border-left:2px solid #6eb7af;padding:7px 10px;background:#12273480;color:#d3e9f6;font-size:13px;line-height:1.7}
+#spxRight .spxTools:last-child{margin-bottom:0}
+#spxMap svg{overflow:visible}
+#spxRight .spxStats div{min-width:64px}
+#spxControls .spxTools{max-width:100%}
+@media(max-width:880px){
+ #spxGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #spxMap svg{max-width:520px}
+}
+@media(max-width:560px){
+ #spxPages,#spxNav{width:100%;gap:4px}
+ #spxPages{display:grid;grid-template-columns:1.3fr 1fr .65fr 1.6fr .65fr}
+ #spxHead #spxPages button{padding-inline:1px;white-space:nowrap;font-size:11px}
+ #spxHead #spxNav button,#spxBase button,#spxControls button,#spxRight button{padding-inline:5px;font-size:11px}
+ #spxBase,#spxControls .spxTools{gap:4px}
+ #spxMap{padding:2px}
+ #spxRight .spxStats b{font-size:16px}
+ #spxSave{margin-left:0}
+ #spxNav label,#spxControls label,#spxRight label,#spxHead #spxNav select{font-size:11px}
+ #spxRight table{font-size:11px}
+}
+@media(max-width:365px){
+ #spxPages{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #spxPages button{grid-column:span 2}
+ #spxPages button:nth-last-child(-n+2){grid-column:span 3}
+}

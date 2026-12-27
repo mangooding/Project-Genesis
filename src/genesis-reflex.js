@@ -30,9 +30,9 @@
  for(const a of sites)for(const b of neighbors[a])for(const h of neighbors[b]){
   if(h!==a&&h!==opposite(a))probes.push([a,b,h])
  }
- function level(next,s,a,b,h){
+ function level(next,s,a,b,h,c=opposite(a)){
   if(!reads(next,s,a,b))return 0;
-  const c=opposite(a),z=toggle(s,h),x=next[s],w=next[z];
+  const z=toggle(s,h),x=next[s],w=next[z];
   // Compare two contexts in which b and c have identical first outputs.
   // In one b responds to a, in the other it ignores a. After two updates,
   // c must distinguish those contexts for BOTH values of a, in either code.
@@ -121,5 +121,6 @@
   return {counts,onCycle,rules,ever,hits,universal}
  }
  globalThis.GenesisReflex=Object.freeze({step,orbit,audit,scan,study,coverage,bit,toggle,opposite,
+  qualifies:(next,s,a,b,c,h)=>level(next,s,a,b,h,c)===5,
   neighbors:neighbors.map(a=>a.slice()),probes:probes.map(p=>p.slice())})
 })();

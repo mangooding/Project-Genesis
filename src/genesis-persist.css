@@ -1,0 +1,87 @@
+#gxPersistPanel{font:13px/1.65 system-ui,sans-serif;color:#c8dbef;font-variant-numeric:tabular-nums;--sea:#81ecd4;--sun:#ffca83;--iris:#c4abff}
+#ptxHead,#ptxNav,#ptxPages,#ptxFocus,#ptxBase,.ptxTools,.ptxStats{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#gxPersistPanel button,#gxPersistPanel select{font:12px/1.5 system-ui,sans-serif;border-radius:7px;border:1px solid #31445f;background:#0e1c2d;padding:5px 8px;color:#c6dbef;min-width:0}
+#gxPersistPanel select{background:#071422;height:30px;padding:3px 5px}
+#gxPersistPanel button:enabled:hover{border-color:#7abab8}
+#gxPersistPanel button[aria-pressed=true],#gxPersistPanel #ptxSave{background:#12352f;border-color:#408e7a;color:var(--sea)}
+#gxPersistPanel button:disabled{opacity:.45}
+#ptxPages button{transition:none}
+#ptxHead,#ptxFocus{justify-content:space-between}
+#ptxHead{margin:10px 0}
+#ptxStatus{margin-bottom:10px;color:#abc3db;font-size:12px}
+#gxPersistPanel em,#gxPersistPanel summary{font-style:normal;color:var(--sea)}
+#ptxGrid{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(358px,1fr);gap:18px}
+#ptxLeft,#ptxRight{min-width:0}
+#ptxFocus{margin:0 0 8px;line-height:24px}
+#ptxMap{display:flex;align-items:center;justify-content:center;width:100%;border:1px solid #263d55;border-radius:11px;background:radial-gradient(ellipse at 22% 28%,#112b38,transparent 50%),radial-gradient(ellipse at 80% 78%,#1d1e39,transparent 54%),#070f1e}
+#ptxKey,#gxPersistPanel p,#gxPersistPanel details{font-size:12px;line-height:1.75;color:#adc1d8;margin:8px 0}
+#gxPersistPanel summary{cursor:pointer}
+#gxPersistPanel #ptxKey{margin-bottom:0}
+#ptxControls .ptxTools{justify-content:center;gap:6px}
+#ptxRight h3{font-size:15px;margin:0 0 8px;color:#e1efff;line-height:1.65}
+.ptxTools,.ptxStats{margin:10px 0}
+.ptxStats div{flex:1;text-align:center;background:#0c1a2a;border:1px solid #263a51;border-radius:8px;padding:6px 1px;color:#a4bbd2;font-size:11px}
+.ptxStats b{display:block;font-size:19px;color:var(--sea);font-weight:600}
+.ptxStats div+div b{color:var(--iris)}
+.ptxStats div:nth-child(3) b{color:var(--sun)}
+#gxPersistPanel table{width:100%;border-collapse:collapse;font-size:12px}
+#gxPersistPanel th,#gxPersistPanel td{text-align:right;font-weight:400;padding:5px 2px;border-bottom:1px solid #27394d}
+#gxPersistPanel td:first-child,#gxPersistPanel th:first-child{text-align:left}
+#gxPersistPanel th{color:#91aac7}
+#ptxBase{gap:8px;border-top:1px solid #2a3c51;margin-top:12px;padding-top:10px}
+#ptxSave{margin-left:auto}
+#gxPersistPanel #ptxMethod{margin-bottom:0}
+
+#ptxStatus,#ptxControls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between}
+#ptxNav label,#ptxControls label,#ptxRight label{font-size:12px}
+
+#ptxMap{padding:4px;overflow:hidden}
+#ptxMap svg{display:block;width:100%;height:auto;max-width:560px}
+#ptxControls{justify-content:center}
+#ptxControls .ptxTools{margin:7px 0 0}
+#ptxStatus{min-height:21px}
+#ptxFocus{font-size:12px;color:#a4c2df}
+
+#ptxNav select,#ptxRight select{max-width:100%}
+
+.ptxWarn{color:var(--sun)}
+
+.ptxVoice{margin:10px 0 0;border-left:2px solid #6eb7af;padding:7px 10px;background:#12273480;color:#d3e9f6;font-size:13px;line-height:1.7}
+#ptxRight .ptxTools:last-child{margin-bottom:0}
+#ptxRight .ptxStats div{min-width:64px}
+#ptxControls .ptxTools{max-width:100%}
+
+#ptxMap [data-time]{cursor:pointer;outline:none}
+#ptxMap [data-time]:hover circle,#ptxMap [data-time]:focus-visible circle{stroke:var(--sun)}
+#ptxNav{font-size:12px;gap:12px}
+#ptxControls{gap:0 9px}
+#ptxControls label{max-width:100%}
+#ptxControls select{max-width:min(100%,250px)}
+#ptxEdit input{font:13px/1.5 system-ui,sans-serif;color:#c8dbef;width:70px;border:1px solid #344968;border-radius:6px;background:#0b1725;padding:4px}
+#ptxKey{overflow-wrap:anywhere}
+#ptxMap text{user-select:none}
+.ptxPurple{color:var(--iris)}
+.ptxScroll{max-height:126px;overflow:auto;scrollbar-width:thin}
+#gxPersistPanel .ptxScroll td{padding-top:3px;padding-bottom:3px}
+@media(max-width:880px){
+ #ptxGrid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #ptxMap svg{max-width:520px}
+}
+@media(max-width:560px){
+ #ptxPages,#ptxNav{width:100%;gap:4px}
+ #ptxPages{display:grid;grid-template-columns:1fr 1.42fr 1.15fr 1.15fr .64fr}
+ #ptxHead #ptxPages button{padding-inline:1px;white-space:nowrap;font-size:11px}
+ #ptxHead #ptxNav button,#ptxBase button,#ptxControls button,#ptxRight button{padding-inline:5px;font-size:11px}
+ #ptxBase,#ptxControls .ptxTools,#ptxEdit .ptxTools{gap:4px}
+ #ptxMap{padding:2px}
+ #ptxRight .ptxStats b{font-size:16px}
+ #ptxSave{margin-left:0}
+ #ptxNav label,#ptxControls label,#ptxRight label,#ptxHead #ptxNav select,#ptxRight table{font-size:11px}
+ #ptxEdit input{width:62px}
+}
+@media(max-width:370px){
+ #ptxPages{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #ptxPages button{grid-column:span 2}
+ #ptxPages button:nth-last-child(-n+2){grid-column:span 3}
+ #ptxControls select{max-width:190px}
+}

@@ -1,0 +1,65 @@
+#gxPastPanel{font:13px/1.62 system-ui,sans-serif;color:#c3d7ec;font-variant-numeric:tabular-nums;--ps:#7fedcf;--edge:#2a4158}
+#gxPastPanel :is(em,summary){font-weight:500;font-style:normal;color:var(--ps)}
+#gxPastPanel strong{font-weight:500;color:#ffd08a}
+#gxPastPanel :is(p,details){font-size:12px;line-height:1.78;color:#afc4dd;margin:9px 0}
+#gxPastPanel summary{cursor:pointer}
+#gxPastPanel h3{font:600 16px/1.6 system-ui,sans-serif;margin:0 0 7px;color:#eff6ff}
+#gxPastPanel :is(button,select){font:12px/1.5 system-ui,sans-serif;min-width:0;max-width:100%;padding:5px 9px;background:#0c1b2e;border:1px solid #304761;border-radius:7px;color:#c9def4}
+#gxPastPanel button:enabled:hover{border-color:#75b9ba;color:#edfaff}
+#gxPastPanel button[aria-pressed=true],#gxPastPanel #pstSave{color:var(--ps);background:#113431;border-color:#387b75}
+#gxPastPanel :is(button,select):focus-visible{outline:2px solid #ffe0a1;outline-offset:2px}
+#gxPastPanel select{height:31px;padding:3px 6px}
+#pstHead,#pstPages,#pstTitle,.pstRow,.pstTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#pstHead,#pstTitle,.pstRow{justify-content:space-between}
+#pstHead{margin:10px 0 13px}
+#pstGrid{display:grid;grid-template-columns:minmax(0,1.31fr) minmax(353px,1fr);gap:20px}
+#pstGrid>div{min-width:0}
+#pstTitle{font-size:12px;line-height:26px;color:#aabed6;margin-bottom:7px}
+#pstTitle b{font-size:15px;font-weight:500;color:#e1edff}
+#pstMap{background:radial-gradient(ellipse at 50% 0%,#10576155,transparent 67%),radial-gradient(ellipse at 25% 96%,#53357a47,transparent 58%),#071121;border:1px solid var(--edge);border-radius:13px;overflow:hidden}
+#pstMap svg{width:100%;display:block}
+#pstMap svg text{font-family:system-ui,sans-serif}
+#pstMap g{cursor:pointer}
+#pstMap g:is(:hover,:focus-visible) circle{stroke:#ffe095;stroke-width:2}
+#pstMap g:focus{outline:none}
+#pstActions .pstTools{margin:10px 0}
+.pstTools label{min-width:0;display:flex;align-items:center;gap:4px;font-size:12px}
+#pstDetails{padding:9px 12px;background:#091525;border:1px solid var(--edge);border-radius:9px}
+#pstDetails p{margin-bottom:0}
+.pstRow b{font-weight:500;color:#ffe0ad}
+.pstBits{display:grid;grid-template-columns:repeat(11,1fr);text-align:center;margin-top:8px;gap:3px}
+.pstBits span{color:#8798b4;background:#111f32;border-radius:4px;font-size:11px;padding:2px 0}
+.pstBits .lit{background:#153335;color:var(--ps)}
+.pstBits b{font-size:13px;display:block;font-weight:500}
+.pstStats,.pstCases,.pstCompare,.pstArms{display:grid;gap:6px;margin:11px 0}
+.pstStats{grid-template-columns:repeat(3,1fr)}
+.pstStats div{background:#101e32;border-radius:8px;text-align:center;color:#aec3db;font-size:12px;padding:6px 1px}
+.pstStats b{display:block;color:#e3eeff;font-size:19px;font-weight:500}
+.pstCases{grid-template-columns:1fr 1fr}
+#gxPastPanel .pstCases button{display:grid;gap:5px;padding:10px 5px}
+.pstCases b{font-size:14px;color:#e0d8ff}
+.pstCases small{font-size:12px;color:#a6bfd6}
+#gxPastPanel .pstArms :is(button,div),#gxPastPanel .pstCompare button{display:grid;align-items:center;gap:4px;grid-template-columns:1.3fr 1fr 1fr;text-align:center}
+.pstArms div{font-size:12px;color:#9cb3d0;padding:0 10px}
+.pstArms b,.pstCompare b{font-weight:500}
+#gxPastPanel .pstCompare{gap:3px}
+#gxPastPanel .pstCompare button{grid-template-columns:repeat(4,1fr);padding:3px 6px}
+.pstEmpty{min-height:220px;display:grid;place-content:center;text-align:center;font-size:17px;color:#ffd293}
+.pstEmpty small{margin-top:5px;color:#aec1d9}
+#pstMethod{border-top:1px solid var(--edge);margin-top:13px;padding-top:10px}
+@media(max-width:900px){
+ #pstGrid{grid-template-columns:1fr;gap:12px}
+ #pstStage{max-width:600px;width:100%;margin:auto}
+}
+@media(max-width:560px){
+ #pstHead{margin:8px 0}
+ #gxPastPanel button{padding:4px 6px}
+ #pstPages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:4px}
+ #pstPages button{grid-column:span 2}
+ #pstPages button:nth-last-child(-n+2){grid-column:span 3}
+ #gxPastPanel h3{font-size:15px}
+ #pstMap svg text[font-size="13"],#pstMap svg text[font-size="14"],#pstMap svg text[font-size="15"]{font-size:16px}
+ #pstDetails{padding:7px}
+ .pstRow{font-size:12px}
+ .pstStats div{font-size:11px}
+}

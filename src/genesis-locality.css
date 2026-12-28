@@ -1,0 +1,58 @@
+#gxLocalityPanel{font:13px/1.62 system-ui,sans-serif;color:#c5daee;font-variant-numeric:tabular-nums;--ly:#7cf1d2;--edge:#2a4158}
+#gxLocalityPanel :is(em,summary){font-weight:500;font-style:normal;color:var(--ly)}
+#gxLocalityPanel strong{font-weight:500;color:#ffd08a}
+#gxLocalityPanel :is(p,details){font-size:12px;line-height:1.78;color:#afc4dd;margin:9px 0}
+#gxLocalityPanel summary{cursor:pointer}
+#gxLocalityPanel h3{font:600 16px/1.6 system-ui,sans-serif;margin:0 0 7px;color:#eff6ff}
+#gxLocalityPanel :is(button,select){font:12px/1.5 system-ui,sans-serif;min-width:0;max-width:100%;padding:5px 9px;background:#0c1b2e;border:1px solid #304761;border-radius:7px;color:#c9def4}
+#gxLocalityPanel button:enabled:hover{border-color:#75b9ba;color:#edfaff}
+#gxLocalityPanel button[aria-pressed=true],#gxLocalityPanel #lySave{color:var(--ly);background:#113431;border-color:#387b75}
+#gxLocalityPanel :is(button,select):focus-visible{outline:2px solid #ffe0a1;outline-offset:2px}
+#gxLocalityPanel select{height:31px;padding:3px 6px}
+#lyHeader,#lyPages,#lyTitle,.lyTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#lyHeader,#lyTitle{justify-content:space-between}
+#lyHeader{margin:10px 0 13px}
+#lyGrid{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(365px,1fr);gap:20px}
+#lyGrid>section{min-width:0}
+#lyTitle{font-size:12px;line-height:26px;color:#aabed6;margin-bottom:7px}
+#lyTitle b{font-size:15px;font-weight:500;color:#e1edff}
+#lyMap{background:radial-gradient(ellipse at 13% 46%,#115d5759,transparent 52%),radial-gradient(ellipse at 87% 59%,#4b317a5c,transparent 50%),#060f1f;border:1px solid var(--edge);border-radius:13px;overflow:hidden}
+#lyMap svg{width:100%;display:block}
+#lyMap svg text{font-family:system-ui,sans-serif}
+#lyActions .lyTools{margin:10px 0;justify-content:center}
+#lyInfo .lyTools{margin:9px 0}
+.lyTools label{min-width:0;display:flex;align-items:center;gap:4px;font-size:12px}
+#lyNotes{padding:10px 12px;background:#091525;border:1px solid var(--edge);border-radius:9px}
+#lyNotes p{margin:0}
+#lyNotes .lyFacts+p{margin-top:7px}
+.lyFacts{display:grid;gap:4px;font-size:12px}
+.lyFacts div{display:grid;grid-template-columns:1fr 1.42fr 1fr;align-items:center;gap:5px;padding:5px 8px;background:#112138;border-radius:6px;text-align:center}
+.lyFacts div>:last-child{text-align:right}
+.lyFacts b{text-align:left;font-weight:500;color:#deeaff}
+#lyNotes .lyFacts div:first-child b{color:var(--ly)}
+#lyNotes .lyFacts div:nth-child(2) b{color:#c3b1ff}
+#lyNotes .lyFacts div:nth-child(3) b{color:#ffcf86}
+.lyStats,#lyMatrix{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:11px 0;text-align:center}
+.lyStats:has(div:nth-child(3)){grid-template-columns:repeat(3,1fr)}
+.lyStats div{background:#101e32;border-radius:8px;color:#aec3db;font-size:12px;padding:6px}
+.lyStats b,#lyMatrix b{display:block;color:#e3eeff;font-size:19px;font-weight:500}
+#lyMatrix button{padding:11px 5px}
+#lyMatrix b{font-size:15px;margin-bottom:6px}
+#lyReport{display:grid;grid-template-columns:1fr auto;align-items:center;margin:10px 0;font-size:12px;gap:2px}
+#lyReport>*{padding:6px 8px;background:#101f32}
+#lyReport b{font-weight:500;color:var(--ly)}
+#lyMethod{border-top:1px solid var(--edge);padding-top:10px}
+@media(max-width:900px){
+ #lyGrid{grid-template-columns:1fr;gap:12px}
+ #lyStage{max-width:610px;width:100%;margin:auto}
+}
+@media(max-width:640px){
+ #lyHeader{margin:8px 0}
+ #gxLocalityPanel button{padding:4px 6px}
+ #lyPages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:4px}
+ #gxLocalityPanel h3{font-size:15px}
+ #lyMap svg text[font-size="14"],#lyMap svg text[font-size="15"],#lyMap svg text[font-size="16"]{font-size:17px}
+ #lyNotes{padding:7px}
+ .lyFacts div{font-size:11px;padding:4px;gap:2px}
+ .lyStats div{font-size:11px;padding:5px 2px}
+}
